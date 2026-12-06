@@ -10,6 +10,7 @@
 | Đứng trước một paper và nói được nó giải bài toán gì, dùng thước đo nào, liên quan thế nào đến mình | [2 · Đối chiếu paper và câu hỏi theo nguồn](02_doc_paper_va_doi_chieu.md) |
 | Tự dựng lại cơ chế và chứng minh riêng tư, chất lượng dịch vụ | [3 · Phương pháp và chứng minh](03_phuong_phap_va_chung_minh.md) |
 | Đọc một dòng benchmark, giải thích mẫu số, đối chứng, khoảng tin cậy và giới hạn | [4 · Thực nghiệm và phản biện](04_thuc_nghiem_va_phan_bien.md) |
+| Trả lời hội đồng về claim của 16 paper, bằng chứng và phạm vi áp dụng sang S1–S10 | [5 · Claim, bằng chứng và phạm vi](05_claim_bang_chung_va_pham_vi.md) |
 | Tích tiến độ hằng ngày hoặc tra nhanh bản luận văn | [Checklist 40 việc](../CHECKLIST_BAO_VE.md) · [Luận văn hiện hành](../../artifacts/reports/graduation_thesis.pdf) |
 
 **Bộ 111 câu có đáp án** gồm 10 câu lịch sử, 24 câu về các paper, 41 câu về phương pháp và 36 câu về thực nghiệm. Nếu tối nay chỉ ôn được **sáu câu**, hãy lấy câu 2 và 4 ở chuyên đề lịch sử (năm người khác năm Q thế nào, Casper trả đúng kết quả ra sao), P02 và U10 ở chuyên đề chứng minh (vì sao cần Z rồi mới Q, dữ liệu nói gì về belief), câu 11 và 29 ở chuyên đề thực nghiệm (đọc 0,188% và phân biệt S5 với S6). Sáu câu này buộc bạn nối tài liệu gốc với công việc của chính mình.
