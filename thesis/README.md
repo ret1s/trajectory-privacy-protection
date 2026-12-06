@@ -1,4 +1,4 @@
-# Luận văn hợp nhất — bản tiếng Việt ngày 06/12/2026
+# Luận văn hợp nhất — bản tiếng Việt ngày 07/12/2026
 
 [main.tex](main.tex) là nguồn LaTeX chính; PDF review nằm tại
 [graduation_thesis.pdf](../artifacts/reports/graduation_thesis.pdf).
@@ -7,7 +7,7 @@ nhà trường phê duyệt hoặc chứng nhận deployment.
 
 ## Định dạng luận văn
 
-Bản dựng dùng mẫu từ luận văn cũ của học viên. Bìa có khung, logo Bách khoa và thông tin thạc sĩ hiện tại. Sau bìa là Lời tựa giới thiệu đề tài và cảm ơn GVHD, tiếp đến là Lời cam đoan, Tóm tắt tiếng Việt và các danh mục. Bản đọc A4 một mặt dùng phông Latin Modern Roman 11 pt, giãn dòng 1,15 và lề trái/phải/trên/dưới lần lượt 30/20/23/27 mm. Công thức dùng bộ chữ toán Computer Modern. Tiêu đề chương dùng Latin Modern Roman đậm 17 pt, có đường kẻ mảnh và nhãn chương hoặc phụ lục. Tệp nguồn bìa là [cover.tex](chapters/cover.tex). ZIP cũ chỉ dùng làm tham chiếu ở máy cá nhân.
+Bản dựng dùng mẫu từ luận văn cũ của học viên. Bìa có khung, logo Bách khoa và thông tin thạc sĩ hiện tại. Sau bìa là Lời tựa giới thiệu lý do chọn đề tài và cảm ơn giảng viên hướng dẫn, tiếp đến là Mục lục và các danh mục. Bản đọc A4 một mặt dùng phông Latin Modern Roman 11 pt, giãn dòng 1,15 và lề trái/phải/trên/dưới lần lượt 30/20/23/27 mm. Công thức dùng bộ chữ toán Computer Modern. Tiêu đề chương dùng Latin Modern Roman đậm 17 pt, có đường kẻ mảnh và nhãn chương hoặc phụ lục. Tệp nguồn bìa là [cover.tex](chapters/cover.tex). ZIP cũ chỉ dùng làm tham chiếu ở máy cá nhân.
 
 ## Cấu trúc đã chốt
 
@@ -83,7 +83,7 @@ python -m experiments.validate_thesis_consolidated_20261109
 ```
 
 Render mọi trang vào `build/thesis/render/page-01.png`…; chỉ dùng `--visual-reviewed`
-sau khi xem bản cuối. Biên bản kiểm tra hiện tại ở `thesis/validation_20261206.json`. Các biên bản ngày 09/11, 16/11, 23/11 và 25/11 ghi lại phiên bản tương ứng.
+sau khi xem bản cuối. Biên bản kiểm tra hiện tại ở `thesis/validation_20261207.json`. Các biên bản ngày 09/11, 16/11, 23/11, 25/11 và 06/12 ghi lại phiên bản tương ứng.
 
 Checker benchmark read-only:
 
