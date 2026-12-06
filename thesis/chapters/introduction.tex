@@ -18,9 +18,23 @@ Ngay cả khi đã thống nhất cách đo, kết quả còn phụ thuộc vào
 Một tập chuyến có đáp án tham chiếu giúp trả lời các câu hỏi đó trong điều kiện cụ thể. Tuy nhiên, nếu một bộ suy luận đoán sai trên nhiều chuyến, vẫn còn hai khả năng: chuỗi truy vấn tiết lộ ít thông tin, hoặc bộ suy luận chưa khai thác được những dấu hiệu sẵn có. Đây là lý do luận văn chọn geo-indistinguishability (Geo-I) làm nền tảng. Geo-I yêu cầu hai vị trí thật càng gần nhau thì xác suất tạo ra cùng một đầu ra càng ít được phép chênh lệch. Từ ràng buộc này và các điều kiện đối với những lần gửi tiếp theo, có thể xét cùng một chuỗi quan sát dưới hai giả thuyết về quỹ đạo thật, rồi giới hạn mức độ mà chuỗi ấy giúp nhà cung cấp nghiêng về một giả thuyết. Thực nghiệm tiếp tục trả lời những câu hỏi cụ thể về sai số suy luận, chất lượng tìm địa điểm và chi phí phải trả trong các chuyến đã khảo sát~\cite{geoi,predictive}.
 
 \section{Hệ thống hóa mục tiêu bảo vệ}
-Trong luận văn này, một \emph{kịch bản suy luận} là một tình huống đánh giá có hai điều được xác định trước: người quan sát muốn biết điều gì về người dùng, và đến lúc đưa ra phán đoán, họ đã thấy những thông tin nào. Hãy trở lại chuyến đi tìm nhà thuốc trước khi qua cầu. Ngay khi nhận lượt hỏi, nhà cung cấp có thể thử đoán người dùng đang ở bờ nào từ các tọa độ trong lượt hỏi đó. Sau khi chuyến đi kết thúc, họ có thể quay lại đúng thời điểm ấy và đoán lần nữa, lần này dựa thêm vào các lượt hỏi tiếp theo. Vị trí cần đoán vẫn là một, nhưng ở lần thứ hai, hướng di chuyển có thể giúp thu hẹp những nơi người dùng từng đứng.
+Trở lại ví dụ tìm nhà thuốc trước khi qua cầu, người dùng có thể muốn giữ riêng nhiều điều trong cùng một lần hỏi. Tọa độ gửi đi có thể gợi ra họ đang ở bờ nào, còn nội dung tìm kiếm có thể cho biết họ muốn ghé đâu. Nếu nhà cung cấp đã từng thấy một chuyến đi tương tự, họ còn có thể tự hỏi liệu đó có phải cùng một người hay cùng một xe, hoặc liệu người dùng sắp rẽ theo hướng quen thuộc. Từ những câu hỏi như vậy, luận văn phân biệt bốn mục tiêu bảo vệ theo loại thông tin người dùng muốn giữ riêng (Bảng~\ref{tab:protection-goals}).
 
-Bảng~\ref{tab:scenario-overview} đặt mười tình huống cạnh nhau. Có thể đọc mỗi dòng từ trái sang phải để thấy người quan sát có dữ liệu gì trong tay và từ đó muốn biết điều gì về người dùng.
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Bốn mục tiêu bảo vệ khi sử dụng dịch vụ vị trí}\label{tab:protection-goals}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.4cm} Y P{3.3cm}@{}}\toprule
+\textbf{Mục tiêu bảo vệ} & \textbf{Thông tin người dùng muốn giữ riêng} & \textbf{Kịch bản đề xuất}\\\midrule
+Vị trí và quỹ đạo & Vị trí tại một thời điểm, nơi dừng, đường đã đi và hai đầu chuyến. & S1--S3, S9--S10. S8 xét thêm người đi cùng.\\
+Danh tính & Khả năng liên kết các chuyến với cùng một cá nhân hoặc cùng một phương tiện. & S4\\
+Tuyến tiếp theo & Nhánh đường sắp đi và đích mà người dùng chưa tới. & S5--S6\\
+Nội dung truy vấn & Loại địa điểm hoặc dịch vụ mà người dùng thực sự muốn tìm. & S7\\\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+Để chuyển một mục tiêu thành một \emph{kịch bản suy luận}, cần xác định người quan sát phải đoán điều gì, vào lúc nào và từ những dữ liệu nào. Chẳng hạn, với mục tiêu bảo vệ vị trí, nhà cung cấp có thể đoán người dùng đang ở bờ nào ngay khi nhận lượt hỏi (S1), hoặc xem lại vị trí lúc ấy sau khi đã thấy cả đường đi (S3). Nếu có thêm chuỗi truy vấn của người đi cùng (S8), điều cần giữ riêng vẫn là vị trí của người dùng, nhưng người quan sát có thêm một nguồn thông tin để đối chiếu. Thời điểm suy luận cũng giúp phân biệt hai tình huống cùng liên quan đến đích đến: dự đoán nơi xe đang hướng tới khi xe còn trên đường (S6) và suy ra nơi chuyến đi đã kết thúc khi xem lại cả phiên (S10).
+
+Theo cách đó, luận văn đề xuất mười kịch bản trong Bảng~\ref{tab:scenario-overview}. Mỗi dòng cho biết người quan sát được thấy gì và thông tin nào họ muốn suy ra từ đó.
 
 \noindent\begin{minipage}{\linewidth}
 \captionof{table}{Mười tình huống suy luận từ truy vấn vị trí}\label{tab:scenario-overview}
