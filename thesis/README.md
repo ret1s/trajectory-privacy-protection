@@ -1,4 +1,4 @@
-# Luận văn hợp nhất — bản tiếng Việt ngày 25/11/2026
+# Luận văn hợp nhất — bản tiếng Việt ngày 06/12/2026
 
 [main.tex](main.tex) là nguồn LaTeX chính; PDF review nằm tại
 [graduation_thesis.pdf](../artifacts/reports/graduation_thesis.pdf).
@@ -20,7 +20,7 @@ Bản dựng dùng mẫu từ luận văn cũ của học viên. Bìa có khung,
    supplement S4–S8, utility/cost/native metrics, supporting analysis và validity.
 5. **Summary:** trả lời RQs, đóng góp, limitations và hướng tiếp theo.
 
-References có 17 nguồn trích dẫn. Phụ lục giữ CIs, selected attackers, các pha bổ sung,
+References có 24 nguồn trích dẫn. Phụ lục giữ CIs, selected attackers, các pha bổ sung,
 ablation và lệnh tái lập. Xem [REVIEW_GUIDE.md](REVIEW_GUIDE.md) để review lập luận.
 
 ## Bổ sung sau review
@@ -83,7 +83,7 @@ python -m experiments.validate_thesis_consolidated_20261109
 ```
 
 Render mọi trang vào `build/thesis/render/page-01.png`…; chỉ dùng `--visual-reviewed`
-sau khi xem bản cuối. Biên bản kiểm tra hiện tại ở `thesis/validation_20261125.json`. Các biên bản ngày 09/11, 16/11 và 23/11 ghi lại phiên bản tương ứng.
+sau khi xem bản cuối. Biên bản kiểm tra hiện tại ở `thesis/validation_20261206.json`. Các biên bản ngày 09/11, 16/11, 23/11 và 25/11 ghi lại phiên bản tương ứng.
 
 Checker benchmark read-only:
 

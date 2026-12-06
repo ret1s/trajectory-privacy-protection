@@ -1,53 +1,27 @@
-\section{Mở rộng S4--S8: target phù hợp và phạm vi bằng chứng}\label{sec:extended-scenarios}
-Phần này hợp nhất đánh giá ngày 09/11 vào cùng phương pháp và frozen outputs của so sánh chính.
-Không sinh lại GPS/Q hoặc dùng một defense version khác cho các scenario còn lại. Vòng đầu gồm
-66 tác vụ: sáu S4, 12 S5, 18 S6, sáu S7 và 24 S8. Vòng fusion S8 bổ sung 24 tác vụ. Tất cả tác vụ
-hoàn tất, không có runtime failure. Một gate kiểm tra quá chặt được giữ riêng và phân tích phía dưới.
+\section{Mở rộng S4--S8: mục tiêu suy luận và phạm vi đánh giá}\label{sec:extended-scenarios}
+Năm kịch bản bổ sung sử dụng cùng các chuyến và chuỗi truy vấn công khai như phép đối chiếu chính. Có 66 tác vụ gồm sáu tác vụ S4, 12 tác vụ S5, 18 tác vụ S6, sáu tác vụ S7 và 24 tác vụ S8. Riêng S8 có thêm 24 phép thử kết hợp hai kênh. Tất cả đều cho kết quả. Mỗi kịch bản chỉ sử dụng phần hành trình đã quan sát tại thời điểm suy luận.
 
-TRAIN/SELECTION/TEST vẫn là 20/8/20 family. S5/S6 dùng bootstrap 20 TEST family; S4/S8 dùng
-10 block, mỗi block gồm hai family để giữ dependence của cặp âm hoặc unrelated partner. Có
-10.000 bootstrap replicates với seed công khai 20261109. Đây là mở rộng trên cohort đã xem,
-không là một phép confirmation ở thành phố mới. Utility toàn phiên cũ không được đổi nhãn thành
-utility mới ở từng cutoff.
+Các tập huấn luyện, lựa chọn và kiểm tra gồm lần lượt 20, 8 và 20 nhóm tuyến. Khoảng tin cậy được tính bằng 10.000 lần lấy mẫu lại. Đơn vị lấy mẫu là nhóm tuyến ở S5/S6 và khối hai nhóm tuyến ở S4/S8 để giữ quan hệ phụ thuộc khi tạo cặp. Các ước lượng này mô tả biến thiên trong cùng tập chuyến. Chất lượng tìm POI cả phiên được báo cáo riêng với kết quả suy luận ở từng thời điểm.
 
 \subsection{S4: liên kết phiên, phân biệt với danh tính người và phương tiện}
-Target trực tiếp là hai phiên ngày 7/8 có cùng route family hay không. Mỗi block/draw tạo hai cặp
-cùng family và hai cặp chéo; TEST có 120 cặp cân bằng. Không dùng hai draws của cùng chuyến làm
-hai phiên dương độc lập. Features đối xứng chỉ nhận coordinates/time; bank gồm
-\textbf{ExtraTrees96, logistic, kNN-1/5}, distance thresholds và uniform. Thresholds được chọn trên
-SELECTION, không chọn lại theo TEST.
+Bên quan sát nhận hai phiên ở hai ngày cuối và đoán xem chúng thuộc cùng nhóm tuyến hay khác nhóm. Mỗi khối, ở mỗi lần lấy mẫu, cho hai cặp cùng nhóm và hai cặp chéo. Tập kiểm tra có 120 cặp cân bằng giữa hai lớp. Hai lần lấy mẫu trên cùng một chuyến không được tính là hai phiên độc lập. Đặc trưng của cặp chỉ dựa vào tọa độ và thời gian, đối xứng khi hoán đổi hai phiên. Các bộ phân loại gồm \textbf{Extra Trees} (96 cây), hồi quy logistic, kNN ($k=1,5$), ngưỡng khoảng cách và đoán đều. Ngưỡng được chọn trên tập lựa chọn.
+
 \input{generated/s4}
 
-GeoI-BQ đạt BA 47,50\%, CI95\% [40,00;54,17], gần mốc cân bằng. Block-macro AUC là 0,450,
-CI [0,386;0,514], trong khi pooled AUC là 0,442. Các controls có tín hiệu route-family association
-mạnh hơn trong bank này. Không diễn giải AUC dưới 0,5 là bảo vệ hơn một hệ thống hoàn toàn độc lập;
-đảo nhãn/xếp hạng và bất định mẫu phải được cân nhắc.
+Độ chính xác cân bằng của GeoI-BQ là 47,50\%, với khoảng tin cậy 95\% [40,00; 54,17]. AUC trung bình theo khối là 0,450 [0,386; 0,514], còn AUC gộp là 0,442. Các bộ phân loại khai thác dấu hiệu cùng nhóm tuyến tốt hơn ở các đối chứng. Khoảng tin cậy của AUC chứa 0,5 nên chưa có căn cứ diễn giải điểm dưới mức này như một lợi thế riêng tư bổ sung.
 
-Cohort không cung cấp nhãn người và phương tiện vật lý độc lập với route family. Do đó
-\textbf{person re-identification và vehicle re-identification còn N/A}. Kết quả ở đây chỉ hỗ trợ
-một proxy liên kết trajectory. Account, device ID hoặc biển số không được giấu bởi việc tạo Q.
-Hệ quả odds ở Chương~\ref{ch:method} là một phát biểu có điều kiện cho kênh suy luận, không thay
-nhãn route-family bằng ground truth danh tính.
+Mã nhóm tuyến chỉ cho biết quan hệ giữa hai hành trình. Để xác nhận chúng thuộc cùng một người hay cùng một xe cần hai loại nhãn độc lập mà mô phỏng chưa có. Tài khoản, mã thiết bị hoặc biển số cũng có thể xác định chủ thể trực tiếp nếu bên quan sát được cấp thêm các trường này.
 
-\subsection{S5: suy luận cạnh tương lai từ prefix}
-Mỗi family có hai hình dạng cạnh/đích ứng viên là auxiliary context công khai. Target cạnh phải
-xuất hiện lần đầu sau cutoff trong native SUMO. Hai clocks giữ nguyên là trước fork và cửa sổ
-đang rẽ. Chỉ các packets đã phát tới cutoff được vào attacker, kể cả fake packets.
-Bank gồm \textbf{candidate ExtraTrees96, kNN-1/5, curve/motion và uniform}; không cung cấp cạnh
-thật hoặc trajectory sau cutoff như feature.
+\subsection{S5: dự đoán nhánh đường từ các truy vấn đã nhận}
+Mỗi nhóm tuyến có hai nhánh ứng viên với hình dạng công khai. Nhánh đúng chỉ được đi vào lần đầu sau thời điểm dự đoán. Tại hai mốc xét (trước ngã rẽ và trong cửa sổ rẽ), người quan sát thấy toàn bộ gói đã phát, kể cả gói giả. Các bộ dự đoán gồm Extra Trees (96 cây), kNN ($k=1,5$), so khớp hình dạng hoặc chuyển động và đoán đều. Phần đường đi sau thời điểm dự đoán được giữ riêng để chấm kết quả.
+
 \input{generated/s5}
 
-Raw có accuracy 50\% ở cả hai pha. Clock native đang rẽ không bảo đảm đã có một packet GPS ở lane
-rẽ: cadence 20 s bỏ lỡ cửa sổ ngắn trong TEST. Vì positive control chưa phân biệt được target,
-GeoI-BQ gần 50\% không là bằng chứng rằng defense tạo ra phần khó suy luận đó. Toàn bộ family và
-kết quả được giữ nguyên, không lọc lại để làm đối chứng hoặc proposed có score thuận lợi.
-S5 hiện là diagnostic về observability; dự đoán next-route không giới hạn chưa được đánh giá.
+Ngay cả khi gửi GPS thật, tỷ lệ chọn đúng nhánh chỉ đạt 50\% ở cả hai pha. Xe có thể đã bắt đầu rẽ giữa hai lần gửi cách nhau 20 giây, trước khi xuất hiện tọa độ công khai trên nhánh mới. Vì đối chứng có GPS thật cũng thiếu tín hiệu, kết quả gần mức ngẫu nhiên của GeoI-BQ chưa cho biết phần khó dự đoán nào do cơ chế bảo vệ tạo ra. Chỉ có hai nhánh được xét trong phép thử này.
 
 \subsection{S6: chọn đích khi đã quan sát tín hiệu rẽ}
-S6 bổ sung cutoff $20\lceil t_{\rm turn}/20\rceil$, mốc gửi đầu tiên từ clock đang rẽ trở đi.
-Arrival của đích thật vẫn sau cutoff ở mọi row. Hai chuyến/family đi hai đích cân bằng; attacker
-chọn trong hai đích đã biết bằng hình dạng/motion prefix. Đó là tác vụ đơn giản hóa có positive
-control, không phải tìm một đích bất kỳ trong cả thành phố.
+Ở S6, quan sát được kéo dài đến lần gửi đầu tiên kể từ lúc rẽ, tại $20\lceil t_{\rm turn}/20\rceil$. Xe đến đích sau mốc này trong mọi chuyến. Hai chuyến của mỗi nhóm đi về hai đích khác nhau. Người quan sát dùng phần hành trình đã thấy để chọn giữa hai đích công khai.
+
 \input{generated/s6}
 
 Tỷ lệ chọn đúng đích là 100\% với GPS thật và từ 95 đến 99,17\% với ba phương pháp đối chứng điều chỉnh từ các bài báo. GeoI-BQ đạt 50,83\%, với khoảng tin cậy 95\%
@@ -62,32 +36,21 @@ chỉ vài mét. MAE 568,9 m của GeoI-BQ có CI [458,8;677,0], đo khoảng c�
 \label{fig:future}
 \end{figure}
 
-Hai task S5/S6 dùng cùng private route-choice bit trong workload; không được đếm như hai nguồn
-bằng chứng hoàn toàn độc lập. Các pha, Brier và log loss đầy đủ ở Phụ lục~\ref{app:extended}.
-Một tác vụ S6 dùng sáu chuyến lịch sử đã bảo vệ chưa chạy vì frozen outputs chỉ có ngày 7/8;
-không dùng native lịch sử chưa bảo vệ để lấp vào như cùng contract.
+S5 và S6 cùng phụ thuộc vào một quyết định rẽ trong mô phỏng nên hai kết quả có liên hệ. Các pha, Brier và log loss đầy đủ ở Phụ lục~\ref{app:extended}.
+Đánh giá S6 với lịch sử sáu chuyến đã bảo vệ còn thiếu dữ liệu: chỉ hai ngày cuối có chuỗi quan sát tương ứng. Cấp GPS thật của sáu chuyến lịch sử sẽ thay đổi thông tin mà người quan sát được phép thấy.
 
 \subsection{S7: kiểm tra payload có điều kiện}
 Nếu hai người đi cùng một tuyến nhưng một người tìm nhà thuốc còn người kia tìm quán ăn, máy chủ có nhận được hai yêu cầu khác nhau không? Để kiểm tra riêng nội dung gửi đi, thí nghiệm giữ nguyên GPS, các điểm Q, lịch gửi và nhà cung cấp, rồi lần lượt thay bốn mục đích tìm kiếm và sáu loại địa điểm trên thiết bị. Dịch vụ thử nghiệm luôn trả về cùng một phản hồi rỗng để cô lập bước gửi yêu cầu. Các tập địa điểm thực sự nhận được trong thí nghiệm chính được đối chiếu riêng. Phép thử này đo khả năng phân biệt nội dung yêu cầu; chất lượng tìm địa điểm và khả năng đoán ý định từ tuyến đi là hai câu hỏi khác.
 
 \input{generated/s7}
 
-Cả 1.056 streams đều có wire bằng nhau, tương ứng 25.344 counterfactuals. Với prior cân bằng,
-conditional Bayes vulnerability là purpose 25\%, category 16,67\%, joint 4,17\%.
-Control đưa purpose/category trực tiếp vào request khôi phục 100\% nhãn joint. Tất cả sáu arm dùng
-chung cover wrapper, nên đây là tính chất của interface chung, không là ưu thế riêng của GeoI-BQ
-trước implementation gốc của paper. Ý định gắn với tuyến, account hoặc lúc mở phiên vẫn có thể
-được suy luận và chưa được đo ở đây.
+Trên 1.056 chuỗi, thay đổi nhu cầu tại thiết bị cho 25.344 trường hợp đối chiếu. Với mỗi chuỗi cố định, mọi lựa chọn đều cho cùng nội dung truyền. Khi các nhãn có xác suất tiên nghiệm bằng nhau, mức đoán đúng tối ưu tương ứng là 25\% cho mục đích, 16,67\% cho loại POI và 4,17\% cho cặp nhãn. Khi đưa cả hai nhãn trực tiếp vào yêu cầu, bên quan sát đọc đúng 100\%. Trong thí nghiệm này, cả sáu phương pháp dùng cùng giao diện dịch vụ. Kết quả vì thế mô tả giao diện chung. Ý định có thể suy ra từ hướng di chuyển, tài khoản hoặc thời điểm mở phiên vẫn là một câu hỏi riêng.
 
-\subsection{S8: hai kênh có prefix tương quan}
-Dùng hai phiên native ngày 7/8 khác nhau cùng family, căn theo clock tương đối và cắt tại public
-tick trước fork. GPS hai phiên giống nhau trên prefix đó. Attacker được cấp association giữa hai
-kênh. Đây là \textbf{tương quan tổng hợp hoàn hảo sau căn clock}, không phải dữ liệu hai xe đồng
-hành chạy đồng thời, cũng không là kết quả companion detection.
+\subsection{S8: quan sát thêm hành trình tương quan}
+Hai phiên của cùng nhóm tuyến vào ngày thứ bảy và thứ tám được căn theo thời gian kể từ lúc xuất phát. Tới mốc công khai trước ngã rẽ, hai chuỗi GPS trùng nhau. Người quan sát biết hai kênh đã được ghép. Điều kiện này cho phép đo tác động của một nguồn tin tương quan rất mạnh; việc phát hiện hai xe đi cùng ngoài thực tế còn cần dữ liệu khác.
 
-Bốn views là target-only, thêm protected partner, thêm Raw partner và thêm protected partner từ
-family khác trong block. Target là GPS tại cutoff; mọi feature chỉ dùng causal prefix. Bảng dưới
-dùng bank fusion V2, mỗi ô Hit100\% / MAE m; các loss được chọn attacker riêng.
+Bốn trường hợp gồm chỉ thấy kênh mục tiêu, thấy thêm kênh cùng tuyến đã bảo vệ, thấy thêm GPS thật cùng tuyến, hoặc thấy thêm kênh đã bảo vệ của một nhóm tuyến khác. Mục tiêu là vị trí tại thời điểm cắt. Mỗi ô ghi Hit100 (\%) và MAE (m); từng bộ ước lượng được chọn riêng theo tiêu chí tương ứng.
+
 \input{generated/s8}
 
 GeoI-BQ không có hit trong mẫu target/+protected, với MAE lần lượt 2.246,7 và 2.226,8 m.
@@ -102,19 +65,15 @@ Kết quả cho thấy raw side information rất mạnh có thể làm mất v�
 giúp kiểm tra rằng phép ghép ngẫu nhiên không tạo cùng tín hiệu; nó chưa mô hình hóa mọi dạng
 tương quan mềm hoặc auxiliary data thực tế.
 
-\subsection{Tăng cường attacker S8: giữ cả V1 và V2}
-V1 có ExtraTrees64, kNN, prior, centroid/velocity và luôn giữ target-only estimators trong joint
-bank. Sau khi xem V1, audit nhận ra còn thiếu phép fusion đơn giản. V2 giữ V1 rồi thêm trung bình
-centroid/median/velocity hai kênh với trọng số $1/4,1/2,3/4$, midpoint của cặp Q gần nhất và trung
-bình hai/ba cặp gần nhất. Nếu hai tập cùng chứa GPS thật, đối chiếu hai tập có thể lộ thành viên đó.
-Không dùng GPS target, nhãn real/fake hoặc evaluator IDs để tìm cặp.
+\subsection{S8: ảnh hưởng của cách kết hợp hai kênh}
+Nhóm bộ ước lượng cơ sở (V1) dùng Extra Trees với 64 cây, kNN, phân phối tiên nghiệm, trọng tâm và vận tốc. Nhóm mở rộng (V2) còn kết hợp trọng tâm, trung vị hoặc vận tốc của hai kênh với trọng số $1/4,1/2,3/4$, lấy trung điểm của cặp Q gần nhất hoặc trung bình của hai hay ba cặp gần nhất. Cả hai nhóm đều giữ các bộ ước lượng chỉ dùng kênh mục tiêu. Nếu mỗi tập chứa một vị trí thật và hai vị trí đó trùng nhau, phép đối chiếu hai tập có thể tìm ra thành viên chung chỉ từ các tọa độ công khai.
+
 \input{generated/fusion}
 
 Semantic* tăng Hit100 từ 45 lên 75\%; Fake-query* từ 16,67 lên 68,33\%. Điều này minh họa vì sao
 một attacker bank thiếu thao tác cơ bản có thể làm defense trông mạnh hơn. REM-Z có MAE giảm nhưng
 selected Hit100 cũng giảm ở TEST; selection đúng protocol không bảo đảm mọi loss TEST đều cải thiện.
-V2 được chốt sau readout V1 và chọn trên SELECTION: đây là post-V1 diagnostic trên cùng dữ liệu
-đã xem, không phải confirmation độc lập.
+Nhóm mở rộng được thiết kế sau khi đã xem kết quả cơ sở. Chênh lệch này đo độ nhạy với cách suy luận trên cùng tập chuyến. Kiểm định độc lập cần một tập khác.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/joint_attack_fusion.pdf}

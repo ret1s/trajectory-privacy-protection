@@ -32,7 +32,7 @@ def read(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--visual-reviewed', action='store_true')
-    parser.add_argument('--receipt', type=Path, default=HERE/'validation_20261125.json')
+    parser.add_argument('--receipt', type=Path, default=HERE/'validation_20261206.json')
     args = parser.parse_args()
     tables, constants, bibliography, sources = build.generated()
     assert len(tables) == 26
@@ -69,7 +69,7 @@ def main():
     for group in re.findall(r'\\cite\{([^}]+)\}', tex):
         used.update(group.split(','))
     defined = re.findall(r'\\bibitem\{([^}]+)\}', bibliography)
-    assert len(defined) == len(set(defined)) == 17
+    assert len(defined) == len(set(defined)) == 24
     assert used == set(defined), (used-set(defined), set(defined)-used)
     assert len(re.findall(r'\\begin\{proposition\}', tex)) == 7
     assert len(re.findall(r'\\begin\{theorem\}', tex)) == 3
@@ -154,8 +154,8 @@ def main():
               ROOT/'experiments/audit_thesis_arguments_20261116.py',
               ROOT/'tests/test_thesis_argument_audit_20261116.py'}
     files |= set((ROOT/'artifacts/analysis/thesis_arguments_20261116_v1').glob('*'))
-    result = dict(schema='consolidated-masters-thesis-validation-v2',date='2026-11-25',
-        page_count=pages, main_chapters=5, appendix_chapters=4, citations=17,
+    result = dict(schema='consolidated-masters-thesis-validation-v2',date='2026-12-06',
+        page_count=pages, main_chapters=5, appendix_chapters=4, citations=len(defined),
         generated_tables=26, main_privacy_cells=30, additional_tasks_v1=66,
         joint_fusion_tasks_v2=24, main_release_pins_verified=108,
         main_comparison_is_paper_adaptations=True, adaptations_not_official_reproductions=True,
@@ -175,7 +175,7 @@ def main():
         files_sha256={str(p.relative_to(ROOT)):sha(p) for p in sorted(files)},
         rendered_pages_sha256={p.name:sha(p) for p in renders})
     args.receipt.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print(f'PASS: {pages} pages;5 chapters;26 tables;17 references;108 pins;math/PDF checks')
+    print(f'PASS: {pages} pages;5 chapters;26 tables;{len(defined)} references;108 pins;math/PDF checks')
 
 
 if __name__ == '__main__':

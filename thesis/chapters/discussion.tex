@@ -16,7 +16,7 @@ cần tính thêm thời hạn hiệu lực và chi phí làm mới thông tin.
 \subsection{Độ sâu phản hồi và vai trò của GPS trên thiết bị}
 Khi giữ nguyên vị trí và thời điểm gửi, lấy 30 địa điểm đầu thay vì 60 làm Recall trung bình giảm 5,425 điểm phần trăm, còn 94,170\% (khoảng tin cậy 95\% của mức giảm là [3,486; 7,527]). Tác động lớn nhất nằm ở truy vấn theo bán kính, với mức giảm khoảng 10,374 điểm phần trăm. Phụ lục~\ref{app:support} trình bày chi tiết theo mục đích tìm kiếm.
 
-Ở thí nghiệm chính, máy chủ trả tối đa 60 địa điểm cho mỗi loại tại mỗi tọa độ (L60). Bản ghi mô tả ban đầu ghi nhầm L30. Độ sâu được xác định lại từ phản hồi thực tế; tọa độ, thời điểm gửi, lượng dữ liệu và các giá trị Recall đều được tính trên chính những phản hồi đó. Phép so sánh ở đoạn trên mới là phép đo tác động của việc giảm độ sâu xuống L30.
+Thí nghiệm chính sử dụng độ sâu L60, tức tối đa 60 địa điểm mỗi loại tại mỗi tọa độ. Mức L30 chỉ áp dụng cho phép so sánh độ sâu phản hồi ở trên.
 
 Thiết bị dùng GPS để xếp hạng địa điểm mỗi 20 s. Riêng bước cập nhật thông tin vị trí cho cơ chế bảo vệ phải cách lần đọc trước ít nhất 60 s và còn đủ ngân sách. Hai tần suất phục vụ hai việc khác nhau. Muốn biết cơ chế có tiết kiệm pin hay không, cần đo thời gian hoạt động của bộ thu GNSS trên thiết bị.
 
@@ -30,36 +30,20 @@ Vì sao hai cách chọn Q khác nhau vẫn có thể đạt Recall gần bằng
 
 \input{../artifacts/analysis/thesis_arguments_20261116_v1/argument_audit}
 
-Trong các ledger đã lưu, private reads đều là 11, tổng chi phí cuối nằm trong 13--21 đơn vị;
-không lần chạy nào chạm cap 23. Privacy composition áp được cho thời lượng dài dưới giả thiết,
-nhưng utility thực nghiệm mới được xác nhận ở cửa sổ 600 s còn cập nhật được upstream. Chế độ
-ngừng private reads vì cap, cũng như adaptation Q rất muộn, chưa được kiểm tra bởi trial chính.
-Một diagnostic dài hạn cần giữ nguyên cấu hình và báo chất lượng trước/sau cap; luận văn không
-dùng khả năng tiếp tục phát Q để suy ra chất lượng cao vô thời hạn.
+Trong cả 120 lượt kiểm tra, lớp bảo vệ đọc GPS 11 lần mỗi phiên và tiêu từ 13 đến 21 đơn vị ngân sách trên tổng số 23. Do đó, kết quả dịch vụ mới mô tả các phiên 600 giây còn đủ ngân sách để cập nhật. Một chuyến dài hơn vẫn có thể phát tiếp các đoạn Q sau khi ngừng đọc GPS. Chất lượng đáp án khi đó cần được đo riêng trước và sau thời điểm hết ngân sách.
 
-Control thông tin ở Mệnh đề~\ref{prop:offline-information} là một hệ quả của quyền truy cập
-dữ liệu, không là một arm mới được chạy. Nó cho Recall bằng 1 cho reference có định nghĩa nếu
-client thực sự biết và được sử dụng toàn catalogue hợp lệ. Chi phí acquisition/setup/refresh
-chưa đo, nên không gán cost bằng 0 cho toàn hệ thống hoặc so trực tiếp với bytes của trial.
+Mệnh đề~\ref{prop:offline-information} đưa ra một mốc đối chiếu về thông tin. Nếu thiết bị thực sự có toàn bộ danh mục còn hiệu lực và được quyền dùng danh mục ấy, nó có thể tính đúng mọi danh sách tham chiếu có đáp án ngay tại máy. Chi phí tải, lưu và cập nhật danh mục vẫn cần được tính khi so với phương án truy vấn trực tuyến.
 
 \section{Độ tin cậy và phạm vi kết luận}\label{sec:discussion}
 \subsection{Mối quan hệ giữa chứng minh và benchmark}
-Lý thuyết trả lời một câu hỏi khác với accuracy của một attack: các phân phối transcript được
-phép khác nhau tới đâu khi private input đổi. Nếu một attacker mới mạnh hơn làm Hit100 tăng,
-định lý kernel không tự bị phủ định; phải kiểm tra liệu attack/side channel có nằm trong model và
-có vi phạm cận phân phối đã chứng minh không. Ngược lại, Hit thấp không đủ chứng nhận implementation
-đúng kernel lý tưởng. Hai loại bằng chứng phải được đọc cùng giả thiết.
+Một sai số lớn trên dữ liệu mô phỏng có ít nhất hai cách giải thích: chuỗi truy vấn cung cấp ít thông tin về vị trí, hoặc bộ suy luận chưa tận dụng được thông tin đang có. Thử thêm một bộ suy luận mạnh hơn có thể phân biệt hai khả năng này trên tập chuyến cụ thể. Định lý ở Chương~\ref{ch:method} trả lời câu hỏi rộng hơn trong một mô hình quan sát xác định: dưới các giả thiết đã nêu, cùng một chuỗi trao đổi có thể xuất hiện với xác suất chênh lệch bao nhiêu giữa hai quỹ đạo? Cận đó áp dụng cho cả những quy tắc suy luận chưa thử nhưng có cùng quyền quan sát. Về dịch vụ, chứng minh xác định điều kiện để xếp hạng và phục hồi các POI đã truy hồi; Recall trên các chuyến thử nghiệm mới cho biết những POI cần thiết thực sự xuất hiện trong phản hồi thường xuyên đến đâu.
 
 Trong năm kịch bản định vị (S1--S3 và S9--S10), các bộ suy luận đã thử có tỷ lệ đoán trúng trong bán kính 100 m thấp hơn trên chuỗi Q của GeoI-BQ so với các phương án đối chứng trong cùng phép thử. Với S4/S6, có thêm bằng chứng tác vụ có target cụ thể. S5 chưa có positive control
 đủ mạnh; S7 là conditional interface property chung; S8 là diagnostic tương quan tổng hợp và raw side
 information. Không lấy việc đã có mười dòng scenario làm bằng chứng mười bài toán đều được giải quyết đầy đủ.
 
-\subsection{Validity của phép so sánh phương pháp}
-Các adaptation giữ ý tưởng cơ chế nhưng thay neural predictors hoặc nguồn semantic. Do đó conclusion
-chỉ là controlled comparison của các implementation đã audit. Epsilon, output contracts và query
-counts khác nhau; không nói cùng privacy budget hoặc cùng cost. Native metrics N/A phản ánh thiếu
-contract tương ứng, không loại một result bất lợi. Cần author code, dữ liệu và task alignment trước
-khi phát biểu superiority đối với kết quả chính thức của paper.
+\subsection{Khả năng so sánh với các công trình gốc}
+Ba bản đối chứng duy trì dạng đầu ra và ý tưởng chính của phương pháp gốc. Những thay thế về bộ dự đoán hay nguồn dữ liệu ngữ nghĩa có thể ảnh hưởng trực tiếp đến độ chính xác. Vì thế kết luận thực nghiệm chỉ áp dụng cho các cấu hình đã mô tả. Các phương pháp dùng số truy vấn và tham số riêng tư khác nhau. Trường hợp thiếu dữ liệu để tính một phép đo gốc được ghi là N/A. Muốn đối chiếu với điểm công bố trong bài báo còn phải khớp cả tác vụ, dữ liệu và cách triển khai.
 
 Raw control xác nhận năm coordinate targets có thể quan sát, nhưng S5 cho thấy control có thể không
 cung cấp tín hiệu trong một cutoff cụ thể. S8 V2 cho thấy một bank học có thể thiếu fusion rất đơn giản.

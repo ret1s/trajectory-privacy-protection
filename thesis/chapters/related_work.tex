@@ -1,9 +1,5 @@
 \chapter{Nghiên cứu liên quan}\label{ch:related}
-Chương này phân tích những hướng liên quan theo nhiệm vụ và output contract. Danh mục phương pháp
-gần đây giữ cửa sổ khảo sát đã chốt 28/10/2023--28/10/2026; tám công trình được
-khảo sát có công bố đầu tiên đã xác định trong giai đoạn 2024--2026. Geo-I và các nguồn lý thuyết cũ
-được dẫn như nền tảng, không được dùng để mở rộng giả tạo cửa sổ khảo sát gần đây. Danh mục có phạm
-vi lựa chọn phục vụ bài toán, không phải một systematic review toàn bộ lĩnh vực.
+Tôi đọc mỗi công trình với ba câu hỏi: người dùng muốn giữ kín điều gì, nhà cung cấp thực sự nhìn thấy gì và tác giả dùng dữ liệu nào để kiểm tra điều đó? Tám công trình gần đây thuộc cửa sổ khảo sát từ 28/10/2023 đến 28/10/2026. Chương này nhóm chúng theo truy vấn liên tục, bảo vệ trên mạng đường và các tác vụ liên quan đến danh tính hoặc phát hành quỹ đạo. Các công trình nền tảng về Geo-I và dự đoán riêng tư được dẫn riêng để giải thích nguồn gốc của phương pháp.
 
 \section{Bảo vệ truy vấn vị trí liên tục}
 \subsection{TransProtect: tọa độ thay thế có xét bối cảnh}
@@ -148,8 +144,4 @@ giữ ý nghĩa của phép đo gốc khi có đủ đầu vào, chẳng hạn s
 riêng. Từ phân tích đó, luận văn chọn ba phương pháp có đầu ra trực tuyến để xây dựng bản
 đối chứng và mô tả riêng những thành phần đã phải thay thế khi triển khai.
 
-Cụ thể, REM/dự đoán riêng tư, hậu xử lý và composition là nền tảng kế thừa; Geo-I kết hợp dummy
-và lựa chọn local đã có tiền lệ ở EV querying. Luận văn phân tích policy chọn \emph{đoạn} với
-support chung, centered kernel, allowance hội tụ và quan hệ của toàn transcript với sai số suy
-luận/utility. Các hệ quả suy ra trong mô hình này không được gọi là một định nghĩa privacy mới
-hoặc kết quả lần đầu của toàn lĩnh vực khi chưa có khảo sát chứng minh tính mới đó.
+Về thiết kế, việc lấy mẫu theo Geo-I, tận dụng lịch sử đã bảo vệ và xử lý kết quả tại thiết bị đều có tiền lệ~\cite{geoi,predictive,ev}. Điều còn phải giải thích cho GeoI-BQ là khi nào được phép cập nhật vị trí, việc chọn một đoạn truy vấn theo lịch sử ấy làm lộ bao nhiêu thông tin và cả chuỗi phản hồi còn chứa được các địa điểm nào. Chương~\ref{ch:method} dùng cùng một mô hình quan sát để trả lời những câu hỏi đó. Chương~\ref{ch:experiments} dùng cùng một chuyến đi để kiểm tra chúng ở những tác vụ có đủ dữ liệu.

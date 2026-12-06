@@ -1,8 +1,5 @@
 \chapter{Phương pháp đề xuất}\label{ch:method}
-Chương này đặc tả phiên bản tham chiếu GeoI-BQ v1, rồi phân tích privacy và utility của cùng phiên
-bản đó. Luồng chính là GPS $\rightarrow$ thông tin vị trí đã bảo vệ $\rightarrow$ belief $\rightarrow$
-đoạn Q $\rightarrow$ dịch vụ POI $\rightarrow$ xử lý đáp án tại local. Các bước lý thuyết được phát
-biểu trước benchmark để bảo đảm kết luận không phụ thuộc một attacker học cụ thể.
+Đối tượng phân tích là một phiên sử dụng GeoI-BQ v1 trên mạng đường. Trước hết, chương này xác định đầu vào riêng, thông tin công khai và những gì nhà cung cấp quan sát được. Từ đặc tả đó, phần phân tích riêng tư giới hạn tỷ số xác suất của cùng một chuỗi trao đổi dưới hai quỹ đạo giả thuyết. Phần phân tích chất lượng dịch vụ xác định điều kiện để các vị trí truy vấn cho phép thiết bị tìm lại những địa điểm phù hợp tại GPS thật.
 
 Có thể theo dõi một yêu cầu qua ba đối tượng. Tọa độ $x_t$ là nơi thiết bị thực sự đang đứng.
 Điểm $Z$ là tham chiếu ngẫu nhiên trên đường mà thiết bị được phép dùng để cập nhật phân phối
@@ -53,10 +50,7 @@ Phân tích trên lịch sử mở rộng rồi chiếu xuống wire tránh gi�
 toàn bộ trạng thái chuyển tiếp.
 
 \subsection{Bên suy luận và ranh giới bảo vệ}
-Attacker là LSP hoặc bên có cùng quyền quan sát. Nó biết thuật toán, tham số công khai, mạng đường
-và có thể lưu toàn transcript. Định lý không giả định attacker chỉ dùng một snapshot, chỉ biết kNN
-hoặc không biết lịch phát thật. Hai traces $X,X'$ là phép so sánh của cơ chế; attacker không cần biết
-sẵn hai trajectory đó trong một cuộc tấn công cụ thể.
+Bên suy luận là nhà cung cấp dịch vụ vị trí hoặc một bên có cùng quyền quan sát. Bên này biết thuật toán, tham số công khai, mạng đường, lịch phát và có thể lưu toàn bộ chuỗi trao đổi. Định lý so sánh phân phối quan sát dưới hai quỹ đạo $X,X'$ với cùng bối cảnh công khai. Hai quỹ đạo đóng vai trò giả thuyết trong phép so sánh. Cận thu được áp dụng cho mọi quy tắc suy luận dùng thông tin đã đặc tả, kể cả quy tắc khác các mô hình được đánh giá ở Chương~\ref{ch:experiments}.
 
 Tuyến thật và các target tương lai trong phân tích được cố định ngoại sinh trước phép chạy. Nếu Q
 hoặc đáp án POI làm thay đổi hành động tiếp theo của người dùng, cần mô hình tương tác có feedback.

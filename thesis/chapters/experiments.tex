@@ -1,8 +1,6 @@
 \chapter{Thực nghiệm và phân tích}\label{ch:experiments}
 \section{Khung đánh giá và các thước đo}
-Đánh giá trả lời ba câu hỏi: \textbf{RQ1}, transcript hạn chế suy luận vị trí đến đâu trong mô hình đã khai báo;
-\textbf{RQ2}, đáp án dịch vụ còn hữu ích đến đâu; và \textbf{RQ3}, đánh đổi đó cần bao nhiêu truy vấn/dữ liệu.
-Cận lý thuyết không phụ thuộc vào một attacker học cụ thể; benchmark chỉ kiểm tra các attacker hữu hạn trên workload này.
+Thực nghiệm là phép đối chiếu có kiểm soát trên các chuyến mô phỏng. Mỗi phương pháp phục vụ cùng hành trình và cùng nhu cầu tìm địa điểm. Từ dữ liệu công khai của từng phương pháp, người quan sát thử suy ra một mục tiêu xác định trước. Ba đại lượng được đối chiếu là sai số suy luận, chất lượng danh sách địa điểm mà người dùng nhận được và chi phí để có danh sách đó.
 
 \noindent\begin{tabularx}{\linewidth}{@{}P{1cm}P{4.1cm}Y@{}}\toprule
 \textbf{Case} & \textbf{Target} & \textbf{Quan sát thực sự dùng trong trial chính}\\\midrule
@@ -81,6 +79,19 @@ cửa sổ theo thời gian, cho phép từng phương pháp giữ lịch gửi 
 gói phát sinh. Cách làm này đòi hỏi đồng bộ ba loại dữ liệu: GPS thật để chấm định vị, chuỗi
 công khai để làm đầu vào suy luận, và đáp án từ toàn danh mục tại đúng GPS để chấm dịch vụ.
 
+\subsection{Dữ liệu di chuyển thực và các trường cần cho phép đối chiếu}
+Ba bộ dữ liệu dưới đây minh họa những điều có thể quan sát trực tiếp trên hành trình thực. Dữ liệu taxi San Francisco còn là một trong các nguồn di chuyển được xét trong nghiên cứu TransProtect~\cite{transprotect}.
+
+\noindent\begin{tabularx}{\linewidth}{@{}P{2.4cm}YY@{}}\toprule
+\textbf{Nguồn} & \textbf{Thông tin có sẵn} & \textbf{Ý nghĩa đối với luận văn}\\\midrule
+GeoLife~\cite{geolifedata} & Vĩ độ, kinh độ, độ cao và thời gian của các chuyến do 182 người ghi lại, với tần suất lấy mẫu khác nhau. & Có thể khảo sát thói quen di chuyển qua nhiều chuyến của một người. Mô phỏng hiện tại chỉ gắn chuyến với nhóm tuyến.\\
+T-Drive~\cite{tdrivedata} & Vị trí theo thời gian của 10.357 taxi trong một tuần, tổ chức theo xe. & Có thể đối chiếu nhiều quan sát của cùng xe. Mã xe không xác định người lái hay hành khách tại từng thời điểm.\\
+Taxi San Francisco~\cite{sfdata} & Mỗi tệp theo một taxi, với tọa độ, thời gian và cờ xe có khách. & Trạng thái có khách là ngữ cảnh thực mà mô phỏng chưa có. Riêng cờ này chưa xác định hai người hoặc hai phương tiện nào cùng di chuyển.\\\bottomrule
+\end{tabularx}
+
+Một chuỗi GPS thực hoàn toàn có thể làm đầu vào cho thí nghiệm. Tuy nhiên, bản ghi vị trí tự nó chưa cho biết người dùng đã yêu cầu loại địa điểm nào, nhà cung cấp thấy tọa độ nào sau bảo vệ, hay danh sách đúng tại GPS thật gồm những POI nào. Luận văn xây dựng đồng thời hành trình, lịch truy vấn, danh mục và đáp án cho bốn mục đích tìm kiếm để có thể thay phương pháp trên cùng một lượt hỏi. Đổi lại, dữ liệu mô phỏng thiếu lịch sử sinh hoạt, quan hệ người--xe và nhãn đồng hành quan sát được ngoài thực địa. Vì thế S4 chỉ đo liên kết nhóm tuyến, còn S8 chỉ xét hai luồng được căn thời gian có chủ đích. Kiểm định danh tính và đồng hành thật đòi hỏi bổ sung nhãn độc lập.
+
+\subsection{Thiết kế tập chuyến và điều kiện thực nghiệm}
 Thiết kế mô phỏng cho phép giữ cả ba loại dữ liệu trên cùng một chuyến cũng như lặp lại phép
 đo với một phương pháp khác. Khi hai đường rẽ có chung phần đầu, nếu đưa các chuyến cùng nhóm
 vào cả tập huấn luyện và kiểm thử, mô hình suy luận có thể nhận lại một cấu trúc tuyến quen
@@ -96,7 +107,7 @@ Bộ dữ liệu gồm 48 nhóm tuyến với 384 chuyến trong tám ngày. M�
 
 \noindent\begin{tabularx}{\linewidth}{@{}P{4.2cm}Y@{}}\toprule
 \textbf{Thành phần} & \textbf{Thiết lập}\\\midrule
-Nguồn và không gian & Native graph đã đóng băng; 4.849 external edges, 21.179 internal edges, 66.189 trạng thái đường và 418 POI thuộc sáu categories. Tọa độ quy đổi sang mét nhất quán.\\
+Nguồn và không gian & Mạng đường cố định gồm 4.849 cạnh ngoài nút giao, 21.179 cạnh nội bộ, 66.189 trạng thái đường và 418 POI thuộc sáu loại. Tọa độ quy đổi sang mét nhất quán.\\
 Chia family & 48 family: 20 TRAIN / 8 SELECTION / 20 TEST, không giao family giữa các split.\\
 Số chuyến/draw & Hai chuyến/family; một draw ở TRAIN/SELECTION, ba draws ở TEST: 176 trip-draw/arm, trong đó 120 TEST.\\
 Thời gian & Mỗi chuyến 0--600 s, 31 target ticks cách 20 s. Fake-query có thêm packet theo lịch tự nhiên.\\
@@ -119,11 +130,11 @@ POI hết hạn hoặc dịch vụ cá nhân hóa chưa được mô hình hóa.
 \noindent\begin{tabularx}{\linewidth}{@{}P{3.4cm}P{3.6cm}Y@{}}\toprule
 \textbf{Phương pháp} & \textbf{Output} & \textbf{Cấu hình và fidelity}\\\midrule
 Raw GPS & Một GPS thật / tick & Control không bảo vệ, kiểm tra target có thể quan sát được.\\
-Geo-I/REM Z (K1) & Một Z / tick & Phát lại anchors đã lưu của cùng proposed run; không lấy mẫu REM mới.\\
+Geo-I/REM Z (K1) & Một Z / tick & Công bố trực tiếp cùng mốc Z mà GeoI-BQ dùng trong chuyến tương ứng.\\
 TransProtect* & Một tọa độ thay thế & Candidate K10, tám TRAIN targets, $\alpha_{\rm TP}=10000$, $\varepsilon=0{,}005$ m$^{-1}$; Markov thay predictor neural gốc.\\
 Semantic correlation* & GPS thật + bốn dummy & K5, pool128; semantic từ POI công khai, predictor thực nghiệm thay AMap/LSTM.\\
 Fake-query insertion* & Tập real/dummy + fake packets & K5; tối đa hai fake giữa lần thật, chờ 5--15 s, 24 ứng viên, similarity 0,75; road/history adaptation.\\
-\textbf{GeoI-BQ v1} & Năm Q-only / tick & Phát lại đúng Q/time của cấu hình chính đã đóng băng, không tạo draws mới.\\\bottomrule
+\textbf{GeoI-BQ v1} & Năm Q-only / tick & Cùng chuỗi tọa độ Q và thời điểm gửi cho các phép đo riêng tư, chất lượng và chi phí.\\\bottomrule
 \end{tabularx}
 \textbf{Dấu * luôn nghĩa adaptation}, không là implementation chính thức hoặc kết quả do tác giả paper báo cáo.
 Giữ những cơ chế có thể audit; thay predictor/data được công bố rõ. Không ép các epsilon hoặc K khác bản chất
@@ -162,17 +173,11 @@ dù quyền quan sát của hai tác vụ khác nhau. Những giới hạn này 
 bất kỳ tỷ lệ định vị nào trong bảng.
 
 \subsection{Chất lượng dịch vụ theo mục đích và khoảng tin cậy}
-Session cache; mọi giá trị là Recall@5 (\%), app vẫn trả toàn danh sách phù hợp.
+Bảng sau dùng bộ nhớ tích lũy cả phiên. Recall@5 đo tỷ lệ tìm lại các địa điểm trong năm đáp án tham chiếu, còn ứng dụng trả toàn bộ danh sách phù hợp đã sắp xếp.
 \begin{small}\input{generated/utility}\end{small}
-GeoI-BQ đạt \textbf{\PrimaryRecall\%}, CI95\% macro \PrimaryCI\%.
-So với ba adaptation, macro giảm khoảng 0,4 điểm phần trăm. Đây là trade-off có dấu âm, không gọi là
-vượt đối chứng về utility. Radius là purpose nhạy hơn vì catalogue ứng viên phải chứa các POI đủ gần GPS thật.
-Các phép đo gần 100\% cũng phản ánh workload nhỏ và cache tĩnh; không dùng chúng để khẳng định mọi
-query purpose trong ứng dụng thực đều đã được bao phủ.
+GeoI-BQ đạt \textbf{\PrimaryRecall\%}, với khoảng tin cậy 95\% cho trung bình bốn mục đích là \PrimaryCI\%. So với ba phương pháp đối chứng điều chỉnh từ bài báo, mức trung bình này thấp hơn khoảng 0,4 điểm phần trăm. Tác vụ tìm trong bán kính nhạy hơn với thiếu sót của tập ứng viên: một địa điểm ở ngoài bán kính quanh GPS thật sẽ bị loại dù nó ở gần điểm truy vấn. Mức thu hồi cao ở đây còn gắn với danh mục nhỏ, cố định và khả năng giữ kết quả suốt phiên.
 \input{generated/comparison}
-CI tuyệt đối từng purpose và chênh lệch theo tất cả controls được giữ trong Phụ lục~\ref{app:main-ci};
-không chỉ chọn so sánh có lợi.
-
+Phụ lục~\ref{app:main-ci} trình bày khoảng tin cậy riêng cho từng mục đích và cho chênh lệch với từng phương pháp đối chứng.
 
 \subsection{Đánh đổi giữa riêng tư, chất lượng dịch vụ và chi phí}
 \begin{figure}[htbp]\centering
@@ -188,8 +193,8 @@ GeoI-BQ dùng 155 point queries, cùng mức K5 như Semantic* nhưng nhiều h�
 Chi phí này giúp lấy ứng viên đủ rộng mà không gửi nhu cầu thật.
 
 ``Sinh/tick'' là tổng thời gian sinh adapter mới chia 31 input ticks; không là p95 hay latency end-to-end.
-GeoI-BQ và REM-Z được replay từ outputs cũ nên không có generation timing đồng bộ trong trial này (ký hiệu --).
-Service replay dùng shared warm cache và thứ tự chạy; không dùng nó để tuyên bố phương pháp nào nhanh hơn.
+Thời gian sinh tọa độ của GeoI-BQ và REM-Z chưa được đo trong cùng điều kiện với các đối chứng (ký hiệu --).
+Thời gian xử lý truy vấn còn phụ thuộc vào thứ tự chạy và bộ nhớ đệm dùng chung, do đó chưa cho phép xếp hạng tốc độ của các phương pháp.
 Byte chỉ gồm request/reply-index JSON, chưa gồm metadata POI đầy đủ, HTTP/TLS, mạng hay năng lượng thiết bị.
 
 
