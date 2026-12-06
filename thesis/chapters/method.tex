@@ -1,15 +1,14 @@
 \chapter{Phương pháp đề xuất}\label{ch:method}
-Đối tượng phân tích là một phiên sử dụng GeoI-BQ v1 trên mạng đường. Trước hết, chương này xác định đầu vào riêng, thông tin công khai và những gì nhà cung cấp quan sát được. Từ đặc tả đó, phần phân tích riêng tư giới hạn tỷ số xác suất của cùng một chuỗi trao đổi dưới hai quỹ đạo giả thuyết. Phần phân tích chất lượng dịch vụ xác định điều kiện để các vị trí truy vấn cho phép thiết bị tìm lại những địa điểm phù hợp tại GPS thật.
-
-Có thể theo dõi một yêu cầu qua ba đối tượng. Tọa độ $x_t$ là nơi thiết bị thực sự đang đứng.
-Điểm $Z$ là tham chiếu ngẫu nhiên trên đường mà thiết bị được phép dùng để cập nhật phân phối
-ước lượng vị trí. Khung $Q$ là các tọa độ được gửi tới nhà cung cấp để tìm địa điểm. Nếu mục
-đích là tìm một trạm sạc ít làm thay đổi hành trình, thiết bị còn phải dùng đích đến riêng để
-xếp hạng các trạm nhận được. Vì vậy, một vị trí có thể hữu ích cho việc chọn truy vấn dù bản
-thân nó chưa phải địa điểm người dùng cần. Hai sơ đồ trong chương lần lượt chỉ ra ranh giới
-quan sát giữa thiết bị và máy chủ, rồi thứ tự các bước xử lý bên trong ranh giới đó.
+GeoI-BQ xét một phiên di chuyển trong đó thiết bị nhiều lần hỏi nhà cung cấp để tìm địa điểm. Tọa độ $x_t$ là vị trí GPS thật ở thời điểm $t$. Từ vị trí này, thiết bị có thể tạo một điểm tham chiếu $Z$ trên mạng đường và dùng lịch sử các mốc đã bảo vệ để chọn các khung truy vấn $Q$. Nhà cung cấp thấy những tọa độ trong $Q$ và trả về các địa điểm ứng viên. Thiết bị mới là nơi dùng vị trí và nhu cầu thật để xếp hạng, chẳng hạn để chọn trạm sạc ít làm thay đổi hành trình nhất.
 
 \section{Đặc tả bài toán và giả thiết}\label{sec:formulation}
+\subsection{Nguyên lý Geo-I và vai trò của điểm tham chiếu}
+Geo-indistinguishability (Geo-I)~\cite{geoi} mô tả mức riêng tư của một cơ chế ngẫu nhiên qua một phép so sánh. Giả sử thiết bị có thể ở vị trí $x$ hoặc $x'$. Chọn trước một vùng $B$ trên bản đồ rồi xét khả năng điểm đầu ra rơi vào $B$ trong từng trường hợp. Nếu hai vị trí cách nhau $d$ mét và tham số riêng tư là $u$ (đơn vị m$^{-1}$), xác suất này ở một vị trí được phép lớn gấp tối đa $e^{ud}$ lần ở vị trí kia. Điều kiện phải đúng cho mọi cặp vị trí và mọi tập đầu ra, theo cả hai chiều, như phát biểu ở~\eqref{eq:geoi-definition}.
+
+Ví dụ, nếu hai vị trí cách nhau 30 m và $u=0{,}01$ m$^{-1}$, hệ số tối đa là $e^{0{,}3}\approx 1{,}35$. Nếu ở vị trí thứ nhất có 10\% khả năng đầu ra rơi vào vùng đã chọn, thì ở vị trí thứ hai xác suất đó tối đa khoảng 13,5\%. Tham số $u$ càng nhỏ, hai xác suất càng phải gần nhau. Khoảng cách từ GPS đến điểm nhiễu trong một lần lấy mẫu cụ thể vẫn có thể lớn hoặc nhỏ.
+
+GeoI-BQ thực hiện bước này bằng cơ chế hàm mũ trên mạng đường (REM). Thiết bị chọn trực tiếp $Z$ trong một tập trạng thái đường công khai, với trọng số giảm theo khoảng cách đến GPS thật. Mệnh đề~\ref{prop:rem} chứng minh quy tắc lấy mẫu đó thỏa Geo-I. Khi người dùng di chuyển tiếp, quyết định giữ hay đổi $Z$ cũng có thể dùng GPS mới, còn nhà cung cấp có thể ghép các khung $Q$ đã gửi. Vì thế cận cho một lần lấy mẫu chỉ là điểm xuất phát. Mục~\ref{sec:privacy} xét thêm chi phí của những lần dùng GPS và xác suất chọn các đoạn truy vấn để suy ra cận cho toàn phiên.
+
 \subsection{Mạng đường, quỹ đạo và nhu cầu dịch vụ}
 Cho một mạng đường có hướng với tập trạng thái hữu hạn $V$. Mỗi trạng thái $v$ có tọa độ $a_v$ trong
 một hệ chiếu mét cố định. Hai lane khác nhau có thể trùng tọa độ; chúng vẫn là hai trạng thái cho
