@@ -1,13 +1,8 @@
 \chapter{Nghiên cứu liên quan}\label{ch:related}
-Tôi đọc mỗi công trình với ba câu hỏi: người dùng muốn giữ kín điều gì, nhà cung cấp thực sự nhìn thấy gì và tác giả dùng dữ liệu nào để kiểm tra điều đó? Tám công trình gần đây thuộc cửa sổ khảo sát từ 28/10/2023 đến 28/10/2026. Chương này nhóm chúng theo truy vấn liên tục, bảo vệ trên mạng đường và các tác vụ liên quan đến danh tính hoặc phát hành quỹ đạo. Các công trình nền tảng về Geo-I và dự đoán riêng tư được dẫn riêng để giải thích nguồn gốc của phương pháp.
 
 \section{Bảo vệ truy vấn vị trí liên tục}
 \subsection{TransProtect: tọa độ thay thế có xét bối cảnh}
-TransProtect sử dụng mô hình chuyển động và thông tin bối cảnh để chọn tọa độ tổng hợp cho phương
-tiện \cite{transprotect}. Cơ chế không chỉ nhằm tạo một điểm ở gần GPS, mà còn xem xét liệu đầu ra
-có hợp lý dưới kiến thức của attacker về đường và việc di chuyển hay không. Output được xem là một
-tọa độ thay thế ở mỗi mốc, phù hợp với nhiệm vụ online. Paper đánh giá sai số suy luận và tổn thất
-chi phí di chuyển tới những đích có thể.
+Yadav và cộng sự (2024) đề xuất TransProtect để thay tọa độ thật của phương tiện bằng một tọa độ tổng hợp ở mỗi lần gửi~\cite{transprotect}. Khi chọn tọa độ thay thế, phương pháp xét cả chuyển động trước đó và mạng đường xung quanh để chuỗi vị trí công bố vẫn phù hợp với những gì người quan sát biết về hành trình. Nhóm tác giả đánh giá sai số khi suy luận vị trí thật và mức thay đổi chi phí di chuyển đến các đích có thể.
 
 Hướng này gần với S1/S3 của luận văn vì attacker có thể kết hợp chuỗi tọa độ và context. Tuy nhiên,
 travel-cost distortion của một điểm thay thế không tự tương đương Recall của danh sách POI cuối.
@@ -20,10 +15,7 @@ Sự thay thế này có thể ảnh hưởng chất lượng bảo vệ. Vì v�
 công bố đầy đủ, không được trình bày như đã tái lập đúng checkpoint và mọi chi tiết của tác giả.
 
 \subsection{Tương quan ngữ nghĩa của chuỗi tập vị trí}
-Phương pháp dummy-based xét semantic correlation của moving paths tạo các tập vị trí có thành viên
-thật và các dummy \cite{semantic}. Điểm giả phải có tính nhất quán theo thời gian và ý nghĩa địa điểm,
-vì một tập thoạt nhìn có nhiều thành viên vẫn có thể bị thu hẹp khi attacker kiểm tra đường đi hoặc
-ngữ nghĩa. Paper sử dụng những phép đo anonymity success và chất lượng dummy trong môi trường nguồn.
+Liu, Peng và Zhou (2026) xét trường hợp mỗi lần truy vấn gửi đi vị trí thật cùng một số điểm giả~\cite{semantic}. Một điểm giả có thể hợp lý ở riêng lần gửi hiện tại nhưng lại dễ bị loại khi đối chiếu với những nơi đã đi qua. Vì vậy, phương pháp chọn điểm giả có xét cả sự liên tục theo thời gian và ý nghĩa của địa điểm trên đường đi. Nhóm tác giả đánh giá khả năng giữ ẩn danh và chất lượng của các điểm giả.
 
 Output chứa điểm thật tạo ra một bài toán đặc biệt: attacker có thể cố nhận diện thành viên đó.
 Đây là khác biệt quan trọng với Q-only của GeoI-BQ, nơi GPS thật không được đưa vào tập như một thành
@@ -36,10 +28,7 @@ dùng POI công khai và predictor thực nghiệm thay các nguồn semantic/le
 tái lập được ghi riêng để người đọc không gán kết quả trên cohort này cho implementation chính thức.
 
 \subsection{Chèn fake queries giữa các lần truy vấn thật}
-Fake-query insertion bổ sung những tập hoàn toàn giả giữa các yêu cầu có vị trí thật/dummy
-\cite{fake}. Mục đích là làm gián đoạn việc nối các tập theo thời gian và tăng số giải thích có thể
-cho một chuỗi quan sát. Cơ chế quan tâm tới các đường khó phân biệt, sự hợp lý của fake queries và
-chi phí tạo/phát chúng.
+Liu, Hu và Zhou (2026) đề xuất chèn thêm các truy vấn chỉ gồm điểm giả vào giữa những truy vấn có chứa vị trí thật~\cite{fake}. Khi ghép các lần gửi để suy ra đường đi, người quan sát phải cân nhắc cả khả năng một lượt truy vấn hoàn toàn do cơ chế bảo vệ tạo ra. Nhóm tác giả xét số đường đi còn hợp lý sau khi ghép, tính hợp lý của các truy vấn giả và chi phí phát sinh.
 
 Lịch gửi là một phần của threat model. Nếu attacker biết những thời điểm mà client luôn gửi yêu cầu
 thật, giả định rằng mọi packet đều có khả năng là thật không còn phù hợp. Một phép đánh giá công
@@ -54,10 +43,7 @@ thử không nên chỉ gồm một estimator độc lập cho từng tập.
 
 \section{Geo-I trên mạng đường và cơ chế có xét utility}
 \subsection{Nền tảng Geo-I và dự đoán riêng tư}
-Geo-I ràng buộc tỷ số xác suất của cùng một output giữa hai vị trí đầu vào theo khoảng cách
-\cite{geoi}. Nó cung cấp một phát biểu xác suất để nối với posterior của attacker, thay vì chỉ yêu cầu
-điểm giả nằm xa GPS. Các kết quả về cơ chế dự đoán riêng tư cho mobility traces cho thấy việc quản
-lý quan sát mới và tái sử dụng thông tin là một phần của bài toán chuỗi \cite{predictive}.
+Andrés và cộng sự (2013) giới thiệu Geo-I để giới hạn mức mà một quan sát có thể giúp phân biệt hai vị trí thật ở gần nhau~\cite{geoi}. Cụ thể, tỷ số giữa các xác suất tạo ra cùng một đầu ra bị chặn theo khoảng cách giữa hai vị trí giả thuyết. Chatzikokolakis, Palamidessi và Stronati (2014) xét trường hợp người dùng di chuyển và cần công bố vị trí nhiều lần. Cơ chế dự đoán của họ dùng lịch sử đã bảo vệ để ước lượng vị trí tiếp theo, rồi thực hiện một phép kiểm tra riêng tư để quyết định có cần tạo quan sát mới hay không~\cite{predictive}.
 
 Luận văn kế thừa hướng bảo đảm này, nhưng phải đặc tả thêm support trên mạng đường, phép kiểm tra
 giữ/đổi và action chọn Q. Chứng minh của một lần thêm nhiễu không tự áp dụng cho mọi quyết định dùng
@@ -65,9 +51,7 @@ GPS trong một chương trình. Những điều kiện hậu xử lý và hợp
 pháp, nơi có thể đối chiếu trực tiếp với giao diện input/output.
 
 \subsection{EV querying: approximate Geo-I, dummy và xử lý cục bộ}
-Cơ chế truy vấn dành cho electric vehicles kết hợp approximate Geo-I, dummy và xử lý cục bộ nhằm
-giữ chất lượng lựa chọn trạm sạc \cite{ev}. Utility được đo qua cost of privacy của tác vụ tương ứng;
-một tọa độ nhiễu có thể được sử dụng như bước trung gian để phục vụ quyết định của client.
+Atmaca và cộng sự (2024) nghiên cứu cách một xe điện tìm trạm sạc khi vị trí gửi đi đã được bảo vệ~\cite{ev}. Phương pháp kết hợp Geo-I xấp xỉ với các điểm giả và cho thiết bị chọn trạm ở phía người dùng. Nhờ đó, chi phí của việc bảo vệ vị trí có thể được đánh giá qua chính quyết định chọn trạm sạc.
 
 Công trình này là tiền lệ quan trọng: kết hợp Geo-I, nhiều query locations và lựa chọn local không
 phải bản thân một tuyên bố mới của luận văn. Điều cần làm rõ ở GeoI-BQ là policy cụ thể, cận riêng
@@ -76,10 +60,7 @@ Các giả định Edge, ngữ cảnh trạm sạc và approximate guarantee c�
 đồng nhất với một phiên client/server có cùng clock và cap của nghiên cứu này.
 
 \subsection{PTPPM: bảo vệ có xét mạng đường và tương quan}
-Bản PTPPM được khảo sát là preprint năm 2025 về personalized trajectory protection trên road network
-với spatiotemporal correlations \cite{ptppm}. Nó liên quan trực tiếp tới việc chọn miền đường,
-ngân sách và sự đánh đổi distortion/utility. Những nhận định ở đây dựa trên phiên bản nguồn đã khảo
-sát; luận văn không mặc định có một reproduction cùng tác vụ POI của paper.
+Trong bản tiền công bố năm 2025, Min và cộng sự trình bày PTPPM, một phương pháp bảo vệ quỹ đạo có xét mạng đường, yêu cầu riêng tư của từng người dùng và tương quan không gian--thời gian~\cite{ptppm}. Công trình liên quan đến cách chọn miền vị trí khả dĩ trên đường và phân bổ ngân sách riêng tư, hai yếu tố ảnh hưởng đến độ lệch vị trí và chất lượng dịch vụ.
 
 PTPPM được đưa vào tổng hợp để định vị hướng nghiên cứu gần mô hình đề xuất. Tuy nhiên, chưa có
 implementation đã audit đáp ứng contract và nguồn dữ liệu hiện tại, nên không gán điểm số của một
@@ -88,9 +69,7 @@ quan; nó phản ánh ranh giới fidelity của phép so sánh đang thực hi�
 
 \section{Danh tính, phát hành trajectory và các phạm vi liên quan}
 \subsection{CPCROK và liên kết phương tiện}
-CPCROK xét bảo vệ pseudonym/beacon trong mạng xe mật độ thấp bằng các cơ chế liên quan mix-zone,
-thay pseudonym và fake beacons \cite{cpcrok}. Mục tiêu nối lại các quan sát của xe liên quan tới S4,
-nhưng kênh VANET, danh tính pseudonym và loại bản tin khác với truy vấn POI online.
+Wang và cộng sự (2025) đề xuất CPCROK để hạn chế việc theo dõi cùng một phương tiện qua các bản tin định kỳ trong mạng xe mật độ thấp~\cite{cpcrok}. Phương pháp kết hợp vùng đổi bí danh, việc thay bí danh và các bản tin giả. Khả năng liên kết các quan sát với cùng một xe gần với mục tiêu S4, dù dữ liệu mà bên quan sát nhận được ở đây là bản tin giữa các phương tiện.
 
 Một client gửi năm điểm Q không tự xóa account, IP, biển số hoặc định danh phần cứng. Vì vậy, luận
 văn tách việc chặn thông tin bổ sung từ tọa độ khỏi một hệ thống ẩn danh danh tính hoàn chỉnh.
@@ -98,10 +77,7 @@ Dataset chỉ có family tuyến cũng không đủ để đánh giá người v
 S4 của phần thực nghiệm bổ sung được đặt đúng tên là association proxy.
 
 \subsection{DP-FETC và trajectory publishing offline}
-DP-FETC kết hợp thống kê riêng tư, feature extraction, trajectory correlation và xử lý phân bố OD
-trong bài toán phát hành dữ liệu tổng hợp \cite{dpfetc}. Các phép đo về phân bố, mutual information
-hoặc độ phức tạp phản ánh mục tiêu khai thác dataset sau công bố. Chúng không trực tiếp cho biết
-attacker định vị người dùng online từ một packet Q tốt đến đâu.
+Yue và cộng sự (2025) đề xuất DP-FETC để phát hành dữ liệu quỹ đạo tổng hợp~\cite{dpfetc}. Phương pháp kết hợp thống kê có bảo đảm riêng tư, trích xuất đặc trưng và tương quan giữa các hành trình, đồng thời xét phân bố điểm đi và điểm đến. Nhóm tác giả đánh giá những đặc tính còn giữ được sau công bố qua các thước đo phân bố và thông tin tương hỗ. Sai số định vị một người đang sử dụng dịch vụ trực tuyến là một tác vụ khác.
 
 Quan hệ với S3/S8/S9/S10 chủ yếu là một phần về nội dung quỹ đạo, tương quan và đầu/cuối. Luận văn
 không ánh xạ mọi kết quả offline thành protection đầy đủ cho các task online tương ứng. Phát hành
@@ -109,9 +85,7 @@ một tập trajectory và cung cấp dịch vụ POI liên tục có điều ki
 utility khác nhau, nên không được ép vào cùng bảng score chỉ để đủ số phương pháp.
 
 \subsection{SoK và yêu cầu xác định đơn vị privacy}
-SoK về trajectory generation hệ thống hóa khó khăn khi kết hợp privacy và utility, nhấn mạnh việc
-định nghĩa đơn vị được bảo vệ và đánh giá cả bảo đảm lẫn triển khai \cite{sok}. Nguồn này hữu ích để
-phân biệt point-level, trajectory-level và những claim về người dùng hoặc nhiều phiên liên kết.
+Buchholz và cộng sự (2024) hệ thống hóa các nghiên cứu về sinh quỹ đạo và chỉ ra vì sao cần xác định rõ đơn vị được bảo vệ khi đánh giá quyền riêng tư và tính hữu ích của dữ liệu tổng hợp~\cite{sok}. Bảo vệ một điểm, bảo vệ một hành trình và bảo vệ toàn bộ các chuyến của cùng một người là ba yêu cầu khác nhau. Sự phân biệt này giúp xác định phạm vi của một kết luận khi nhiều phiên có thể được liên kết.
 
 Trong luận văn, một phiên được giữ bởi token/ledger và một mô hình clock cụ thể. Bảo đảm toàn
 transcript của phiên không tự là bảo đảm cho mọi phiên của một người, mọi người đồng hành hoặc
