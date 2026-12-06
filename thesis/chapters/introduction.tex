@@ -1,21 +1,21 @@
 \chapter{Giới thiệu}\label{ch:introduction}
 \section{Từ vị trí hiện tại đến lịch sử di chuyển}
-Khi cần tìm đường hay ghé một nhà thuốc trên đường về, tôi có thể mở bản đồ và biết ngay nên đi theo hướng nào. Để đưa ra câu trả lời đó, một dịch vụ dựa trên vị trí (LBS) cần biết người dùng đang tìm gì và ở khu vực nào. Điều khiến tôi chọn đề tài này là khoảng cách giữa một nhu cầu rất ngắn và lịch sử mà nó để lại. Tôi chỉ cần biết nhà thuốc nào thuận đường vào lúc này. Nếu nhà cung cấp lưu các lần hỏi trong nhiều chuyến, họ còn có thể thấy tôi thường xuất phát từ đâu, hay dừng ở đâu và thường đi qua khu vực nào vào một giờ nhất định.
+Trên đường về nhà, người dùng có thể mở bản đồ để tìm một nhà thuốc thuận đường. Dịch vụ dựa trên vị trí (LBS) sử dụng thông tin về khu vực đang tìm kiếm để đề xuất địa điểm phù hợp. Nhu cầu tìm nhà thuốc có thể kết thúc sau vài phút, nhưng dấu vết của lượt hỏi có thể được lưu lâu hơn. Khi ghép các lần tìm kiếm qua nhiều chuyến, nhà cung cấp có thể suy ra người dùng thường xuất phát từ đâu, hay dừng ở đâu và thường đi qua khu vực nào vào một giờ nhất định.
 
 Một chuyến kết thúc gần bệnh viện có nhiều cách giải thích. Người dùng có thể đến khám, làm việc ở đó hoặc ghé thăm người thân. Khi cùng một kiểu di chuyển lặp lại, người quan sát có thêm căn cứ để gán cho người dùng một thói quen hay một nhu cầu sức khỏe, kể cả khi suy đoán ấy sai. Khả năng ghép dấu vết đã được đo trên dữ liệu thực. Trong nghiên cứu của de Montjoye và cộng sự, bốn quan sát không gian--thời gian lấy ngẫu nhiên đủ để phân biệt duy nhất khoảng 95\% dấu vết trong tập 1,5 triệu thuê bao. Để gắn dấu vết ấy với tên một người vẫn cần thông tin liên kết từ bên ngoài~\cite{mobilityunique}.
 
 Việc sử dụng dữ liệu như vậy đã có tiền lệ. Năm 2024, Ủy ban Thương mại Liên bang Hoa Kỳ (FTC) ban hành quyết định hạn chế X-Mode/Outlogic bán hoặc chia sẻ dữ liệu vị trí nhạy cảm sau cáo buộc dữ liệu chính xác do doanh nghiệp bán có thể dùng để theo dõi các lần đến cơ sở y tế và nơi thờ tự~\cite{ftcxmode}. Trong vụ Mobilewalla, FTC mô tả việc khoanh vùng quanh các cơ sở chăm sóc thai kỳ rồi tìm những thiết bị từng xuất hiện ở đó để xây dựng nhóm đối tượng quảng cáo~\cite{ftcmobilewalla}. Một nơi người dùng đã đi qua có thể trở thành căn cứ để người khác phân loại họ, ngay cả khi họ chưa từng chủ động cung cấp thông tin đó.
 
-Vì vậy, tôi xét cả chuỗi truy vấn trong một phiên di chuyển. Mã hóa đường truyền giúp bảo vệ dữ liệu trên đường tới máy chủ. Nhà cung cấp vẫn đọc được nội dung sau khi nhận. Câu hỏi của luận văn là thiết bị nên gửi những tọa độ nào để hạn chế điều nhà cung cấp có thể suy ra, trong khi người dùng vẫn tìm được các địa điểm quan tâm (\emph{point of interest}, POI) phù hợp.
+Những rủi ro này đặt ra yêu cầu bảo vệ cả chuỗi truy vấn trong một phiên di chuyển. Mã hóa đường truyền giúp bảo vệ dữ liệu trên đường tới máy chủ. Nhà cung cấp vẫn đọc được nội dung sau khi nhận. Câu hỏi của luận văn là thiết bị nên gửi những tọa độ nào để hạn chế điều nhà cung cấp có thể suy ra, trong khi người dùng vẫn tìm được các địa điểm quan tâm (\emph{point of interest}, POI) phù hợp.
 
 \section{Vì sao cần một khung đánh giá chung?}
-Khi đối chiếu các công trình, khó khăn đầu tiên tôi gặp là cùng nói đến bảo vệ quỹ đạo nhưng mỗi nghiên cứu lại cho người quan sát nhìn thấy một thứ khác nhau. Một hệ thống làm mờ không gian có thể công bố một vùng chứa nhiều người theo tiêu chí $k$-ẩn danh. Một phương pháp dùng điểm giả có thể gửi vị trí thật lẫn trong một nhóm điểm. Một mô hình sinh có thể tạo cả quỹ đạo để phát hành ngoại tuyến. Ngay trong nhóm dịch vụ trực tuyến, có phương pháp gửi một tọa độ thay thế ở mỗi mốc và có phương pháp chèn thêm truy vấn giữa hai mốc~\cite{transprotect,semantic,fake,sok}.
+Các công trình cùng nghiên cứu quyền riêng tư của quỹ đạo, nhưng thông tin mà người quan sát nhận được lại khác nhau giữa các phương pháp. Một hệ thống làm mờ không gian có thể công bố một vùng chứa nhiều người theo tiêu chí $k$-ẩn danh. Một phương pháp dùng điểm giả có thể gửi vị trí thật lẫn trong một nhóm điểm. Một mô hình sinh có thể tạo cả quỹ đạo để phát hành ngoại tuyến. Ngay trong nhóm dịch vụ trực tuyến, có phương pháp gửi một tọa độ thay thế ở mỗi mốc và có phương pháp chèn thêm truy vấn giữa hai mốc~\cite{transprotect,semantic,fake,sok}.
 
-Sự khác biệt này ảnh hưởng trực tiếp đến cách đọc kết quả. Nếu một gói chứa vị trí thật và bốn điểm giả, ta có thể hỏi người quan sát chọn đúng thành viên thật bao nhiêu lần. Nếu cả năm điểm chỉ dùng để truy hồi địa điểm, câu hỏi đó mất đối tượng để chấm. Tuy vậy, với cả hai phương pháp, ta vẫn có thể hỏi: sau khi thấy những gì dịch vụ cho phép trong cùng một khoảng thời gian, người quan sát ước lượng vị trí thật sai bao nhiêu mét? Đây là mức so sánh chung tôi muốn xây dựng. Các phép đo riêng của từng công trình vẫn có ý nghĩa khi có đủ đầu vào và giữ đúng tác vụ gốc.
+Sự khác biệt này ảnh hưởng trực tiếp đến cách đọc kết quả. Với một gói chứa vị trí thật và bốn điểm giả, tỷ lệ chọn đúng điểm thật là một thước đo có ý nghĩa. Khi cả năm điểm đều do thiết bị tạo ra để tìm địa điểm, việc yêu cầu người quan sát chọn điểm thật trong gói sẽ làm sai lệch phép đánh giá. Một câu hỏi có thể dùng chung cho cả hai phương pháp là sau khi xem các truy vấn trong cùng một khoảng thời gian, người quan sát ước lượng vị trí người dùng sai bao nhiêu mét. Các phép đo riêng của từng công trình vẫn có ý nghĩa khi có đủ đầu vào và giữ đúng tác vụ gốc.
 
-Khó khăn thứ hai là một kết quả tốt ở một tình huống có thể để ngỏ tình huống khác. Khó đoán một tọa độ khi chỉ thấy một gói chưa cho biết điểm cuối chuyến có còn kín khi nhìn lại cả hành trình. Tương tự, một tọa độ làm nhiễu nằm khá gần GPS vẫn có thể dẫn đến nhà thuốc bên kia sông, trong khi nhà thuốc thuận đường lại vắng mặt trong phản hồi. Tôi vì thế đánh giá riêng thông tin bị suy ra, quyền quan sát và chất lượng câu trả lời thực sự đến tay người dùng.
+Khó khăn thứ hai là một kết quả tốt ở một tình huống có thể để ngỏ tình huống khác. Khó đoán một tọa độ khi chỉ thấy một gói chưa cho biết điểm cuối chuyến có còn kín khi nhìn lại cả hành trình. Tương tự, một tọa độ làm nhiễu nằm khá gần GPS vẫn có thể dẫn đến nhà thuốc bên kia sông, trong khi nhà thuốc thuận đường lại vắng mặt trong phản hồi. Vì vậy, mỗi phép đánh giá cần nêu rõ người quan sát muốn suy ra điều gì, được thấy phần nào của hành trình và người dùng nhận được câu trả lời có chất lượng ra sao.
 
-Sau cùng, một tập chuyến hữu hạn chỉ cho thấy những bộ suy luận được thử đã làm được gì trên tập đó. Tôi chọn Geo-I làm nền tảng vì có thể đặt thêm một câu hỏi toán học: khi thay một quỹ đạo thật bằng một quỹ đạo khác, xác suất dịch vụ thấy cùng một chuỗi trao đổi thay đổi đến mức nào? Cận này phụ thuộc vào giả thiết về kênh quan sát. Thực nghiệm bổ sung phần mà cận riêng tư để ngỏ, gồm sai số định vị thực tế của đối thủ, số POI tìm lại được và chi phí truy vấn~\cite{geoi,predictive}.
+Sau cùng, một tập chuyến hữu hạn chỉ cho thấy những bộ suy luận được thử đã làm được gì trên tập đó. Geo-I được chọn làm nền tảng vì cho phép giới hạn bằng toán học mức chênh lệch giữa xác suất quan sát cùng một chuỗi trao đổi dưới hai giả thuyết về quỹ đạo thật. Cận này phụ thuộc vào giả thiết về kênh quan sát. Thực nghiệm bổ sung phần mà cận riêng tư để ngỏ, gồm sai số định vị thực tế của đối thủ, số POI tìm lại được và chi phí truy vấn~\cite{geoi,predictive}.
 
 \section{Hệ thống hóa mục tiêu bảo vệ}
 Mỗi kịch bản gắn một thông tin cần bảo vệ với một quyền quan sát. Việc đoán vị trí hiện tại
@@ -33,7 +33,7 @@ Năm kịch bản này tạo thành phép so sánh định vị chính ở Chư�
 \paragraph{Có thể liên kết hay dự đoán chuyến đi đến đâu?}
 S4 xét liệu hai phiên có thể được gắn với cùng người hoặc cùng phương tiện. Hai đích suy luận
 này cần nhãn riêng vì một người có thể đổi xe, và một xe có thể được nhiều người sử dụng.
-Trong mô phỏng ta chỉ biết hai chuyến có thuộc cùng nhóm tuyến. S5 và S6 xét hai quyết định khác
+Dữ liệu mô phỏng chỉ cho biết hai chuyến có thuộc cùng nhóm tuyến hay không. S5 và S6 xét hai quyết định khác
 nhau. Trước một ngã rẽ, S5 yêu cầu chọn đoạn đường kế tiếp. Với S6, sau khi đã quan sát tín hiệu
 rẽ, bên quan sát chọn một trong hai đích đến đã biết. Thời điểm cắt chuỗi quan sát quyết định
 tín hiệu nào có thể được sử dụng để dự đoán.
@@ -42,8 +42,7 @@ tín hiệu nào có thể được sử dụng để dự đoán.
 Ở S7, giữ nguyên hành trình rồi đổi yêu cầu trên thiết bị cho phép kiểm tra nội dung nào đi ra
 ngoài qua truy vấn. Một người đang đi về phía bệnh viện vẫn có thể bị suy đoán ý định từ tuyến
 đường. Phép thử giữ nguyên hành trình chỉ cô lập phần tiết lộ trực tiếp do thay đổi yêu cầu.
-Ở S8, bên quan sát có thêm chuỗi truy vấn của một người đi cùng. Ta so khả năng định vị khi
-chỉ thấy một luồng với khả năng định vị khi thấy hai luồng đã căn theo thời gian. Giá trị
+Ở S8, bên quan sát có thêm chuỗi truy vấn của một người đi cùng. Phép thử so sánh khả năng định vị khi chỉ quan sát một luồng với khả năng định vị khi quan sát cả hai luồng đã căn theo thời gian. Giá trị
 của phép so sánh này phụ thuộc vào mức tương quan giữa hai hành trình và thông tin mà người
 đi cùng công bố.
 
@@ -54,7 +53,7 @@ cách chia dữ liệu theo nhóm tuyến, nhãn nào có sẵn và trường h�
 \section{Mục tiêu và câu hỏi nghiên cứu}
 \begin{enumerate}
 \item \textbf{Xây dựng khung bài toán và cách đánh giá.} Với mỗi kịch bản, xác định đại lượng riêng tư, phần lịch sử được phép quan sát, dữ liệu tham chiếu và thước đo. Dùng chung chuyến đi và cửa sổ quan sát để đối chiếu các phương pháp có đầu ra khác nhau. Việc mô phỏng cho phép biết cả vị trí thật lẫn đáp án dịch vụ tại vị trí đó.
-\item \textbf{Thiết kế và phân tích phương pháp dựa trên Geo-I.} GeoI-BQ dùng điểm tham chiếu đã bảo vệ để chọn các đoạn truy vấn trên mạng đường. Nhà cung cấp thấy các tọa độ truy hồi, còn thiết bị giữ nhu cầu thật để lọc và xếp hạng POI. Tôi phân tích mức tiết lộ của cả phiên, điều kiện để truy hồi được đáp án và sự đánh đổi quan sát được trên cùng các chuyến thử nghiệm.
+\item \textbf{Thiết kế và phân tích phương pháp dựa trên Geo-I.} GeoI-BQ dùng điểm tham chiếu đã bảo vệ để chọn các đoạn truy vấn trên mạng đường. Nhà cung cấp thấy các tọa độ truy hồi, còn thiết bị giữ nhu cầu thật để lọc và xếp hạng POI. Phần phân tích xác định cận tiết lộ của cả phiên và điều kiện truy hồi được đáp án. Thực nghiệm đo sự đánh đổi giữa mức độ riêng tư, chất lượng tìm kiếm và chi phí trên cùng các chuyến đi.
 \end{enumerate}
 
 Hai mục tiêu dẫn đến ba câu hỏi được trả lời ở Chương~\ref{ch:summary}.
