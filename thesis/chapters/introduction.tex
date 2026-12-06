@@ -20,8 +20,10 @@ Một tập chuyến có đáp án tham chiếu giúp trả lời các câu hỏ
 \section{Hệ thống hóa mục tiêu bảo vệ}
 Trở lại ví dụ tìm nhà thuốc trước khi qua cầu, người dùng có thể muốn giữ riêng nhiều điều trong cùng một lần hỏi. Tọa độ gửi đi có thể gợi ra họ đang ở bờ nào, còn nội dung tìm kiếm có thể cho biết họ muốn ghé đâu. Nếu nhà cung cấp đã từng thấy một chuyến đi tương tự, họ còn có thể tự hỏi liệu đó có phải cùng một người hay cùng một xe, hoặc liệu người dùng sắp rẽ theo hướng quen thuộc. Từ những câu hỏi như vậy, luận văn phân biệt bốn mục tiêu bảo vệ theo loại thông tin người dùng muốn giữ riêng (Bảng~\ref{tab:protection-goals}).
 
+\par\addvspace{.8\baselineskip}
 \noindent\begin{minipage}{\linewidth}
-\captionof{table}{Bốn mục tiêu bảo vệ khi sử dụng dịch vụ vị trí}\label{tab:protection-goals}
+\captionsetup{type=table,position=top,singlelinecheck=false,skip=6pt}
+\caption{Bốn mục tiêu bảo vệ khi sử dụng dịch vụ vị trí}\label{tab:protection-goals}
 \small
 \begin{tabularx}{\linewidth}{@{}P{3.4cm} Y P{3.3cm}@{}}\toprule
 \textbf{Mục tiêu bảo vệ} & \textbf{Thông tin người dùng muốn giữ riêng} & \textbf{Kịch bản đề xuất}\\\midrule
@@ -30,14 +32,16 @@ Danh tính & Khả năng liên kết các chuyến với cùng một cá nhân h
 Tuyến tiếp theo & Nhánh đường sắp đi và đích mà người dùng chưa tới. & S5--S6\\
 Nội dung truy vấn & Loại địa điểm hoặc dịch vụ mà người dùng thực sự muốn tìm. & S7\\\bottomrule
 \end{tabularx}
-\end{minipage}\par
+\end{minipage}\par\addvspace{.8\baselineskip}
 
 Để chuyển một mục tiêu thành một \emph{kịch bản suy luận}, cần xác định người quan sát phải đoán điều gì, vào lúc nào và từ những dữ liệu nào. Chẳng hạn, với mục tiêu bảo vệ vị trí, nhà cung cấp có thể đoán người dùng đang ở bờ nào ngay khi nhận lượt hỏi (S1), hoặc xem lại vị trí lúc ấy sau khi đã thấy cả đường đi (S3). Nếu có thêm chuỗi truy vấn của người đi cùng (S8), điều cần giữ riêng vẫn là vị trí của người dùng, nhưng người quan sát có thêm một nguồn thông tin để đối chiếu. Thời điểm suy luận cũng giúp phân biệt hai tình huống cùng liên quan đến đích đến: dự đoán nơi xe đang hướng tới khi xe còn trên đường (S6) và suy ra nơi chuyến đi đã kết thúc khi xem lại cả phiên (S10).
 
 Theo cách đó, luận văn đề xuất mười kịch bản trong Bảng~\ref{tab:scenario-overview}. Mỗi dòng cho biết người quan sát được thấy gì và thông tin nào họ muốn suy ra từ đó.
 
+\par\addvspace{.8\baselineskip}
 \noindent\begin{minipage}{\linewidth}
-\captionof{table}{Mười tình huống suy luận từ truy vấn vị trí}\label{tab:scenario-overview}
+\captionsetup{type=table,position=top,singlelinecheck=false,skip=6pt}
+\caption{Mười tình huống suy luận từ truy vấn vị trí}\label{tab:scenario-overview}
 \small
 \begin{tabularx}{\linewidth}{@{}l P{6.3cm} Y@{}}\toprule
 \textbf{Mã} & \textbf{Thông tin người quan sát có} & \textbf{Điều muốn suy ra}\\\midrule
@@ -52,8 +56,9 @@ S8 & Truy vấn của người dùng và truy vấn cùng thời điểm của m
 S9 & Chuỗi truy vấn của cả chuyến và mốc bắt đầu. & Nơi xuất phát.\\
 S10 & Chuỗi truy vấn của cả chuyến và mốc kết thúc. & Nơi kết thúc chuyến.\\\bottomrule
 \end{tabularx}
-\end{minipage}\par
+\end{minipage}\par\addvspace{.8\baselineskip}
 
+\Needspace{5\baselineskip}
 Mười tình huống này có thể được xem xét qua ba câu hỏi.
 
 \paragraph{Người dùng đã ở đâu?}
