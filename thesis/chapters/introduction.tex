@@ -20,10 +20,30 @@ Một tập chuyến có đáp án tham chiếu giúp trả lời các câu hỏ
 \section{Hệ thống hóa mục tiêu bảo vệ}
 Trong luận văn này, một \emph{kịch bản suy luận} là một tình huống đánh giá có hai điều được xác định trước: người quan sát muốn biết điều gì về người dùng, và đến lúc đưa ra phán đoán, họ đã thấy những thông tin nào. Hãy trở lại chuyến đi tìm nhà thuốc trước khi qua cầu. Ngay khi nhận lượt hỏi, nhà cung cấp có thể thử đoán người dùng đang ở bờ nào từ các tọa độ trong lượt hỏi đó. Sau khi chuyến đi kết thúc, họ có thể quay lại đúng thời điểm ấy và đoán lần nữa, lần này dựa thêm vào các lượt hỏi tiếp theo. Vị trí cần đoán vẫn là một, nhưng ở lần thứ hai, hướng di chuyển có thể giúp thu hẹp những nơi người dùng từng đứng.
 
-Hai tình huống ấy cho thấy vì sao mức độ riêng tư của một chuyến đi cần được xem xét dưới nhiều góc độ. Luận văn ký hiệu mười kịch bản được xét là S1--S10 và nhóm chúng theo ba câu hỏi dưới đây. Cùng một hành trình có thể được dùng để trả lời nhiều câu hỏi, tùy vào điều người dùng muốn giữ kín.
+Bảng~\ref{tab:scenario-overview} đặt mười tình huống cạnh nhau. Có thể đọc mỗi dòng từ trái sang phải để thấy người quan sát có dữ liệu gì trong tay và từ đó muốn biết điều gì về người dùng.
+
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Mười tình huống suy luận từ truy vấn vị trí}\label{tab:scenario-overview}
+\small
+\begin{tabularx}{\linewidth}{@{}l P{6.3cm} Y@{}}\toprule
+\textbf{Mã} & \textbf{Thông tin người quan sát có} & \textbf{Điều muốn suy ra}\\\midrule
+S1 & Một gói truy vấn tại thời điểm đang xét. & Vị trí người dùng lúc gửi gói.\\
+S2 & Các truy vấn trong phút cuối chuyến. & Nơi người dùng dừng lại. Phép thử dùng vị trí trung bình trong phút đó làm đại diện.\\
+S3 & Chuỗi truy vấn của cả chuyến. & Đường đã đi, qua vị trí ở từng thời điểm.\\
+S4 & Chuỗi truy vấn của hai chuyến khác ngày. & Hai chuyến có thuộc cùng người hay cùng xe. Dữ liệu hiện chỉ có nhãn nhóm tuyến.\\
+S5 & Các truy vấn đã gửi trước khi xe đi vào nhánh mới. & Nhánh đường xe sắp đi.\\
+S6 & Các truy vấn đến khi xuất hiện dấu hiệu rẽ và hai đích đến đã biết. & Đích nào trong hai đích là nơi xe đang hướng tới.\\
+S7 & Các gói truy vấn khi giữ nguyên đường đi và thay đổi nhu cầu tìm kiếm trên thiết bị. & Liệu gói gửi đi có để lộ người dùng đang muốn tìm gì.\\
+S8 & Truy vấn của người dùng và truy vấn cùng thời điểm của một người đi cùng. & Vị trí người dùng khi có thêm chuỗi truy vấn của người đi cùng.\\
+S9 & Chuỗi truy vấn của cả chuyến và mốc bắt đầu. & Nơi xuất phát.\\
+S10 & Chuỗi truy vấn của cả chuyến và mốc kết thúc. & Nơi kết thúc chuyến.\\\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+Mười tình huống này có thể được xem xét qua ba câu hỏi.
 
 \paragraph{Người dùng đã ở đâu?}
-Hai cách đoán vị trí trong ví dụ trên tương ứng với S1 (định vị từ một gói truy vấn) và S3 (dựng lại các vị trí dọc đường sau khi xem cả phiên). Nếu người quan sát xem cả phiên nhưng chỉ muốn biết người dùng xuất phát từ đâu hoặc kết thúc chuyến ở đâu, ta có hai kịch bản tương ứng là S9 và S10. S2 xét nơi dừng. Trong phép thử này, người quan sát chỉ thấy các truy vấn của phút cuối và tọa độ trung bình trong phút đó được dùng làm đại diện cho nơi dừng. Muốn kết luận một nơi là nhà riêng hay nơi làm việc còn cần nhãn về hoạt động của người dùng. Năm kịch bản này tạo thành nhóm so sánh định vị chính ở Chương~\ref{ch:experiments}.
+Trong ví dụ tìm nhà thuốc, S1 và S3 khác nhau ở thời điểm người quan sát đưa ra phán đoán. S9 và S10 lại cho thấy một khác biệt về mục tiêu: dù còn nhiều đường đi phù hợp với cả chuỗi truy vấn, các đường ấy vẫn có thể chung nơi xuất phát hoặc nơi kết thúc. S2 quan tâm đến nơi dừng, nhưng để biết nơi ấy có ý nghĩa gì với người dùng, chẳng hạn đó là nhà riêng hay nơi làm việc, còn cần biết họ đã làm gì ở đó. Năm tình huống này tạo thành nhóm so sánh định vị chính ở Chương~\ref{ch:experiments}.
 
 \paragraph{Có thể liên kết hay dự đoán chuyến đi đến đâu?}
 Biết hai chuyến có lộ trình tương tự chưa đủ để biết chúng thuộc cùng người hay cùng xe. Một người có thể đổi phương tiện giữa hai ngày, còn một xe có thể được nhiều người sử dụng. Vì vậy, ở S4, nhận diện người và nhận diện phương tiện cần hai loại nhãn riêng. Dữ liệu mô phỏng hiện chỉ cho phép kiểm tra xem hai chuyến có thuộc cùng nhóm tuyến hay không. Với S5 và S6, điều người quan sát muốn biết lại nằm ở phía trước. Trước ngã rẽ, S5 yêu cầu dự đoán đoạn đường kế tiếp. Sau khi đã có dấu hiệu rẽ, S6 xét liệu dấu hiệu đó có giúp chọn đúng một trong hai đích đến đã biết hay không.
