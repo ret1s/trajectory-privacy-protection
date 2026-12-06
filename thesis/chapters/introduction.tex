@@ -59,10 +59,10 @@ S10 & Chuỗi truy vấn của cả chuyến và mốc kết thúc. & Nơi kết
 \end{minipage}\par\addvspace{.8\baselineskip}
 
 \Needspace{5\baselineskip}
-Mười tình huống này có thể được xem xét qua ba câu hỏi.
+Trong mười kịch bản trên, luận văn tập trung bảo vệ \textbf{vị trí và quỹ đạo đã đi trong một phiên (S1, S2, S3, S9 và S10)}. Lý do là cả năm đều hỏi về chính hành trình người dùng đã thực hiện. Câu trả lời trong mỗi trường hợp là một vị trí trên hành trình hoặc một dãy vị trí theo thời gian. Vì vậy, khi đánh giá phương pháp bảo vệ, có thể đối chiếu điều nhà cung cấp suy ra từ các truy vấn với quỹ đạo thật của cùng chuyến đi. S4--S8 được khảo sát bổ sung để xem dữ liệu quỹ đạo còn cho phép liên kết các chuyến, dự đoán chuyển động, suy đoán nhu cầu tìm kiếm hay định vị người dùng khi có thêm quan sát từ người đi cùng.
 
 \paragraph{Người dùng đã ở đâu?}
-Trong ví dụ tìm nhà thuốc, S1 và S3 khác nhau ở thời điểm người quan sát đưa ra phán đoán. S9 và S10 lại cho thấy một khác biệt về mục tiêu: dù còn nhiều đường đi phù hợp với cả chuỗi truy vấn, các đường ấy vẫn có thể chung nơi xuất phát hoặc nơi kết thúc. S2 quan tâm đến nơi dừng, nhưng để biết nơi ấy có ý nghĩa gì với người dùng, chẳng hạn đó là nhà riêng hay nơi làm việc, còn cần biết họ đã làm gì ở đó. Năm tình huống này tạo thành nhóm so sánh định vị chính ở Chương~\ref{ch:experiments}.
+Trong nhóm trọng tâm, S1 xét vị trí ở một lần hỏi, còn S3 xét khả năng dựng lại đường đi khi người quan sát đã thấy cả phiên. S9 và S10 cần được xem riêng vì nhiều đường đi khác nhau vẫn có thể chung nơi xuất phát hoặc nơi kết thúc. Với S2, dữ liệu mô phỏng dùng tọa độ trung bình trong phút cuối để đại diện cho nơi dừng. Muốn biết nơi ấy là nhà riêng hay nơi làm việc còn cần thông tin về hoạt động của người dùng. Chương~\ref{ch:experiments} đối chiếu các phương pháp trên năm kịch bản này.
 
 \paragraph{Có thể liên kết hay dự đoán chuyến đi đến đâu?}
 Biết hai chuyến có lộ trình tương tự chưa đủ để biết chúng thuộc cùng người hay cùng xe. Một người có thể đổi phương tiện giữa hai ngày, còn một xe có thể được nhiều người sử dụng. Vì vậy, ở S4, nhận diện người và nhận diện phương tiện cần hai loại nhãn riêng. Dữ liệu mô phỏng hiện chỉ cho phép kiểm tra xem hai chuyến có thuộc cùng nhóm tuyến hay không. Với S5 và S6, điều người quan sát muốn biết lại nằm ở phía trước. Trước ngã rẽ, S5 yêu cầu dự đoán đoạn đường kế tiếp. Sau khi đã có dấu hiệu rẽ, S6 xét liệu dấu hiệu đó có giúp chọn đúng một trong hai đích đến đã biết hay không.
