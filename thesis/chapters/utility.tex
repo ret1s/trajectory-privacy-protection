@@ -1,8 +1,5 @@
 \section{Phân tích chất lượng từ khâu chọn truy vấn đến đáp án dịch vụ}\label{sec:utility}
-Privacy không phụ thuộc việc attacker benchmark có mạnh hay không. Utility lại cần kiểm tra rằng
-những Q được phép phát thực sự lấy về metadata hữu ích cho GPS và nhu cầu hiện tại. Vì vậy phần
-này phân biệt điểm lập kế hoạch, chất lượng ứng viên thực nhận và chất lượng đáp án người dùng.
-Không đồng nhất ba đại lượng chỉ vì đều nằm trong $[0,1]$.
+Phần trước đã giới hạn mức độ mà chuỗi truy vấn có thể giúp người quan sát phân biệt hai quỹ đạo. Từ phía người dùng, câu hỏi tiếp theo là các tọa độ được gửi có giúp tìm đúng địa điểm đang cần hay không. Để trả lời, cần phân biệt ba đại lượng cùng nằm trong $[0,1]$ nhưng đo ba việc khác nhau. Điểm lập kế hoạch cho biết một đoạn có vẻ hữu ích đến đâu trước khi gửi. Độ phủ cho biết đoạn đó thực sự lấy về những ứng viên nào, còn chất lượng đáp án phụ thuộc vào nhu cầu và vị trí thật tại thời điểm sử dụng.
 
 Xét một chuyến đi mà trạm sạc thuận đường nhất nằm ngay bên kia dải phân cách. Một khung truy
 vấn có thể lấy về nhiều trạm ở gần theo đường chim bay nhưng bỏ sót trạm có lối vào đúng chiều.
@@ -179,21 +176,10 @@ $\E_\lambda|r-\widehat r|=\nu=0{,}02$. Do đó \eqref{eq:floor-transfer} cho
 \qquad \text{giá trị duyệt trực tiếp là }0{,}8824.
 \label{eq:finite-floor-example}
 \end{equation}
-Cận 85\% là không rỗng vì mọi giả thiết số đều kiểm tra được trên chính miền ví dụ. Nó không là
-chứng chỉ Recall 85\% cho SUMO hoặc người dùng thực. Trong trial thực, các sai số $\tau,\nu,\eta$
-chưa được chứng nhận, nên giữ nguyên trạng thái chưa biết. Tương tự, cận 5,53 điểm phần trăm ở
-Định lý~\ref{thm:utility-session} là cận \emph{sai khác so matched public base}, không cung cấp một
-mức Recall tuyệt đối nếu utility của base chưa được bảo đảm.
-
-Các giá trị trong ví dụ được tính bằng phân số chính xác. Cũng có thể chọn một ví dụ mà điểm dùng để lập kế hoạch tăng nhưng chất lượng truy hồi thực tế giảm. Vì vậy, muốn dùng cận này cho một dịch vụ cụ thể, cần đo sai số giữa điểm dự kiến và kết quả người dùng nhận được.
+Cận 85\% áp dụng cho miền ví dụ, nơi các đại lượng đều được kiểm tra bằng phân số chính xác. Muốn suy ra Recall cho các chuyến SUMO hoặc người dùng thực, cần biết sai số $\tau,\nu,\eta$ của chính dịch vụ đó. Các sai số này hiện chưa được chứng nhận. Còn cận 5,53 điểm phần trăm ở Định lý~\ref{thm:utility-session} chỉ giới hạn chênh lệch so với phương án nền công khai tương ứng. Muốn suy ra mức Recall tuyệt đối, cần biết thêm chất lượng của phương án nền.
 
 \subsection{S7: request giữ tại local và điều không được suy rộng}
-Nếu đổi $\psi$ nhưng giữ GPS, context, randomness, Q và provider law như nhau, request wrapper
-gửi cùng mọi category và cùng response depth. Planner không dùng $\psi$. Do đó wire distribution
-không đổi: đây là conditional payload noninterference. Local ranking vẫn thay theo $\psi$ và trả
-đáp án phù hợp. Giữ kín nội dung trực tiếp không xóa tương quan giữa trajectory với ý định, chẳng
-hạn một người đang gần bệnh viện. Benchmark S7 ở Chương~\ref{ch:experiments} kiểm tra đúng phần
-giao diện có điều kiện này.
+Khi nhu cầu $\psi$ thay đổi nhưng GPS, ngữ cảnh, nguồn ngẫu nhiên và quy luật phản hồi của máy chủ giữ nguyên, thiết bị vẫn chọn cùng các Q vì bộ lập kế hoạch không dùng $\psi$. Mỗi truy vấn hỏi cùng các loại địa điểm với cùng độ sâu phản hồi. Vì vậy nhu cầu chỉ làm thay đổi danh sách xếp hạng trên thiết bị. Phép thử S7 ở Chương~\ref{ch:experiments} kiểm tra tính chất này. Bản thân tuyến đường vẫn có thể gợi ý ý định, chẳng hạn khi người dùng đi đến gần bệnh viện.
 
 \subsection{Bảng nối kết quả toán học với cơ chế triển khai}
 \begingroup\small\setstretch{1.04}\begin{longtable}{@{}P{3.0cm}P{4.5cm}P{7.9cm}@{}}
@@ -223,7 +209,4 @@ Floor actual, \eqref{eq:floor-transfer} & Sai số có điều kiện và replie
 Public table certificate tách conditional transfer. Sai số thực địa chưa được chứng nhận.\\
 \end{longtable}\endgroup
 
-Hai phân tích kết thúc ở hai lời hứa khác nhau nhưng bổ sung nhau: giới hạn mức transcript làm
-phân biệt private inputs, và kiểm soát chất lượng retrieval/ranking trong những điều kiện nêu rõ.
-Benchmark tiếp theo kiểm tra một workload hữu hạn và cung cấp trade-off thực tế; nó không được
-dùng để mở rộng ngầm phạm vi của các định lý.
+Chương tiếp theo xét hai câu hỏi trên cùng những chuyến đi. Từ chuỗi truy vấn đã gửi, người quan sát định vị được đến đâu? Với chi phí gửi các truy vấn ấy, người dùng tìm lại được bao nhiêu địa điểm phù hợp?

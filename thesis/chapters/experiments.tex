@@ -16,16 +16,9 @@ Với target $x_i$, ước lượng $\hat x_i$ và sai số Euclid theo mét $e_
 \operatorname{Hit100}=\frac1N\sum_{i=1}^N\mathbf1\{e_i\le100\},\qquad
 \operatorname{MAE}=\frac1N\sum_{i=1}^Ne_i.
 \]
-Hit100 thấp hơn và MAE cao hơn có lợi cho privacy trong \emph{cùng task/attacker protocol}. Hai phép đo bổ sung:
-Hit100 thể hiện xác suất định vị trong vùng thực dụng, MAE thể hiện độ lệch trung bình; một số sai số rất lớn
-có thể làm MAE cao dù Hit100 vẫn cao. Chúng không chứng minh formal privacy hay anonymity.
+Hit100 cho biết bao nhiêu lần người quan sát định vị đúng trong bán kính 100 m. MAE cho biết mỗi lần đoán lệch trung bình bao nhiêu mét. Cần đọc hai số cùng nhau vì một vài lần đoán lệch rất xa có thể làm MAE tăng ngay cả khi người quan sát vẫn thường xuyên đoán trúng. Với cùng tác vụ và quy trình chọn bộ ước lượng, Hit100 thấp hơn và MAE cao hơn là dấu hiệu có lợi cho riêng tư. Bảo đảm xác suất cho toàn phiên được xác lập riêng ở Chương~\ref{ch:method}.
 
-\textbf{Utility theo đáp án.} Reference $T_{t,\psi}$ là tối đa năm POI đúng theo GPS và purpose; danh sách client
-trả về là toàn bộ kết quả phù hợp đã sắp xếp, không bị cắt ở năm. Recall@5 là
-$|T_{t,\psi}\cap U_t|/|T_{t,\psi}|$, với $U_t$ là tập ứng viên hợp lệ thực nhận; nhờ cùng bộ lọc/total order; nó cũng là độ phủ reference top-five sau local ranking. Reference rỗng là N/A và được ghi mẫu số. Macro không lấy N/A làm 0 hoặc 1. Radius cố định là 1.000 m;
-minimum-detour cần đích local riêng. Khoảng cách/chi phí đường có hướng chỉ dùng ở utility, còn MAE định vị dùng Euclid mét.
-Macro là trung bình đều bốn purposes có reference hợp lệ: gần nhất theo khoảng cách, nhanh nhất theo cost
-di chuyển, trong bán kính 1.000 m và ít vòng đường nhất đối với một đích local đã biết.
+\textbf{Chất lượng dịch vụ theo đáp án.} Tại thời điểm $t$, tập tham chiếu $T_{t,\psi}$ gồm tối đa năm địa điểm phù hợp nhất với GPS và nhu cầu thật. Gọi $U_t$ là tập ứng viên hợp lệ thiết bị thực sự có được. Khi đó Recall@5 bằng $|T_{t,\psi}\cap U_t|/|T_{t,\psi}|$. Vì thiết bị áp dụng cùng bộ lọc và thứ tự xếp hạng như khi lập đáp án tham chiếu, chỉ số này cho biết thiết bị tìm lại được bao nhiêu phần trong năm đáp án đầu. Ứng dụng vẫn trả toàn bộ danh sách phù hợp đã sắp xếp. Trường hợp tập tham chiếu rỗng được ghi là N/A và được thống kê riêng khi báo cáo mẫu số. Điểm chung (macro) lấy trung bình đều trên các mục đích có đáp án hợp lệ. Bốn mục đích gồm tìm địa điểm gần nhất, đến nhanh nhất theo chi phí di chuyển, nằm trong bán kính 1.000 m và ít phải đi vòng nhất khi đã biết đích đến trên thiết bị. Chi phí trên mạng đường có hướng được dùng để đánh giá dịch vụ, còn sai số định vị được tính theo khoảng cách Euclid.
 
 Gộp tick trong trip, các trip/draw trong family, rồi trung bình family. TEST có 20 family; mỗi family hai
 chuyến và ba defense draws. Bootstrap \textbf{10.000 lần theo family}, giữ ghép cùng family giữa các phương pháp,
@@ -168,7 +161,7 @@ còn 13,3 m. Trong phép thử này, các gói chèn thêm gây khó cho suy lu�
 nhiều hơn so với khi bên quan sát có thể nối các lần gửi theo thời gian.
 
 S2 dùng tọa độ trung bình cuối cửa sổ. Ở S9 và S10, bên quan sát biết mốc đầu và cuối
-phiên. S1 và S3 có thể cho cùng điểm nếu quy trình lựa chọn chọn cùng kiểu bộ ước lượng,
+phiên. S1 và S3 có thể cho cùng điểm nếu cùng một kiểu bộ ước lượng được chọn cho cả hai,
 dù quyền quan sát của hai tác vụ khác nhau. Những giới hạn này cần được giữ khi diễn giải
 bất kỳ tỷ lệ định vị nào trong bảng.
 

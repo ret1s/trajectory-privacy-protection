@@ -24,11 +24,7 @@ Ngay cả khi gửi GPS thật, tỷ lệ chọn đúng nhánh chỉ đạt 50\%
 
 \input{generated/s6}
 
-Tỷ lệ chọn đúng đích là 100\% với GPS thật và từ 95 đến 99,17\% với ba phương pháp đối chứng điều chỉnh từ các bài báo. GeoI-BQ đạt 50,83\%, với khoảng tin cậy 95\%
-[44,17;57,50]; REM-Z là 50\%. Trong protocol này, Raw đã có tín hiệu mục tiêu nên kết quả có
-giá trị phân biệt hơn S5. Hit100 trùng accuracy vì hai đích cách xa còn đích đúng cách native stop
-chỉ vài mét. MAE 568,9 m của GeoI-BQ có CI [458,8;677,0], đo khoảng cách của \emph{đích ứng viên
-đã chọn}, không phải sai số của một unrestricted destination regressor.
+Khi thấy GPS thật, người quan sát chọn đúng đích trong 100\% trường hợp. Tỷ lệ này vẫn nằm trong khoảng 95 đến 99,17\% với ba phương pháp điều chỉnh từ các bài báo, nhưng giảm còn 50\% với REM-Z và 50,83\% với GeoI-BQ (khoảng tin cậy 95\% [44,17;57,50]). Kết quả với GPS thật xác nhận rằng đoạn đường được quan sát ở S6 đã có tín hiệu phân biệt hai đích. Điều này giúp diễn giải kết quả rõ hơn so với S5. Trong phép thử này, đích đúng chỉ cách điểm dừng thực tế vài mét, còn hai đích ứng viên ở xa nhau, nên chọn đúng đích cũng đồng nghĩa với đoán trúng trong 100 m. Tương tự, MAE 568,9 m của GeoI-BQ (khoảng tin cậy [458,8;677,0]) đo khoảng cách từ \emph{đích ứng viên đã chọn} đến GPS cuối chuyến. Bộ suy luận ở đây chỉ được chọn giữa hai đích đã cho.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/future_choice.pdf}

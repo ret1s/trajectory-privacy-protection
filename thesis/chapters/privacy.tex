@@ -242,10 +242,7 @@ Mặt khác, Mệnh đề~\ref{prop:segments} đã cho cận $R_n$ của chính 
 một đại lượng không có đơn vị, và chúng là hai cách chặn cùng kênh đầu ra.
 \end{proof}
 
-Cận Q không đòi upstream Geo-I hoàn hảo; nó chỉ cần các giả thiết riêng của common support, kernel,
-ledger và kênh quan sát. Ngược lại, cận theo khoảng cách và minimum cần upstream lý tưởng/restore
-hợp lệ. Nếu gửi Z hoặc cờ riêng trong diagnostics cho server, transcript mở rộng đó không được tự
-động nhận nguyên cận Q dành cho wire hiện tại.
+Hai cận trong định lý dựa trên những giả thiết khác nhau. Để dùng riêng cận Q, cần kiểm tra thư viện đoạn có cùng miền hỗ trợ, quy tắc lấy mẫu và sổ ngân sách hoạt động như đã đặc tả, và người quan sát chỉ thấy các dữ liệu đã nêu. Để dùng thêm cận theo khoảng cách rồi lấy giá trị nhỏ hơn, bước bảo vệ GPS phải thỏa mô hình lý tưởng, kể cả khi khôi phục trạng thái. Chẳng hạn, nếu thiết bị gửi cả $Z$ hoặc cờ giữ/đổi mốc qua một kênh chẩn đoán, người quan sát sẽ có thêm dữ liệu ngoài chuỗi truy vấn. Khi ấy phải xét lại cận Q cho tập quan sát mở rộng.
 
 \subsection{Diễn giải Bayes và hệ quả cho S4--S6}
 Giả sử một target event $A$ của biến $Y$ có prior $\pi\in(0,1)$ tại cùng context $C$, và

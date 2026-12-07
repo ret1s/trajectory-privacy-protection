@@ -123,9 +123,7 @@ Mục~\ref{sec:utility}. Catalogue lớn, dữ liệu live hay trường thông 
 như lời giải thích cho trial tĩnh khi chúng chưa được mô hình hoá và kiểm tra.
 
 \section{Vị trí mô hình trong hệ thống}
-Hình~\ref{fig:system} phân biệt thiết bị tin cậy và LBS server. Cảm biến cung cấp GPS cho lớp bảo vệ
-và cho local ranking. Privacy/planner tạo các tọa độ Q để lấy dữ liệu; server trả POI theo request
-chung. Thiết bị giữ nhu cầu thật để chọn đáp án từ những metadata đã nhận.
+Hình~\ref{fig:system} cho thấy GPS thật được dùng ở hai thời điểm trên thiết bị. Trước khi gửi truy vấn, thiết bị dùng GPS để cập nhật mốc tham chiếu khi cần. Sau khi nhận các địa điểm từ máy chủ, thiết bị dùng GPS và nhu cầu hiện tại để xếp hạng kết quả. Giữa hai bước đó, máy chủ chỉ cần nhận các tọa độ Q và yêu cầu truy hồi chung để trả về các địa điểm ứng viên.
 
 \begin{figure}[htbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/system_architecture}}
@@ -133,17 +131,10 @@ chung. Thiết bị giữ nhu cầu thật để chọn đáp án từ những m
 \label{fig:system}
 \end{figure}
 
-Z không phải một Q mặc định được phát lên server. Nó là trạng thái đã bảo vệ giúp quản lý private
-reads và tạo belief. Q là hành động dịch vụ công khai. Nếu chỉ công bố Z, vẫn có thể có một bảo đảm
-Geo-I lý tưởng nhưng chất lượng lấy POI bị gắn với một query location. Nếu chọn cả tập Q trực tiếp
-từ GPS, cũng có thể xây dựng cơ chế đúng; khi đó phải phân tích trực tiếp toàn joint kernel và các
-lần lặp theo thời gian. Hai tầng ở đây giúp phân vai và kiểm soát các điều kiện thiết kế.
+Hai bước tạo $Z$ và chọn $Q$ phục vụ hai việc khác nhau. Thiết bị giữ $Z$ làm mốc nội bộ để theo dõi các lần dùng GPS và ước lượng người dùng có thể ở đâu. Từ ước lượng đó, thiết bị chọn những tọa độ $Q$ để hỏi nhà cung cấp. Nếu gửi thẳng $Z$, cận Geo-I lý tưởng vẫn có thể áp dụng, nhưng kết quả truy hồi ở mỗi lần gửi sẽ phụ thuộc vào các POI quanh một tọa độ duy nhất. Một thiết kế khác cũng có thể chọn cả tập $Q$ trực tiếp từ GPS. Khi ấy, chứng minh phải xét đồng thời xác suất chọn cả tập và ảnh hưởng tích lũy của những lần chọn tiếp theo.
 
 \section{Kiến trúc mô hình và trình tự xử lý}\label{sec:model-workflow}
-Hình~\ref{fig:model} tổ chức phương pháp thành năm lớp vận hành. Trong mỗi lớp có các thao tác logic
-riêng: bảo vệ/cập nhật vị trí, ước lượng trạng thái, tạo thư viện và chọn đoạn, phát khung, rồi hợp và
-xử lý POI. Server không quan sát belief hoặc quyết định fresh/reuse. Đường phản hồi từ cache tới
-planner chỉ mang thông tin suy từ replies, không đưa $\psi_t$ vào support hoặc cadence.
+Nếu Hình~\ref{fig:system} cho thấy dữ liệu nào rời thiết bị, thì Hình~\ref{fig:model} mô tả cách dữ liệu đi qua năm lớp của mô hình. Từ mốc tham chiếu đã bảo vệ, thiết bị ước lượng vị trí, lập thư viện đoạn khả thi rồi chọn một đoạn để phát lần lượt từng khung Q. Các địa điểm nhận về được hợp nhất và xử lý trên thiết bị. Bộ lập kế hoạch có thể dùng thông tin từ những phản hồi trước. Nhu cầu riêng $\psi_t$ vẫn được giữ trên thiết bị và không chi phối tập đoạn khả thi hay nhịp gửi. Máy chủ cũng không thấy belief hoặc quyết định giữ hay đổi mốc.
 
 \begin{figure}[htbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/model_architecture}}
@@ -156,16 +147,9 @@ REM sử dụng miền đường công khai để tránh đầu ra vô nghĩa ng
 phối trên miền đó thỏa Geo-I, không chỉ rằng một điểm được chọn có vẻ hợp lý. Noisy reuse tránh phải
 tạo Z mới ở mọi lần phát; phép kiểm tra vẫn dùng GPS nên phải được tính vào cap.
 
-Belief mô tả những vị trí có thể của người dùng để phục vụ retrieval. Nó không là chứng chỉ attacker
-không suy ra được người dùng. Thư viện đoạn Q giữ độc lập với private pruning để có common support;
-belief chỉ điều chỉnh xác suất trong một giới hạn. Đây là phần tách yêu cầu utility khỏi điều kiện
-support của chứng minh.
+Từ lịch sử tham chiếu, thiết bị ước lượng xác suất người dùng có mặt ở từng vùng trên mạng đường. Phân phối này (belief) giúp ưu tiên các đoạn truy vấn có khả năng lấy về địa điểm phù hợp. Với cùng lịch sử công khai, mọi vị trí riêng tư đều dẫn đến cùng một thư viện đoạn khả thi. Belief chỉ làm thay đổi xác suất chọn mỗi đoạn trong thư viện. Chính mức thay đổi đó cần được giới hạn để bảo vệ vị trí người dùng.
 
-Kernel centered và ledger Q giới hạn mức điều chỉnh theo thông tin riêng qua nhiều đoạn. Commit cả
-đoạn bảo đảm các khung 20/40 s không lén trở thành những lần chọn mới chưa hạch toán. Common category
-cover giữ payload purpose/category thật ở local. Union/cache và ranking dùng GPS để cải thiện đáp
-án mà không tạo một lần phát GPS mới. Mỗi thiết kế sẽ được nối với mệnh đề tương ứng ở
-Mục~\ref{sec:privacy} và~\ref{sec:utility}.
+Quy tắc chọn đoạn giới hạn mức thay đổi xác suất ở mỗi lần chọn, còn sổ ngân sách Q theo dõi chi phí tích lũy qua cả phiên. Khi đã chọn một đoạn, thiết bị lần lượt phát các khung còn lại ở giây 20 và 40 theo lựa chọn ban đầu. Các truy vấn đều dùng chung danh mục loại địa điểm, nên thiết bị có thể giữ kín nhu cầu tìm kiếm thực sự. Sau khi nhận kết quả, thiết bị hợp nhất các POI vào bộ nhớ rồi dùng GPS để xếp hạng tại chỗ. Mục~\ref{sec:privacy} xét những gì nhà cung cấp có thể suy ra từ chuỗi đã gửi. Mục~\ref{sec:utility} xét chất lượng danh sách mà người dùng nhận được.
 
 \subsection{Lịch quan sát, bộ nhớ và cấu hình tham chiếu}
 Một đoạn kéo dài 60 giây với các khung ở offset 0, 20, 40 s. Lần chọn đoạn tiếp theo ở offset 60 s.
@@ -311,16 +295,13 @@ Tại thời điểm dùng dịch vụ, GPS hiện tại và nhu cầu thật t�
 
 \subsection{Mã giả và chi phí vận hành}
 \begin{enumerate}
-\item Đọc public clock, kiểm tra pacing và dự toán Geo-I cap. Quyết định có thể đọc GPS phải dựa
-trên trạng thái/lịch cho phép trước private read.
-\item Nếu được đọc: tạo REM đầu tiên hoặc noisy test rồi reuse/refresh; cập nhật $E$ và chi phí.
-Nếu không: tiếp tục từ thông tin đã bảo vệ.
-\item Dự đoán belief theo thời gian; cập nhật emission chỉ khi có private read.
-\item Ở đầu đoạn: tạo thư viện/masses nền chung, tính $v,z,p$ và lấy mẫu bằng integer kernel;
-commit action và allowance lần $j$.
-\item Phát khung đã commit; nhận replies, union/cache hợp lệ. Không dành thêm allowance cho các
-khung còn lại hoặc retry cùng bản tin.
-\item Lọc/sắp xếp tại local bằng $x_t,\psi_t$ và trả toàn danh sách phù hợp.
+\item Tại mốc thời gian công khai, kiểm tra lịch đọc và phần ngân sách Geo-I còn lại. Cả hai điều kiện được xét trước khi đọc GPS cho lớp bảo vệ.
+\item Nếu được phép đọc, tạo mốc đầu tiên bằng REM hoặc thực hiện phép kiểm tra có nhiễu để quyết định giữ hay đổi mốc hiện tại. Ghi kết quả vào lịch sử $E$ và cập nhật chi phí. Nếu bỏ qua lần đọc, tiếp tục dùng lịch sử đã bảo vệ.
+\item Dự đoán phân phối vị trí (belief) theo thời gian đã trôi qua. Chỉ cập nhật phân phối bằng quan sát mới ở những mốc có đọc GPS cho lớp bảo vệ.
+\item Ở đầu đoạn thứ $j$, lập thư viện đoạn và phân phối nền chung. Tính $v,z,p$, lấy mẫu một đoạn bằng quy tắc số nguyên, rồi ghi nhận cả đoạn đã chọn và phần ngân sách dành cho lần chọn này.
+\item Đến mỗi nhịp gửi, phát khung tương ứng của đoạn đã chọn và hợp các địa điểm hợp lệ nhận về vào bộ nhớ. Phát tiếp các khung còn lại hoặc gửi lại cùng bản tin đều dùng lựa chọn đã ghi nhận.
+\item Dùng $x_t$ và $\psi_t$ để lọc, xếp hạng trên thiết bị rồi trả toàn bộ danh sách phù hợp.
+
 \end{enumerate}
 
 Một REM trực tiếp duyệt $|V|$ weights; belief và planner có chi phí theo số trạng thái đại diện,
@@ -346,10 +327,6 @@ Ví dụ dùng chuyến đầu và lần lấy mẫu đầu của nhóm tuyến 
 
 \input{generated/sample_trace}
 
-Ở 20/40 s, mô hình phát các khung còn lại mà không đọc bảo vệ GPS mới. 60/120 s tạo Z mới với tổng
-chi phí tương ứng; 180 s giữ Z nhưng có thể chọn một đoạn mới từ belief đã cập nhật. Units nhân
-$u=0{,}01$ cho chi phí Geo-I tích lũy. Z, GPS và nhánh trong bảng là diagnostics để giải thích, không
-được đưa vào attacker features. Cache tăng trong mẫu không phải định lý rằng Recall luôn tăng theo
-thời gian khi người dùng di chuyển.
+Ở giây 20 và 40, thiết bị phát tiếp hai khung của đoạn đã chọn mà không cần đọc GPS để cập nhật mốc. Đến giây 60 và 120, thiết bị tạo $Z$ mới. Ở giây 180, thiết bị giữ lại $Z$ nhưng vẫn có thể chọn đoạn truy vấn mới từ belief đã cập nhật. Nhân số đơn vị tích lũy trong bảng với $u=0{,}01$ sẽ cho chi phí Geo-I đến thời điểm tương ứng. Bảng ghi cả GPS, $Z$ và quyết định giữ hay đổi mốc để người đọc theo dõi ví dụ. Người quan sát trong thực nghiệm chỉ nhận dữ liệu công khai. Số địa điểm trong bộ nhớ tăng dần ở chuyến này, còn Recall phụ thuộc vào việc những địa điểm đó có đáp ứng nhu cầu tại vị trí hiện tại hay không.
 
 \input{chapters/component_roles}

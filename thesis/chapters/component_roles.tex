@@ -1,8 +1,5 @@
 \subsection{Vai trò từng thành phần và lựa chọn tham số}\label{sec:component-roles}
-Hai lớp privacy đưa ra hai cận cho cùng transcript, không là hai con số ngân sách cộng trực tiếp.
-Geo-I cung cấp profile theo khoảng cách trajectory và một nguồn thông tin đã bảo vệ cho belief.
-Kernel Q giới hạn riêng sự phụ thuộc của hành động công khai vào thông tin riêng, kể cả khi belief
-xấp xỉ. Belief là cơ chế thích nghi utility; nó không phải điều kiện để cận Q tồn tại.
+Cùng một chuỗi truy vấn có thể được xem xét từ hai phía. Ở phía đầu vào, Geo-I giới hạn mức độ phân biệt hai quỹ đạo theo khoảng cách giữa chúng. Ở phía đầu ra, quy tắc chọn $Q$ giới hạn mức độ mà thông tin riêng có thể làm thay đổi xác suất gửi một đoạn truy vấn. Cận thứ hai vẫn áp dụng khi belief chỉ xấp xỉ phân phối vị trí, miễn là quy tắc chọn đoạn thỏa các giả thiết đã nêu. Độ chính xác của belief có ý nghĩa đối với chất lượng truy hồi. Khi cả hai cận đều áp dụng cho cùng một quan sát, ta được dùng cận nhỏ hơn.
 
 Với cận toàn thời lượng đang dùng, điểm giao của hai envelope thô là
 \begin{equation}
