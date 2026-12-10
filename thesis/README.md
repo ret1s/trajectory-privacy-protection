@@ -83,7 +83,7 @@ python -m experiments.validate_thesis_consolidated_20261109
 ```
 
 Render mọi trang vào `build/thesis/render/page-01.png`…; chỉ dùng `--visual-reviewed`
-sau khi xem bản cuối. Biên bản kiểm tra hiện tại ở `thesis/validation_20261207.json`. Các biên bản ngày 09/11, 16/11, 23/11, 25/11 và 06/12 ghi lại phiên bản tương ứng.
+sau khi xem bản cuối. Biên bản kiểm tra hiện tại ở `thesis/validation_20261210.json`. Các biên bản ngày 09/11, 16/11, 23/11, 25/11, 06/12 và 07/12 ghi lại phiên bản tương ứng.
 
 Checker benchmark read-only:
 

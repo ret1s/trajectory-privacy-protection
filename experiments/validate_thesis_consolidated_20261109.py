@@ -32,7 +32,7 @@ def read(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--visual-reviewed', action='store_true')
-    parser.add_argument('--receipt', type=Path, default=HERE/'validation_20261207.json')
+    parser.add_argument('--receipt', type=Path, default=HERE/'validation_20261210.json')
     args = parser.parse_args()
     tables, constants, bibliography, sources = build.generated()
     assert len(tables) == 26
@@ -57,7 +57,7 @@ def main():
     tex = expand(HERE/'main.tex')
     chapters = re.findall(r'\\chapter\{([^}]+)\}', tex)
     assert chapters[:5] == [
-        'Giới thiệu', 'Nghiên cứu liên quan',
+        'Giới thiệu', 'Cơ sở lý thuyết và công trình nghiên cứu liên quan',
         'Phương pháp đề xuất',
         'Thực nghiệm và phân tích', 'Kết luận']
     assert len(chapters) == 9, chapters
@@ -154,7 +154,7 @@ def main():
               ROOT/'experiments/audit_thesis_arguments_20261116.py',
               ROOT/'tests/test_thesis_argument_audit_20261116.py'}
     files |= set((ROOT/'artifacts/analysis/thesis_arguments_20261116_v1').glob('*'))
-    result = dict(schema='consolidated-masters-thesis-validation-v2',date='2026-12-07',
+    result = dict(schema='consolidated-masters-thesis-validation-v2',date='2026-12-10',
         page_count=pages, main_chapters=5, appendix_chapters=4, citations=len(defined),
         generated_tables=26, main_privacy_cells=30, additional_tasks_v1=66,
         joint_fusion_tasks_v2=24, main_release_pins_verified=108,

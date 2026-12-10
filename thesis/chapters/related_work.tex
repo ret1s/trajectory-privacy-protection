@@ -1,4 +1,28 @@
-\chapter{Nghiên cứu liên quan}\label{ch:related}
+\chapter{Cơ sở lý thuyết và công trình nghiên cứu liên quan}\label{ch:related}
+
+\section{Cơ sở lý thuyết}
+
+\subsection{Vị trí, quỹ đạo và thông tin quan sát được}
+Gọi $x_t$ là vị trí thật của người dùng ở thời điểm $t$. Một quỹ đạo $X=(x_0,\ldots,x_T)$ giữ cả thứ tự các vị trí. Khi người dùng hỏi dịch vụ nhiều lần, nhà cung cấp có một chuỗi quan sát riêng $O=(o_1,\ldots,o_n)$, trong đó $o_j$ ghi lại lần trao đổi thứ $j$. Một trao đổi có thể chứa một tọa độ, nhiều tọa độ hoặc một truy vấn giả. Vì vậy số lần gửi $n$ có thể khác số mốc GPS. Điểm chung để so sánh các cơ chế là xét xem cùng một quan sát có thể xuất hiện với xác suất nào dưới hai giả thuyết về đường đi.
+
+\subsection{Geo-indistinguishability cho một lần công bố}
+Andrés và cộng sự (2013) đưa ra khái niệm geo-indistinguishability (Geo-I) cho dịch vụ dựa trên vị trí~\cite{geoi}. Gọi $M$ là cơ chế ngẫu nhiên nhận vị trí thật làm đầu vào, $B$ là một tập đầu ra có thể quan sát và $d(x,x')$ là khoảng cách giữa hai vị trí giả thuyết. Với mọi $x,x'$ và mọi tập $B$ đo được, cơ chế thỏa $u$-Geo-I khi
+\[
+  \Pr\{M(x)\in B\}\leq \exp\!\bigl(u\,d(x,x')\bigr)\Pr\{M(x')\in B\}.
+\]
+Nếu $d$ tính theo mét thì $u$ có đơn vị m$^{-1}$. Chẳng hạn, $B$ có thể là sự kiện tọa độ công bố nằm ở phía bắc một cây cầu. Khi hai vị trí thật ở gần nhau, xác suất quan sát sự kiện ấy ở hai vị trí chỉ được chênh nhau trong hệ số cho phép. Do có thể đổi vai trò của $x$ và $x'$, ràng buộc có hiệu lực theo cả hai chiều. Với cùng khoảng cách, chọn $u$ nhỏ hơn sẽ siết mức chênh lệch này.
+
+\subsection{Từ một lần công bố đến suy luận về cả chuyến đi}
+Một lần gửi có thể tiết lộ ít thông tin, nhưng các lần gửi kế tiếp còn cho biết người dùng di chuyển theo hướng nào. Chatzikokolakis, Palamidessi và Stronati (2014) khai thác lịch sử đã bảo vệ để dự đoán vị trí tiếp theo rồi dùng phép kiểm tra riêng tư để quyết định có cần làm mới vị trí công bố hay không~\cite{predictive}. Để phân tích những cơ chế có sử dụng lịch sử như vậy, xét một chuỗi quan sát rời rạc $o_{1:n}$ có xác suất dương dưới cả hai quỹ đạo $X$ và $X'$, với cùng bản đồ và lịch gửi. Theo quy tắc nhân xác suất,
+\[
+ \frac{\Pr(o_{1:n}\mid X)}{\Pr(o_{1:n}\mid X')}
+ = \prod_{j=1}^{n}
+   \frac{\Pr(o_j\mid o_{<j},X)}{\Pr(o_j\mid o_{<j},X')},
+ \qquad o_{<j}=(o_1,\ldots,o_{j-1}).
+\]
+Mỗi thừa số so sánh lần gửi hiện tại sau khi đã biết cùng một lịch sử. Nếu thừa số thứ $j$ bị chặn bởi $e^{\varepsilon_j}$ tại mọi lịch sử khả thi, với cùng miền đầu ra dưới hai giả thuyết, thì tỷ số cho cả chuỗi bị chặn bởi $e^{\sum_j\varepsilon_j}$. Lập luận này giải thích vai trò của ngân sách riêng tư: cần kiểm soát mức tiết lộ tích lũy ngay cả khi các lần gửi phụ thuộc nhau. Một tính chất bổ sung là hậu xử lý. Khi bước tiếp theo chỉ dùng đầu ra đã bảo vệ và thông tin công khai, với cùng quy tắc ngẫu nhiên cho hai đầu vào, cận riêng tư vẫn được bảo toàn~\cite{dworkroth}.
+
+Theo quy tắc Bayes, tỷ lệ xác suất hậu nghiệm giữa hai giả thuyết bằng tỷ lệ tiên nghiệm nhân với tỷ số xác suất của chuỗi quan sát dưới hai giả thuyết ấy. Vì vậy, một cận trên tỷ số của cả chuỗi cho biết các truy vấn có thể bổ sung bao nhiêu bằng chứng cho một giả thuyết về đường đi. Để đánh giá một công trình cụ thể, trước hết cần xác định nhà cung cấp nhìn thấy gì ở mỗi lần gửi, có thể ghép các lần gửi ra sao và người dùng còn nhận được dịch vụ gì. Ba câu hỏi này cũng là cơ sở để đối chiếu các hướng nghiên cứu dưới đây.
 
 \section{Bảo vệ truy vấn vị trí liên tục}
 \subsection{TransProtect: tọa độ thay thế có xét bối cảnh}
@@ -42,14 +66,6 @@ chờ và similarity được công bố; không gọi nó là bản chính th�
 thử không nên chỉ gồm một estimator độc lập cho từng tập.
 
 \section{Geo-I trên mạng đường và cơ chế có xét utility}
-\subsection{Nền tảng Geo-I và dự đoán riêng tư}
-Andrés và cộng sự (2013) giới thiệu Geo-I để giới hạn mức mà một quan sát có thể giúp phân biệt hai vị trí thật ở gần nhau~\cite{geoi}. Cụ thể, tỷ số giữa các xác suất tạo ra cùng một đầu ra bị chặn theo khoảng cách giữa hai vị trí giả thuyết. Chatzikokolakis, Palamidessi và Stronati (2014) xét trường hợp người dùng di chuyển và cần công bố vị trí nhiều lần. Cơ chế dự đoán của họ dùng lịch sử đã bảo vệ để ước lượng vị trí tiếp theo, rồi thực hiện một phép kiểm tra riêng tư để quyết định có cần tạo quan sát mới hay không~\cite{predictive}.
-
-Luận văn kế thừa hướng bảo đảm này, nhưng phải đặc tả thêm support trên mạng đường, phép kiểm tra
-giữ/đổi và action chọn Q. Chứng minh của một lần thêm nhiễu không tự áp dụng cho mọi quyết định dùng
-GPS trong một chương trình. Những điều kiện hậu xử lý và hợp thành được phát biểu ở chương phương
-pháp, nơi có thể đối chiếu trực tiếp với giao diện input/output.
-
 \subsection{EV querying: approximate Geo-I, dummy và xử lý cục bộ}
 Atmaca và cộng sự (2024) nghiên cứu cách một xe điện tìm trạm sạc khi vị trí gửi đi đã được bảo vệ~\cite{ev}. Phương pháp kết hợp Geo-I xấp xỉ với các điểm giả và cho thiết bị chọn trạm ở phía người dùng. Nhờ đó, chi phí của việc bảo vệ vị trí có thể được đánh giá qua chính quyết định chọn trạm sạc.
 

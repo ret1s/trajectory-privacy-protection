@@ -79,11 +79,22 @@ Luận văn tập trung vào hai mục tiêu sau.
 \item \textbf{Đề xuất phương pháp bảo vệ quỹ đạo dựa trên Geo-I cho dịch vụ vị trí.} Phương pháp hướng tới hạn chế khả năng nhà cung cấp suy ra đường đi từ cả chuỗi truy vấn, đồng thời duy trì khả năng tìm được địa điểm phù hợp với nhu cầu của người dùng. Luận văn đặt mục tiêu chứng minh giới hạn suy luận trong một phiên và đánh giá sự đánh đổi giữa mức bảo vệ, chất lượng dịch vụ và chi phí truy vấn.
 \end{enumerate}
 
+\section{Đối tượng nghiên cứu}
+Đối tượng nghiên cứu là cơ chế bảo vệ quỹ đạo khi người dùng liên tục truy vấn địa điểm trong lúc di chuyển. Trong cùng một chuyến đi có hai chuỗi dữ liệu cần phân biệt. Chuỗi thứ nhất là các vị trí GPS thật theo thời gian, được giữ trên thiết bị. Chuỗi thứ hai là những gì nhà cung cấp dịch vụ quan sát được, gồm thời điểm gửi, các tọa độ dùng để truy vấn và các phản hồi tương ứng. Luận văn nghiên cứu quan hệ giữa hai chuỗi này từ hai phía: nhà cung cấp có thể suy ra gì về hành trình, và thiết bị có thể tìm lại những địa điểm nào từ dữ liệu nhận về.
+
+\section{Phạm vi nghiên cứu}
+Đơn vị phân tích chính là một phiên di chuyển trên mạng đường. Nhà cung cấp biết bản đồ, cơ chế bảo vệ và lịch gửi, có thể lưu lại toàn bộ trao đổi trong phiên. Thiết bị giữ GPS thật và nhu cầu tìm kiếm để xếp hạng kết quả tại chỗ. Trong mười tình huống ở Bảng~\ref{tab:scenario-overview}, năm tình huống S1--S3 và S9--S10 được đánh giá chính vì mục tiêu có thể đối chiếu trực tiếp với hành trình đã đi. Các tình huống S4--S8 mở rộng câu hỏi sang liên kết giữa các chuyến, chuyển động tương lai, nội dung tìm kiếm và thông tin từ người đồng hành. Dữ liệu thực nghiệm gồm các chuyến mô phỏng và danh mục POI tĩnh. Chẳng hạn, nhãn nhóm tuyến cho phép khảo sát khả năng liên kết những chuyến tương tự, còn việc xác định các chuyến thuộc cùng một người hoặc cùng một xe đòi hỏi nhãn danh tính thực địa.
+
+\section{Phương pháp nghiên cứu}
+Luận văn kết hợp khảo sát tài liệu, mô hình hóa xác suất và thực nghiệm có đối chứng. Từ các nghiên cứu liên quan, mỗi tình huống được mô tả qua thông tin bên quan sát có, điều họ muốn suy ra và tiêu chí để đánh giá suy luận ấy. Trên cơ sở đó, luận văn xây dựng cơ chế dựa trên Geo-I và phân tích xác suất quan sát cùng một chuỗi truy vấn khi người dùng đi theo hai quỹ đạo khác nhau. Ở phía dịch vụ, phân tích xét điều kiện để các địa điểm thu hồi được đáp ứng nhu cầu thật.
+
+Để kiểm tra các đánh đổi trong những chuyến đi cụ thể, luận văn xây dựng bộ dữ liệu mô phỏng bằng SUMO. Mỗi chuyến có quỹ đạo GPS làm căn cứ chấm sai số và có đáp án tìm kiếm tham chiếu để đánh giá danh sách POI. Các nhóm tuyến được chia riêng cho huấn luyện, lựa chọn bộ suy luận và kiểm thử. Trên cùng chuyến và cùng nhu cầu, phương pháp đề xuất được đối chiếu với các phương pháp đã điều chỉnh từ nghiên cứu liên quan về khả năng định vị của bên quan sát, chất lượng dịch vụ và chi phí truy vấn.
+
 \section{Tổ chức luận văn}
 \noindent{\small\begin{tabularx}{\linewidth}{@{}P{4.65cm}Y@{}}\toprule
 \textbf{Chương} & \textbf{Nội dung}\\\midrule
-1. Giới thiệu & Rủi ro từ lịch sử vị trí, hai mục tiêu nghiên cứu và mười kịch bản.\\
-2. Nghiên cứu liên quan & Đầu ra, tác vụ và thước đo của các phương pháp liên quan.\\
+1. Giới thiệu & Bài toán, mục tiêu, đối tượng, phạm vi và phương pháp nghiên cứu.\\
+2. \nameref{ch:related} & Cơ sở xác suất để phân tích chuỗi truy vấn và đối chiếu các công trình theo đầu ra, mục tiêu bảo vệ và thước đo.\\
 3. Phương pháp đề xuất & Kiến trúc GeoI-BQ, cận riêng tư và điều kiện truy hồi địa điểm.\\
 4. Thực nghiệm và phân tích & Dữ liệu, phương pháp đối chứng và kết quả theo kịch bản.\\
 5. Kết luận & Đóng góp, giới hạn và hướng kiểm nghiệm tiếp theo.\\\bottomrule
