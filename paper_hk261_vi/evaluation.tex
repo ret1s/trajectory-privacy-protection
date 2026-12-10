@@ -1,4 +1,6 @@
 \section{Thực nghiệm và phân tích}\label{sec:evaluation}
+\input{table_privacy}
+\input{table_service}
 \subsection{Thiết lập thực nghiệm}
 \subsubsection{Dữ liệu và quy trình đánh giá.}
 \input{workload}
@@ -40,9 +42,7 @@ phiên công khai. Tính mọi sự kiện giả. Hit và MAE có thể chọn a
 
 \subsection{Kết quả thực nghiệm}
 \subsubsection{Kết quả chính.}
-\input{table_privacy}
-\input{table_service}
-Raw khôi phục chính xác tọa độ quan sát được; cả sáu phương án hoàn tất
+Trong Bảng~\ref{tab:privacy}, Raw khôi phục chính xác tọa độ quan sát được; cả sáu phương án hoàn tất
 120/120 lượt, không có thất bại. GeoI-BQ đạt Hit100 0--0.188\% và MAE
 1.99--2.12 km, so với Hit100 5.833--37.500\% của REM-Z.
 Fake queries* cho thấy vì sao cần đánh giá theo thời gian: S1 đạt
@@ -52,7 +52,7 @@ này. Đây là kết quả với tập attacker đã lưu, không phải xếp 
 hay tấn công tối ưu Bayes; khoảng tin cậy không có hit chưa chứng minh rủi ro
 quần thể bằng 0.
 
-Macro Recall của GeoI-BQ là 99.595\%, CI [99.224, 99.903]\%.
+Trong Bảng~\ref{tab:service}, Macro Recall của GeoI-BQ là 99.595\%, CI [99.224, 99.903]\%.
 So với TransProtect*, chênh lệch ghép cặp là $-0.401$ điểm phần trăm (pp),
 CI [$-0.773$,$-0.093$]; chưa có bằng chứng vượt trội về utility.
 GeoI-BQ dùng 155 truy vấn tọa độ, so với 31 của phương án một điểm và khoảng

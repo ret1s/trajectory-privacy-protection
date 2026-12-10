@@ -46,6 +46,11 @@ PRESENTATION_CHANGES = {
         (r"\subsection{Utility and scope}", r"\subsection{Utility analysis and scope}"),
     ],
     "evaluation.tex": [
+        # Queue both full-width tables early enough for the two-column results page.
+        ("\\input{table_privacy}\n\\input{table_service}\n", ""),
+        (r"\label{sec:evaluation}", "\\label{sec:evaluation}\n\\input{table_privacy}\n\\input{table_service}"),
+        ("Raw recovers observed coordinates exactly", r"In Table~\ref{tab:privacy}, Raw recovers observed coordinates exactly"),
+        ("GeoI-BQ's macro Recall is", r"Table~\ref{tab:service} reports a macro Recall for GeoI-BQ of"),
         ("Native SUMO mobility", "\\input{workload}\nNative SUMO mobility"),
         (r"\section{Experiments and analysis}", r"\section{Experiments and Analysis}"),
         (r"\subsection{Data and protocol}",
