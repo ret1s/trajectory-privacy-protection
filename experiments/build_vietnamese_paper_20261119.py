@@ -17,7 +17,7 @@ EN = ROOT / "paper_hk261"
 PAPER = ROOT / "paper_hk261_vi"
 OUT = ROOT / "artifacts/papers/geoi_bq_hk261_vi_20261119_v1"
 BUILD = ROOT / "build/paper/hk261_vi_20261119"
-PROSE = ("abstract", "introduction", "related_work", "method", "analysis", "evaluation", "conclusion")
+PROSE = ("abstract", "introduction", "related_work", "foundations", "method", "analysis", "evaluation", "conclusion")
 
 
 def sha(p):
@@ -37,7 +37,7 @@ def original_hashes():
 
 def math_tokens(text):
     # Compare all inline and display math, including formulas embedded in prose.
-    pattern = r"\$(?:[^$]|\\\$)*\$|\\begin\{(equation|align)\}.*?\\end\{\1\}"
+    pattern = r"\$(?:[^$]|\\\$)*\$|\\\[.*?\\\]|\\begin\{(equation|align)\}.*?\\end\{\1\}"
     return [re.sub(r"\s+", "", m[0]) for m in re.finditer(pattern, text, re.S)]
 
 
@@ -62,7 +62,7 @@ def source_check(folder=PAPER):
     text = expanded(folder, "main")
     assert r"\usepackage{fontspec}" in text and "texgyretermes" in text
     assert re.findall(r"\\section\{([^}]+)\}", text) == [
-        "Giới thiệu", "Nghiên cứu liên quan", "Phương pháp đề xuất", "Thực nghiệm và phân tích", "Kết luận"]
+        "Giới thiệu", "Cơ sở lý thuyết và công trình nghiên cứu liên quan", "Phương pháp đề xuất", "Thực nghiệm và phân tích", "Kết luận"]
     assert "Data and code availability" not in text
     assert "Declaration of generative AI assistance" not in text
     assert "Tác giả liên hệ:" in text and "nmhanh.sdh241@hcmut.edu.vn" in text
@@ -76,7 +76,7 @@ def make_archive():
     target = OUT / "latex_sources.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in source_files():
-            entry = zipfile.ZipInfo(path.name, date_time=(2026, 11, 19, 0, 0, 0))
+            entry = zipfile.ZipInfo(path.name, date_time=(2026, 12, 10, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, path.read_bytes())
@@ -144,7 +144,7 @@ def build(compiler):
         assert [p.extract_text() for p in a.pages] == [p.extract_text() for p in b.pages]
         pages = len(a.pages)
     assert originals == original_hashes()
-    record = dict(schema="hk261-vietnamese-build-v1", date="2026-11-19", language="vi",
+    record = dict(schema="hk261-vietnamese-build-v1", date="2026-12-10", language="vi",
                   source_sha256={p.name: sha(p) for p in source_files()}, original_files_sha256=originals,
                   pages=pages, pdf_sha256=sha(pdf), archive_sha256=sha(OUT / "latex_sources.zip"),
                   portable_text_identical=True, method_or_benchmark_changed=False,

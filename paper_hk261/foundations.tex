@@ -1,0 +1,5 @@
+Let $M$ be a randomized mechanism applied to the true position $x$, and let $B$ be a set of outputs the provider can observe. Geo-I requires, for all $x,x',B$,
+\[
+ \Pr\{M(x)\in B\}\le e^{u d(x,x')}\Pr\{M(x')\in B\}.
+\]
+Here $d$ is distance in metres and $u$ has units of inverse metres~\cite{geoi}. Nearby locations must therefore give similar probabilities to the same observable event. For repeated releases, the chain rule factors the probability of the transcript into the probability of each exchange given its predecessors. If the likelihood ratio at exchange $j$ is at most $e^{\varepsilon_j}$ at every feasible common history on shared support, the session ratio is at most $e^{\sum_j\varepsilon_j}$. This accounting includes GPS-dependent decisions to refresh a reference~\cite{predictive}. Further processing of protected outputs under the same public rule preserves the bound~\cite{dworkroth}.

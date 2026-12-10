@@ -1,13 +1,7 @@
 \section{Giới thiệu}\label{sec:intro}
 Dịch vụ bản đồ giúp tìm đường và địa điểm trong lúc di chuyển. Nếu nhiều chuyến thường kết thúc gần một bệnh viện, bên quan sát có thể phỏng đoán về sức khỏe hoặc thói quen dù người dùng chỉ tới thăm người thân. Tính đặc trưng của dấu vết di chuyển làm rủi ro này đáng quan tâm~\cite{mobilityunique}.
 
-Câu hỏi chúng tôi đặt ra là sau cả chuyến đi, chuỗi trao đổi ấy giúp nhà
-cung cấp phân biệt hai quỹ đạo thật đến mức nào? Geo-indistinguishability
-(Geo-I) cho ta điểm xuất phát bằng cách giới hạn tỷ số xác suất quan sát cùng
-một đầu ra tại hai vị trí thật~\cite{geoi}. Để mở rộng lập luận ra cả phiên,
-ta phải tính cả những lần thiết bị đọc lại GPS để quyết định giữ hay đổi điểm
-tham chiếu. Chi phí của quan sát mới cũng là cơ sở của các cơ chế bảo vệ dùng
-dự đoán~\cite{predictive}.
+Đối tượng nghiên cứu là chuỗi truy vấn địa điểm trong một phiên di chuyển trên mạng đường. Nhà cung cấp thấy các lần trao đổi theo thời gian, còn GPS thật và nhu cầu tìm kiếm được giữ trên thiết bị. Chúng tôi dùng Geo-I để phân tích mức mà chuỗi truy vấn giúp phân biệt hai quỹ đạo~\cite{geoi}, kể cả thông tin từ quyết định giữ hay đổi mốc vị trí~\cite{predictive}. Thực nghiệm trên cùng các chuyến mô phỏng bằng SUMO đo sai số định vị, chất lượng đáp án và chi phí truy vấn.
 
 Về phía người dùng, điều quan trọng là danh sách địa điểm (POI) nào thực sự
 hiện trên màn hình. Truy vấn từ nhiều vị trí có thể thu về đủ địa điểm để
@@ -30,5 +24,5 @@ truy vấn kế tiếp. Nghiên cứu có ba đóng góp.
 Trong thử nghiệm, thiết bị đã có toàn bộ danh mục tĩnh và phương án nền
 công khai đạt Recall nhỉnh hơn cơ chế thích nghi. Hai điều kiện này ảnh hưởng
 đến cách diễn giải lợi ích của truy vấn trực tuyến.
-Các phần~\ref{sec:related}--\ref{sec:conclusion} trình bày nghiên cứu liên quan,
+Các phần~\ref{sec:related}--\ref{sec:conclusion} trình bày cơ sở lý thuyết và các nghiên cứu liên quan,
 phương pháp và chứng minh, kết quả thực nghiệm và kết luận.

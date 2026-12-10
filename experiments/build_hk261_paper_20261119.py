@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from experiments.export_english_paper_20261116 import AUTHORS, PAPER as ORIGINAL, generate, sha
+from experiments.export_english_paper_20261116 import AUTHORS, PAPER as ORIGINAL, sha
 from experiments.build_english_paper_20261116 import compile_one, check_main_page_limit
 from experiments.validate_english_paper_20261116 import expanded
 
@@ -27,7 +27,11 @@ INHERITED = (
     "highlights.txt",
 )
 PRESENTATION_CHANGES = {
-    "related_work.tex": [(r"\section{Related work}", r"\section{Related Work}")],
+    "related_work.tex": [
+        (r"\section{Related work}", r"\section{Theoretical Background and Related Work}"),
+        ("Geo-I, prediction, composition and post-processing supply the\n"
+         r"foundations~\cite{geoi,predictive,dworkroth}. ", "\\input{foundations}\n\n"),
+    ],
     "method.tex": [
         (r"\section{Proposed method and analysis}", r"\section{Proposed Method}"),
         (r"\subsection{System and assumptions}", r"\subsection{Framework}"),
@@ -66,11 +70,16 @@ def protected_original_files():
 
 
 def expected_sources():
-    generated, figures = generate()  # Read-only authentication, no new experiments.
-    for name, text in generated.items():
-        assert (ORIGINAL / name).read_text() == text, name
-    for name, source in figures.items():
-        assert (ORIGINAL / name).read_bytes() == source.read_bytes(), name
+    # HK261 inherits the archived paper edition. Its bibliography predates the
+    # thesis bibliography, which has since grown independently.
+    original_build = ROOT / "artifacts/papers/geoi_bq_20261116_v1/build.json"
+    sources = json.loads(original_build.read_text())["source_sha256"]
+    for name, digest in sources.items():
+        assert sha(ORIGINAL / name) == digest, name
+    evidence = json.loads((ORIGINAL / "evidence_manifest.json").read_text())
+    for name, digest in evidence["sources_sha256"].items():
+        if name.startswith("artifacts/"):
+            assert sha(ROOT / name) == digest, name
     expected = {}
     for name in INHERITED:
         content = (ORIGINAL / name).read_bytes()
@@ -128,7 +137,7 @@ def source_check(folder=PAPER):
     assert "Data and code availability." not in text
     assert "Declaration of generative AI assistance." not in text
     sections = re.findall(r"\\section\{([^}]+)\}", text)
-    assert sections == ["Introduction", "Related Work", "Proposed Method", "Experiments and Analysis", "Summary"]
+    assert sections == ["Introduction", "Theoretical Background and Related Work", "Proposed Method", "Experiments and Analysis", "Summary"]
     assert not re.search(r"\b(?:TODO|TBC|FIXME)\b|turn\d+(?:search|view)", text)
     cited = {k.strip() for group in re.findall(r"\\cite\{([^}]+)\}", text) for k in group.split(",")}
     original_refs = (ORIGINAL / "references.tex").read_text()
@@ -141,7 +150,7 @@ def source_check(folder=PAPER):
     return dict(template_class_exact=True, template_bst_exact=True,
                 class_version=origin["class_version"], main_sections=sections,
                 inherited_inputs_verified=len(expected), references=18, authors=list(AUTHORS),
-                scientific_change="Added inference targets, observation windows and workload rationale to the compact presentation. Equations, result values and figures preserved.",
+                scientific_change="Updated study scope, research design and probability foundations. Method, result values and figures preserved.",
                 bibliography="Same 18 works and source DOIs; splncs04 presentation/order",
                 author_metadata="Two supplied affiliations and user-provided emails; Hanh Ngo-Minh is the sole corresponding author",
                 affiliations=info["affiliations"], corresponding_author=corresponding[0]["name"])
@@ -152,7 +161,7 @@ def prepare():
     expected = expected_sources()
     for name, content in expected.items():
         (PAPER / name).write_bytes(content)
-    record = dict(schema="hk261-content-manifest-v1", date="2026-11-19",
+    record = dict(schema="hk261-content-manifest-v1", date="2026-12-10",
                   inherited_source="paper/", source_sha256={name: sha(ORIGINAL / name) for name in INHERITED},
                   adapted_sha256={name: sha(PAPER / name) for name in INHERITED},
                   presentation_changes={name: [list(change) for change in changes]
@@ -175,7 +184,7 @@ def source_files():
 def make_archive():
     with zipfile.ZipFile(OUT / "latex_sources.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in source_files():
-            info = zipfile.ZipInfo(path.name, date_time=(2026, 11, 19, 0, 0, 0))
+            info = zipfile.ZipInfo(path.name, date_time=(2026, 12, 10, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info, path.read_bytes())
@@ -262,7 +271,7 @@ def build(compiler):
     with pdfplumber.open(pdf) as a, pdfplumber.open(standalone) as b:
         assert [p.extract_text() for p in a.pages] == [p.extract_text() for p in b.pages]
     assert original == protected_original_files(), "Do not change the existing paper/version"
-    record = dict(schema="hk261-build-v1", date="2026-11-19",
+    record = dict(schema="hk261-build-v1", date="2026-12-10",
                   source_sha256={p.name: sha(p) for p in source_files()},
                   original_files_sha256=original, pages=pages, pdf_sha256=sha(pdf),
                   archive_sha256=sha(OUT / "latex_sources.zip"),

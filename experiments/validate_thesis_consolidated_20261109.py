@@ -102,7 +102,7 @@ def main():
             annot_count += len(annots)
             normalized = compact(text)
             if index == 1:
-                for field in ('Ngô Minh Hạnh', '2470010', 'TS. Phan Trọng Nhân', 'LUẬN VĂN THẠC SĨ'):
+                for field in ('Ngô Minh Hạnh', '2470010', 'TS. Phan Trọng Nhân', 'LUẬN VĂN THẠC SĨ', 'THÁNG 12/2026'):
                     assert compact(field) in normalized, ('Cover metadata', field)
                 assert page.images, 'Cover logo missing'
             if normalized.startswith('Mụclục'):

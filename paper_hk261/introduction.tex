@@ -1,13 +1,7 @@
 \section{Introduction}\label{sec:intro}
 Map services help travellers find routes and nearby places. Repeated trips ending near a hospital could invite inferences about a person's health or routine, even if the traveller is visiting a relative. The distinctiveness of mobility traces makes this concern relevant across repeated queries~\cite{mobilityunique}.
 
-How much does the exchange over an entire trip help the provider distinguish
-two possible trajectories? Geo-indistinguishability (Geo-I) gives a starting
-point by bounding the likelihood ratio for the same output at two true
-locations~\cite{geoi}. Extending that argument to a session requires accounting
-even for GPS reads that help the phone decide whether to keep its previous
-reference. Predictive privacy mechanisms likewise account for the cost of
-fresh observations~\cite{predictive}.
+We study the POI queries exchanged during one trip on a road network. The provider observes successive exchanges while the device retains the true GPS positions and search intent. We use Geo-I to bound how much the transcript can distinguish two trajectories~\cite{geoi}, accounting for the decision to reuse or refresh a position reference~\cite{predictive}. A controlled comparison on shared SUMO trips then measures localization error, answer quality and query cost.
 
 For the traveller, what matters is which points of interest (POIs) appear in
 the answer. Several query locations can retrieve enough candidates for the
@@ -31,5 +25,5 @@ choose the next query segment. We make three contributions.
 In the experiment the device already holds the complete static catalogue,
 and the public base achieves slightly higher Recall than private adaptation.
 Both findings qualify the practical benefit attributable to online retrieval.
-Sections~\ref{sec:related}--\ref{sec:conclusion} cover related work, the
+Sections~\ref{sec:related}--\ref{sec:conclusion} cover theoretical background and related work, the
 method and its analysis, experiments, and conclusions.
