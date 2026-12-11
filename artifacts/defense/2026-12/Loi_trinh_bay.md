@@ -1,12 +1,21 @@
-# Lời trình bày bảo vệ luận văn
+# Kịch bản bảo vệ luận văn · 20 phút
 
-Ngô Minh Hạnh · Tháng 12 năm 2026
+**Ngô Minh Hạnh · Tháng 12 năm 2026**
 
-Bài nói kết thúc ở trang 12, sau 20 phút. Dùng trang 13–16 khi hội đồng hỏi về giả thiết của định lý, số liệu theo tình huống hoặc chất lượng dịch vụ.
+Phần chính có 19 trang. Các trang 20–23 dành cho câu hỏi của hội đồng. Với trang ghi **Lướt**, chỉ nói một nhận định và chỉ đúng hàng hoặc hình minh họa. Các mốc dưới đây là thời lượng tập dự kiến.
+
+| Mốc chuyển phần | Ý dẫn sang phần tiếp |
+|---|---|
+| 2:40 · Kiến trúc | Cùng một câu hỏi định vị, nhưng mỗi phương pháp để lộ dữ liệu khác nhau. Vậy nhà cung cấp nhìn thấy gì trong thiết kế của em? |
+| 4:55 · Riêng tư | Z và Q đều ngẫu nhiên. Điều cần chứng minh là khi thấy cả chuỗi Q thì bằng chứng tích lũy tối đa bao nhiêu. |
+| 11:25 · Utility | Cận vừa rồi trả lời từ phía nhà cung cấp. Từ phía người dùng, liệu còn tìm được địa điểm phù hợp? |
+| 12:35 · Ví dụ | Theo dõi cùng một chuyến ở hai phía: thiết bị đọc gì và máy chủ thấy gì. |
+| 13:55 · Thực nghiệm | Một chuyến giải thích thuật toán. Để đối chiếu phương pháp, ta cần nhiều nhóm tuyến và cùng một cách chấm. |
+| 19:05 · Kết luận | Quay lại ba đóng góp: khung bài toán, cận xác suất toàn phiên và đánh đổi dịch vụ đo được. |
 
 ## 1. Bảo vệ tính riêng tư về quỹ đạo
 
-**0:00–0:35**
+**0:00–0:25 · Mở bài**
 
 Kính thưa hội đồng, em xin trình bày luận văn về bảo vệ quỹ đạo khi sử dụng dịch vụ vị trí. Câu hỏi xuyên suốt là nếu nhà cung cấp lưu cả chuyến, các truy vấn có thể giúp họ phân biệt hai đường đi thật đến mức nào? Em sẽ đi từ ví dụ tìm địa điểm đến cơ chế, chứng minh và thực nghiệm.
 
@@ -14,7 +23,7 @@ Kính thưa hội đồng, em xin trình bày luận văn về bảo vệ quỹ 
 
 ## 2. Từ một lần tìm nhà thuốc đến cả đường đi
 
-**0:35–2:00**
+**0:25–1:20 · Nói kỹ**
 
 Từng lượt hỏi riêng có thể mơ hồ. Khi ghép lại, bên quan sát có thêm hướng đi, nhịp di chuyển và điểm đầu cuối. Đây là lý do em chọn đơn vị phân tích là một phiên.
 
@@ -22,19 +31,29 @@ Nhìn từ phía người dùng, tọa độ giả gần GPS cũng chưa đủ. 
 
 *Nguồn đối chiếu.* Luận văn, Chương 1, mục tiêu và phạm vi nghiên cứu.
 
-## 3. So sánh các cơ chế qua cùng một câu hỏi
+## 3. Từ bốn mục tiêu bảo vệ đến mười tình huống suy luận
 
-**2:00–3:25**
+**1:20–2:00 · Lướt**
+
+Cùng là thông tin vị trí, nhưng thời điểm suy luận làm thay đổi bài toán. Với S1 họ phải đoán ngay từ một gói. Với S3 họ có thể quay lại gói đó sau khi đã xem cả chuyến. S6 đoán nơi xe sẽ đến khi xe còn trên đường, còn S10 hỏi chuyến đã kết thúc ở đâu.
+
+**Nói nhanh:** Em tập trung năm trường hợp có tọa độ thật để chấm. Với danh tính, ý định hay người đi cùng, em xác định riêng bằng chứng nào có thể kiểm tra.
+
+*Nguồn đối chiếu.* Luận văn, Chương 1, bốn mục tiêu bảo vệ và Bảng S1–S10.
+
+## 4. So sánh các cơ chế qua cùng một câu hỏi
+
+**2:00–2:40 · Lướt**
 
 Nếu GPS thật nằm trong gói, có thể chấm xem bên quan sát chọn đúng thành viên hay không. Cách chấm đó mất ý nghĩa khi tất cả các điểm đều là tọa độ đại diện. Khung đề xuất cho phép đoán một vị trí bất kỳ rồi so với GPS thật.
 
-Trong mười kịch bản, trọng tâm là S1 vị trí hiện tại, S2 vị trí đại diện cuối chuyến, S3 đường đã đi, S9 điểm đầu và S10 điểm cuối. S4–S8 có cách kiểm tra riêng.
+Lấy một ví dụ: nhà cung cấp nhìn thấy một tập có GPS thật thì có thể thử chỉ ra thành viên thật. Với một phương pháp chỉ gửi tọa độ thay thế, câu hỏi ấy mất đáp án. Ta vẫn có thể yêu cầu cả hai bộ suy luận trả về một tọa độ và đo sai số so với cùng GPS.
 
-*Nguồn đối chiếu.* Luận văn, Chương 1, Bảng 1.1–1.2 và Chương 2. Yadav và cộng sự (2024), Liu, Peng và Zhou (2026), Liu, Hu và Zhou (2026).
+*Nguồn đối chiếu.* Luận văn, Chương 2, ba phương pháp bảo vệ truy vấn liên tục.
 
-## 4. GeoI-BQ hoạt động ở đâu trong hệ thống?
+## 5. GeoI-BQ hoạt động ở đâu trong hệ thống?
 
-**3:25–5:00**
+**2:40–3:45 · Nói kỹ**
 
 Đọc hình từ trái sang phải. REM lấy mẫu một mốc Z trên mạng đường. Từ các mốc đã bảo vệ, thiết bị ước lượng phân phối vị trí, gọi là belief, rồi dùng phân phối ấy để chọn đoạn Q. Z vẫn nằm trên thiết bị.
 
@@ -42,39 +61,59 @@ Mỗi tọa độ Q dùng cùng một truy vấn cho sáu loại POI với độ
 
 *Nguồn đối chiếu.* Luận văn, Chương 3, đặc tả GeoI-BQ và bảo đảm toàn phiên.
 
-## 5. Ba phút đầu của một chuyến mô phỏng
+## 6. Từ mốc Z đến xác suất chọn đoạn truy vấn
 
-**5:00–6:45**
+**3:45–4:55 · Nói kỹ**
 
-Chỉ bên trái: đó là vùng truy vấn nhà cung cấp quan sát được. Bên phải phóng lớn vùng có GPS và Z; đây là dữ liệu nội bộ mở ra để minh họa. Hai hình cùng chuyến nhưng khác tỉ lệ.
+Ở đây cần tách ba đối tượng. Z là một mốc đã lấy mẫu. Belief là phân phối trên nhiều vùng đường. Q là các tọa độ thực sự sẽ được gửi. Nếu hai vùng ban đầu ngang nhau, nhưng quan sát Z có khả năng xuất hiện ở vùng thứ nhất gấp ba lần, sau chuẩn hóa máy gán 75% cho vùng ấy. Con số này là ví dụ tính tay.
 
-Ở giây 20 và 40, xe vẫn di chuyển, thiết bị chỉ phát khung đã chọn trước đó. Đến giây 60, phép kiểm tra dẫn đến tạo Z mới, số POI khác nhau tăng từ 381 lên 384. Ở giây 180 đã có 415. Đây là diễn biến một chuyến, không phải quy luật Recall luôn tăng.
+Máy dùng các trọng số đó để chấm từng đoạn theo khả năng lấy về POI hữu ích. Nó vẫn rút thăm từ thư viện chung. Sai số ước lượng belief có thể ảnh hưởng chất lượng dịch vụ.
 
-*Nguồn đối chiếu.* Paper HK261, Hình 3, chuyến cache-046_day7. Dữ liệu và hình: artifacts/figures/paper_walkthrough_20261117_v1/sample.json và paper_hk261_vi/figure_walkthrough.pdf.
+*Nguồn đối chiếu.* Luận văn, Chương 3, dự đoán belief và tính điểm trên thư viện đoạn.
 
-## 6. Hai bước kiểm soát thông tin lấy từ GPS
+## 7. Mệnh đề 1. Tạo mốc trên đường vẫn thỏa Geo-I
 
-**6:45–8:45**
+**4:55–6:10 · Nói kỹ**
 
-Lấy cùng một điểm ứng viên. Khi GPS dịch chuyển một đoạn nhỏ, bất đẳng thức tam giác giới hạn độ thay đổi trọng số và cả tổng chuẩn hóa. Ghép hai thừa số thu được tỷ số xác suất tối đa exp(u nhân khoảng cách).
+Em chọn một ứng viên đường v và giữ nguyên nó khi thay GPS. Trọng số của v giảm theo khoảng cách đến GPS. Bất đẳng thức tam giác cho biết khi dịch GPS một đoạn d, tỷ số giữa hai trọng số tại v nhiều nhất là exp(ud/2). Cộng trên cùng tập ứng viên cho một hệ số như vậy ở phần chuẩn hóa. Nhân hai phần lại được exp(ud).
 
-Nếu người dùng rời xa mốc cũ thì dễ phải đổi mốc hơn. Chính quyết định đổi cũng chứa dấu hiệu về GPS. Phép kiểm tra khoảng cách có nhiễu Laplace cho quyết định này một cận. Trước khi đọc GPS, thiết bị kiểm tra còn đủ ngân sách cho nhánh đắt nhất. Ví dụ B = 0,24 và H = 12 cho u = B/(2H) = 0,01 m⁻¹ và M = 2H−1 = 23 đơn vị. Nhân lại thu 0,23 m⁻¹. Hết ngân sách vẫn có thể gửi Q từ lịch sử đã bảo vệ.
+**Câu chốt:** Hai GPS gần nhau phải cho xác suất sinh cùng mốc đủ gần nhau. Đây là thuộc tính của cả phân phối.
 
-*Nguồn đối chiếu.* Luận văn, Chương 3, đặc tả GeoI-BQ và bảo đảm toàn phiên. Andrés và cộng sự (2013), Geo-Indistinguishability. Chatzikokolakis và cộng sự (2014), A Predictive Differentially-Private Mechanism for Mobility Traces.
+*Nguồn đối chiếu.* Luận văn, Chương 3, Mệnh đề REM trên miền chung.
 
-## 7. Từ một đoạn Q đến toàn bộ chuỗi truy vấn
+## 8. Mệnh đề 2. Quyết định giữ mốc cũng tiết lộ thông tin
 
-**8:45–10:50**
+**6:10–7:20 · Nói kỹ**
 
-Điểm mấu chốt là hai giả thuyết phải có chung tập đầu ra khả dĩ. Nếu một đoạn chỉ có thể xuất hiện ở một phía, nhìn thấy đoạn ấy sẽ loại trừ ngay phía kia. Cơ chế vì thế chỉ điều chỉnh xác suất trên cùng thư viện.
+Nếu xe càng xa mốc cũ càng dễ đổi mốc, chỉ quan sát ảnh hưởng của quyết định ấy qua Q cũng có thể thu thêm thông tin. Em cộng nhiễu Laplace vào khoảng cách. Hàm khoảng cách có độ thay đổi tối đa bằng độ dịch của GPS, nên phép thử có chi phí u. Lấy thêm mốc REM độc lập sau phép thử tốn thêm u.
 
-Nếu xác suất nền của một đoạn là w, cơ chế chỉ cho belief đẩy xác suất vào khoảng từ w(1−α) đến w(1+α). Chia hai đầu khoảng với α = ε/(2+ε) thu được 1+ε. Một lần rút chọn cả ba khung. Các khung sau và lần gửi lại dùng đoạn đã chọn. Khi so hai chuỗi, ở mỗi bước ta điều kiện trên đúng những lần gửi trước. Quy tắc nhân vì thế vẫn đúng khi các bước phụ thuộc nhau. Cận Geo-I và cận Q cùng áp dụng cho một quan sát, nên được phép lấy giá trị nhỏ hơn.
+Trong cấu hình tham chiếu, B = 0,24 và H = 12 cho u = B/(2H) = 0,01 và M = 2H−1 = 23. Sau khi hết ngân sách, máy tiếp tục gửi bằng trạng thái cũ, đổi lại khả năng thích nghi với GPS mới giảm.
 
-*Nguồn đối chiếu.* Luận văn, Chương 3, đặc tả GeoI-BQ và bảo đảm toàn phiên.
+*Nguồn đối chiếu.* Luận văn, Chương 3, phép kiểm tra tái sử dụng và sổ ngân sách.
 
-## 8. Con số 70,91% trả lời câu hỏi nào?
+## 9. Mệnh đề 3. Belief có thể ưu tiên một đoạn đến đâu?
 
-**10:50–12:25**
+**7:20–8:40 · Nói kỹ**
+
+Điều quan trọng là hai quỹ đạo có cùng thư viện khi lịch sử công khai giống nhau. Nếu một đoạn chỉ có thể xuất hiện dưới một giả thuyết thì chỉ cần nhìn thấy nó là loại được giả thuyết kia.
+
+Chỉ hình: hai đoạn có xác suất nền 50/50. Với α = 0,2 và hai điểm 1, 0, điểm trung bình là 0,5. Đoạn tốt có xác suất 0,5 × [1 + 0,2 × (1 − 0,5)] = 0,55. Còn đoạn kia vẫn có 0,45. Lập luận tổng quát lấy cận trên chia cho cận dưới để giới hạn mức thay đổi khi đổi belief.
+
+*Nguồn đối chiếu.* Luận văn, Chương 3, kernel chọn đoạn và Mệnh đề 3.
+
+## 10. Mệnh đề 4. Ghép các lần chọn thành cận toàn phiên
+
+**8:40–10:05 · Nói kỹ**
+
+Hãy hình dung mỗi lần chọn Q thêm một thừa số bằng chứng. Vì ta so hai giả thuyết tại cùng những gì đã công bố, ta được nhân các tỷ số có điều kiện dù các lần gửi phụ thuộc nhau. Lịch ε cho lần đầu 1/2, lần hai 1/6 và lần ba 1/12 khi Γ bằng 1; tổng luôn dưới 1. Ba khung phát từ cùng một đoạn chỉ dùng một lần rút.
+
+Định lý cho hai cận trên cùng một sự kiện, vì thế ta lấy cận nhỏ hơn. Điều kiện là cùng bối cảnh công khai, cache/retry theo giao thức, nguồn ngẫu nhiên như đặc tả và không đặt lại bộ đếm trong phiên.
+
+*Nguồn đối chiếu.* Luận văn, Chương 3, hợp thành thích nghi và định lý toàn transcript.
+
+## 11. Con số 70,91% trả lời câu hỏi nào?
+
+**10:05–11:25 · Nói kỹ**
 
 Nhà cung cấp chỉ quan sát một chuỗi Q. Hai đường đi là hai giả thuyết dùng để giải thích chuỗi đó. Khi ban đầu hai bên ngang nhau, odds là một. Sau quan sát, odds có thể tăng tối đa theo hệ số R. Đổi odds về xác suất cho cận xấp xỉ 70,91%.
 
@@ -82,19 +121,49 @@ Nhà cung cấp chỉ quan sát một chuỗi Q. Hai đường đi là hai giả
 
 *Nguồn đối chiếu.* Luận văn, Chương 3, đặc tả GeoI-BQ và bảo đảm toàn phiên. Luận văn, Chương 3, diễn giải Bayes và hệ quả cho S4–S6.
 
-## 9. Các phương pháp được so sánh thế nào?
+## 12. Đoạn có điểm cao giúp ích gì cho người dùng?
 
-**12:25–14:05**
+**11:25–12:35 · Nói kỹ**
 
-Một nhóm tuyến chỉ thuộc một tập. Hai chuyến mỗi nhóm kiểm tra, mỗi chuyến ba lần lấy mẫu, cho 20 × 2 × 3 = 120 lượt trên mỗi phương pháp. Dữ liệu mô phỏng cung cấp vị trí thật, mốc thời gian và đáp án dịch vụ để chấm trên cùng điều kiện.
+Công thức bên trái nói về điểm mà bộ lập kế hoạch có trong tay. Ở cùng trạng thái, ưu tiên những đoạn có điểm cao làm điểm kỳ vọng tăng. Còn người dùng muốn nhà thuốc thật sự phù hợp. Nếu nhà thuốc đứng đầu đáp án chuẩn nhưng không xuất hiện trong bộ nhớ, bước xếp hạng không thể đưa nó trở lại.
 
-Các bộ suy luận ứng viên gồm quy tắc hình học và bộ học từ chuyến mô phỏng như kNN hoặc Extra Trees tùy tác vụ. Huấn luyện trên TRAIN, chọn trên SELECTION theo từng hàm mất mát. Các khoảng tin cậy lấy mẫu lại theo nhóm tuyến 10.000 lần.
+Khi metadata, bộ lọc, cách phá hòa và thứ tự xếp hạng trùng với tham chiếu, Recall bằng tỷ lệ các POI chuẩn có trong cache. Đây là cầu nối từ kết quả truy hồi tới utility tại GPS. Cần thực nghiệm để biết trên bản đồ này tỷ lệ ấy là bao nhiêu.
 
-*Nguồn đối chiếu.* Paper HK261 tiếng Việt, Bảng 2–3 và Mục 4.2. Luận văn, Chương 4.
+*Nguồn đối chiếu.* Luận văn, Chương 3, gain của kernel và định lý cache/xếp hạng.
 
-## 10. Nhìn cả chuyến giúp suy ra đường đi đến đâu?
+## 13. Ba phút đầu của một chuyến mô phỏng
 
-**14:05–16:10**
+**12:35–13:55 · Chỉ bản đồ**
+
+Chỉ bên trái: đó là vùng truy vấn nhà cung cấp quan sát được. Bên phải phóng lớn vùng có GPS và Z; đây là dữ liệu nội bộ mở ra để minh họa. Hai hình cùng chuyến nhưng khác tỉ lệ.
+
+Ở giây 20 và 40, xe vẫn di chuyển, thiết bị chỉ phát khung đã chọn trước đó. Đến giây 60, phép kiểm tra dẫn đến tạo Z mới, số POI khác nhau tăng từ 381 lên 384. Ở giây 180 đã có 415. Đây là diễn biến một chuyến, không phải quy luật Recall luôn tăng.
+
+*Nguồn đối chiếu.* Paper HK261, Hình 3, chuyến cache-046_day7. Dữ liệu và hình: artifacts/figures/paper_walkthrough_20261117_v1/sample.json và paper_hk261_vi/figure_walkthrough.pdf.
+
+## 14. Vì sao cần mô phỏng chuyến đi và đáp án dịch vụ?
+
+**13:55–14:50 · Lướt**
+
+Muốn kiểm tra kết quả ứng dụng, em cần đồng thời biết xe thực sự ở đâu và người dùng lẽ ra nhận được danh sách địa điểm nào. Workload mô phỏng trên mạng đường ở Bắc Kinh giúp giữ đồng bộ cả hai loại đáp án và các thời điểm rẽ, bắt đầu, kết thúc.
+
+Chỉ thanh chia tập: cùng một nhóm tuyến ở cùng một tập. 20 nhóm kiểm tra, hai chuyến mỗi nhóm, ba lần lấy mẫu cho 120 lượt trên mỗi phương pháp. Các lượt lấy mẫu trên cùng chuyến có liên hệ; đơn vị bootstrap là nhóm tuyến.
+
+*Nguồn đối chiếu.* Luận văn, Chương 4, thiết kế dữ liệu và thí nghiệm.
+
+## 15. Giao thức so sánh và quyền quan sát của đối thủ
+
+**14:50–15:35 · Lướt**
+
+Sáu phương pháp cùng được chấm trên một cửa sổ thời gian. Việc giữ nguyên số lượt gửi thêm là cần thiết với phương pháp dùng fake queries. Bộ suy luận chỉ thấy transcript hợp lệ của từng phương pháp. Với REM-Z trực tiếp, mốc ấy chính là dữ liệu gửi; với GeoI-BQ mốc nằm trong thiết bị.
+
+**Nói nhanh:** Em huấn luyện trên TRAIN, chọn ứng viên theo loss trên SELECTION, rồi chấm trên TEST. Hit100 càng thấp và MAE càng cao nghĩa là khó định vị hơn trong phép thử. Khoảng tin cậy lấy mẫu lại 10.000 lần theo nhóm tuyến.
+
+*Nguồn đối chiếu.* Luận văn, Chương 4, giao thức đối chứng và chọn bộ suy luận.
+
+## 16. Nhìn cả chuyến giúp suy ra đường đi đến đâu?
+
+**15:35–17:05 · Nói kỹ**
 
 Đọc hàng Fake queries trước. Khi ghép nhiều lượt, ràng buộc về đường có thể đi giúp bộ suy luận trong thí nghiệm đạt gần 99% Hit100. Đây chính là động cơ chuyển từ một điểm sang cả transcript.
 
@@ -102,9 +171,19 @@ Các bộ suy luận ứng viên gồm quy tắc hình học và bộ học từ
 
 *Nguồn đối chiếu.* Paper HK261 tiếng Việt, Bảng 2–3 và Mục 4.2. Luận văn, Chương 4.
 
-## 11. Dịch vụ tìm được bao nhiêu địa điểm phù hợp?
+## 17. Định vị hai đầu chuyến và vùng dừng cuối
 
-**16:10–18:10**
+**17:05–17:55 · Lướt**
+
+Em đọc một hàng đối chứng và một hàng đề xuất. Với REM-Z, ở điểm cuối bộ suy luận đoán đúng trong 100 m ở 35% lượt. Với GeoI-BQ mẫu này không ghi nhận lượt nào và sai số trung bình là 2.124,2 m. Kết quả này nhất quán với việc bên quan sát chỉ thấy các khung Q; phép so sánh nhiều thành phần chưa tách riêng tác động của từng cơ chế.
+
+**Nói nhanh:** S2 là đại diện cho phút cuối, S10 là tọa độ tại mốc kết thúc. Hit100 bằng 0 ở hai tác vụ này là quan sát trong phép thử.
+
+*Nguồn đối chiếu.* Luận văn, Chương 4, kết quả S2, S9 và S10.
+
+## 18. Dịch vụ tìm được bao nhiêu địa điểm phù hợp?
+
+**17:55–19:05 · Nói kỹ**
 
 Recall@5 là thước chấm. Ứng dụng trả danh sách đã lọc và xếp hạng theo nhu cầu thật. Theo thứ tự gần nhất, nhanh nhất, trong bán kính, ít vòng đường nhất, GeoI-BQ đạt 99,638%; 99,641%; 99,388%; 99,712%.
 
@@ -112,9 +191,9 @@ So với TransProtect điều chỉnh, chênh lệch macro là −0,401 điểm 
 
 *Nguồn đối chiếu.* Paper HK261 tiếng Việt, Bảng 2–3 và Mục 4.2. Luận văn, Chương 4.
 
-## 12. Ba đóng góp và phạm vi áp dụng
+## 19. Ba đóng góp và phạm vi áp dụng
 
-**18:10–20:00**
+**19:05–20:00 · Kết bài**
 
 Điều em mong hội đồng nhớ là có thể bắt đầu từ câu hỏi bên quan sát biết gì, viết nó thành một tác vụ, rồi kiểm tra cả bảo đảm toán học lẫn hiệu quả dịch vụ.
 
@@ -122,7 +201,7 @@ So với TransProtect điều chỉnh, chênh lệch macro là −0,401 điểm 
 
 *Nguồn đối chiếu.* Luận văn, Chương 1, mục tiêu và phạm vi nghiên cứu. Luận văn, Chương 3, đặc tả GeoI-BQ và bảo đảm toàn phiên. Paper HK261 tiếng Việt, Bảng 2–3 và Mục 4.2. Luận văn, Chương 4.
 
-## 13. Hai cận áp dụng cho cùng một transcript
+## 20. Hai cận áp dụng cho cùng một transcript
 
 **Dự phòng**
 
@@ -132,7 +211,7 @@ Cận thứ hai đến từ cơ chế chọn đoạn, sau khi cố định lịc
 
 *Nguồn đối chiếu.* Luận văn, Chương 3, đặc tả GeoI-BQ và bảo đảm toàn phiên.
 
-## 14. Kết quả định vị ở năm tình huống chính
+## 21. Kết quả định vị ở năm tình huống chính
 
 **Dự phòng**
 
@@ -142,7 +221,7 @@ Raw khôi phục đúng các tọa độ quan sát được và giúp kiểm tra
 
 *Nguồn đối chiếu.* Paper HK261 tiếng Việt, Bảng 2–3 và Mục 4.2. Luận văn, Chương 4.
 
-## 15. S4–S8 cho biết thêm điều gì?
+## 22. S4–S8 cho biết thêm điều gì?
 
 **Dự phòng**
 
@@ -152,7 +231,7 @@ S7 là bất biến theo nội dung truy vấn khi giữ nguyên bối cảnh. M
 
 *Nguồn đối chiếu.* Luận văn, Chương 4, các tác vụ bổ sung S4–S8.
 
-## 16. Điểm chọn đoạn có bảo đảm Recall ngoài thực tế?
+## 23. Điểm chọn đoạn có bảo đảm Recall ngoài thực tế?
 
 **Dự phòng**
 

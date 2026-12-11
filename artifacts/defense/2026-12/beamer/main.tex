@@ -17,7 +17,13 @@
 \setbeamersize{text margin left=8mm,text margin right=8mm}
 \newcommand{\accenttext}[1]{\textcolor{bk}{\textbf{#1}}}
 \newcommand{\partnamevi}{1\enspace Giới thiệu}
-\newcommand{\partvi}[1]{\renewcommand{\partnamevi}{#1}}
+\newcommand{\phaseindex}{0}
+\newcommand{\phase}[2]{\renewcommand{\phaseindex}{#1}\renewcommand{\partnamevi}{#2}}
+% The six segments follow the talk: context, model, privacy, utility, example, experiment.
+\newcommand{\phaserule}{\ifnum\phaseindex>0
+  \hbox to\linewidth{\foreach \i in {1,...,6}{\ifnum\i=\phaseindex\color{bk}\else\color{linegray!60}\fi
+  \rule{.156\linewidth}{1.05pt}\ifnum\i<6\hfil\fi}}\else{\color{linegray}\hrule height .4pt}\fi}
+\newcommand{\keyeq}[1]{\par\vspace{1.4mm}{\centering\color{bk}\large$\displaystyle #1$\par}\vspace{1.4mm}}
 \newcommand{\smallmeta}{\sffamily\fontsize{7.7}{9.5}\selectfont}
 \newcommand{\logoBK}[1]{\includegraphics[height=#1]{hcmut.png}}
 \setbeamertemplate{frametitle}{%
@@ -25,11 +31,11 @@
   \hbox to\linewidth{\smallmeta\color{muted}\partnamevi\hfill
     \raisebox{-.9mm}{\logoBK{6.7mm}}}\par
   \vspace{-.7mm}{\rmfamily\fontsize{16.5}{20}\selectfont\mdseries\insertframetitle\par}
-  \vspace{1.3mm}{\color{linegray}\hrule height .35pt}\vspace{.4mm}}
+  \vspace{1mm}\nointerlineskip\phaserule}
 \setbeamertemplate{footline}{%
   \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
     Ngô Minh Hạnh\enspace$\cdot$\enspace Trường Đại học Bách khoa, ĐHQG-HCM\hfill
-    \ifnum\insertframenumber>12 Phụ lục\else GeoI-BQ\fi
+    \ifnum\phaseindex=0 Phụ lục\else GeoI-BQ\fi
     \quad\color{bk}\bfseries\insertframenumber\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
@@ -65,6 +71,8 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 {\smallmeta\color{muted} Thành phố Hồ Chí Minh, tháng 12 năm 2026\par}
 \end{frame}
 
+\phase{1}{Bài toán và nghiên cứu liên quan}
+
 \begin{frame}{Từ một lần tìm nhà thuốc đến cả đường đi}
 \begin{columns}[c,onlytextwidth]
 \column{.47\linewidth}
@@ -87,6 +95,20 @@ Một người tìm nhà thuốc khi đang di chuyển. Khi chỉ thấy lượt
 \bridge{Sau khi quan sát cả phiên, nhà cung cấp có thêm bao nhiêu bằng chứng để phân biệt hai đường đi?}
 \end{frame}
 
+\begin{frame}{Từ bốn mục tiêu bảo vệ đến mười tình huống suy luận}
+\begin{columns}[T,onlytextwidth]
+\column{.47\linewidth}
+\pair{Người dùng ở đâu, đã đi đường nào?}{\accenttext{S1} định vị từ một gói. \accenttext{S3} nhìn cả phiên để tái dựng các vị trí.}
+\medskip
+\pair{Hai đầu và đoạn cuối chuyến}{\accenttext{S9, S10} lần lượt là điểm xuất phát và kết thúc. \accenttext{S2} dùng vị trí trung bình trong phút cuối làm đại diện cho nơi dừng.}
+\column{.48\linewidth}
+\pair{Có thể suy ra điều gì khác?}{S4 liên kết hai chuyến với cùng người hoặc xe. S5 đoán nhánh tiếp theo, S6 đoán đích, S7 suy nhu cầu tìm kiếm.}
+\medskip
+\pair{Nếu thấy cả người đi cùng?}{S8 quay lại mục tiêu định vị, nhưng cho bên quan sát thêm một chuỗi truy vấn.}
+\end{columns}
+\bridge{Năm tình huống trọng tâm cùng có đáp án là tọa độ GPS. Các tình huống còn lại cần nhãn, thông tin phụ hoặc phép thử riêng.}
+\end{frame}
+
 \begin{frame}{So sánh các cơ chế qua cùng một câu hỏi}
 \figcap{Bảng 1}{Thông tin quan sát được ở ba phương pháp đối chứng.}\smallskip
 \begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
@@ -97,10 +119,11 @@ Chèn truy vấn giả (2026)& Chuỗi truy vấn có thêm lượt gửi chỉ 
 \end{tabularx}\par
 \medskip
 Chấm trên cùng chuyến và cửa sổ thời gian: từ dữ liệu được thấy, bên quan sát ước lượng vị trí thật sai bao xa?
-\bridge{Năm tác vụ chính: vị trí tức thời (S1), vị trí đại diện cuối chuyến (S2), đường đã đi (S3), điểm đầu và điểm cuối (S9, S10).}
+\bridge{Chọn đúng điểm thật trong một tập là thước đo có nghĩa khi tập chứa GPS thật. Sai số định vị vẫn chấm được khi mọi tọa độ công bố đều là điểm thay thế.}
 \end{frame}
 
-\partvi{2\enspace Phương pháp đề xuất}
+\phase{2}{Kiến trúc và thuật toán}
+
 \begin{frame}{GeoI-BQ hoạt động ở đâu trong hệ thống?}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
@@ -126,39 +149,65 @@ Chấm trên cùng chuyến và cửa sổ thời gian: từ dữ liệu đượ
 \figcap{Hình 2}{Mốc $Z$ và phân phối vị trí $b$ được giữ trên thiết bị. Máy chủ nhận ba khung của đoạn $Q$ ở giây 0, 20 và 40, mỗi khung gồm năm tọa độ.}
 \end{frame}
 
-\begin{frame}{Ba phút đầu của một chuyến mô phỏng}
-\centering
-\includegraphics[trim=4bp 99bp 4bp 0bp,clip,height=3.73cm]{figure_walkthrough.pdf}\par
-{\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
-Thời điểm (giây)&0&20&40&60&120&180\\
-Thao tác với $Z$&Tạo&Giữ$^*$&Giữ$^*$&Tạo mới&Tạo mới&Tạo mới\\
-Số POI khác nhau trong bộ nhớ&381&381&381&384&403&415\\\bottomrule
-\end{tabular}}\par
-\figcap{Hình 3}{Trái: vùng truy vấn công khai. Phải: GPS và $Z$ trên thiết bị, ở tỷ lệ lớn hơn. $^*$Hai khung này phát từ đoạn đã chọn ở giây 0.}
+\begin{frame}{Từ mốc $Z$ đến xác suất chọn đoạn truy vấn}
+\begin{columns}[T,onlytextwidth]
+\column{.47\linewidth}
+\pair{1. Ước lượng vị trí trên đường}{Từ lịch sử đã bảo vệ và mô hình di chuyển, thiết bị dự đoán phân phối $b^-$. Mốc quan sát $Z$ cập nhật trọng số cho mỗi vùng $s$.}
+\keyeq{b(s)\ \propto\ b^-(s)\,\Pr(Z\mid s,h)}
+\column{.48\linewidth}
+\pair{2. Chấm điểm các đoạn khả thi}{Với mỗi đoạn $a$, bảng công khai $g_a(s)$ mô tả độ phủ dự kiến ở vùng $s$. Lấy trung bình theo belief để ưu tiên đoạn có ích.}
+\keyeq{v_a=\sum_s b(s)\,g_a(s)}
+\end{columns}
+\figcap{Ví dụ minh họa}{Hai vùng có prior $1/2,1/2$. Nếu xác suất quan sát mốc lần lượt là $0{,}6$ và $0{,}2$, chuẩn hóa cho belief $0{,}75$ và $0{,}25$. Một đoạn phủ tốt vùng thứ nhất sẽ được ưu tiên nếu các yếu tố khác giống nhau.}
 \end{frame}
 
-\partvi{3\enspace Phân tích riêng tư}
-\begin{frame}{Hai bước kiểm soát thông tin lấy từ GPS}
-\splitpair{Mệnh đề 1. Tạo mốc $Z$}{REM lấy mẫu trên cùng tập trạng thái đường. Với hai GPS $x,x'$ và cùng một đầu ra, tỷ số xác suất bị chặn bởi $e^{u d(x,x')}$.}{Mệnh đề 2. Giữ hay đổi $Z$}{Quyết định giữ mốc cũng dùng GPS. Phép kiểm tra có nhiễu tốn một đơn vị $u$. Nếu lấy thêm mốc mới, tổng là $2u$.}
-\bigskip
-\[
-\underbrace{u\sum_i c_i}_{\text{chi phí đã dùng}}\;\leq\; Mu\;\leq\; C_s,
-\qquad c_i\in\{0,1,2\}.
-\]
-\bridge{Trong cấu hình thử nghiệm, $M=23$ và $u=0{,}01\,\mathrm{m}^{-1}$ cho $C_s=0{,}23\,\mathrm{m}^{-1}$. Khi hết ngân sách, thiết bị vẫn có thể phát $Q$ từ lịch sử đã bảo vệ.}
+\phase{3}{Chứng minh riêng tư}
+
+\begin{frame}{Mệnh đề 1. Tạo mốc trên đường vẫn thỏa Geo-I}
+\pair{Geo-I ràng buộc điều gì?}{Khi thay GPS thật $x$ bằng $x'$, cùng một mốc đầu ra chỉ được thay đổi xác suất trong giới hạn phụ thuộc khoảng cách $d(x,x')$.}
+\keyeq{w_x(v)=e^{-u d(x,a_v)/2},\qquad
+ R(v\mid x)=\frac{w_x(v)}{\sum_{r\in V}w_x(r)}}
+\splitpair{Vì sao dùng cùng tập $V$?}{Mọi trạng thái đường $v$ trong tập công khai đều có thể được chọn dưới cả hai giả thuyết.}{Vì sao chia hai ở số mũ?}{Bất đẳng thức tam giác chặn tỷ số trọng số và tỷ số chuẩn hóa, mỗi phần bởi $e^{u d(x,x')/2}$.}
+\bridge{Nhân hai thừa số được $R(v\mid x)/R(v\mid x')\leq e^{u d(x,x')}$. Ánh xạ trạng thái đường thành mốc $Z$ giữ cận này.}
 \end{frame}
 
-\begin{frame}{Từ một đoạn $Q$ đến toàn bộ chuỗi truy vấn}
-\pair{Mệnh đề 3. Một lần chọn đoạn}{Với cùng lịch sử công khai, hai quỹ đạo có cùng tập đoạn khả thi. Belief thay đổi xác suất chọn đoạn $a$ trong giới hạn
-\(\displaystyle p_j(a\mid b)/p_j(a\mid b')\leq 1+\varepsilon_j.\)}
-\bigskip
-\pair{Mệnh đề 4. Nhiều lần chọn liên tiếp}{Áp dụng quy tắc nhân cho các xác suất có điều kiện. Với $n$ đoạn và ngân sách $\Gamma_Q$,}
-\[
- R_n=\prod_{j=1}^n(1+\varepsilon_j),\qquad
- \varepsilon_j=\frac{\Gamma_Q}{j(j+1)},\qquad
- \sum_{j=1}^n\varepsilon_j=\Gamma_Q\,\frac n{n+1}.
-\]
-\bridge{Lịch ngân sách dùng được khi chưa biết thời lượng chuyến. Ba khung của cùng một đoạn đều phát từ một lần lấy mẫu.}
+\begin{frame}{Mệnh đề 2. Quyết định giữ mốc cũng tiết lộ thông tin}
+Nếu cứ vượt một khoảng cách cố định là đổi mốc, chuỗi lần đổi có thể tiết lộ khi nào xe rời khu vực cũ. Thiết bị vì vậy làm nhiễu phép so khoảng cách trước khi quyết định.
+\keyeq{D_t=\mathbf{1}\{d(x_t,Z_{\rm cũ})+\xi_t>200\,\mathrm{m}\},\qquad
+ \xi_t\sim\operatorname{Lap}(0,1/u)}
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}\toprule
+Thao tác & Tạo mốc đầu & Kiểm tra rồi giữ & Kiểm tra rồi đổi\\\midrule
+Chi phí từ GPS & $u$ & $u$ & $2u$\\\bottomrule
+\end{tabularx}\par
+\bridge{Thiết bị kiểm tra ngân sách trước khi đọc GPS. Tổng chi phí luôn $\leq Mu\leq C_s$. Ví dụ $23\times0{,}01=0{,}23\,\mathrm{m}^{-1}$. Hết ngân sách, các truy vấn tiếp tục từ trạng thái đã bảo vệ.}
+\end{frame}
+
+\begin{frame}{Mệnh đề 3. Belief có thể ưu tiên một đoạn đến đâu?}
+Với cùng lịch sử công khai, giữ nguyên các đoạn khả thi và xác suất nền $w_a>0$. Điểm $z_a\in[0,1]$ là điểm lập kế hoạch đã chuẩn hóa. Đặt $\mu=\sum_a w_a z_a$.
+\keyeq{p_a=w_a[1+\alpha_j(z_a-\mu)],\qquad
+\alpha_j=\frac{\varepsilon_j}{2+\varepsilon_j}}
+\begin{columns}[c,onlytextwidth]
+\column{.47\linewidth}
+\pair{Ví dụ hai đoạn khả thi}{Ở lần đầu với $\Gamma_Q=1$, $\alpha_1=0{,}2$. Nếu hai đoạn có xác suất nền bằng nhau và điểm $z$ là 1 và 0, đoạn được ưu tiên có xác suất $55\%$.}
+\column{.48\linewidth}\centering
+\begin{tikzpicture}[x=4cm,y=.65cm,font=\footnotesize]
+\foreach \y/\v/\labelrow/\lft/\rgt in {1/.5/Nền/50/50,0/.55/Sau điểm/55/45}{
+ \node[anchor=east] at (-.025,\y+.27) {\labelrow};
+ \fill[bk] (0,\y) rectangle (\v,\y+.54);\fill[bk!12] (\v,\y) rectangle (1,\y+.54);
+ \node[white] at (.5*\v,\y+.27) {\lft\%};\node at (.5+.5*\v,\y+.27) {\rgt\%};}
+\end{tikzpicture}
+\end{columns}
+\bridge{Vì $p_a$ nằm trong $[w_a(1-\alpha_j),w_a(1+\alpha_j)]$, tỷ số cho cùng đoạn dưới hai belief tối đa là $(1+\alpha_j)/(1-\alpha_j)=1+\varepsilon_j$.}
+\end{frame}
+
+\begin{frame}{Mệnh đề 4. Ghép các lần chọn thành cận toàn phiên}
+Ở lần chọn thứ $j$, so hai xác suất sau khi cố định cùng lịch sử đã công bố. Quy tắc nhân vẫn đúng khi đoạn mới phụ thuộc vào các đoạn trước.
+\keyeq{\varepsilon_j=\frac{\Gamma_Q}{j(j+1)},\quad
+\sum_{j=1}^n\varepsilon_j=\Gamma_Q\frac{n}{n+1},\quad
+R_n=\prod_{j=1}^n(1+\varepsilon_j)}
+\pair{Hai lập luận gặp nhau trên cùng một quan sát}{Kênh GPS cho cận theo độ lệch lớn nhất $D_\infty$ giữa hai đường đi. Kênh chọn $Q$ cho cận theo số đoạn.}
+\keyeq{\Pr_X(O_n\in E)\ \leq\ \min\{e^{C_s D_\infty},R_n\}\,\Pr_{X'}(O_n\in E)}
+\sourcevi{Cùng bối cảnh và lịch gửi công khai, cùng luật phản hồi ở cùng lịch sử, nguồn ngẫu nhiên theo đặc tả và bộ đếm được giữ suốt phiên.}
 \end{frame}
 
 \begin{frame}{Con số 70,91\% trả lời câu hỏi nào?}
@@ -186,14 +235,55 @@ Xét hai quỹ đạo $A,B$ có cùng bối cảnh công khai. Ban đầu, nhà 
 \bridge{Với $\Gamma_Q=1$, hệ số tăng odds nhỏ hơn $2{,}437372$. Giữa hai giả thuyết ngang nhau, xác suất hậu nghiệm cao nhất bị chặn ở khoảng $70{,}91\%$.}
 \end{frame}
 
-\partvi{4\enspace Thực nghiệm}
-\begin{frame}{Các phương pháp được so sánh thế nào?}
-\pair{Dữ liệu và cách chia}{48 nhóm tuyến mô phỏng, 418 địa điểm trên cùng bản đồ. Chia theo nhóm tuyến: 20 huấn luyện, 8 chọn bộ suy luận, 20 kiểm tra.}
+\phase{4}{Chứng minh chất lượng dịch vụ}
+
+\begin{frame}{Đoạn có điểm cao giúp ích gì cho người dùng?}
+\splitpair{Trước khi gửi truy vấn}{Ở cùng lịch sử, so phân phối chọn đoạn $p$ với phân phối nền $w$. Điểm lập kế hoạch kỳ vọng tăng một lượng xác định.}{Sau khi nhận địa điểm}{Gọi $T_t$ là top 5 chuẩn theo GPS thật và $U_t$ là tập POI sau khi hợp nhất và bỏ trùng. Khi cùng bộ lọc và quy tắc xếp hạng,}
+\begin{columns}[c,onlytextwidth]
+\column{.48\linewidth}\keyeq{\mathbb{E}_p z-\mathbb{E}_w z=\alpha\,\mathrm{Var}_w(z)}
+\column{.48\linewidth}\keyeq{\mathrm{Recall@5}_t=\frac{|T_t\cap U_t|}{|T_t|}}
+\end{columns}
+\bridge{Công thức bên phải áp dụng khi $T_t$ khác rỗng. Đoạn có điểm cao chỉ giúp Recall nếu nó thực sự thu hồi được những địa điểm người dùng cần.}
+\sourcevi{Ứng dụng trả danh sách đã lọc và sắp xếp tại thiết bị. Top 5 là quy ước đánh giá.}
+\end{frame}
+
+\phase{5}{Ví dụ theo thời gian}
+
+\begin{frame}{Ba phút đầu của một chuyến mô phỏng}
+\centering
+\includegraphics[trim=4bp 99bp 4bp 0bp,clip,height=3.54cm]{figure_walkthrough.pdf}\par
+{\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Thời điểm (giây)&0&20&40&60&120&180\\
+Thao tác với $Z$&Tạo&Giữ$^*$&Giữ$^*$&Tạo mới&Tạo mới&Tạo mới\\
+Số POI khác nhau trong bộ nhớ&381&381&381&384&403&415\\\bottomrule
+\end{tabular}}\par
+\figcap{Hình 3}{Vùng truy vấn công khai (trái), GPS và $Z$ nội bộ ở tỷ lệ lớn hơn (phải). $^*$Phát khung đã chọn ở giây 0.}
+\end{frame}
+
+\phase{6}{Thực nghiệm và kết luận}
+
+\begin{frame}{Vì sao cần mô phỏng chuyến đi và đáp án dịch vụ?}
+\splitpair{Cần hai đáp án cho cùng thời điểm}{GPS thật để chấm định vị; danh sách POI chuẩn tại chính GPS ấy để chấm dịch vụ. Ghép thêm nhánh rẽ, thời gian và điểm đầu cuối để kiểm tra từng tác vụ.}{Cách tạo và tách dữ liệu}{Mô phỏng SUMO trên mạng đường có hướng từ bản đồ OSM ở Bắc Kinh. Chọn nhóm tuyến theo hình học công khai. Cùng một nhóm chỉ xuất hiện trong một tập.}
 \medskip
-\pair{Đối chứng}{GPS thật, REM-Z trực tiếp, ba bản điều chỉnh từ bài báo và GeoI-BQ. Mỗi cơ chế giữ lịch gửi riêng trong cùng cửa sổ 600 giây.}
-\medskip
-\pair{Cách chấm}{Hit100 đo tỷ lệ đoán đúng trong 100 m. MAE đo sai số định vị trung bình. Recall@5 đo tỷ lệ tìm lại được các POI trong năm kết quả chuẩn.}
-\bridge{20 nhóm kiểm tra $\times$ 2 chuyến $\times$ 3 lần lấy mẫu = 120 lượt mỗi phương pháp. Khoảng tin cậy được lấy mẫu lại theo nhóm tuyến.}
+\begin{center}
+\begin{tikzpicture}[x=.22cm,y=.7cm,font=\small]
+\fill[bk] (0,0) rectangle (20,.8);\fill[bk!52] (20,0) rectangle (28,.8);\fill[bk!13] (28,0) rectangle (48,.8);
+\node[text=white] at (10,.4){20 huấn luyện};\node at (24,.4){8 chọn};\node at (38,.4){20 kiểm tra};
+\end{tikzpicture}
+\end{center}
+\bridge{Tập kiểm tra: 20 nhóm $\times$ 2 chuyến $\times$ 3 lần lấy mẫu = 120 lượt cho mỗi phương pháp. Danh mục có 418 POI.}
+\end{frame}
+
+\begin{frame}{Giao thức so sánh và quyền quan sát của đối thủ}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Câu hỏi & Thiết kế phép thử\\\midrule
+So với ai? & GPS thật, REM-Z trực tiếp, ba bản điều chỉnh từ bài báo và GeoI-BQ.\\
+Đối thủ thấy gì? & Gói đã gửi và thời điểm. Mốc $Z$ nội bộ của GeoI-BQ, nhãn thật/giả và đáp án chấm được giữ kín.\\
+Chọn đối thủ thế nào? & Dùng quy tắc hình học hoặc mô hình học như kNN, Extra Trees tùy tác vụ. Huấn luyện và chọn theo từng hàm mất mát trước khi chấm TEST.\\
+So sánh trên đơn vị nào? & Cùng cửa sổ 600 giây. Giữ đủ những lượt gửi thêm của phương pháp chèn truy vấn giả.\\\bottomrule
+\end{tabularx}
+\bridge{Hit100 là tỷ lệ dự đoán cách GPS thật tối đa 100 m. MAE là sai số định vị trung bình tính bằng mét. Khoảng tin cậy 95\% lấy mẫu lại theo nhóm tuyến.}
 \end{frame}
 
 \begin{frame}{Nhìn cả chuyến giúp suy ra đường đi đến đâu?}
@@ -209,6 +299,18 @@ Fake queries$^*$&53,387&98,790&13,3\\
 \end{tabularx}}
 \sourcevi{$^*$Bản điều chỉnh từ bài báo. Mũi tên chỉ chiều có lợi cho người dùng về riêng tư.}
 \bridge{Với cơ chế chèn truy vấn giả, Hit100 tăng từ $53{,}387\%$ lên $98{,}790\%$ khi bên quan sát được xem cả chuỗi.}
+\end{frame}
+
+\begin{frame}{Định vị hai đầu chuyến và vùng dừng cuối}
+\figcap{Bảng 3}{Hit100 (\%) / MAE (m) trên ba tác vụ.}\smallskip
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Phương pháp & S9 · điểm đầu & S2 · phút cuối & S10 · điểm cuối\\\midrule
+GPS thật & 100 / 0 & 100 / 0 & 100 / 0\\
+REM-Z & 5,833 / 435,8 & 37,500 / 214,3 & 35,000 / 246,8\\
+GeoI-BQ & \textbf{0 / 1986,4} & \textbf{0 / 2124,2} & \textbf{0 / 2124,2}\\\bottomrule
+\end{tabularx}\par\medskip
+\splitpair{S2 và S10 khác nhau ở đâu?}{S2 chấm vị trí trung bình trong phút cuối. S10 chấm đúng tọa độ ở thời điểm kết thúc chuyến.}{Nên đọc số 0 thế nào?}{Trong tập kiểm tra, không có lần ước lượng nào lọt vào bán kính 100 m ở ba tác vụ này. Ngoài mẫu, xác suất thành công vẫn có thể dương.}
+\sourcevi{Phụ lục đối chiếu cả sáu phương pháp.}
 \end{frame}
 
 \begin{frame}{Dịch vụ tìm được bao nhiêu địa điểm phù hợp?}
@@ -238,7 +340,6 @@ Phản hồi (KB)&16,921&82,557\\\bottomrule
 \sourcevi{Khoảng tin cậy 95\% của Recall trung bình: [99,224\%; 99,903\%]. Chênh lệch so với TransProtect điều chỉnh: $-0{,}401$ điểm phần trăm.}
 \end{frame}
 
-\partvi{5\enspace Kết luận}
 \begin{frame}{Ba đóng góp và phạm vi áp dụng}
 \pair{Khung đánh giá}{Mười tình huống nối thông tin nhà cung cấp thấy với điều họ muốn suy ra. Cùng mục tiêu định vị cho phép so sánh các dạng truy vấn khác nhau.}
 \medskip
@@ -248,7 +349,8 @@ Phản hồi (KB)&16,921&82,557\\\bottomrule
 \bridge{Bước tiếp theo: kiểm tra trên mạng đường và danh mục mới, với bộ suy luận có thêm dữ liệu phụ.}
 \end{frame}
 
-\partvi{Dự phòng · Chứng minh}
+\phase{0}{Phụ lục · Chứng minh}
+
 \begin{frame}{Hai cận áp dụng cho cùng một transcript}
 \small
 Với một sự kiện quan sát $E$ có xác suất dương dưới giả thuyết $X'$,
@@ -265,7 +367,8 @@ $D_\infty$ là độ lệch vị trí lớn nhất ở các mốc tương ứng 
 \bridge{Hai cận cùng áp dụng cho một quan sát. Các phiên liên kết cần phân tích hợp thành riêng.}
 \end{frame}
 
-\partvi{Dự phòng · Thực nghiệm}
+\phase{0}{Phụ lục · Thực nghiệm}
+
 \begin{frame}{Kết quả định vị ở năm tình huống chính}
 Mỗi ô ghi Hit100 (\%, thấp hơn tốt hơn) / MAE (m, cao hơn tốt hơn).
 \medskip
@@ -283,7 +386,8 @@ Fake queries$^*$&53,387 / 1213,0&92,500 / 239,1&98,790 / 13,3&99,167 / 42,2&100 
 \bridge{S2 dùng tọa độ trung bình trong phút cuối. S10 dùng đúng điểm kết thúc chuyến. Hit100 bằng 0 là kết quả trên các lượt đã chấm.}
 \end{frame}
 
-\partvi{Dự phòng · Phạm vi}
+\phase{0}{Phụ lục · Phạm vi}
+
 \begin{frame}{S4--S8 cho biết thêm điều gì?}
 \relax
 {\small\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
@@ -296,7 +400,8 @@ S8 · Người đi cùng & Nếu hai xe trùng vị trí, GPS của người đi
 \end{tabularx}}
 \end{frame}
 
-\partvi{Dự phòng · Chất lượng dịch vụ}
+\phase{0}{Phụ lục · Chất lượng dịch vụ}
+
 \begin{frame}{Điểm chọn đoạn có bảo đảm Recall ngoài thực tế?}
 \pair{Khi chọn đoạn}{Belief gán xác suất cho các trạng thái đường. Điểm của một đoạn phản ánh độ phủ POI dự kiến trên các trạng thái và mục đích tìm kiếm.}
 \medskip
