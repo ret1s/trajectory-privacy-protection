@@ -10,7 +10,7 @@ Hanh Ngo-Minh là tác giả thứ nhất. Phan Trong Nhan là tác giả liên 
 
 Upload `latex_sources.zip` tại
 `artifacts/papers/geoi_bq_hk261_vi_20261119_v1/` bằng **New Project → Upload Project**.
-Chọn **main.tex** cho bản hai cột (tối thiểu tám trang), hoặc **single_column.tex** cho bản một cột theo khung chữ LLNCS gốc. Chọn **XeLaTeX**. Font TeX Gyre Termes/Heros
+Chọn **main.tex** cho bản hai cột (tối thiểu tám trang), hoặc **single_column.tex** cho bản một cột trên giấy A4 với khối chữ rộng 150 mm. Chọn **XeLaTeX**. Font TeX Gyre Termes/Heros
 có trong TeX Live, không cần font riêng từ máy cá nhân.
 
 Các file nội dung để review:

@@ -40,6 +40,8 @@ PRESENTATION_CHANGES = {
         (r"\subsection{Bounded segment selection and local answers}",
          r"\subsubsection{Query-segment selection and local answers.}"),
         (r"\begin{figure}[t]", r"\begin{figure}[!ht]"),
+        (r"\resizebox{\columnwidth}{!}{\input{figure_system}}",
+         r"\resizebox{\systemfigurewidth}{!}{\input{figure_system}}"),
     ],
     "analysis.tex": [
         ("\\Pr_X(O_n\\in B)\\le R_n\\Pr_{X'}(O_n\\in B),\\quad\nR_n=\\prod_{j\\le n}(1+\\varepsilon_{Q,j})\\le e^{\\Gamma_Q}.",

@@ -6,10 +6,15 @@
 \usepackage{marvosym}
 \usepackage{enumitem,xcolor,tikz,microtype,xurl}
 \ifdefined\HKsinglecolumn
-  % Original LLNCS type area, title, abstract and running heads.
-  \setlength{\tabcolsep}{1pt}
-  \setlength{\emergencystretch}{1.5em}
+  % Wider A4 reading edition with the LLNCS title and running heads.
+  \usepackage[a4paper,hmargin=30mm,top=25mm,bottom=24mm,includehead]{geometry}
+  \AddToHook{file/table_privacy.tex/before}{\suppressfloats[t]}
+  \newcommand{\systemfigurewidth}{.76\linewidth}
+  \raggedbottom
+  \setlength{\tabcolsep}{3pt}
+  \setlength{\emergencystretch}{3em}
 \else
+  \newcommand{\systemfigurewidth}{\columnwidth}
   \usepackage{hk261_compact}
 \fi
 \usepackage[hidelinks]{hyperref}
