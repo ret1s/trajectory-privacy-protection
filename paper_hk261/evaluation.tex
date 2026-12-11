@@ -1,6 +1,4 @@
 \section{Experiments and Analysis}\label{sec:evaluation}
-\input{table_privacy}
-\input{table_service}
 \subsection{Environment Settings}
 \subsubsection{Data and evaluation protocol.}
 \input{workload}
@@ -12,7 +10,7 @@ Two retained trips/family and three TEST draws yield 120 test trip-draws/arm.
 Each window lasts 600 s with 31 service ticks. This inspected synthetic cohort
 is a controlled comparison, not untouched-city confirmation.
 
-All arms share the catalogue, L60/category/coordinate and local ranking.
+All arms share the catalogue, depth 60 per category and coordinate and local ranking.
 Four purposes cover nearest road distance, fastest travel, within 1,000 m,
 and minimum detour to a private local destination.
 Session cache is primary; empty references are N/A.
@@ -39,6 +37,8 @@ S1 sees one packet; S2 sees 540--600 s and targets mean final-window GPS
 S9/S10 infer endpoints from the same whole window with public boundaries.
 All fake events count. Hit and MAE can select different attackers.
 
+\input{table_privacy}
+\input{table_service}
 \subsection{Empirical Experiments}
 \subsubsection{Main results.}
 In Table~\ref{tab:privacy}, Raw recovers observed coordinates exactly; all six arms complete 120/120 draws

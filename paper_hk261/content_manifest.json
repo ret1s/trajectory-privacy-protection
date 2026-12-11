@@ -1,6 +1,6 @@
 {
   "schema": "hk261-content-manifest-v1",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "inherited_source": "paper/",
   "source_sha256": {
     "abstract.tex": "0b0041ef5fee4e15c302df73e98467dbf374b1a0d673a0b95b8079b126bf3d7c",
@@ -21,15 +21,15 @@
     "abstract.tex": "0b0041ef5fee4e15c302df73e98467dbf374b1a0d673a0b95b8079b126bf3d7c",
     "related_work.tex": "fedfc54204449b293b7d7965b096e1aa72b7067c0c3d6e8aeace9503029a8aa5",
     "method.tex": "c2bbf246d1da83f9b2984025cf23656c40f17a6880f5e32bc50d26ca64761248",
-    "analysis.tex": "a3b4ccbc1a6463407c5b23550e3981ec23e896e59cfc7873c0801196acef0dee",
-    "evaluation.tex": "4486598e98308d67c56176e5cc82a8fd4191cb19021c50d4b211e77744db45d5",
+    "analysis.tex": "5f2216f97ec555ff6959a8c33b0c6706ac081c5c466aa60bc468db573cfb4cd9",
+    "evaluation.tex": "398850a2818f372bcc947187bbd5c044586ce1d563db4a6980239c9ea04e266a",
     "conclusion.tex": "64cfbdec50160cc3b3a92fb4bb03f5492cc82046343e76f9e5ae2defabf8054f",
     "figure_system.tex": "b4d8b91a73c6f3affe8123f8e0df8f79761666d43a5c5a32ddfc7266b015d161",
     "figure_model.tex": "9023c205eba91bd4098c9772e27b63507c59dbd49304fe4e09a29c54ff2b24b8",
     "figure_walkthrough.pdf": "6e2211864bb25f2c6a4f2327320cf606a4beb86494c0b42dc3159f312a1ed0aa",
     "table_related.tex": "0ef8fb0d8f3742a7a742e399d89c68338d7dfcb4d3e5e33f45946ea4d3535e69",
     "table_privacy.tex": "4254f2d2dd5295a0582f606da3cd921f0c28e70ebee4d990184cb10c6cf90553",
-    "table_service.tex": "f95fca6737679847ff0be133b214a197dda982f27ef49f65db104de85758868c",
+    "table_service.tex": "be0a7a2909917b12030d292f43c47242801f4ac7e36d52db794900516848d582",
     "highlights.txt": "2f97ca5b162d6b8c52ff93314300315c83eaafc531694acf71531f4e3d2f6771"
   },
   "presentation_changes": {
@@ -67,6 +67,10 @@
     ],
     "analysis.tex": [
       [
+        "\\Pr_X(O_n\\in B)\\le R_n\\Pr_{X'}(O_n\\in B),\\quad\nR_n=\\prod_{j\\le n}(1+\\varepsilon_{Q,j})\\le e^{\\Gamma_Q}.",
+        "\\begin{gathered}\n\\Pr_X(O_n\\in B)\\le R_n\\Pr_{X'}(O_n\\in B),\\\\\nR_n=\\prod_{j\\le n}(1+\\varepsilon_{Q,j})\\le e^{\\Gamma_Q}.\n\\end{gathered}"
+      ],
+      [
         "\\subsection{Transcript privacy}",
         "\\subsection{Privacy analysis}"
       ],
@@ -77,12 +81,16 @@
     ],
     "evaluation.tex": [
       [
+        "L60/category/coordinate",
+        "depth 60 per category and coordinate"
+      ],
+      [
         "\\input{table_privacy}\n\\input{table_service}\n",
         ""
       ],
       [
-        "\\label{sec:evaluation}",
-        "\\label{sec:evaluation}\n\\input{table_privacy}\n\\input{table_service}"
+        "\\subsection{Main results}",
+        "\\input{table_privacy}\n\\input{table_service}\n\\subsection{Main results}"
       ],
       [
         "Raw recovers observed coordinates exactly",
@@ -133,14 +141,22 @@
       [
         "P{2.7cm}YYYYYYY",
         "P{2.7cm}CCCCCCC"
+      ],
+      [
+        "\\textbf{Nearest}",
+        "\\textbf{Near}"
+      ],
+      [
+        "\\textbf{Coordinates}",
+        "\\textbf{Coords.}"
       ]
     ]
   },
   "original_references_sha256": "0bdb4f36b55683056d9c0494edcff77cb7027c60e23cd70c07b05397354dbb65",
   "original_evidence_manifest_sha256": "b1e692f3ed315fbea7be2c9ced424569ccc8f1f6498e392c94966a3bc77d9cd0",
   "bibliography_sha256": "4d65e1f1261ec53235fc63f287bddd5821ed965e0b8454d75dfbbea3b625daa8",
-  "template_origin_sha256": "c89b776f4e8f8c7f1866eaf5dfc519c7ec459fdb2c5a76dab7c791341dcfcc76",
-  "author_info_sha256": "49a7ae635c9126f4b09b5c4b87042ef138296fd895cedfd0a05bc1d3d3a17b1e",
+  "template_origin_sha256": "d62505ce060d759dd16ab6c0780a3d4f7c09a8e1f621d60c00e29ddae3e419be",
+  "author_info_sha256": "5f397b07b7d2f21b209ac738f9dc47c52cc0d1f853c7cf485ce495fae41f6479",
   "method_or_benchmark_changed": false,
   "defense_or_attackers_rerun": false
 }

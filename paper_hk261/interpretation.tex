@@ -1,0 +1,63 @@
+\subsection{What accounts for the observed service quality?}
+The same published coordinates support four local purposes. A short road
+distance, a short driving time and a small detour need not rank the same
+POI first. A planner could protect a user's coordinates and still omit the
+only POI accessible on the correct side of a divided road. To isolate the
+part played by retrieval, Table~\ref{tab:cachewindow} changes the set of
+retained replies while holding each arm's published queries, GPS and local
+purpose fixed. The current column uses only the latest service tick; the
+epoch column retains replies in the 60 s epoch; the session column includes
+all valid replies through the time of the query.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Macro Recall@5 (\%) under three cache windows on the same evaluated outputs.}\label{tab:cachewindow}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Method & Current & Epoch & Session\\\midrule
+Raw GPS & 99.999 & 99.999 & 99.999\\
+REM-Z & 98.610 & 98.610 & 99.700\\
+TransProtect* & 99.996 & 99.996 & 99.996\\
+Semantic* & 99.999 & 99.999 & 99.999\\
+Fake queries* & 99.999 & 99.999 & 99.999\\
+GeoI-BQ & 96.780 & 97.123 & 99.595\\\bottomrule
+\end{tabular}
+\end{table}
+
+GeoI-BQ gains 2.815 percentage points from retaining session replies over
+the current tick. This comparison uses exactly the same choices of query
+coordinates in both columns. It measures how often earlier replies restore
+missing reference POIs. A larger cache cannot lower Recall at a fixed
+evaluation point under the common filtering and tie-breaking assumptions
+of Eq.~(\ref{eq:recall}). Along a moving trip, however, both the reference
+list and the user's position can change. Monotonic growth of the cache
+therefore does not imply monotonically increasing Recall over time.
+
+The matched public base provides a second control. It shares public
+coverage rules, the catalogue, the clock and local ranking; the adaptive
+preference for segments is disabled. Its slightly higher measured Recall
+makes a causal interpretation especially important here. The comparison
+with three published approaches asks how much service the complete system
+preserves. The comparison with the public base asks whether the
+belief-dependent choice itself improved service in this workload.
+High absolute Recall answers only the first question. A larger or changing
+provider catalogue would make missing candidates more common and would
+test a different operating condition.
+
+\subsubsection{What transfers across output contracts?}
+For TransProtect*, one published coordinate defines the origin of a road
+trip, so a change in travel cost can be calculated against the true origin.
+For GeoI-BQ each member of a frame initiates a retrieval, and the returned
+records are combined on the device. Selecting a single member as a
+surrogate origin would introduce a decision the system never makes.
+Conversely, a true-member identification score needs a designated genuine
+member. Assigning such a label to a protected frame would change the
+privacy question. Reporting the applicable source metric beside a common
+localization or service target preserves what each comparison actually
+measures.
+
+All of these comparisons condition on a fixed map, labelled synthetic
+route families and the stated information available to the provider.
+A held-out family prevents leakage from another trip in that same
+family; it does not hold out the road graph or catalogue. In particular,
+uncertainty intervals over route families measure sampling variation under
+that design. They do not account for an unobserved city or an attacker with
+additional identity or destination information.

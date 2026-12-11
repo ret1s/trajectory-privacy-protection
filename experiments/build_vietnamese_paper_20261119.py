@@ -11,13 +11,14 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments.build_english_paper_20261116 import compile_one
+from experiments.build_hk261_paper_20261119 import build_single_column, validate_single_column
 from experiments.validate_english_paper_20261116 import expanded
 
 EN = ROOT / "paper_hk261"
 PAPER = ROOT / "paper_hk261_vi"
 OUT = ROOT / "artifacts/papers/geoi_bq_hk261_vi_20261119_v1"
 BUILD = ROOT / "build/paper/hk261_vi_20261119"
-PROSE = ("abstract", "introduction", "related_work", "foundations", "method", "analysis", "evaluation", "conclusion")
+PROSE = ("abstract", "introduction", "related_work", "foundations", "method", "analysis", "evaluation", "conclusion", "worked_analysis", "interpretation")
 
 
 def sha(p):
@@ -65,7 +66,8 @@ def source_check(folder=PAPER):
         "Giới thiệu", "Cơ sở lý thuyết và công trình nghiên cứu liên quan", "Phương pháp đề xuất", "Thực nghiệm và phân tích", "Kết luận"]
     assert "Data and code availability" not in text
     assert "Declaration of generative AI assistance" not in text
-    assert "Tác giả liên hệ:" in text and "nmhanh.sdh241@hcmut.edu.vn" in text
+    assert r"\Letter\ Tác giả liên hệ: \email{nhanpt@hcmut.edu.vn}" in text
+    assert r"Phan Trong Nhan\inst{1,2}\textsuperscript{\Letter}" in text
     assert "Hanh Ngo-Minh" in text and "Phan Trong Nhan" in text
     return {"math_identical_to_english": True, "result_cells_identical": True,
             "references_and_author_info_identical": True, "labels_and_citations_preserved": True,
@@ -76,7 +78,7 @@ def make_archive():
     target = OUT / "latex_sources.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in source_files():
-            entry = zipfile.ZipInfo(path.name, date_time=(2026, 12, 10, 0, 0, 0))
+            entry = zipfile.ZipInfo(path.name, date_time=(2026, 12, 11, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, path.read_bytes())
@@ -103,7 +105,7 @@ def validate():
         assert r"\newlabel{" + label + "}{{" + number + "}" in aux, label
     import pdfplumber
     with pdfplumber.open(OUT / "manuscript.pdf") as doc:
-        assert 1 <= len(doc.pages) <= 6, "Keep the compact paper within six pages"
+        assert len(doc.pages) >= 8, "Two-column HK261 paper must have at least eight pages"
         texts = []
         for i, page in enumerate(doc.pages, 1):
             assert abs(page.width - 595.28) < 1 and abs(page.height - 841.89) < 1
@@ -119,6 +121,7 @@ def validate():
         assert (doc.metadata.get("Author") or "").strip() == "Hanh Ngo-Minh; Phan Trong Nhan"
         result.update(pages=len(doc.pages), a4=True, no_missing_glyphs=True, no_overfull_boxes=True,
                       no_undefined_references=True, theorem_numbers_preserved=True, all_text_within_page=True)
+    validate_single_column(OUT, BUILD, record, corresponding_email="nhanpt@hcmut.edu.vn")
     assert record["portable_text_identical"]
     result.update(status="pass", english_unchanged=True, portable_archive_compiled=True,
                   visual_qa="Separate observed page inspection receipt required")
@@ -143,10 +146,11 @@ def build(compiler):
     with pdfplumber.open(pdf) as a, pdfplumber.open(standalone) as b:
         assert [p.extract_text() for p in a.pages] == [p.extract_text() for p in b.pages]
         pages = len(a.pages)
+    single = build_single_column(compiler, portable, OUT, BUILD)
     assert originals == original_hashes()
-    record = dict(schema="hk261-vietnamese-build-v1", date="2026-12-10", language="vi",
+    record = dict(schema="hk261-vietnamese-build-v1", date="2026-12-11", language="vi",
                   source_sha256={p.name: sha(p) for p in source_files()}, original_files_sha256=originals,
-                  pages=pages, pdf_sha256=sha(pdf), archive_sha256=sha(OUT / "latex_sources.zip"),
+                  pages=pages, single_column=single, pdf_sha256=sha(pdf), archive_sha256=sha(OUT / "latex_sources.zip"),
                   portable_text_identical=True, method_or_benchmark_changed=False,
                   defenses_or_attackers_rerun=False, translation_checks=structural)
     (OUT / "build.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")

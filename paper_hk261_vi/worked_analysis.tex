@@ -1,0 +1,53 @@
+\subsection{Từ một lần gửi đến cả phiên}
+Xét hai quỹ đạo cùng đi đến một ngã rẽ rồi tách sang hai nhánh. Một truy
+vấn gần ngã rẽ có thể phù hợp với cả hai. Các truy vấn về sau cung cấp thêm
+bằng chứng, kể cả khi điều cần suy ra là vị trí ở thời điểm trước đó.
+Trong Định lý~\ref{thm:endtoend}, ta so xác suất của \emph{cùng một chuỗi
+quan sát có thứ tự} dưới hai giả thuyết đường đi. Người phân tích đặt hai
+giả thuyết, còn nhà cung cấp chỉ quan sát một chuỗi. Ba quyết định thiết
+kế giúp phép so sánh ấy có ý nghĩa.
+
+\subsubsection{So hai lịch sử trên cùng mạng đường.}
+Giả sử thư viện chỉ gồm những đoạn gần GPS hiện tại. Một đoạn có thể xuất
+hiện dưới giả thuyết thứ nhất nhưng vắng mặt dưới giả thuyết thứ hai. Khi
+thấy đoạn ấy, nhà cung cấp có thể loại ngay giả thuyết thứ hai. GeoI-BQ
+lập thư viện từ mạng đường và lịch sử đã công bố. Nếu từ khung vừa phát
+không thể đi tới một nhánh, cả hai giả thuyết đều loại nhánh ấy vì cùng
+một lý do. Trên tập khả thi chung, belief vẫn ưu tiên được những đoạn có
+khả năng lấy về địa điểm phù hợp.
+
+Ví dụ, hai đoạn khả thi có xác suất nền bằng nhau và điểm lần lượt là 0
+và 1. Tạm bỏ qua làm tròn hữu tỷ trong ví dụ này. Ở lần chọn đầu với
+$\Gamma_Q=1$, allowance bằng $1/2$ nên $\alpha=1/5$. Điểm trung bình là
+$1/2$, xác suất chọn hai đoạn lần lượt là $0.45$ và $0.55$. Đổi điểm
+hai đoạn cho nhau sẽ đảo hai xác suất. Đó là một lần tính cụ thể; hệ số
+tỷ lệ được chứng minh cho \emph{mọi} cặp belief tại bước này là $1.5$.
+Một lần rút chọn cả ba khung. Phát hai khung tiếp theo làm lộ thêm về
+đoạn đã chọn nhưng không gọi lại cơ chế chọn đoạn trên dữ liệu riêng.
+
+\subsubsection{Ghi nhận chi phí khi chưa biết thời lượng chuyến.}
+Quyết định giữ mốc phụ thuộc khoảng cách tới GPS hiện tại nên phép thử
+có nhiễu cũng được ghi sổ. Mốc đầu tốn một đơn vị, kiểm tra rồi giữ tốn
+một, còn kiểm tra rồi đổi tốn hai. Thiết bị dự toán nhánh đắt nhất trước
+khi đọc để lần quyết định cuối cũng được tính đủ. Nếu chuyến đi dài hơn
+dự kiến và đã hết ngân sách không gian, thiết bị vẫn gửi truy vấn theo
+lịch công khai. Khi người dùng đổi hướng, bộ lập kế hoạch lúc đó có ít
+bằng chứng vị trí mới hơn.
+
+Bộ đếm chọn đoạn có nhiệm vụ khác. Ba allowance đầu là
+$1/2$, $1/6$ và $1/12$ khi $\Gamma_Q=1$. Nếu khởi động lại làm đặt lại bộ đếm trong cùng
+phiên có thể liên kết, kênh công bố có thể dùng lại nhiều lần mức lớn
+nhất. Vì vậy bảo đảm toàn phiên đòi khôi phục cả đoạn đã cam kết và bộ
+đếm. Tương tự, nếu gửi lại chỉ vì tìm kiếm riêng thất bại thì lần gửi
+lại tự nó tiết lộ thông tin. Gửi lại theo quy tắc công khai với cùng
+luật phản hồi thuộc phạm vi transcript đã đặc tả.
+
+\subsubsection{Đọc cận suy luận theo thông tin ban đầu.}
+Cùng một tỷ số khả dĩ có thể dẫn đến hậu nghiệm khác nhau. Với hai giả
+thuyết ngang nhau, chuỗi thuận lợi nhất cho một phía chỉ có thể đưa xác
+suất phía đó lên khoảng $70.91\%$. Nếu nhà cung cấp vốn đã gán xác suất
+$0.9$, thay prior này vào $f_R$ cho cận khoảng $95.64\%$ với
+$R=2.437372$. Niềm tin mạnh ban đầu vẫn có thể duy trì suốt chuyến.
+Muốn áp dụng cho mục tiêu định vị trong 100 m còn phải biết khối lượng
+xác suất ban đầu trong vùng ấy. Bài thử định vị theo bán kính và ví dụ
+hai giả thuyết trả lời hai câu hỏi khác nhau.

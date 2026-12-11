@@ -1,10 +1,17 @@
-\documentclass[runningheads,twocolumn,envcountsame,envcountsect]{llncs}
+\ifdefined\HKsinglecolumn\else\PassOptionsToClass{twocolumn}{llncs}\fi
+\documentclass[runningheads,envcountsame,envcountsect]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx}
 \usepackage{marvosym}
 \usepackage{enumitem,xcolor,tikz,microtype,xurl}
-\usepackage{hk261_compact}
+\ifdefined\HKsinglecolumn
+  % Original LLNCS type area, title, abstract and running heads.
+  \setlength{\tabcolsep}{1pt}
+  \setlength{\emergencystretch}{1.5em}
+\else
+  \usepackage{hk261_compact}
+\fi
 \usepackage[hidelinks]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \definecolor{ink}{gray}{0}
@@ -24,8 +31,8 @@ pdfsubject={HK261 template-based compact author-review manuscript}}
 \title{GeoI-BQ: Bounded Transcript Disclosure\\
 for Road-Aware Location Queries}
 \titlerunning{GeoI-BQ: Bounded Transcript Disclosure}
-\author{Hanh Ngo-Minh\inst{1,2}\textsuperscript{\Letter} \and
-Phan Trong Nhan\inst{1,2}}
+\author{Hanh Ngo-Minh\inst{1,2} \and
+Phan Trong Nhan\inst{1,2}\textsuperscript{\Letter}}
 \authorrunning{Hanh Ngo-Minh and Phan Trong Nhan}
 \institute{Faculty of Computer Science and Engineering, Ho Chi Minh City University of
 Technology (HCMUT),\\
@@ -35,7 +42,7 @@ Vietnam National University Ho Chi Minh City (VNU-HCM),\\
 Linh Trung Ward,
 Thu Duc District, Ho Chi Minh City, Vietnam.\\
 \email{\{nmhanh.sdh241, nhanpt\}@hcmut.edu.vn}\\
-\Letter\ Corresponding author: \email{nmhanh.sdh241@hcmut.edu.vn}\\
+\Letter\ Corresponding author: \email{nhanpt@hcmut.edu.vn}\\
 December 2026}
 \newcommand{\paperabstract}{%
 \begin{abstract}
@@ -45,11 +52,14 @@ Location-based services \and Adaptive composition \and Point-of-interest retriev
 \end{abstract}}
 \begin{document}
 \maketitle
+\ifdefined\HKsinglecolumn\paperabstract\fi
 \input{introduction}
 \input{related_work}
 \input{method}
 \input{analysis}
+\input{worked_analysis}
 \input{evaluation}
+\input{interpretation}
 \input{conclusion}
 
 Our next priority is to evaluate inference models with different observation histories and auxiliary information while holding targets fixed on independent route families.

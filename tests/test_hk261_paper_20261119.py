@@ -9,10 +9,10 @@ from experiments.build_hk261_paper_20261119 import PAPER, source_check, validate
 def test_hk261_version_preserves_science_template_and_portable_build():
     result = validate()
     assert result["original_version_unchanged"]
-    assert result["pages"] <= 6
+    assert result["pages"] >= 8
     assert result["theorem_numbers_preserved"]
     assert result["structural"]["references"] == 18
-    assert result["structural"]["corresponding_author"] == "Hanh Ngo-Minh"
+    assert result["structural"]["corresponding_author"] == "Phan Trong Nhan"
     assert len(result["structural"]["affiliations"]) == 2
 
 

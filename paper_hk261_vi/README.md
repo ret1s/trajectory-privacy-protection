@@ -1,16 +1,16 @@
 # GeoI-BQ: bản tiếng Việt để đọc và chỉnh sửa
 
 Bản dịch riêng của `paper_hk261/` (bản cập nhật tháng 12/2026).
-Giữ bố cục A4 hai cột, năm phần nội dung, ba hình, phần giới thiệu S1–S10 và ba bảng so sánh. Không thay đổi
+Giữ bố cục A4 hai cột, năm phần nội dung, ba hình, phần giới thiệu S1–S10 và các bảng so sánh và bảng về phạm vi bộ nhớ POI. Không thay đổi
 thuật toán, công thức, cấu hình, số liệu hay kết luận thực nghiệm. Giữ nguyên
 tên tác giả, cơ quan bằng tên chính thức tiếng Anh, email và tài liệu tham khảo.
-Hanh Ngo-Minh là tác giả liên hệ duy nhất. Bản tiếng Anh không bị ghi đè.
+Hanh Ngo-Minh là tác giả thứ nhất. Phan Trong Nhan là tác giả liên hệ duy nhất (nhanpt@hcmut.edu.vn). Bản tiếng Anh không bị ghi đè.
 
 ## Chỉnh sửa trên Overleaf
 
 Upload `latex_sources.zip` tại
 `artifacts/papers/geoi_bq_hk261_vi_20261119_v1/` bằng **New Project → Upload Project**.
-Chọn **Main document: main.tex**, **Compiler: XeLaTeX**. Font TeX Gyre Termes/Heros
+Chọn **main.tex** cho bản hai cột (tối thiểu tám trang), hoặc **single_column.tex** cho bản một cột theo khung chữ LLNCS gốc. Chọn **XeLaTeX**. Font TeX Gyre Termes/Heros
 có trong TeX Live, không cần font riêng từ máy cá nhân.
 
 Các file nội dung để review:
@@ -18,6 +18,7 @@ Các file nội dung để review:
 - `abstract.tex`, `introduction.tex`, `related_work.tex`: tóm tắt, động lực và nghiên cứu liên quan.
 - `method.tex`: hệ thống, giả thiết, cơ chế và ví dụ nhiều bước.
 - `analysis.tex`: bốn mệnh đề privacy, định lý toàn transcript và phân tích utility.
+- `worked_analysis.tex`, `interpretation.tex`: ví dụ xác suất, phân tích bộ nhớ và phạm vi so sánh.
 - `evaluation.tex`, `conclusion.tex`: thực nghiệm, giới hạn và kết luận.
 - `figure_system.tex`, `figure_model.tex`: hai sơ đồ chỉnh sửa trực tiếp trong LaTeX.
 - `table_*.tex`: bảng nghiên cứu liên quan và số liệu benchmark.

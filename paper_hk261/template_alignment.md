@@ -7,7 +7,7 @@
 | Superscript affiliation markers 1,2 | Both authors linked to the two supplied institutions |
 | Two complete affiliation/address entries | Restored exactly from the supplied block |
 | Shared institution email line | Real aliases supplied by the user replace author1/author2 |
-| Envelope/corresponding-author marker | Hanh Ngo-Minh, as explicitly requested by the user |
+| Envelope/corresponding-author marker | Phan Trong Nhan (nhanpt@hcmut.edu.vn) |
 | Abstract, keywords and running heads | Native template forms with actual paper content |
 | Introduction contributions | Three actual contributions in the template's itemize list |
 | Proposed Method | Framework; Workflow; Privacy analysis; Utility analysis and scope |
@@ -17,8 +17,8 @@
 | Additional data/code and AI statements | Omitted from this review manuscript at the user's request |
 | References | Same 18 research sources, sorted/formatted by the supplied splncs04 style |
 
-The two-column A4 layout, 9 pt body and reduced spacing are the user's requested compact adaptations. Scientific paragraphs, equations, measured results and illustrations are retained. Method subsections are nested under Workflow and experiment details under the supplied environment/empirical headings; no benchmark result is removed.
+The two-column A4 layout, 10 pt body and reduced spacing are the user's requested compact adaptations. Scientific paragraphs, equations, measured results and illustrations are retained. Method subsections are nested under Workflow and experiment details under the supplied environment/empirical headings; no benchmark result is removed.
 
-Final typography uses a balanced two-line title, deliberate affiliation/address breaks, tighter run-in headings with terminal punctuation and centered numeric result columns. These are presentation changes; title wording, author metadata and result values are retained.
+Final typography uses a balanced two-line title, deliberate affiliation/address breaks, tighter run-in headings with terminal punctuation and centered numeric result columns. Both layouts share the December 2026 authorship block and the same benchmark values.
 
 The archive's sample figures and unrelated bibliography examples are replaced by the actual research figures and sources. Its example running author name and placeholder emails are replaced by the confirmed author data. The commented competing-interest example is not turned into a declaration without author information.

@@ -1,0 +1,58 @@
+\subsection{Điều gì giải thích chất lượng dịch vụ quan sát được?}
+Cùng các tọa độ đã gửi, thiết bị phục vụ bốn nhu cầu tìm kiếm. POI có
+đường đi ngắn nhất có thể khác POI đến nhanh nhất hoặc ít phải vòng đường
+nhất. Một cơ chế có thể bảo vệ tọa độ tốt nhưng bỏ sót địa điểm duy nhất
+có lối vào đúng chiều. Để xem phần đóng góp của truy hồi, Bảng~\ref{tab:cachewindow}
+thay phạm vi lưu phản hồi trong khi giữ nguyên các truy vấn đã gửi, GPS
+và nhu cầu tại thiết bị. Cột hiện tại chỉ dùng phản hồi của mốc dịch vụ
+gần nhất, cột chu kỳ giữ phản hồi trong chu kỳ 60 s, cột toàn phiên dùng
+mọi phản hồi hợp lệ đã nhận đến thời điểm xét.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Macro Recall@5 (\%) theo ba phạm vi lưu phản hồi, trên cùng đầu ra đã đánh giá.}\label{tab:cachewindow}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Phương pháp & Hiện tại & Chu kỳ & Toàn phiên\\\midrule
+Raw GPS & 99.999 & 99.999 & 99.999\\
+REM-Z & 98.610 & 98.610 & 99.700\\
+TransProtect* & 99.996 & 99.996 & 99.996\\
+Semantic* & 99.999 & 99.999 & 99.999\\
+Fake queries* & 99.999 & 99.999 & 99.999\\
+GeoI-BQ & 96.780 & 97.123 & 99.595\\\bottomrule
+\end{tabular}
+\end{table}
+
+GeoI-BQ tăng 2.815 điểm phần trăm khi dùng phản hồi trong cả phiên thay
+cho phản hồi ở một mốc. Các tọa độ gửi đi giống hệt nhau trong hai cột.
+Phép so này đo tần suất mà phản hồi cũ bổ sung được POI chuẩn bị thiếu.
+Tại cùng thời điểm đánh giá, bộ nhớ rộng hơn không làm giảm Recall khi
+bộ lọc và thứ tự phá hòa thỏa giả thiết của phương trình~(\ref{eq:recall}).
+Khi xe tiếp tục di chuyển, cả danh sách chuẩn và tọa độ thật đều có thể
+đổi. Vì vậy bộ nhớ tăng dần theo thời gian vẫn có thể đi cùng với một
+lần giảm Recall ở mốc tiếp theo.
+
+Cấu hình nền công khai là một phép đối chiếu khác. Cấu hình này giữ
+quy tắc phủ vùng, danh mục, lịch gửi và xếp hạng cục bộ, đồng thời tắt
+phần ưu tiên đoạn theo belief. Recall đo được của cấu hình nền nhỉnh
+hơn. Đối chiếu với ba hướng từ bài báo cho biết hệ thống hoàn chỉnh
+giữ được bao nhiêu chất lượng dịch vụ. Đối chiếu với nền công khai
+mới trả lời được liệu việc ưu tiên đoạn theo belief có giúp thêm trong
+workload này. Một danh mục lớn hoặc thay đổi theo thời gian sẽ tạo nhiều
+cơ hội bị thiếu ứng viên hơn, do đó cần một phép thử riêng.
+
+\subsubsection{Thước đo nào dùng được giữa các dạng đầu ra?}
+Với TransProtect*, một tọa độ công bố xác định điểm đầu để tính chi phí
+đi đường; có thể đối chiếu chi phí này với chi phí từ GPS thật. Trong
+GeoI-BQ, mỗi thành viên của khung khởi tạo một truy vấn và thiết bị hợp
+nhất tất cả kết quả. Chọn riêng một thành viên làm điểm xuất phát sẽ
+đưa thêm một quyết định mà hệ thống không thực hiện. Ngược lại, thước
+đo nhận diện thành viên thật cần có nhãn thành viên thật trong gói.
+Gán nhãn đó cho một khung đại diện sẽ thay đổi câu hỏi riêng tư. Báo cáo
+thước đo gốc khi đủ điều kiện, bên cạnh tác vụ định vị hoặc tìm địa điểm
+chung, giúp giữ đúng ý nghĩa của từng phép đối chiếu.
+
+Các so sánh này dùng một bản đồ cố định, nhóm tuyến mô phỏng có nhãn
+và một tập thông tin xác định cho nhà cung cấp. Giữ riêng một nhóm
+tuyến kiểm tra loại được việc dùng chuyến cùng nhóm ở tập huấn luyện,
+nhưng mạng đường và danh mục vẫn dùng chung. Khoảng tin cậy theo nhóm
+tuyến đo biến thiên lấy mẫu trong thiết kế này. Một thành phố mới, hay
+đối thủ có thêm dữ liệu danh tính hoặc đích đến, nằm ngoài phạm vi đó.

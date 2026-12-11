@@ -1,0 +1,61 @@
+\subsection{From a single release to a session}
+Consider two candidate trajectories that approach a junction along the same
+road and leave on different branches. A single query near the junction may
+fit both histories. Later queries can change the odds of either explanation,
+even at the earlier time. The object in Theorem~\ref{thm:endtoend} is the
+probability of the \emph{same ordered observation} under each trajectory.
+The analyst supplies the two hypotheses; the provider observes only one
+transcript. Three design choices determine whether comparing those two
+probabilities is meaningful.
+
+\subsubsection{Comparing histories on the same road graph.}
+Suppose the candidate library at the next tick contained only segments
+near the current GPS. A segment present under one hypothesis might be
+absent under the other. Observing that segment would eliminate the second
+hypothesis immediately. GeoI-BQ instead constructs the feasible library
+from public road states and the preceding public history. A branch may be
+infeasible because it cannot be reached from the previously published
+frame. Both hypotheses then exclude it for the same reason. Inside this
+common library the belief can still favor actions that cover plausible
+parts of the road network.
+
+For example, consider two feasible segments with equal base mass, and
+scores zero and one. Ignoring rational rounding for this illustration,
+the first allowance at $\Gamma_Q=1$ is $1/2$, hence $\alpha=1/5$.
+The mean score is $1/2$ and the two selection probabilities are $0.45$
+and $0.55$. Interchanging the scores interchanges those probabilities.
+This example illustrates the operation of the kernel; the ratio certified
+for \emph{every} pair of beliefs at that step is $1.5$. A three-frame
+segment uses one such draw. Publishing its second and third frames reveals
+more of the committed draw but does not call the private selection rule
+again.
+
+\subsubsection{Counting observations when the journey length is unknown.}
+The spatial ledger charges the noisy decision to keep a reference because
+its outcome depends on the distance to the current GPS. The first reference
+costs one unit, a test followed by reuse costs one, and a test followed by
+a fresh reference costs two. Reserving the largest possible charge before
+a private read precludes a final unaccounted decision. In a long session
+the device can continue issuing public-schedule queries after the spatial
+cap is reached. The planner then has less recent spatial evidence when the
+user changes direction.
+
+The segment counter serves a different purpose. Its first three allowances
+are $1/2$, $1/6$ and $1/12$ at $\Gamma_Q=1$. A restart that resets the
+counter in a linkable session would allow the release channel to use its
+largest allowance repeatedly. Recovering the committed segment and the
+counter is therefore part of the premise for a whole-session claim.
+Likewise a retry triggered by private search failure would add a new
+observation. Retransmission governed by a public rule and the same response
+law falls within the stated transcript.
+
+\subsubsection{Interpreting a bound on inference.}
+The same likelihood ratio can have different consequences for different
+users. With equal prior odds, observing the most favorable transcript can
+raise the posterior of either candidate to at most about $70.91\%$. If the
+provider already assigns the candidate probability $0.9$, substituting
+that prior into $f_R$ gives a ceiling of about $95.64\%$ using
+$R=2.437372$. A strong prior can thus remain strong throughout the session.
+Neither calculation supplies the initial probability that the user lies
+within 100 m of an estimator. The empirical radius-based task and the
+binary illustration answer different questions.

@@ -1,24 +1,16 @@
-# GeoI-BQ: compact HK261 template version
+# GeoI-BQ · HK261 manuscript
 
-This separate English-paper version uses the actual LLNCS 2.24 class and splncs04 bibliography style supplied in HK261_Hạnh_Trajectory_Privacy.zip. Both files are byte-identical to the supplied archive. The original paper/ version remains unchanged.
+The two layouts share one English manuscript, figure set and bibliography. Hanh Ngo-Minh is the first author. Phan Trong Nhan is the sole corresponding author (nhanpt@hcmut.edu.vn). Both authors carry the two HCMUT and VNU-HCM affiliations.
 
-The user-requested two-column adaptation uses A4 pages, a 9 pt body, 8 pt tables/captions, smaller headings and compact spacing. The native template supplies the title/author treatment, abstract and keywords, numbered headings, running heads, theorem style, credits and alphabetically ordered bibliography. All overrides are isolated in hk261_compact.sty. This is the requested compact adaptation, rather than the original single-column template dimensions.
+## Overleaf
 
-The title uses two balanced semantic lines, with unchanged wording and PDF metadata. Institution names and addresses have deliberate line breaks; run-in headings have consistent spacing/punctuation; numeric result columns are centered for comparison.
+Upload the packaged source archive. Select **main.tex** for the A4 two-column edition (at least eight pages) or **single_column.tex** for the original single-column LLNCS type area. The supplied LLNCS 2.24 class and splncs04 bibliography style are shared by both. Compile with XeLaTeX and BibTeX. Edit the content inputs once to update both layouts.
 
-The five sections follow the supplied outline: Introduction, Theoretical Background and Related Work, Proposed Method, Experiments and Analysis, Summary. Framework/Workflow and Environment Settings/Empirical Experiments follow the original subsection structure; privacy/utility analysis and extended results remain within those sections. Contributions use the template's bullet list. Scientific paragraphs, equations, result values and the three current figures are inherited from the frozen English paper. No method or benchmark is rerun.
+The worked analysis follows the effect of common support, the session counters and an informative prior. The experimental discussion compares three cache windows using the frozen results and explains which original metrics apply to which output contracts. The separate supplement is available in the [archived English package](../artifacts/papers/geoi_bq_20261116_v1/).
 
-Both authors carry affiliation markers 1,2 and the two complete institution/address entries supplied by the user. The email block is {nmhanh.sdh241, nhanpt}@hcmut.edu.vn. Hanh Ngo-Minh is the sole corresponding author, explicitly confirmed by the user and marked with the template's envelope symbol. The original institutional Acknowledgments paragraph is restored for author review. No funding grant or competing-interest statement is invented. See author_info.json for metadata and template_alignment.md for the layout audit.
-
-At the user's request, the current review PDF prints only Acknowledgments in the credits block. The data/code availability and generative-AI assistance sections are omitted from this version. The selected venue's disclosure requirements remain a separate submission decision; source/evidence manifests remain in the research repository.
-
-The detailed proof/benchmark supplement remains available in [the original review package](../artifacts/papers/geoi_bq_20261116_v1/). It is a separate document with its own reference numbering.
-
-## Build
+## Repository build
 
     python experiments/build_hk261_paper_20261119.py --tectonic /path/to/tectonic
     python experiments/build_hk261_paper_20261119.py --check
 
-The new PDF, flat editable LaTeX ZIP and validation receipts are written to artifacts/papers/geoi_bq_hk261_20261119_v1/. The source ZIP compiles independently with tectonic main.tex or a LaTeX/BibTeX workflow.
-
-Edit `scenarios.tex` for the inference targets and `workload.tex` for the rationale behind the controlled comparison.
+The PDFs, editable archive and validation receipts are written to [the English delivery folder](../artifacts/papers/geoi_bq_hk261_20261119_v1/).

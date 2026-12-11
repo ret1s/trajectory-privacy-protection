@@ -14,7 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments.export_english_paper_20261116 import AUTHORS, PAPER as ORIGINAL, sha
-from experiments.build_english_paper_20261116 import compile_one, check_main_page_limit
+from experiments.build_english_paper_20261116 import compile_one
 from experiments.validate_english_paper_20261116 import expanded
 
 PAPER = ROOT / "paper_hk261"
@@ -42,13 +42,16 @@ PRESENTATION_CHANGES = {
         (r"\begin{figure}[t]", r"\begin{figure}[!ht]"),
     ],
     "analysis.tex": [
+        ("\\Pr_X(O_n\\in B)\\le R_n\\Pr_{X'}(O_n\\in B),\\quad\nR_n=\\prod_{j\\le n}(1+\\varepsilon_{Q,j})\\le e^{\\Gamma_Q}.",
+         "\\begin{gathered}\n\\Pr_X(O_n\\in B)\\le R_n\\Pr_{X'}(O_n\\in B),\\\\\nR_n=\\prod_{j\\le n}(1+\\varepsilon_{Q,j})\\le e^{\\Gamma_Q}.\n\\end{gathered}"),
         (r"\subsection{Transcript privacy}", r"\subsection{Privacy analysis}"),
         (r"\subsection{Utility and scope}", r"\subsection{Utility analysis and scope}"),
     ],
     "evaluation.tex": [
-        # Queue both full-width tables early enough for the two-column results page.
+        ("L60/category/coordinate", "depth 60 per category and coordinate"),
+        # Queue result tables after the protocol so Section 4 precedes them in both layouts.
         ("\\input{table_privacy}\n\\input{table_service}\n", ""),
-        (r"\label{sec:evaluation}", "\\label{sec:evaluation}\n\\input{table_privacy}\n\\input{table_service}"),
+        (r"\subsection{Main results}", "\\input{table_privacy}\n\\input{table_service}\n\\subsection{Main results}"),
         ("Raw recovers observed coordinates exactly", r"In Table~\ref{tab:privacy}, Raw recovers observed coordinates exactly"),
         ("GeoI-BQ's macro Recall is", r"Table~\ref{tab:service} reports a macro Recall for GeoI-BQ of"),
         ("Native SUMO mobility", "\\input{workload}\nNative SUMO mobility"),
@@ -64,7 +67,9 @@ PRESENTATION_CHANGES = {
     ],
     "conclusion.tex": [(r"\section{Conclusion}", r"\section{Summary}")],
     "table_privacy.tex": [(r"P{2.7cm}YYYYY", r"P{2.7cm}CCCCC")],
-    "table_service.tex": [(r"P{2.7cm}YYYYYYY", r"P{2.7cm}CCCCCCC")],
+    "table_service.tex": [(r"P{2.7cm}YYYYYYY", r"P{2.7cm}CCCCCCC"),
+                          (r"\textbf{Nearest}", r"\textbf{Near}"),
+                          (r"\textbf{Coordinates}", r"\textbf{Coords.}")],
 }
 
 
@@ -114,7 +119,7 @@ def source_check(folder=PAPER):
     assert refs <= set(labels), refs - set(labels)
     for image in re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", text):
         assert Path(image).name == image and (folder / image).is_file(), image
-    assert r"\documentclass[runningheads,twocolumn,envcountsame,envcountsect]{llncs}" in text
+    assert r"\PassOptionsToClass{twocolumn}{llncs}" in text and r"\documentclass[runningheads,envcountsame,envcountsect]{llncs}" in text
     assert r"\bibliographystyle{splncs04}" in text
     author_block = re.search(r"\\author\{(.*?)\}\s*\\authorrunning", text, re.S)[1]
     names = [re.sub(r"\\(?:inst|textsuperscript)\{[^}]*\}", "", n).strip()
@@ -123,7 +128,7 @@ def source_check(folder=PAPER):
     info = json.loads((folder / "author_info.json").read_text())
     assert [a["name"] for a in info["authors"]] == list(AUTHORS)
     corresponding = [a for a in info["authors"] if a["corresponding"]]
-    assert len(corresponding) == 1 and corresponding[0]["name"] == AUTHORS[0]
+    assert len(corresponding) == 1 and corresponding[0]["name"] == AUTHORS[1]
     blocks = author_block.split(r"\and")
     for block, author in zip(blocks, info["authors"]):
         assert r"\inst{1,2}" in block and author["affiliation_ids"] == [1, 2]
@@ -157,7 +162,7 @@ def source_check(folder=PAPER):
                 inherited_inputs_verified=len(expected), references=18, authors=list(AUTHORS),
                 scientific_change="Updated study scope, research design and probability foundations. Method, result values and figures preserved.",
                 bibliography="Same 18 works and source DOIs; splncs04 presentation/order",
-                author_metadata="Two supplied affiliations and user-provided emails; Hanh Ngo-Minh is the sole corresponding author",
+                author_metadata="Two supplied affiliations and user-provided emails. Phan Trong Nhan is the sole corresponding author",
                 affiliations=info["affiliations"], corresponding_author=corresponding[0]["name"])
 
 
@@ -166,7 +171,7 @@ def prepare():
     expected = expected_sources()
     for name, content in expected.items():
         (PAPER / name).write_bytes(content)
-    record = dict(schema="hk261-content-manifest-v1", date="2026-12-10",
+    record = dict(schema="hk261-content-manifest-v1", date="2026-12-11",
                   inherited_source="paper/", source_sha256={name: sha(ORIGINAL / name) for name in INHERITED},
                   adapted_sha256={name: sha(PAPER / name) for name in INHERITED},
                   presentation_changes={name: [list(change) for change in changes]
@@ -189,10 +194,35 @@ def source_files():
 def make_archive():
     with zipfile.ZipFile(OUT / "latex_sources.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in source_files():
-            info = zipfile.ZipInfo(path.name, date_time=(2026, 12, 10, 0, 0, 0))
+            info = zipfile.ZipInfo(path.name, date_time=(2026, 12, 11, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info, path.read_bytes())
+
+
+
+def build_single_column(compiler, portable, out, build_dir):
+    """Build the native LLNCS entry directly from the shipped source archive."""
+    import pdfplumber
+    pdf = compile_one(compiler, portable, "single_column", build_dir / "single")
+    shutil.copyfile(pdf, out / "single_column.pdf")
+    with pdfplumber.open(pdf) as doc:
+        return {"pages": len(doc.pages), "pdf_sha256": sha(pdf)}
+
+
+def validate_single_column(out, build_dir, record, corresponding_email):
+    import pdfplumber
+    pdf = out / "single_column.pdf"
+    assert sha(pdf) == record["single_column"]["pdf_sha256"]
+    log = (build_dir / "single/single_column.log").read_text(errors="replace")
+    assert not re.search(r"Overfull \\[hv]box|undefined references|Citation .* undefined|Missing character:", log)
+    with pdfplumber.open(pdf) as doc:
+        assert len(doc.pages) == record["single_column"]["pages"]
+        assert corresponding_email in re.sub(r"\s+", "", doc.pages[0].extract_text())
+        for page in doc.pages:
+            assert len(page.extract_text().strip()) > 40
+            assert all(c["x0"] >= -.5 and c["x1"] <= page.width + .5 and
+                       c["top"] >= -.5 and c["bottom"] <= page.height + .5 for c in page.chars)
 
 
 def validate():
@@ -216,7 +246,7 @@ def validate():
         assert r"\newlabel{" + label + "}{{" + number + "}" in aux, (label, "Theorem numbering changed")
     import pdfplumber
     with pdfplumber.open(OUT / "manuscript.pdf") as doc:
-        check_main_page_limit(len(doc.pages))
+        assert len(doc.pages) >= 8, "Two-column HK261 paper must have at least eight pages"
         assert sha(OUT / "manuscript.pdf") == record["pdf_sha256"]
         assert (doc.metadata.get("Author") or "").strip() == "; ".join(AUTHORS)
         texts = []
@@ -238,14 +268,16 @@ def validate():
         for required in ("HCMUT", "VNU-HCM", "nmhanh.sdh241", "nhanpt", "Corresponding author:"):
             assert re.sub(r"\s+", "", required) in re.sub(r"\s+", "", texts[0]), (
                 "Author block missing from page 1", required)
+        assert "nhanpt@hcmut.edu.vn" in re.sub(r"\s+", "", texts[0])
         assert "Acknowledgments." in combined
         assert "Data and code availability" not in combined
         assert "Declaration of generative AI assistance" not in combined
         for required in ("99.595", "2.437372", "cache-046_day7", "Summary", "same-time pair"):
             assert required in combined, required
         assert record["portable_archive_compiled"] and record["portable_text_identical"]
+        validate_single_column(OUT, BUILD, record, corresponding_email="nhanpt@hcmut.edu.vn")
         result = dict(schema="hk261-validation-v1", status="pass", structural=structural,
-                      pages=len(doc.pages), main_page_limit=6, page_limit_pass=True,
+                      pages=len(doc.pages), minimum_two_column_pages=8, page_minimum_met=True,
                       pdf_sha256=sha(OUT / "manuscript.pdf"), a4=True, two_columns=True,
                       no_overfull_boxes=True, no_undefined_references=True,
                       all_pdf_text_within_page=True, theorem_numbers_preserved=True,
@@ -262,7 +294,7 @@ def build(compiler):
     pdf = compile_one(compiler, PAPER, "main", BUILD / "main")
     import pdfplumber
     with pdfplumber.open(pdf) as doc:
-        check_main_page_limit(len(doc.pages))
+        assert len(doc.pages) >= 8, "Two-column HK261 paper must have at least eight pages"
         pages = len(doc.pages)
     shutil.copyfile(pdf, OUT / "manuscript.pdf")
     make_archive()
@@ -275,9 +307,10 @@ def build(compiler):
     standalone = compile_one(compiler, portable, "main", BUILD / "portable_main")
     with pdfplumber.open(pdf) as a, pdfplumber.open(standalone) as b:
         assert [p.extract_text() for p in a.pages] == [p.extract_text() for p in b.pages]
+    single = build_single_column(compiler, portable, OUT, BUILD)
     assert original == protected_original_files(), "Do not change the existing paper/version"
-    record = dict(schema="hk261-build-v1", date="2026-12-10",
-                  source_sha256={p.name: sha(p) for p in source_files()},
+    record = dict(schema="hk261-build-v1", date="2026-12-11",
+                  source_sha256={p.name: sha(p) for p in source_files()}, single_column=single,
                   original_files_sha256=original, pages=pages, pdf_sha256=sha(pdf),
                   archive_sha256=sha(OUT / "latex_sources.zip"),
                   portable_archive_compiled=True, portable_text_identical=True,
