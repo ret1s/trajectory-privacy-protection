@@ -4,8 +4,9 @@
 \usetikzlibrary{arrows.meta}
 \usefonttheme{professionalfonts}
 \usefonttheme{serif}
-\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-RegularIt,BoldItalicFont=*-SemiboldIt,Scale=.99]
+\renewcommand{\familydefault}{\sfdefault}
 \definecolor{ink}{HTML}{18222A}
 \definecolor{bk}{HTML}{073D81}
 \definecolor{muted}{HTML}{495760}
@@ -17,13 +18,13 @@
 \newcommand{\accenttext}[1]{\textcolor{bk}{\textbf{#1}}}
 \newcommand{\partnamevi}{1\enspace Giới thiệu}
 \newcommand{\partvi}[1]{\renewcommand{\partnamevi}{#1}}
-\newcommand{\smallmeta}{\sffamily\fontsize{7.2}{9}\selectfont}
+\newcommand{\smallmeta}{\sffamily\fontsize{7.7}{9.5}\selectfont}
 \newcommand{\logoBK}[1]{\includegraphics[height=#1]{hcmut.png}}
 \setbeamertemplate{frametitle}{%
   \vspace{1.7mm}
   \hbox to\linewidth{\smallmeta\color{muted}\partnamevi\hfill
     \raisebox{-.9mm}{\logoBK{6.7mm}}}\par
-  \vspace{-.7mm}{\fontsize{18}{20}\selectfont\bfseries\insertframetitle\par}
+  \vspace{-.7mm}{\rmfamily\fontsize{16.5}{20}\selectfont\mdseries\insertframetitle\par}
   \vspace{1.3mm}{\color{linegray}\hrule height .35pt}\vspace{.4mm}}
 \setbeamertemplate{footline}{%
   \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
@@ -32,7 +33,7 @@
     \quad\color{bk}\bfseries\insertframenumber\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
-\newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\color{ink}\bfseries #1\par}}
+\newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
 \newcommand{\pair}[2]{\par{\bfseries #1}\par\vspace{.5mm}#2\par}
 \newcommand{\splitpair}[4]{\begin{columns}[T,onlytextwidth]\column{.48\linewidth}\pair{#1}{#2}\column{.48\linewidth}\pair{#3}{#4}\end{columns}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -51,7 +52,7 @@
 \end{tabular}
 \vfill
 {\smallmeta\color{bk} BẢO VỆ LUẬN VĂN THẠC SĨ\par}\vspace{2.5mm}
-{\fontsize{21}{23}\selectfont\bfseries Bảo vệ tính riêng tư về quỹ đạo\\
+{\rmfamily\fontsize{20}{24}\selectfont\mdseries Bảo vệ tính riêng tư về quỹ đạo\\
 cho người dùng dịch vụ dựa trên vị trí\par}
 \vspace{3mm}
 {\large\bfseries Ngô Minh Hạnh}\quad{\small (2470010)}\par
