@@ -1,0 +1,238 @@
+% Overleaf: select XeLaTeX. Locally, run "tectonic main.tex" in this directory.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec,booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\definecolor{ink}{HTML}{173643}
+\definecolor{teal}{HTML}{096E70}
+\definecolor{muted}{HTML}{48606B}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\newcommand{\accenttext}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\partnamevi}{Bài toán}
+\newcommand{\partvi}[1]{\renewcommand{\partnamevi}{#1}}
+\setbeamertemplate{frametitle}{\vspace{3mm}{\small\color{teal}\partnamevi\par}\vspace{1mm}{\Large\bfseries\insertframetitle\par}\vspace{1mm}{\color{teal}\hrule height .55pt}}
+\setbeamertemplate{footline}{\hbox to\paperwidth{\hspace{9mm}\color{muted}\scriptsize Ngô Minh Hạnh\enspace$\cdot$\enspace GeoI-BQ\hfill\ifnum\insertframenumber>12 Dự phòng\enspace$\cdot$\enspace\fi\insertframenumber\hspace{9mm}}\vskip2.5mm}
+\newcommand{\sourcevi}[1]{\par\vspace{2mm}{\scriptsize\color{muted}#1\par}}
+\newcommand{\bridge}[1]{\par\vspace{2.3mm}{\color{teal}\vrule width 1.4pt\hspace{2mm}\begin{minipage}[c]{.95\linewidth}\small\bfseries #1\end{minipage}}\par}
+\newcommand{\pair}[2]{\par\accenttext{#1}\par\vspace{.6mm}#2\par}
+\newcommand{\splitpair}[4]{\begin{columns}[T,onlytextwidth]\column{.475\linewidth}\pair{#1}{#2}\column{.475\linewidth}\pair{#3}{#4}\end{columns}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.2}
+\title{Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí}
+\author{Ngô Minh Hạnh}
+\hypersetup{pdfauthor={Ngô Minh Hạnh},pdftitle={Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí}}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]\column{.095\linewidth}\includegraphics[width=\linewidth]{hcmut.png}
+\column{.89\linewidth}{\small Trường Đại học Bách khoa, ĐHQG-HCM\\Khoa Khoa học và Kỹ thuật Máy tính}
+\end{columns}
+\vfill
+{\color{teal}\large Bảo vệ luận văn thạc sĩ\par}\medskip
+{\LARGE\bfseries Bảo vệ tính riêng tư về quỹ đạo\\cho người dùng dịch vụ dựa trên vị trí\par}
+\vfill
+\begin{tabular}{@{}ll}Học viên & \textbf{Ngô Minh Hạnh} \quad (2470010)\\
+Giảng viên hướng dẫn & TS. Phan Trọng Nhân\end{tabular}
+\medskip\par{\small\color{muted}Thành phố Hồ Chí Minh, tháng 12 năm 2026}
+\end{frame}
+
+\begin{frame}{Từ một lần tìm nhà thuốc đến cả đường đi}
+Một người muốn ghé nhà thuốc thuận đường trước khi qua cầu. Ứng dụng tiếp tục tìm địa điểm khi người đó di chuyển.
+\bigskip
+\splitpair{Nhìn một lần hỏi}{Nhà cung cấp thấy khu vực cần tìm. Nhiều vị trí thật vẫn có thể giải thích cùng một lượt hỏi.}{Ghép các lần hỏi}{Thứ tự gửi, thời gian giữa hai lượt và những đoạn đường nối được với nhau giúp thu hẹp các hành trình khả dĩ.}
+\bigskip
+\bridge{Câu hỏi nghiên cứu: sau khi xem cả phiên, nhà cung cấp có thêm bao nhiêu bằng chứng để phân biệt hai đường đi?}
+\end{frame}
+
+\begin{frame}{So sánh các cơ chế qua cùng một câu hỏi}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Công trình & Nhà cung cấp quan sát được gì?\\\midrule
+TransProtect (2024)& Chuỗi tọa độ thay thế theo bối cảnh.\\
+Tương quan ngữ nghĩa (2026)& Tập gồm vị trí thật và các điểm giả.\\
+Chèn truy vấn giả (2026)& Chuỗi truy vấn có thêm lượt gửi chỉ chứa điểm giả.\\\bottomrule
+\end{tabularx}
+\medskip
+Chấm trên cùng chuyến và cửa sổ thời gian: từ dữ liệu được thấy, bên quan sát ước lượng vị trí thật sai bao xa?
+\bridge{Năm tác vụ chính: vị trí tức thời (S1), vị trí đại diện cuối chuyến (S2), đường đã đi (S3), điểm đầu và điểm cuối (S9, S10).}
+\end{frame}
+
+\partvi{Phương pháp}
+\begin{frame}{GeoI-BQ hoạt động ở đâu trong hệ thống?}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ stage/.style={draw=teal!65,fill=teal!6,minimum height=.67cm,inner xsep=5pt},
+ flow/.style={->,thick,draw=teal}]
+\draw[teal,rounded corners=2pt] (0,0) rectangle (10,3.65);
+\node[anchor=west,text=teal,font=\bfseries] at (.18,3.30) {Thiết bị người dùng};
+\node[stage] (x) at (1,2.52) {GPS};
+\node[stage] (z) at (3.27,2.52) {Mốc $Z$};
+\node[stage] (b) at (5.63,2.52) {Belief $b$};
+\node[stage] (q) at (8.36,2.52) {Đoạn $Q$};
+\draw[flow] (x)--node[above,font=\scriptsize]{REM}(z);
+\draw[flow] (z)--(b);\draw[flow] (b)--(q);
+\node[stage,align=center] (lbs) at (12.45,1.82) {Máy chủ\\dịch vụ vị trí};
+\draw[flow] (q.east)-|node[pos=.52,above,font=\scriptsize]{khung truy vấn} (lbs.north);
+\node[stage] (cache) at (8.36,.84) {Bộ nhớ POI};
+\node[stage] (rank) at (3.65,.84) {Lọc và xếp hạng};
+\node[font=\scriptsize] at (3.65,1.52) {GPS và nhu cầu thật};
+\draw[flow] (3.65,1.37)--(rank);
+\draw[flow] (lbs.south)|-node[pos=.72,below,font=\scriptsize]{địa điểm} (cache.east);
+\draw[flow] (cache)--(rank);
+\end{tikzpicture}
+\bridge{Belief biểu diễn các vị trí có thể có của người dùng. Thiết bị dùng phân phối này để chọn một đoạn gồm ba khung, mỗi khung năm tọa độ.}
+\end{frame}
+
+\begin{frame}{Ba phút đầu của một chuyến mô phỏng}
+\centering
+\includegraphics[trim=4bp 99bp 4bp 0bp,clip,height=3.73cm]{figure_walkthrough.pdf}\par
+{\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Thời điểm (giây)&0&20&40&60&120&180\\
+Thao tác với $Z$&Tạo&Giữ$^*$&Giữ$^*$&Tạo mới&Tạo mới&Tạo mới\\
+Số POI khác nhau trong bộ nhớ&381&381&381&384&403&415\\\bottomrule
+\end{tabular}}\par
+\sourcevi{$^*$Ở giây 20 và 40, thiết bị phát khung đã chọn ở giây 0. Lớp bảo vệ chỉ đọc lại GPS ở mốc quyết định tiếp theo. Chuyến mô phỏng \texttt{cache-046\_day7}.}
+\end{frame}
+
+\partvi{Chứng minh riêng tư}
+\begin{frame}{Hai bước kiểm soát thông tin lấy từ GPS}
+\splitpair{Mệnh đề 1. Tạo mốc $Z$}{REM lấy mẫu trên cùng tập trạng thái đường. Với hai GPS $x,x'$ và cùng một đầu ra, tỷ số xác suất bị chặn bởi $e^{u d(x,x')}$.}{Mệnh đề 2. Giữ hay đổi $Z$}{Quyết định giữ mốc cũng dùng GPS. Phép kiểm tra có nhiễu tốn một đơn vị $u$. Nếu lấy thêm mốc mới, tổng là $2u$.}
+\bigskip
+\[
+\underbrace{u\sum_i c_i}_{\text{chi phí đã dùng}}\;\leq\; Mu\;\leq\; C_s,
+\qquad c_i\in\{0,1,2\}.
+\]
+\bridge{Trong cấu hình thử nghiệm, $M=23$ và $u=0{,}01\,\mathrm{m}^{-1}$ cho $C_s=0{,}23\,\mathrm{m}^{-1}$. Khi hết ngân sách, thiết bị vẫn có thể phát $Q$ từ lịch sử đã bảo vệ.}
+\end{frame}
+
+\begin{frame}{Từ một đoạn $Q$ đến toàn bộ chuỗi truy vấn}
+\pair{Mệnh đề 3. Một lần chọn đoạn}{Với cùng lịch sử công khai, hai quỹ đạo có cùng tập đoạn khả thi. Belief thay đổi xác suất chọn đoạn $a$ trong giới hạn
+\(\displaystyle p_j(a\mid b)/p_j(a\mid b')\leq 1+\varepsilon_j.\)}
+\bigskip
+\pair{Mệnh đề 4. Nhiều lần chọn liên tiếp}{Áp dụng quy tắc nhân cho các xác suất có điều kiện. Với $n$ đoạn và ngân sách $\Gamma_Q$,}
+\[
+ R_n=\prod_{j=1}^n(1+\varepsilon_j),\qquad
+ \varepsilon_j=\frac{\Gamma_Q}{j(j+1)},\qquad
+ \sum_{j=1}^n\varepsilon_j=\Gamma_Q\,\frac n{n+1}.
+\]
+\bridge{Lịch ngân sách dùng được khi chưa biết thời lượng chuyến. Ba khung của cùng một đoạn đều phát từ một lần lấy mẫu.}
+\end{frame}
+
+\begin{frame}{Con số 70,91\% trả lời câu hỏi nào?}
+Xét hai quỹ đạo $A$, $B$ có cùng bối cảnh công khai. Trước khi thấy các truy vấn, nhà cung cấp gán cho mỗi quỹ đạo xác suất $50\%$.
+\bigskip
+\[
+\underbrace{\frac{\Pr(A\mid O)}{\Pr(B\mid O)}}_{\text{odds sau quan sát}}
+=
+\underbrace{\frac{\Pr(O\mid A)}{\Pr(O\mid B)}}_{\text{bằng chứng từ chuỗi }O}
+\;\times\;
+\underbrace{\frac{\Pr(A)}{\Pr(B)}}_{1}.
+\]
+Với $\Gamma_Q=1$, chuỗi truy vấn trong một phiên chỉ có thể nhân odds với một hệ số nhỏ hơn $2{,}437372$.
+\bridge{Giữa hai giả thuyết ban đầu ngang nhau, xác suất hậu nghiệm của giả thuyết được ủng hộ nhiều hơn tối đa khoảng $70{,}91\%$.}
+\end{frame}
+
+\partvi{Thực nghiệm}
+\begin{frame}{Các phương pháp được so sánh thế nào?}
+\pair{Dữ liệu và cách chia}{48 nhóm tuyến mô phỏng, 418 địa điểm trên cùng bản đồ. Chia theo nhóm tuyến: 20 huấn luyện, 8 chọn bộ suy luận, 20 kiểm tra.}
+\medskip
+\pair{Đối chứng}{GPS thật, REM-Z trực tiếp, ba bản điều chỉnh từ bài báo và GeoI-BQ. Mỗi cơ chế giữ lịch gửi riêng trong cùng cửa sổ 600 giây.}
+\medskip
+\pair{Cách chấm}{Hit100 đo tỷ lệ đoán đúng trong 100 m. MAE đo sai số định vị trung bình. Recall@5 đo tỷ lệ tìm lại được các POI trong năm kết quả chuẩn.}
+\bridge{20 nhóm kiểm tra $\times$ 2 chuyến $\times$ 3 lần lấy mẫu = 120 lượt mỗi phương pháp. Khoảng tin cậy được lấy mẫu lại theo nhóm tuyến.}
+\end{frame}
+
+\begin{frame}{Nhìn cả chuyến giúp suy ra đường đi đến đâu?}
+\relax
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Phương pháp&S1: Hit100 (\%) $\downarrow$&S3: Hit100 (\%) $\downarrow$&S3: MAE (m) $\uparrow$\\\midrule
+GPS thật&100,000&100,000&0,0\\
+REM-Z&18,522&18,522&338,5\\
+TransProtect$^*$&82,984&82,984&54,4\\
+Semantic$^*$&82,258&82,258&41,9\\
+Fake queries$^*$&53,387&98,790&13,3\\
+\accenttext{GeoI-BQ}&\textbf{0,188}&\textbf{0,188}&\textbf{2.104,6}\\\bottomrule
+\end{tabularx}}
+\sourcevi{$^*$Bản điều chỉnh từ bài báo. S1 chỉ dùng một gói, S3 dùng toàn bộ cửa sổ. Mũi tên chỉ chiều có lợi cho người dùng về riêng tư.}
+\bridge{Với cơ chế chèn truy vấn giả, tỷ lệ đoán trúng tăng từ $53{,}387\%$ lên $98{,}790\%$ khi bên quan sát được xem cả chuỗi.}
+\end{frame}
+
+\begin{frame}{Dịch vụ tìm được bao nhiêu địa điểm phù hợp?}
+\splitpair{Chất lượng danh sách}{\Large\textbf{99,595\%}\par\normalsize Recall@5 trung bình cho bốn mục đích. Khoảng tin cậy 95\% từ 99,224\% đến 99,903\%. Tìm theo bán kính đạt 99,388\%.}{Chi phí trong 600 giây}{\Large\textbf{155 tọa độ}\par\normalsize GeoI-BQ nhận 82,557 KB chỉ mục phản hồi. REM-Z gửi 31 tọa độ và nhận 16,921 KB.}
+\bigskip
+\bridge{Riêng khung đầu đã thu trung bình khoảng 380 trong 418 POI. Độ phủ danh mục và bộ nhớ cục bộ góp phần giải thích Recall cao.}
+\sourcevi{Chi phí tính trên chỉ mục JSON, 1 KB = 1.000 byte. So với TransProtect điều chỉnh, chênh lệch Recall là $-0{,}401$ điểm phần trăm.}
+\end{frame}
+
+\partvi{Kết luận}
+\begin{frame}{Ba đóng góp và phạm vi áp dụng}
+\pair{Khung đánh giá}{Mười tình huống nối thông tin nhà cung cấp thấy với điều họ muốn suy ra. Cùng mục tiêu định vị cho phép so sánh các dạng truy vấn khác nhau.}
+\medskip
+\pair{Bảo đảm xác suất}{GeoI-BQ giới hạn mức bằng chứng mà cả chuỗi truy vấn trong một phiên có thể bổ sung khi người quan sát cân nhắc hai đường đi.}
+\medskip
+\pair{Bằng chứng thực nghiệm}{Trên các tuyến mô phỏng, bộ suy luận khó định vị hơn ở năm tác vụ chính. Chất lượng tìm POI cao đi cùng chi phí truy hồi lớn.}
+\bridge{Bước tiếp theo: kiểm tra trên mạng đường và danh mục mới, với bộ suy luận có thêm dữ liệu phụ.}
+\end{frame}
+
+\partvi{Dự phòng · Chứng minh}
+\begin{frame}{Hai cận áp dụng cho cùng một transcript}
+\small
+Với một sự kiện quan sát $E$ có xác suất dương dưới giả thuyết $X'$,
+\[
+ \frac{\Pr(O_n\in E\mid X)}{\Pr(O_n\in E\mid X')}
+ \ \leq\ \min\!\left\{
+ \underbrace{e^{C_sD_\infty(X,X')}}_{\text{lịch sử mốc được bảo vệ}},\
+ \underbrace{\prod_{j=1}^n(1+\varepsilon_j)}_{\text{kênh chọn đoạn }Q}
+ \right\}.
+\]
+$D_\infty$ là độ lệch vị trí lớn nhất ở các mốc tương ứng của hai quỹ đạo.
+\medskip
+\pair{Điều kiện}{Cùng bối cảnh và tập đầu ra công khai. Lịch phát và gửi lại chỉ dùng lịch sử được phép công bố. Bộ đếm được giữ suốt phiên.}
+\bridge{Hai cận cùng áp dụng cho một quan sát. Các phiên liên kết cần phân tích hợp thành riêng.}
+\end{frame}
+
+\partvi{Dự phòng · Thực nghiệm}
+\begin{frame}{Kết quả định vị ở năm tình huống chính}
+Mỗi ô ghi Hit100 (\%, thấp hơn tốt hơn) / MAE (m, cao hơn tốt hơn).
+\medskip
+{\scriptsize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Phương pháp&S1&S2&S3&S9&S10\\\midrule
+GPS thật&100 / 0&100 / 0&100 / 0&100 / 0&100 / 0\\
+REM-Z&18,522 / 338,5&37,500 / 214,3&18,522 / 338,5&5,833 / 435,8&35,000 / 246,8\\
+TransProtect$^*$&82,984 / 54,4&94,167 / 28,7&82,984 / 54,4&96,667 / 17,8&90,833 / 33,6\\
+Semantic$^*$&82,258 / 41,9&100 / 8,2&82,258 / 41,9&100 / 5,3&100 / 7,3\\
+Fake queries$^*$&53,387 / 1213,0&92,500 / 239,1&98,790 / 13,3&99,167 / 42,2&100 / 6,4\\
+\accenttext{GeoI-BQ}&0,188 / 2104,6&0 / 2124,2&0,188 / 2104,6&0 / 1986,4&0 / 2124,2\\\bottomrule
+\end{tabular*}}
+\smallskip
+\sourcevi{$^*$Bản điều chỉnh. S1 định vị từ một gói, S3 định vị từng mốc từ cả chuyến, S9 định vị điểm đầu.}
+\bridge{S2 dùng tọa độ trung bình trong phút cuối. S10 dùng đúng điểm kết thúc chuyến. Hit100 bằng 0 là kết quả trên các lượt đã chấm.}
+\end{frame}
+
+\partvi{Dự phòng · Phạm vi}
+\begin{frame}{S4--S8 cho biết thêm điều gì?}
+\relax
+{\small\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Tác vụ & Bằng chứng và phạm vi diễn giải\\\midrule
+S4 · Liên kết chuyến & Nhãn nhóm tuyến đại diện cho liên kết. Dữ liệu hiện có chưa định danh người hoặc xe thật.\\
+S5 · Nhánh đường kế tiếp & Ngay cả GPS thật cũng chỉ đạt 50\% độ chính xác cân bằng. Bài thử có sức phân biệt thấp.\\
+S6 · Đích đến & Trong hai đích, GPS thật đạt 100\%, GeoI-BQ đạt 50,83\%.\\
+S7 · Nội dung truy vấn & Cùng hành trình và ngẫu nhiên, đổi nhu cầu cục bộ cho cùng gói gửi. Tuyến đi vẫn có thể gợi ý ý định.\\
+S8 · Người đi cùng & Nếu hai xe trùng vị trí, GPS của người đi cùng tiết lộ trực tiếp vị trí cần bảo vệ.\\\bottomrule
+\end{tabularx}}
+\end{frame}
+
+\partvi{Dự phòng · Chất lượng dịch vụ}
+\begin{frame}{Điểm chọn đoạn có bảo đảm Recall ngoài thực tế?}
+\pair{Khi chọn đoạn}{Belief gán xác suất cho các trạng thái đường. Điểm của một đoạn phản ánh độ phủ POI dự kiến trên các trạng thái và mục đích tìm kiếm.}
+\medskip
+\pair{Khi trả kết quả}{Thiết bị hợp nhất và bỏ trùng các POI đã nhận. Nếu tập này chứa đủ POI chuẩn và dùng cùng quy tắc xếp hạng, thiết bị khôi phục được đáp án.}
+\medskip
+\pair{Khi đổi môi trường}{Từ độ phủ dự kiến đến Recall thật còn phụ thuộc sai số belief, dữ liệu địa điểm và cách tính chi phí đi lại.}
+\bridge{Thực nghiệm kiểm tra một danh mục 418 địa điểm. Danh mục lớn hơn hoặc cập nhật thường xuyên là phép thử tiếp theo.}
+\end{frame}
+\end{document}
