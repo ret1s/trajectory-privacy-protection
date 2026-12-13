@@ -44,6 +44,8 @@ def longtable(text,caption,label,size='small'):
     head=text[head_start:head_stop].replace(r'\textbf{Case}', r'\textbf{S}')
     body=text[head_stop+len(r'\midrule'):text.rindex(r'\bottomrule')]
     keep = r'\Needspace{210pt}'+'\n' if body.count(r'\\')<=7 else ''
+    if label == 'extra-selected':
+        keep = r'\Needspace{135pt}' + '\n'
     return (keep+r'\par\begingroup'+'\\'+size+r'\setstretch{1.04}\setlength{\parskip}{0pt}'+'\n'
         +r'\begin{longtable}{'+spec+'}\n'+r'\caption{'+caption+r'}\label{tab:'+label+r'}\\'+'\n'
         +r'\toprule'+head+r'\midrule\endfirsthead'+'\n'
@@ -63,7 +65,7 @@ TABLES={
  'coverage':('Coverage TEST và số lần thực thi thất bại của trial chính','coverage'),
  'privacy_ci':(r'CI95\% đầy đủ cho năm tác vụ định vị/tái dựng','privacy-ci'),
  'purpose_deltas':('Chênh lệch Recall theo purpose: GeoI-BQ trừ đối chứng','purpose-deltas'),
- 'related':('Tổng hợp nghiên cứu: cơ chế, output, scenario, metrics và fidelity','related'),
+ 'related':('Cơ chế, tình huống được khảo sát, thước đo và phạm vi tái lập của các công trình liên quan','related'),
  'ablation':('Ablation nội bộ ngày 14/10, tách khỏi đối chiếu paper','ablation'),
  'depth_sensitivity':('Truncation L30 so với L60 trên cùng Q/time','depth'),
  'sample_trace':('Từ vị trí thật đến các địa điểm nhận được trong 180 giây đầu của chuyến minh họa','sample'),
@@ -167,7 +169,7 @@ def supplementary_estimators():
         hit, mae = (ESTIMATOR_LABELS[choice[metric]] for metric in ('hit100', 'mae'))
         rows.append(['S8, ' + label, f'Hit100 và MAE: {hit}' if hit == mae
                      else f'Hit100: {hit}. MAE: {mae}.'])
-    return PAPER.table('P{3cm}X', ('Tác vụ', 'Bộ ước lượng được chọn'), rows)
+    return PAPER.table('P{4cm}X', ('Tác vụ', 'Bộ ước lượng được chọn'), rows)
 
 
 def generated():
@@ -177,10 +179,22 @@ def generated():
             # The old table's EIE-like error is our S3 bank's MAE, not VehiTrack reproduction.
             text = text.replace('EIE S3 (m)', 'MAE S3 (m)')
         if name == 'related.tex':
-            text = text.replace('chưa có comparator đã audit trong repo',
-                                'chưa đánh giá trực tiếp trên cùng tác vụ')
+            text = text.replace('Preprint liên quan; chưa có comparator đã audit trong repo',
+                                'Đối chiếu thiết kế; chưa đánh giá trên cùng tác vụ')
+            text = text.replace(r'\textbf{PTPPM} 2025\cite{ptppm}',
+                                r'\textbf{PTPPM} 2025/2026\cite{ptppm}')
             text = text.replace('Chạy Markov adaptation; không có checkpoint Transformer gốc',
                                 'Mô hình Markov thay cho Transformer của công trình gốc')
+            # Sections 6.3 and 6.5 of Liu, Hu & Zhou assess adjacent-query paths
+            # and anonymity. S3 in the thesis scores a whole-window reconstruction.
+            text = text.replace(r'F: S1, S3\newline P: S2 & ASR; số đường khó phân biệt',
+                                r'F: S1\newline P: S2, S3 & ASR; số đường khả dĩ giữa hai lượt gửi kế tiếp')
+            text = text.replace('Anonymity success rate (ASR) & DER là chất lượng dummy; thời gian sinh',
+                                'ASR; mức hợp lý của điểm giả (DER) & Thời gian tạo điểm giả')
+            for original, label in [('Paper / cơ chế', 'Công trình / cơ chế'), ('Output', 'Đầu ra'),
+                                    ('Scenario', 'Tình huống'), ('Privacy', 'Riêng tư'),
+                                    ('Utility / cost', 'Dịch vụ / chi phí')]:
+                text = text.replace(r'\textbf{' + original + '}', r'\textbf{' + label + '}')
         cap,label=TABLES[name[:-4]]
         out[name]=longtable(text,cap,label,'footnotesize' if name in ('related.tex','privacy_ci.tex','sample_trace.tex') else 'small')
     for name,text in two.items():
@@ -201,11 +215,20 @@ def generated():
         selected.append([label,task['scenario'],ESTIMATOR_LABELS[task['selected_attacker']['hit100']],ESTIMATOR_LABELS[task['selected_attacker']['mae']]])
     raw=PAPER.table('P{3.1cm}P{.7cm}XX',('Phương pháp','S','Theo Hit100','Theo MAE'),selected)
     out['main_selected.tex']=longtable(raw,'Bộ ước lượng vị trí được chọn theo từng phương pháp và từng kịch bản','main-selected','footnotesize')
-    years={'semantic':2026,'fake':2026,'ev':2024,'cpcrok':2025,'dpfetc':2025,'ptppm':2025}
+    years={'semantic':2026,'fake':2026,'ev':2024,'cpcrok':2025,'dpfetc':2025}
     lines=[]
     for line in bib.splitlines():
         key=re.search(r'\\bibitem\{([^}]+)\}',line)[1]
         if key in years: line=line.replace(r' \href{',f' {years[key]}. '+r'\href{',1)
+        if key == 'ptppm':
+            # The journal version appeared after the literature survey's October cutoff.
+            line = (r'\bibitem{ptppm} M. Min, J. Liu, M. Cao, S. Li, H. Zhang, M. Pan và Z. Han. '
+                    'Road Network-Aware Personalized Trajectory Protection With Differential Privacy '
+                    'Under Spatiotemporal Correlations. IEEE Transactions on Information Forensics '
+                    'and Security 21, 9843--9857, 2026. '
+                    r'\href{https://doi.org/10.1109/TIFS.2026.3750736}{DOI: 10.1109/TIFS.2026.3750736}. '
+                    r'Bản tiền công bố: \href{https://arxiv.org/abs/2511.21020}{arXiv:2511.21020, 2025}.')
+        line = line.replace('?. ', '? ')
         lines.append(line)
     bib='\n'.join(lines)+'\n'
     foundations=read(HERE/'references_foundations.json')

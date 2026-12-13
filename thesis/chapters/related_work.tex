@@ -33,14 +33,14 @@ TransProtect gần với S1 và S3 vì người quan sát có thể dùng cả c
 Trong thí nghiệm, TransProtect* giữ cách chọn miền ứng viên và xét chi phí tới các đích, nhưng dùng mô hình Markov học từ tập huấn luyện thay cho mạng nơ-ron của công trình gốc. Việc thay bộ dự đoán có thể ảnh hưởng đến kết quả định vị. Các số liệu ở Chương~\ref{ch:experiments} vì thế mô tả phiên bản điều chỉnh này.
 
 \subsection{Tương quan ngữ nghĩa của chuỗi tập vị trí}
-Liu, Peng và Zhou (2026) xét trường hợp mỗi lần truy vấn gửi đi vị trí thật cùng một số điểm giả~\cite{semantic}. Một điểm giả có thể hợp lý ở riêng lần gửi hiện tại nhưng lại dễ bị loại khi đối chiếu với những nơi đã đi qua. Vì vậy, phương pháp chọn điểm giả có xét cả sự liên tục theo thời gian và ý nghĩa của địa điểm trên đường đi. Nhóm tác giả đánh giá khả năng giữ ẩn danh và chất lượng của các điểm giả.
+Liu, Peng và Zhou (2026) xét trường hợp mỗi lần truy vấn gửi đi vị trí thật cùng một số điểm giả~\cite{semantic}. Một điểm giả có thể hợp lý ở riêng lần gửi hiện tại nhưng lại dễ bị loại khi đối chiếu với những nơi đã đi qua. Vì vậy, phương pháp chọn điểm giả có xét cả sự liên tục theo thời gian và ý nghĩa của địa điểm trên đường đi. Bên cạnh tỷ lệ giữ được ẩn danh (ASR), nhóm tác giả dùng DER để đánh giá mức hợp lý của các điểm giả theo lịch sử di chuyển và đặc trưng ngữ nghĩa. Chất lượng của danh sách địa điểm trả về cho người dùng cần một phép đo riêng.
 
 Khi gói truy vấn luôn chứa GPS thật, người quan sát có thể tìm cách nhận diện điểm đó trong tập. Với GeoI-BQ, cả năm điểm đều được chọn để hỏi dịch vụ, còn GPS thật không phải là thành viên bắt buộc. Vì vậy, dù hai phương pháp gửi cùng số điểm, xác suất nhận diện đúng thành viên thật chỉ có nghĩa ở phương pháp thứ nhất.
 
 Mối tương quan giữa các lần gửi có liên quan đến S2 và S3, song các phép đo của công trình chưa trực tiếp trả lời người quan sát định vị được điểm dừng hay tái dựng từng vị trí chính xác tới đâu. Trong bản Semantic correlation*, thông tin ngữ nghĩa được lấy từ danh mục POI công khai và chuyển động được dự đoán từ dữ liệu huấn luyện. Hai thay đổi này cần được tính đến khi đối chiếu kết quả.
 
 \subsection{Chèn truy vấn giả giữa các lần truy vấn thật}
-Liu, Hu và Zhou (2026) đề xuất chèn thêm các truy vấn chỉ gồm điểm giả vào giữa những truy vấn có chứa vị trí thật~\cite{fake}. Khi ghép các lần gửi để suy ra đường đi, người quan sát phải cân nhắc cả khả năng một lượt truy vấn hoàn toàn do cơ chế bảo vệ tạo ra. Nhóm tác giả xét số đường đi còn hợp lý sau khi ghép, tính hợp lý của các truy vấn giả và chi phí phát sinh.
+Liu, Hu và Zhou (2026) đề xuất chèn thêm các truy vấn chỉ gồm điểm giả vào giữa những truy vấn có chứa vị trí thật~\cite{fake}. Khi ghép các lần gửi để suy ra đường đi, người quan sát phải cân nhắc cả khả năng một lượt truy vấn hoàn toàn do cơ chế bảo vệ tạo ra. Ở mục~6.3 của bài báo, tác giả đếm số đường đi còn hợp lý giữa hai lần gửi liên tiếp. Mục~6.5 đo tỷ lệ giữ được ẩn danh trước các phép suy luận. Hai phép đo cho thấy mức nhập nhằng ở các lần gửi, còn để định lượng S3 cần ước lượng vị trí tại từng mốc của cả chuyến rồi đối chiếu với quỹ đạo thật.
 
 Khả năng che giấu của truy vấn giả còn phụ thuộc vào những gì người quan sát biết về lịch gửi. Nếu họ biết thời điểm thiết bị luôn gửi truy vấn thật, họ có thể loại ngay một số khả năng. Do đó, thí nghiệm giữ toàn bộ sự kiện trong cùng cửa sổ thời gian, kể cả những truy vấn giả được chèn giữa hai lần gửi thật. Mỗi yêu cầu và phản hồi phát sinh đều được tính vào chi phí.
 
@@ -53,7 +53,7 @@ Atmaca và cộng sự (2024) nghiên cứu cách một xe điện tìm trạm s
 Nghiên cứu về trạm sạc đã kết hợp Geo-I, truy vấn từ nhiều vị trí và lựa chọn kết quả trên thiết bị. GeoI-BQ kế thừa hướng tiếp cận này và xét thêm một câu hỏi: khi các vị trí gửi đi được chọn theo lịch sử đã bảo vệ, cả chuỗi truy vấn có thể tiết lộ thêm bao nhiêu về chuyến đi? Cận của luận văn phụ thuộc vào lịch gửi và ngân sách từng phiên. Khi đối chiếu với hệ thống tìm trạm sạc có xử lý ở biên mạng, cần xét riêng các giả thiết ấy.
 
 \subsection{PTPPM: bảo vệ có xét mạng đường và tương quan}
-Trong bản tiền công bố năm 2025, Min và cộng sự trình bày PTPPM, một phương pháp bảo vệ quỹ đạo có xét mạng đường, yêu cầu riêng tư của từng người dùng và tương quan không gian--thời gian~\cite{ptppm}. Công trình liên quan đến cách chọn miền vị trí khả dĩ trên đường và phân bổ ngân sách riêng tư, hai yếu tố ảnh hưởng đến độ lệch vị trí và chất lượng dịch vụ.
+Min và cộng sự giới thiệu PTPPM trong bản tiền công bố năm 2025. Bản tạp chí xuất bản tháng 11/2026~\cite{ptppm}. Phương pháp chọn một tập vị trí bảo vệ trên mạng đường và phân bổ ngân sách theo độ nhạy của từng địa điểm. Khi chọn tọa độ công bố, tác giả xét đồng thời độ lệch so với vị trí thật và khả năng người quan sát suy luận vị trí từ tương quan không gian--thời gian.
 
 PTPPM giúp đối chiếu cách đưa mạng đường vào cơ chế bảo vệ. Với dữ liệu và đầu ra hiện có, luận văn chưa tái lập được phương pháp này trong cùng điều kiện truy vấn POI, nên chỉ so sánh ở mức thiết kế.
 
@@ -78,10 +78,11 @@ Bảng~\ref{tab:related} đối chiếu từng công trình với mười tình 
 
 \input{generated/related}
 
-Ba khoảng trống dẫn tới thiết kế được nghiên cứu. Thứ nhất, cần nối tất cả thao tác dùng GPS và
-quyết định chọn Q thành một cận cho transcript có trạng thái. Thứ hai, utility phải được đo qua
-đáp án dịch vụ thực nhận, trong khi nhu cầu thật giữ ở local. Thứ ba, đánh giá cần thống nhất target,
-cửa sổ và cost giữa các output contracts, đồng thời vẫn giữ metrics gốc khi có thể áp dụng đúng.
+Từ các công trình trên, có ba vấn đề cần giải quyết. Thứ nhất, phải xác định cả chuỗi truy vấn
+tiết lộ bao nhiêu về đường đi khi mỗi lần chọn Q còn phụ thuộc vào các lần dùng GPS trước đó.
+Thứ hai, khi nhu cầu tìm kiếm được giữ trên thiết bị, chất lượng dịch vụ phải được đánh giá
+qua các địa điểm người dùng thực sự nhận được. Thứ ba, để so sánh những cơ chế gửi dữ liệu
+khác nhau, cần thống nhất đại lượng muốn suy ra, cửa sổ quan sát và cách tính chi phí.
 
 Có thể thấy khó khăn này ngay ở câu hỏi “điểm nào trong gói là GPS thật?”. Với phương pháp gửi
 một điểm thật cùng các điểm giả, bộ đánh giá biết chỉ mục thành viên thật nên có thể chấm câu

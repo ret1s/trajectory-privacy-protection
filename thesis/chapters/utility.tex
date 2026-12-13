@@ -10,8 +10,9 @@ xác định những địa điểm nào trong đáp án tham chiếu đã thự
 nêu điều kiện để sai số của điểm đại diện còn cho phép chặn chất lượng dịch vụ tại GPS thật.
 
 \subsection{Gain của centered kernel và điều kiện chuyển sang utility thật}
-Giữ một history và trạng thái local cố định. Với $r_a\in[0,1]$ là actual utility có điều kiện nếu
-chọn action $a$, đặt $\mu=\E_w z$ như trước.
+Giữ cố định lịch sử và trạng thái trên thiết bị, trước khi lấy mẫu đoạn. Gọi $r_a\in[0,1]$ là chất
+lượng kỳ vọng nếu chọn đoạn $a$ tại trạng thái này. Hai chính sách dùng cùng quy luật phản hồi
+và đánh giá sau lựa chọn, nên có cùng $r_a$. Đặt $\mu=\E_w z$.
 \begin{theorem}[Gain tại cùng trạng thái]\label{thm:gain}
 Kernel centered cho
 \begin{align}
@@ -75,10 +76,12 @@ Bốn purposes dùng cùng tập metadata nhưng thay hàm local: khoảng cách
 Đây là bốn contract có thể kiểm tra trên workload; không là danh sách đầy đủ mọi nhu cầu LBS.
 
 \subsection{Utility cả phiên so với matched public base}
-Một gain một bước không tự là gain cả phiên: action thay đổi thư viện và cache ở các bước sau.
-Để có phát biểu toàn phiên mà không giả định các bước độc lập, so law $P_n$ của planner với law
-$W_n$ của \emph{cùng} planner khi $\Gamma_Q=0$. Hai phía có cùng public rules, masses nền, clock,
-provider và các biến ngoại sinh. Tại cùng augmented history, $W$ chọn theo $w_j$.
+Một lựa chọn ở đầu phiên thay đổi cả thư viện đoạn và bộ nhớ POI ở các bước sau. Gọi $P_n,W_n$ là
+hai phân phối của lịch sử đến lần chọn thứ $n$ khi dùng bộ lập kế hoạch đề xuất và khi đặt
+$\Gamma_Q=0$ trong chính bộ lập kế hoạch đó. Để tính cả chất lượng ở GPS thật, lịch sử dùng
+trong phép so sánh giữ cả quỹ đạo, nhu cầu ngoại sinh và trạng thái thiết bị. Các đầu vào ngoại
+sinh có cùng phân phối ban đầu. Với cùng lịch sử, mọi bước trừ phép chọn đoạn có cùng quy luật;
+phương án nền chọn theo $w_j$.
 
 \begin{theorem}[Cận sai khác utility toàn history]\label{thm:utility-session}
 Với $\alpha_j=\varepsilon_{Q,j}/(2+\varepsilon_{Q,j})$ và mọi measurable $h\in[0,1]$,
@@ -96,25 +99,27 @@ không quá $1/4$,
 \chi^2(p_j\Vert w_j)=\E_{w_j}(p_j/w_j-1)^2
 =\alpha_j^2\Var_{w_j}(z_j)\le\alpha_j^2/4.
 \]
-Nếu private state chưa được điều kiện hóa, thay $z$ bởi conditional mean vẫn cho cùng cận.
-Gọi $L_j$ là density của full history $P_j$ đối với $W_j$. Dùng cùng conditional laws cho các
-biến ngoài action, tower property cho
+Gọi $\mathcal F_{j-1}$ là thông tin trong lịch sử mở rộng ngay trước lần chọn thứ $j$, gồm cả
+trạng thái dùng để tính $z_j$. Gọi $L_j$ là mật độ của lịch sử dưới $P_j$ so với $W_j$ sau lần chọn.
+Các bước có cùng quy luật đóng góp tỷ số bằng 1. Lấy kỳ vọng có điều kiện cho
 \begin{align*}
 \E_W L_j^2
-&=\E_W\left[L_{j-1}^2\E_W\left[(p_j/w_j)^2\mid\mathcal H_{j-1}\right]\right]\\
+&=\E_W\left[L_{j-1}^2\E_W\left[(p_j/w_j)^2\mid\mathcal F_{j-1}\right]\right]\\
 &\le(1+\alpha_j^2/4)\E_W L_{j-1}^2.
 \end{align*}
 Lặp lại từ $L_0=1$. Vì $\E_W L_n=1$, Cauchy--Schwarz cho
 $\TV(P_n,W_n)=\frac12\E_W|L_n-1|\le\frac12\sqrt{\E_WL_n^2-1}$.
-Bất đẳng thức cho $h\in[0,1]$ là tính chất của TV. Phần đuôi của tích vô hạn được chặn bằng tổng
-hội tụ của $\alpha_j^2/4$; tính bằng phân số rồi làm tròn lên cho cận trên 0,0553.
+Bất đẳng thức cho $h\in[0,1]$ là tính chất của TV. Với $\Gamma_Q=1$, tính tích của 64 thừa số
+đầu bằng phân số. Do $\alpha_j^2/4\le 1/(16j^4)$, tổng các số hạng sau mốc 64 không vượt
+$s=1/(48\cdot64^3)$ theo so sánh tích phân. Nhân tích đầu với $(1-s)^{-1}\ge e^s$ cho cận
+trên của tích vô hạn; thay vào \eqref{eq:tv-utility} cho $\delta_\infty<0{,}0553$.
 \end{proof}
 
-Có thể chọn $h$ là Recall trung bình phiên, Recall của một purpose, hoặc tỷ lệ đáp án trong một
-ngưỡng, miễn là $h$ thực sự bị chặn và được định nghĩa trên cùng experiment. Cận 5,53 điểm phần
-trăm nói mức độ khác so với matched public base, không chứng minh utility cao tuyệt đối và không
-áp cho một paper bất kỳ. Nó cũng không chứng minh $P$ tốt hơn $W$: dấu của chênh lệch vẫn phải
-được đo hoặc nhận từ các điều kiện mạnh hơn.
+Ví dụ, $h$ có thể là Recall trung bình trên các mốc có đáp án tham chiếu khác rỗng cho cùng
+GPS, nhu cầu và danh mục. Khi tính riêng một mục đích, hai phía phải dùng cùng các mốc hợp lệ
+và cùng quy tắc xử lý chuyến không có mốc nào hợp lệ. Cận 5,53 điểm phần trăm là độ chênh tối
+đa giữa hai kỳ vọng trong phép so sánh này. Dấu của chênh lệch và mức Recall tuyệt đối vẫn phụ
+thuộc vào khả năng lấy đúng địa điểm của từng phương án.
 
 \subsection{Public reference floor và điều kiện chuyển sang GPS thật}
 Một bảng public được duyệt hết có thể chứng nhận floor trên chính miền hữu hạn đó. Để chuyển sang

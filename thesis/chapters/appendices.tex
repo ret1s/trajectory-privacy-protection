@@ -2,6 +2,7 @@
 Mỗi nhóm tuyến có nhiều chuyến và mỗi chuyến có thể được lấy mẫu nhiều lần. Để tính khoảng tin cậy 95\%, các quan sát được gộp trong từng nhóm trước khi lấy mẫu lại 10.000 lần trên 20 nhóm tuyến của tập kiểm tra. Với mỗi phương pháp và kịch bản, mô hình đạt Hit100 tốt nhất và mô hình có MAE thấp nhất được chọn riêng trên tập lựa chọn. Do đó, hai kết quả trong cùng một hàng có thể đến từ hai bộ ước lượng khác nhau.
 \section{Độ chính xác khi suy luận vị trí}
 \input{generated/privacy_ci}
+\Needspace{6\baselineskip}
 \section{Chất lượng truy hồi theo mục đích tìm kiếm}
 \input{generated/utility_ci}
 \input{generated/purpose_deltas}
@@ -21,7 +22,7 @@ Chênh lệch được tính so với khi chỉ quan sát người dùng mục t
 \input{generated/s8_full}
 \input{generated/s8_cost}
 \section{Bộ ước lượng trong các tác vụ bổ sung của GeoI-BQ}
-Ở S5 và S6, một cách phân biệt hai nhánh là đo khoảng cách từ các điểm Q tới hình dạng công khai của từng nhánh rẽ. Tham số nhiệt độ điều chỉnh mức chênh lệch xác suất giữa hai lựa chọn. Bảng ghi các bộ ước lượng được chọn theo từng tác vụ. Một bộ ước lượng khác ngoài các phương án đã thử vẫn có thể suy luận tốt hơn.
+Ở S5 và S6, bộ ước lượng dùng khoảng cách từ các điểm Q đến từng nhánh đường. Tham số nhiệt độ điều chỉnh mức chênh lệch xác suất giữa hai lựa chọn.
 \input{generated/selected}
 
 \chapter{Ảnh hưởng của cách chọn Q và độ sâu phản hồi}\label{app:support}

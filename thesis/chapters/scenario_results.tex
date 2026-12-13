@@ -49,17 +49,9 @@ Bốn trường hợp gồm chỉ thấy kênh mục tiêu, thấy thêm kênh c
 
 \input{generated/s8}
 
-GeoI-BQ không có hit trong mẫu target/+protected, với MAE lần lượt 2.246,7 và 2.226,8 m.
-Điều đó không chứng minh risk bằng không; bootstrap [0;0] khi mẫu toàn không-hit chỉ phản ánh
-giới hạn của resampling mẫu đó. Khi Raw partner được cấp, estimator đọc partner trực tiếp có
-Hit100 100\% ở mọi arm vì GPS prefix trùng nhau. Selected estimator TransProtect* đạt 98,33\%
-Hit100 ở TEST, còn MAE 0 thuộc một estimator khác; các arm còn lại selected Hit100 là 100\%.
-Không gộp hai selected losses thành một attacker duy nhất.
+Với GeoI-BQ, bộ ước lượng được chọn cho Hit100 đoán trượt quá 100 m ở mọi lượt kiểm tra, cả khi chỉ thấy chuỗi của người dùng lẫn khi thấy thêm chuỗi đã bảo vệ của người đi cùng. MAE tương ứng là 2.246,7 và 2.226,8 m. Vì mẫu không ghi nhận lần đoán trúng nào, mọi lần lấy mẫu lại cũng cho Hit100 bằng 0. Khoảng $[0;0]$ vì vậy vẫn để ngỏ khả năng đoán trúng trên những chuyến khác.
 
-Kết quả cho thấy raw side information rất mạnh có thể làm mất vị trí mục tiêu dù target stream
-đã bảo vệ. Một guard single-session không tự chứng nhận nhiều kênh/người cùng lúc. View unrelated
-giúp kiểm tra rằng phép ghép ngẫu nhiên không tạo cùng tín hiệu; nó chưa mô hình hóa mọi dạng
-tương quan mềm hoặc auxiliary data thực tế.
+Nếu người đi cùng để lộ GPS thật, chỉ cần lấy tọa độ của người đó tại mốc đánh giá là có thể xác định đúng vị trí mục tiêu trong mọi lượt thử, vì hai hành trình còn trùng nhau ở mốc này. Trong bảng, TransProtect* có Hit100 là 98,33\% và MAE là 0 m do hai bộ ước lượng khác nhau được chọn trước cho hai chỉ số. Khi ghép với chuỗi đã bảo vệ của một nhóm tuyến khác, kết quả lại trùng với trường hợp chỉ thấy chuỗi mục tiêu ở cả sáu phương pháp. Do đó, khi mở rộng bảo đảm một phiên sang nhiều kênh, cần xác định thông tin mỗi kênh còn tiết lộ sau khi người quan sát đã biết kênh kia.
 
 \subsection{S8: ảnh hưởng của cách kết hợp hai kênh}
 Nhóm bộ ước lượng cơ sở (V1) dùng Extra Trees với 64 cây, kNN, phân phối tiên nghiệm, trọng tâm và vận tốc. Nhóm mở rộng (V2) còn kết hợp trọng tâm, trung vị hoặc vận tốc của hai kênh với trọng số $1/4,1/2,3/4$, lấy trung điểm của cặp Q gần nhất hoặc trung bình của hai hay ba cặp gần nhất. Cả hai nhóm đều giữ các bộ ước lượng chỉ dùng kênh mục tiêu. Nếu mỗi tập chứa một vị trí thật và hai vị trí đó trùng nhau, phép đối chiếu hai tập có thể tìm ra thành viên chung chỉ từ các tọa độ công khai.

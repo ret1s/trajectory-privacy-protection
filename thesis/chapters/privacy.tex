@@ -72,7 +72,7 @@ Tại cùng lịch sử đã bảo vệ, giữ $h$ cố định. Noisy test tron
 đơn vị $u$; nhánh test rồi REM tốn tối đa hai đơn vị. Với prospective filter và
 $\sum_i c_i\le M$, lịch sử mở rộng $E$ thỏa
 \begin{equation}
-\Pr_X(E\in B)\le e^{C_sD_\infty(X,X')}\Pr_{X'}(E\in B),\qquad C_s=Mu.
+\Pr_X(E\in B)\le e^{MuD_\infty(X,X')}\Pr_{X'}(E\in B),\qquad Mu\le C_s.
 \label{eq:private-history}
 \end{equation}
 \end{proposition}
@@ -96,19 +96,18 @@ Nhánh reuse có likelihood ratio tối đa $e^{ud}$; nhánh fresh có tối đa
 Mệnh đề~\ref{prop:rem}. Z đầu chỉ dùng REM nên tốn một đơn vị. Nhánh không đọc mới là một kernel
 chung theo protected history và không thêm chi phí GPS.
 
-Xét một history cụ thể $e$. Ở mỗi prefix giống nhau, filter có cùng allowance và pacing trước khi
-đọc GPS. Vì vậy hai input đi qua cùng kiểu thao tác khi tính conditional ratio của prefix đó.
-Chain rule, không giả sử các GPS độc lập, cho
+Xét một tiền tố khả thi $e$ của lịch sử nội bộ đến mốc $n$. Trên cùng tiền tố, bộ lọc áp dụng cùng
+lịch và cùng quy tắc kiểm tra ngân sách trước khi đọc GPS. Nhân các xác suất có điều kiện cho
 \begin{equation}
-\log\frac{\Pr_X(E=e)}{\Pr_{X'}(E=e)}
-\le u\sum_i c_i(e)d(x_i,x_i')
+\log\frac{\Pr_X(E_{0:n}=e)}{\Pr_{X'}(E_{0:n}=e)}
+\le u\sum_{i=0}^n c_i(e)d(x_i,x_i')
 \le uM D_\infty(X,X').
 \label{eq:chain-geoi}
 \end{equation}
-History không khả thi có probability không ở cả hai phía; common support và các kernel dương
-đảm bảo không xuất hiện event chỉ có một phía do private pruning. Cộng/integrate theo $e$ cho
-\eqref{eq:private-history}. Có thể chứng minh trước trên history có cờ nhánh, rồi marginal hóa
-cờ đó; không đòi server nhìn thấy nhánh.
+Cộng trên các tiền tố trong $B$ cho \eqref{eq:private-history} ở mọi mốc hữu hạn. Cận đồng đều
+theo $n$ nên cũng đúng trên không gian lịch sử vô hạn, theo định lý lớp đơn điệu áp dụng cho các
+biến cố trụ. Lấy xác suất biên bỏ cờ giữ/đổi vẫn giữ cận. Trong cấu hình tham chiếu,
+$Mu=C_s$; với ngân sách bất kỳ, phần lẻ của $C_s/u$ không đủ cho thêm một thao tác.
 \end{proof}
 
 \begin{table}[htbp]\centering\small
@@ -208,10 +207,11 @@ Với $\Gamma_Q=1$, phép tính hữu tỷ và chặn phần đuôi cho cận to
 R_\infty<2{,}437372<e.
 \label{eq:r-infinite}
 \end{equation}
-Phép tính bằng phân số làm tròn cận trên theo chiều tăng; đây không phải suy luận từ một số thực làm tròn
-thành cận chính xác. Các allowance hữu tỷ triển khai không vượt lịch đã công bố. Khi $j$ lớn,
-$\alpha_j\to0$, phân phối tiến gần public base. Đây là trade-off của finite disclosure budget:
-không thể đồng thời kết luận luôn thích nghi mạnh và vẫn giữ nguyên guard hữu hạn cho mọi chuyến dài.
+Có thể kiểm tra con số này bằng 11 thừa số đầu. Phần ngân sách còn lại là $1/12$ nên tích phần
+đuôi không vượt $e^{1/12}\le (1-1/12)^{-1}=12/11$. Nhân $R_{11}$ với $12/11$ bằng số hữu tỷ
+cho cận nhỏ hơn $2{,}437372$. Khi $j$ lớn, $\alpha_j\to0$ và phân phối chọn đoạn tiến gần phân phối
+nền. Muốn giữ cùng cận cho cả chuyến dài, mức điều chỉnh theo vị trí phải giảm theo thời gian
+trong lịch phân bổ này.
 
 \subsection{Định lý toàn transcript: ghép hai nhánh bằng hậu xử lý}
 \begin{theorem}[Bảo đảm end-to-end có điều kiện]\label{thm:transcript}
@@ -225,10 +225,12 @@ Mệnh đề~\ref{prop:reuse} và~\ref{prop:segments} cùng đúng, ta có
 Có thể thay $C_sD_\infty$ bằng $G_M$ của \eqref{eq:geoi-refined}.
 \end{theorem}
 \begin{proof}
-Gọi $K(B\mid e,C)$ là law chung của phần downstream. Tính chất hậu xử lý~\cite{dworkroth} cho
+Xét $E$ trên lịch đọc chung. Nếu có quy tắc dừng theo quan sát công khai, áp dụng quy tắc đó
+khi lấy phần transcript được công bố. Gọi $K(B\mid e,C)$ là xác suất của biến cố $B$ khi
+lịch sử bảo vệ đã có giá trị $e$. Kernel này giống nhau dưới hai quỹ đạo. Tính chất hậu xử lý~\cite{dworkroth} cho
 \begin{align}
-\Pr_X(O_n\in B)&=\int K(B\mid e,C)\,d\Pr_X(E=e)\nonumber\\
-&\le e^{C_sD_\infty}\int K(B\mid e,C)\,d\Pr_{X'}(E=e).
+\Pr_X(O_n\in B)&=\int K(B\mid e,C)\,\Pr_X^E(de)\nonumber\\
+&\le e^{C_sD_\infty}\int K(B\mid e,C)\,\Pr_{X'}^E(de).
 \label{eq:integral-postprocess}
 \end{align}
 Mặt khác, Mệnh đề~\ref{prop:segments} đã cho cận $R_n$ của chính event đó. Chọn cận nhỏ hơn cho
@@ -239,25 +241,27 @@ một đại lượng không có đơn vị, và chúng là hai cách chặn cù
 Hai cận trong định lý dựa trên những giả thiết khác nhau. Để dùng riêng cận Q, cần kiểm tra thư viện đoạn có cùng miền hỗ trợ, quy tắc lấy mẫu và sổ ngân sách hoạt động như đã đặc tả, và người quan sát chỉ thấy các dữ liệu đã nêu. Để dùng thêm cận theo khoảng cách rồi lấy giá trị nhỏ hơn, bước bảo vệ GPS phải thỏa mô hình lý tưởng, kể cả khi khôi phục trạng thái. Chẳng hạn, nếu thiết bị gửi cả $Z$ hoặc cờ giữ/đổi mốc qua một kênh chẩn đoán, người quan sát sẽ có thêm dữ liệu ngoài chuỗi truy vấn. Khi ấy phải xét lại cận Q cho tập quan sát mở rộng.
 
 \subsection{Diễn giải Bayes và hệ quả cho S4--S6}
-Giả sử một target event $A$ của biến $Y$ có prior $\pi\in(0,1)$ tại cùng context $C$, và
-$Y\to X\to O$ là Markov chain có điều kiện theo $C$. Nếu cận Q đúng cho mọi cặp trajectories trong
-hai lớp target, tích phân theo $X\mid Y$ giữ likelihood ratio giữa hai mixture trong
-$[1/R_n,R_n]$. Bayes cho
+Giả sử biến cố $A$ về đại lượng cần suy luận $Y$ có xác suất tiên nghiệm $\pi\in(0,1)$ khi
+đã biết $C$, và $Y\to X\to O_n$ là chuỗi Markov có điều kiện theo $C$. Khi cận Q đúng cho mọi
+cặp quỹ đạo thuộc hai lớp $A,A^c$, lấy trung bình theo quỹ đạo trong từng lớp cho cận tỷ số
+$[1/R_n,R_n]$ giữa hai phân phối quan sát. Ký hiệu $f_A,f_{A^c}$ là hai mật độ đối với cùng
+một độ đo (xác suất của từng quan sát trong trường hợp rời rạc). Với hầu hết quan sát $o$, công thức Bayes cho
 \begin{equation}
-\frac{\Pr(A\mid O,C)}{1-\Pr(A\mid O,C)}
-=\frac{\pi}{1-\pi}\frac{\Pr(O\mid A,C)}{\Pr(O\mid A^c,C)}.
+\frac{\Pr(A\mid O_n=o,C)}{1-\Pr(A\mid O_n=o,C)}
+=\frac{\pi}{1-\pi}\frac{f_A(o)}{f_{A^c}(o)}.
 \label{eq:odds}
 \end{equation}
 Do đó
 \begin{equation}
-\frac{\pi}{\pi+R_n(1-\pi)}\le\Pr(A\mid O,C)
+\frac{\pi}{\pi+R_n(1-\pi)}\le\Pr(A\mid O_n=o,C)
 \le\frac{R_n\pi}{1-\pi+R_n\pi}.
 \label{eq:posterior}
 \end{equation}
-Với prior 50/50 và cận toàn thời lượng, mỗi posterior tương ứng không vượt khoảng 70,91\%; đồng
-thời không thấp hơn khoảng 29,09\%. Nếu prior đã là 99\%, cận này không làm attacker quên prior.
-Đó là giới hạn mức transcript \emph{làm tăng} khả năng phân biệt, không phải cam kết accuracy trung
-bình 70,91\% của mọi benchmark hoặc một lời khẳng định không thể tái dựng.
+Với hai giả thuyết có xác suất 50/50 sau khi đã biết $C$ và $\Gamma_Q=1$, xác suất hậu nghiệm
+của mỗi giả thuyết nằm trong khoảng 29,09--70,91\% (làm tròn). Nếu giờ kết thúc chuyến phụ thuộc
+tuyến thật và được công bố, bản thân thời điểm đó đã có thể giúp phân biệt hai tuyến. Muốn dùng
+cận trên, phải so hai giả thuyết ở cùng lịch đã biết hoặc dùng quy tắc dừng ở giả thiết A4.
+Vì vậy tỷ lệ định vị đúng trong thực nghiệm và xác suất hậu nghiệm ở đây trả lời hai câu hỏi khác nhau.
 
 S4 (liên kết danh tính), S5 (cạnh tương lai) và S6 (đích tương lai) có thể nhận hệ quả odds dưới
 mô hình target vừa nêu. Nó không chứng minh k-anonymity của người/xe, không xóa account hoặc biển
@@ -290,9 +294,11 @@ Với các trọng số clock công khai $a_t\ge0$, $\sum_ta_t=1$, Hit trung bì
 $\sum_ta_tf_R(\pi_{\max,t}(r\mid C))$; không cần các GPS hoặc các errors độc lập.
 \end{corollary}
 \begin{proof}
-Ở một output cố định $o$, đặt $A_o=\{X:\|X_t-\widehat x_t(o)\|_2\le r\}$. Đây là một tập private
-inputs cố định khi $o$ đã được cố định, dù tâm của tập được estimator chọn theo output.
-Áp dụng \eqref{eq:posterior} cho tập đó cho
+Trước hết áp dụng \eqref{eq:posterior} cho các hình tròn đóng có tâm và bán kính hữu tỷ.
+Họ này đếm được nên với xác suất một, tất cả các cận đều đúng đồng thời. Với mỗi quan sát $o$
+như vậy, có thể xấp xỉ hình tròn tâm $\widehat x_t(o)$, bán kính $r$, bằng các hình tròn hữu tỷ
+bao ngoài có tâm và bán kính hội tụ về các giá trị đó. Chỉ báo hội tụ tại mọi điểm, nên cận
+còn đúng cho $A_o=\{X:\|X_t-\widehat x_t(o)\|_2\le r\}$ dưới cả phân phối tiên nghiệm và hậu nghiệm. Do đó
 \[
 \Pr(A_o\mid O_n=o,C)\le f_R(\Pr(A_o\mid C))
 \le f_R(\pi_{\max,t}(r\mid C)).

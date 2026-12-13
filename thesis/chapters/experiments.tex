@@ -21,7 +21,7 @@ Hit100 cho biết bao nhiêu lần người quan sát định vị đúng trong 
 
 \textbf{Chất lượng dịch vụ theo đáp án.} Tại thời điểm $t$, tập tham chiếu $T_{t,\psi}$ gồm tối đa năm địa điểm phù hợp nhất với GPS và nhu cầu thật. Gọi $U_t$ là tập ứng viên hợp lệ thiết bị thực sự có được. Khi đó Recall@5 bằng $|T_{t,\psi}\cap U_t|/|T_{t,\psi}|$. Vì thiết bị áp dụng cùng bộ lọc và thứ tự xếp hạng như khi lập đáp án tham chiếu, chỉ số này cho biết thiết bị tìm lại được bao nhiêu phần trong năm đáp án đầu. Ứng dụng vẫn trả toàn bộ danh sách phù hợp đã sắp xếp. Trường hợp tập tham chiếu rỗng được ghi là N/A và được thống kê riêng khi báo cáo mẫu số. Điểm chung (macro) lấy trung bình đều trên các mục đích có đáp án hợp lệ. Bốn mục đích gồm tìm địa điểm gần nhất, đến nhanh nhất theo chi phí di chuyển, nằm trong bán kính 1.000 m và ít phải đi vòng nhất khi đã biết đích đến trên thiết bị. Chi phí trên mạng đường có hướng được dùng để đánh giá dịch vụ, còn sai số định vị được tính theo khoảng cách Euclid.
 
-Kết quả được gộp theo thứ tự từ mốc thời gian đến chuyến đi rồi đến nhóm tuyến. Tập kiểm tra có 20 nhóm, mỗi nhóm gồm hai chuyến và mỗi chuyến được đánh giá với ba lần lấy mẫu của cơ chế bảo vệ. Khoảng tin cậy 95\% được tính theo phân vị của 10.000 lần lấy mẫu lại các nhóm tuyến, giữ cùng nhóm cho mọi phương pháp trong mỗi lần lấy mẫu (hạt giống 20261028)~\cite{efron}. Như vậy, 120 lượt đánh giá vẫn chỉ đại diện cho 20 nhóm tuyến. Hit100 và MAE được dùng riêng để chọn bộ ước lượng, nên hai giá trị trong một ô có thể đến từ hai mô hình khác nhau.
+Tập kiểm tra có 20 nhóm tuyến. Mỗi nhóm gồm hai chuyến, mỗi chuyến được đánh giá ba lần. Với Hit100 và MAE, trước hết lấy trung bình các mốc trong mỗi lượt, sau đó lấy trung bình sáu lượt trong nhóm. Với Recall@5, ở mỗi mốc và mỗi mục đích, lấy trung bình các loại địa điểm có đáp án. Trong từng nhóm tuyến, gộp tất cả mốc hợp lệ của sáu lượt theo từng mục đích rồi lấy trung bình đều các mục đích. Cuối cùng, mỗi nhóm tuyến có trọng số như nhau. Khoảng tin cậy 95\% dùng phân vị của 10.000 lần lấy mẫu lại 20 nhóm, giữ cùng nhóm cho mọi phương pháp trong mỗi lần lấy mẫu (hạt giống 20261028)~\cite{efron}. Hit100 và MAE được dùng riêng để chọn bộ ước lượng, nên hai giá trị trong một ô có thể đến từ hai mô hình khác nhau.
 
 Việc giữ cùng mục tiêu định vị và cùng cửa sổ quan sát cho phép so sánh phương pháp gửi một tọa độ với phương pháp gửi nhiều điểm. Về phía người dùng, Recall đo trực tiếp những địa điểm tìm lại được. Về phía dịch vụ, chi phí tính cả các gói giả và phản hồi phát sinh. Các thước đo gốc của từng công trình vẫn được báo cáo khi có đủ dữ liệu và đúng loại đầu ra.
 
@@ -146,13 +146,15 @@ Một số sai số lớn có thể kéo trung bình lên trong khi nhiều lầ
 còn 13,3 m. Trong phép thử này, các gói chèn thêm gây khó cho suy luận ở từng thời điểm
 nhiều hơn so với khi bên quan sát có thể nối các lần gửi theo thời gian.
 
+Ở S1, con số 0,188\% của GeoI-BQ tương ứng với 7 lần đoán trúng trong 3.720 mốc khi dùng trọng tâm của năm điểm Q, theo lựa chọn trên SELECTION. Khi kiểm tra lại trên TEST bằng trung vị theo từng trục của cùng năm điểm, có 18 lần đoán trúng trên cùng 3.720 mốc (0,484\%). So sánh mô tả này cho thấy Hit100 còn phụ thuộc vào cách người quan sát đọc gói truy vấn.
+
 S2 dùng tọa độ trung bình cuối cửa sổ. Ở S9 và S10, bên quan sát biết mốc đầu và cuối
 phiên. S1 và S3 có thể cho cùng điểm nếu cùng một kiểu bộ ước lượng được chọn cho cả hai,
 dù quyền quan sát của hai tác vụ khác nhau. Những giới hạn này cần được giữ khi diễn giải
 bất kỳ tỷ lệ định vị nào trong bảng.
 
 \subsection{Chất lượng dịch vụ theo mục đích và khoảng tin cậy}
-Bảng sau dùng bộ nhớ tích lũy cả phiên. Recall@5 đo tỷ lệ tìm lại các địa điểm trong năm đáp án tham chiếu, còn ứng dụng trả toàn bộ danh sách phù hợp đã sắp xếp.
+Bảng sau dùng bộ nhớ tích lũy cả phiên. Với mục đích tìm trong bán kính, 3.435 trong 3.720 mốc có ít nhất một loại địa điểm thỏa yêu cầu. Recall@5 của mục đích này đo mức tìm lại đáp án tại những mốc đó. Ứng dụng trả toàn bộ danh sách phù hợp đã sắp xếp.
 \begin{small}\input{generated/utility}\end{small}
 GeoI-BQ đạt \textbf{\PrimaryRecall\%}, với khoảng tin cậy 95\% cho trung bình bốn mục đích là \PrimaryCI\%. So với ba phương pháp đối chứng điều chỉnh từ bài báo, mức trung bình này thấp hơn khoảng 0,4 điểm phần trăm. Tác vụ tìm trong bán kính nhạy hơn với thiếu sót của tập ứng viên: một địa điểm ở ngoài bán kính quanh GPS thật sẽ bị loại dù nó ở gần điểm truy vấn. Mức thu hồi cao ở đây còn gắn với danh mục nhỏ, cố định và khả năng giữ kết quả suốt phiên.
 \input{generated/comparison}

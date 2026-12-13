@@ -127,7 +127,7 @@ REM sử dụng miền đường công khai để tránh đầu ra vô nghĩa ng
 phối trên miền đó thỏa Geo-I, không chỉ rằng một điểm được chọn có vẻ hợp lý. Noisy reuse tránh phải
 tạo Z mới ở mọi lần phát; phép kiểm tra vẫn dùng GPS nên phải được tính vào cap.
 
-Từ lịch sử tham chiếu, thiết bị ước lượng xác suất người dùng có mặt ở từng vùng trên mạng đường. Phân phối này (belief) giúp ưu tiên các đoạn truy vấn có khả năng lấy về địa điểm phù hợp. Với cùng lịch sử công khai, mọi vị trí riêng tư đều dẫn đến cùng một thư viện đoạn khả thi. Belief chỉ làm thay đổi xác suất chọn mỗi đoạn trong thư viện. Chính mức thay đổi đó cần được giới hạn để bảo vệ vị trí người dùng.
+Từ lịch sử tham chiếu, thiết bị ước lượng xác suất người dùng có mặt ở từng vùng trên mạng đường. Phân phối này (belief) giúp ưu tiên các đoạn truy vấn có khả năng lấy về địa điểm phù hợp. Khi cố định các đoạn đã chọn (kể cả làn đường) và phản hồi đã nhận, mọi vị trí riêng tư đều dùng chung một thư viện đoạn khả thi. Belief chỉ làm thay đổi xác suất chọn mỗi đoạn trong thư viện. Chính mức thay đổi đó cần được giới hạn để bảo vệ vị trí người dùng.
 
 Quy tắc chọn đoạn giới hạn mức thay đổi xác suất ở mỗi lần chọn, còn sổ ngân sách Q theo dõi chi phí tích lũy qua cả phiên. Khi đã chọn một đoạn, thiết bị lần lượt phát các khung còn lại ở giây 20 và 40 theo lựa chọn ban đầu. Các truy vấn đều dùng chung danh mục loại địa điểm, nên thiết bị có thể giữ kín nhu cầu tìm kiếm thực sự. Sau khi nhận kết quả, thiết bị hợp nhất các POI vào bộ nhớ rồi dùng GPS để xếp hạng tại chỗ. Mục~\ref{sec:privacy} xét những gì nhà cung cấp có thể suy ra từ chuỗi đã gửi. Mục~\ref{sec:utility} xét chất lượng danh sách mà người dùng nhận được.
 
@@ -190,8 +190,7 @@ $M=\lfloor C_s/u\rfloor$ là số đơn vị có thể dùng. Với $c_i\in\{0,1
 \operatorname{Spent}_n=u\sum_{i=0}^{n}c_i\le Mu\le C_s.
 \label{eq:budget-general}
 \end{equation}
-Filter dự toán nhánh đắt nhất trước private read để giữ bất đẳng thức tại mọi prefix. Công thức
-không cần biết trước độ dài route hoặc thời lượng; không hứa giữ khả năng thích nghi khi cap đã hết.
+Trước mỗi lần đọc GPS, thiết bị kiểm tra xem ngân sách còn đủ cho cả nhánh tốn nhất hay không. Nhờ vậy, bất đẳng thức đúng tại mọi thời điểm, kể cả khi chưa biết chuyến đi sẽ kéo dài bao lâu.
 
 Trong cấu hình thực nghiệm, ngân sách mỗi phiên được xác định từ $B,H_{\rm cfg}$:
 \begin{equation}
@@ -203,57 +202,41 @@ $C_s=0{,}23$ m$^{-1}$. $H_{\rm cfg}$ là tham số accounting, không đòi bi�
 lượng chuyến. Cap không đặt thời gian tối đa người dùng được đi; hết allowance thì lớp bảo vệ tiếp
 tục từ thông tin đã bảo vệ, đổi lại khả năng thích nghi với GPS mới giảm.
 
-Muốn một chính sách rủi ro không gian có tỷ số tối đa $R_*$ trong bán kính so sánh $d_*$, điều kiện đủ
+Muốn một chính sách rủi ro không gian có tỷ số tối đa $R_*>1$ trong bán kính so sánh $d_*>0$, điều kiện đủ
 của cận thô là $C_s\le\log(R_*)/d_*$. Công thức cho phép suy ra $u=C_s/M$ rồi kiểm tra utility.
 Luận văn không khẳng định cấu hình 0,23 đã được chọn từ một yêu cầu rủi ro như vậy ngay từ đầu, hoặc
 là một bán kính nhiễu. Đó là cap hiệu lực của cấu hình tham chiếu.
 
 \subsection{Ước lượng phân phối vị trí từ lịch sử đã bảo vệ}
-Trên các trạng thái đại diện $s$, bắt đầu bằng prior công khai. Dự đoán và cập nhật:
+Thiết bị chia bản đồ thành các ô cạnh 200 m và chọn trạng thái đường gần tâm nhất để đại diện cho mỗi ô có đường. Trên các trạng thái đại diện $s$, thiết bị bắt đầu từ một phân phối ban đầu công khai. Sau khoảng thời gian $\Delta t$, bước dự đoán dùng xác suất chuyển tiếp $T_{\Delta t}$, còn bước cập nhật dùng xác suất quan sát được mốc $Z_t$:
 \begin{align}
 b_t^-(s)&=\sum_r b_{t-1}(r)T_{\Delta t}(r,s),\label{eq:belief-prediction}\\
 b_t(s)&=\frac{b_t^-(s)\ell_t(Z_t\mid s,h)}{\sum_r b_t^-(r)\ell_t(Z_t\mid r,h)}.\label{eq:belief}
 \end{align}
-Ở lần đầu, $\ell$ cộng REM probabilities của các lane có cùng tọa độ. Sau đó, likelihood của quan
-sát Z bao gồm cả xác suất reuse và refresh. Nếu $r_s$ là xác suất giữ ở trạng thái đại diện $s$:
+Ở lần đầu, $\ell$ là tổng xác suất REM của các trạng thái đường có cùng tọa độ quan sát. Từ lần sau, có hai cách để thiết bị quan sát lại mốc cũ $h$: giữ mốc hoặc lấy mẫu mới và tình cờ nhận cùng tọa độ. Gọi $r_s$ là xác suất giữ mốc khi vị trí thật ở trạng thái đại diện $s$, ta có
 \begin{equation}
 \ell(z\mid s,h)=r_s\mathbf1_{\{z=h\}}+(1-r_s)\sum_{v:a_v=z}R_u(v\mid s).
 \label{eq:emission}
 \end{equation}
-Vì REM có thể chọn lại cùng tọa độ cũ, không suy fresh/reuse chỉ từ việc hai Z có bằng nhau không.
-Mốc không có private read chỉ dự đoán; không coi Z cũ lặp lại là một quan sát REM độc lập mới.
-
-Lưới, prior và chuyển tiếp là xấp xỉ công khai. Prototype dùng một đại diện gần tâm cho mỗi cell
-belief và một mô hình chuyển tiếp theo thời gian; nó không được gọi là posterior đã hiệu chuẩn của
-người thật. Privacy của kernel Q chỉ cần score bị chặn. Sai số belief có ý nghĩa riêng ở phần chuyển
-sang utility thực, nơi không được tự đặt sai số bằng 0.
+Ở nhịp không đọc GPS cho lớp bảo vệ, thiết bị chỉ thực hiện bước dự đoán. Việc mốc cũ còn trong bộ nhớ không cung cấp thêm một quan sát độc lập. Phân phối $b_t$ là ước lượng theo lưới và mô hình di chuyển đã chọn. Ảnh hưởng của sai số ước lượng đến chất lượng truy hồi được xét ở Mục~\ref{sec:utility}.
 
 \subsection{Thư viện đoạn, điểm số và lấy mẫu bằng số nguyên}
-Một action $A_a$ gồm ba khung $Q_a^{(0)},Q_a^{(1)},Q_a^{(2)}$, mỗi khung có $K$ slots. Đường chuyển
-tiếp của các slot phải khả thi trên mạng có hướng từ fake state trước. Public search/portfolio và
-fallback đứng yên tạo thư viện $\mathcal A_j(\mathcal H_{j-1})$. Không dùng GPS/Z/belief để cắt bỏ
-action. Điều kiện floor public nếu không đạt phải được báo giảm chứng chỉ hoặc dùng fallback chung,
-không chuyển sang một support riêng theo người dùng.
+Mỗi đoạn ứng viên $A_a$ gồm ba khung $Q_a^{(0)},Q_a^{(1)},Q_a^{(2)}$, mỗi khung có $K$ tọa độ. Ở đầu phiên, thiết bị dùng các bộ tọa độ đạt ngưỡng phủ trên bảng tham chiếu công khai. Nếu bản đồ và danh mục địa điểm không cho bộ nào đạt ngưỡng, cấu hình tham chiếu không thể khởi tạo. Từ đoạn thứ hai, mỗi tọa độ có thể đứng yên hoặc đi tiếp từ khung trước theo mạng đường có hướng trong thời gian cho phép. Tập đoạn $\mathcal A_j(\mathcal H_{j-1})$ phụ thuộc vào bản đồ, các đoạn đã chọn và phản hồi trước đó. Giữ cố định lịch sử mở rộng này thì tập ứng viên giống nhau dù GPS thật khác nhau.
 
-Với bảng proxy công khai bị chặn $g_a(s)$ và belief $b$, tính raw score $v_a$. Sau chuẩn hóa và
-lượng tử hóa thành integer $F_a$, đặt $z_a=F_a/S$, $S=65536$:
+Để chấm điểm một đoạn, thiết bị chuyển phân phối $b_t$ sang các trạng thái của bảng điểm. Gọi $\pi(r)$ là trạng thái của bảng gần đại diện $r$ nhất theo khoảng cách Euclid. Xác suất gán cho trạng thái $s$ là $b(s)=\sum_{r:\pi(r)=s}b_t(r)$. Phép gộp này giữ nguyên tổng xác suất và chỉ dùng hình học công khai. Với $g_a(s)\in[0,1]$ là điểm dự kiến của đoạn $a$ tại $s$, thiết bị tính điểm trung bình $v_a$, chuẩn hóa và lượng tử hóa thành $F_a$. Đặt $z_a=F_a/S$ với $S=65536$:
 \begin{align}
 v_a&=\sum_s b(s)g_a(s),\qquad 0\le z_a\le1,\qquad \mu=\sum_a w_a z_a,\nonumber\\
 \alpha_j&=\frac{\varepsilon_{Q,j}}{2+\varepsilon_{Q,j}},\qquad
 p_a=w_a\bigl[1+\alpha_j(z_a-\mu)\bigr].\label{eq:kernel}
 \end{align}
-$w$ là phân phối nền chung với masses dương. Belief điều chỉnh probabilities, không chọn support.
-Min--max trước quantization có thể làm thay đổi thang đo; $z_a$ không là Recall và không mặc định
-lệch raw $v_a$ tối đa $1/S$. Những cận không dựa vào sensitivity của phép min--max này được chứng
-minh trực tiếp từ $z\in[0,1]$.
+$w$ là phân phối nền chung, gán xác suất dương cho mọi đoạn ứng viên. Belief điều chỉnh xác suất chọn từng đoạn. Phép chuẩn hóa theo điểm nhỏ nhất và lớn nhất làm thay đổi thang đo, nên không thể suy ra $|z_a-v_a|\le1/S$ hoặc coi $z_a$ là Recall. Chứng minh riêng tư sử dụng trực tiếp điều kiện $z_a\in[0,1]$.
 
 Allowance của lần chọn thứ $j$ là
 \begin{equation}
 \varepsilon_{Q,j}=\frac{\Gamma_Q}{j(j+1)},\qquad\Gamma_Q=1.
 \label{eq:q-allowance}
 \end{equation}
-Lịch công khai này không đòi biết trước số đoạn. Viết $w_a=m_a/T$, $\alpha_j=N/D$, với các integer
-dương thích hợp. Kernel được lấy mẫu qua trọng số integer:
+Lịch công khai này không đòi biết trước số đoạn. Viết $w_a=m_a/T$, $\alpha_j=N/D$, với $m_a,D$ nguyên dương và $N$ nguyên thỏa $0\le N<D$. Trọng số để lấy mẫu đoạn $a$ là
 \begin{equation}
 W_a=m_a\left[DTS+N\left(TF_a-\sum_c m_cF_c\right)\right],\qquad T=\sum_c m_c.
 \label{eq:integer-kernel}
