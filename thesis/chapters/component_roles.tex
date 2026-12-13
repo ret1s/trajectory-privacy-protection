@@ -1,38 +1,31 @@
 \subsection{Vai trò từng thành phần và lựa chọn tham số}\label{sec:component-roles}
 Cùng một chuỗi truy vấn có thể được xem xét từ hai phía. Ở phía đầu vào, Geo-I giới hạn mức độ phân biệt hai quỹ đạo theo khoảng cách giữa chúng. Ở phía đầu ra, quy tắc chọn $Q$ giới hạn mức độ mà thông tin riêng có thể làm thay đổi xác suất gửi một đoạn truy vấn. Cận thứ hai vẫn áp dụng khi belief chỉ xấp xỉ phân phối vị trí, miễn là quy tắc chọn đoạn thỏa các giả thiết đã nêu. Độ chính xác của belief có ý nghĩa đối với chất lượng truy hồi. Khi cả hai cận đều áp dụng cho cùng một quan sát, ta được dùng cận nhỏ hơn.
 
-Với cận toàn thời lượng đang dùng, điểm giao của hai envelope thô là
+Ở cấu hình tham chiếu, cận theo khoảng cách và cận chọn Q cho cả phiên bằng nhau tại
 \begin{equation}
 d_{\rm cross}=\frac{\log R_\infty^{\rm ub}}{C_s}
 \simeq\frac{\log(2{,}437372)}{0{,}23}=3{,}874\text{ m}.
 \label{eq:bound-crossing}
 \end{equation}
-Vì vậy ở thang so sánh hàng chục/hàng trăm mét, cận Q đang nhỏ hơn cận Geo-I thô. Điều này không
-phủ định cận không gian, nhưng ngăn việc quy toàn bộ mức bảo vệ định lượng cho Geo-I. Cận envelope
-tinh hơn $G_M$ có thể cải thiện riêng một cặp trajectories; hình không mô tả lượng tiết lộ thực đo.
+Với hai quỹ đạo cách nhau từ vài chục mét trở lên theo $D_\infty$, cận chọn Q nhỏ hơn cận không gian $C_s D_\infty$ ở cấu hình này. Nếu biết độ lệch tại từng mốc của hai quỹ đạo cụ thể, ta còn có thể siết cận không gian bằng $G_M$.
 \begin{figure}[htbp]\centering
 \includegraphics[width=.88\linewidth]{figures/privacy_bound_profile_20261116.pdf}
-\caption{Profile của hai cận trên log-likelihood ratio, với cấu hình tham chiếu.
-Đường minimum là cận lý thuyết, không là đường accuracy của attacker.}
+\caption{Hai cận trên của logarit tỷ số khả dĩ theo độ lệch quỹ đạo. Tại mỗi độ lệch, đường thấp hơn cho cận chặt hơn.}
 \label{fig:bound-profile}
 \end{figure}
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}P{3.1cm}YY@{}}\toprule
 Thành phần & Điều được phân tích & Điều chưa được suy ra\\\midrule
-REM/noisy reuse/cap & Geo-I không gian của history lý tưởng; kiểm soát private reads &
-Cap 0,23 không tự là lựa chọn tối ưu hoặc một bán kính nhiễu.\\
-Belief & Proxy tính score từ protected history &
-Bayes update gần đúng không chứng nhận calibration hoặc actual Recall gain.\\
-Q kernel/ledger & Cận một đoạn, composition và hậu xử lý các khung &
-Không cần claim mọi giá trị $\Gamma_Q>0$ tốt hơn public base.\\
-Public retrieval/cache & Phủ ứng viên và local ranking đúng trên metadata hợp lệ &
-Coverage cao không chứng minh cần private adaptation hoặc cần online query khi catalogue đã có.\\\bottomrule
+Tạo và giữ mốc Z & Cận Geo-I theo khoảng cách và tổng chi phí đọc GPS trong phiên. &
+Ngân sách 0,23 m$^{-1}$ không xác định bán kính nhiễu tối thiểu.\\
+Ước lượng vị trí & Phân phối vị trí từ lịch sử đã bảo vệ dùng để chấm điểm các đoạn Q. &
+Độ chính xác của phân phối này cần được đánh giá trên dữ liệu thực.\\
+Chọn và phát đoạn Q & Giới hạn mức tiết lộ tích lũy khi phát nhiều đoạn. &
+Chọn theo vị trí ước lượng có làm tăng Recall hay không còn phụ thuộc vào các POI truy hồi được.\\
+Truy hồi và xếp hạng & Các POI nhận được và còn hiệu lực có thể được xếp hạng trên thiết bị. &
+Khi đã có sẵn danh mục đầy đủ, chỉ riêng Recall cao chưa cho biết lợi ích của việc hỏi máy chủ.\\\bottomrule
 \end{tabularx}
 \end{center}
 
-Một cách đặt yêu cầu trước khi thực nghiệm là chọn tỷ số cho phép $R_*>1$. Điều kiện đủ cho riêng
-guard Q là $\Gamma_Q\le\log R_*$ vì $R_n\le e^{\Gamma_Q}$. Nếu yêu cầu riêng nhánh Geo-I tại độ
-lệch $d_*$, dùng $C_s\le\log R_*/d_*$. Sau đó chọn $u,M$, lịch allowance và kiểm tra utility/cost
-trên dữ liệu đã chốt. Đây là quy tắc thiết kế tổng quát; không hồi tố rằng cấu hình tham chiếu đã
-được chọn bằng chính sách rủi ro này, hoặc tìm cấu hình có score TEST cao nhất rồi gọi nó là tối ưu.
+Để thiết kế cho một mức rủi ro định trước, có thể chọn hệ số phân biệt tối đa $R_*>1$. Với kênh Q, điều kiện $\Gamma_Q\le\log R_*$ là đủ vì $R_n\le e^{\Gamma_Q}$. Với nhánh Geo-I, nếu muốn cùng mức bảo vệ cho hai quỹ đạo có độ lệch nhiều nhất $d_*>0$, điều kiện đủ là $C_s\le\log R_*/d_*$. Hai điều kiện này hướng dẫn cách chọn ngân sách cho một ứng dụng mới. Cấu hình tham chiếu trong thí nghiệm là một trường hợp được đánh giá, còn lựa chọn phù hợp cho từng ứng dụng phụ thuộc thêm vào chất lượng dịch vụ và chi phí truy vấn.

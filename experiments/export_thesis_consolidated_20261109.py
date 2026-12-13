@@ -72,7 +72,7 @@ EXTRA={
  's4':('Liên kết phiên S4 ở mức route-family proxy','s4'),
  's5':('S5: accuracy chọn cạnh tương lai trong hai ứng viên','s5'),
  's6':('S6 sau rẽ: chọn đích tương lai trong hai ứng viên','s6'),
- 's7':('S7: độ phân biệt payload có điều kiện trong common wrapper','s7'),
+ 's7':('S7: mức độ phân biệt nhu cầu tìm kiếm từ các bản tin gửi theo cùng quy tắc','s7'),
  's8':(r'S8 với attacker fusion: Hit100 (\%) / MAE (m)','s8'),
  'fusion':('S8 protected-partner: V1 và vòng attacker fusion V2','fusion'),
  'selected':('Các bộ ước lượng được chọn khi đánh giá GeoI-BQ trên các tác vụ bổ sung','extra-selected'),
@@ -184,6 +184,12 @@ def generated():
         cap,label=TABLES[name[:-4]]
         out[name]=longtable(text,cap,label,'footnotesize' if name in ('related.tex','privacy_ci.tex','sample_trace.tex') else 'small')
     for name,text in two.items():
+        if name == 's7.tex':
+            for original, label in [('Wire bằng nhau', r'Bản tin trùng (\%)'),
+                                    (r'Purpose\%', r'Đúng mục đích (\%)'),
+                                    (r'Category\%', r'Đúng loại POI (\%)'),
+                                    (r'Joint\%', r'Đúng cả hai (\%)')]:
+                text = text.replace(original, label)
         if name == 'selected.tex':
             text = supplementary_estimators()
         cap,label=EXTRA[name[:-4]]

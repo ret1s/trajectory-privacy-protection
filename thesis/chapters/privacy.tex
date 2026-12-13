@@ -346,24 +346,15 @@ randomness làm hỏng \eqref{eq:joint-conditional-assumption}. Raw partner có 
 GPS nên không nhận một cận $R_\ell$ hữu hạn như kênh Q. Nếu đưa raw side information vào $C$,
 phải kiểm tra lại conditional channel và prior; prior target khi đó có thể đã tập trung gần 1.
 
-\subsection{Public base là một thành viên có bảo đảm mạnh hơn của họ policy}
-\begin{proposition}[Độc lập output khi không có private adaptation]\label{prop:gamma-zero}
-Với $\Gamma_Q=0$ và các điều kiện về miền đầu ra, lịch gửi, ngân sách, phản hồi và ngữ cảnh ngoại sinh của
-Mệnh đề~\ref{prop:segments}, phân phối wire $O_n$ không phụ thuộc $X$ tại cùng $C$, nếu toàn bộ
-private dependence chỉ đi qua bounded scores. Điều này không bao gồm đáp án local hoặc side channels.
+\subsection{Khi việc chọn đoạn Q chỉ dựa trên thông tin công khai}
+\begin{proposition}[Tính độc lập của chuỗi truy vấn trong phương án nền]\label{prop:gamma-zero}
+Giả sử thông tin riêng chỉ ảnh hưởng đến lựa chọn đoạn qua các điểm số bị chặn. Với $\Gamma_Q=0$ và các giả thiết của Mệnh đề~\ref{prop:segments}, trong cùng ngữ cảnh công khai $C$, phân phối của chuỗi quan sát $O_n$ ở máy chủ độc lập với quỹ đạo $X$. Phát biểu này chỉ xét kênh truy vấn đã mô tả. Đáp án trên thiết bị vẫn có thể phụ thuộc vào GPS thật.
 \end{proposition}
 \begin{proof}
-Mỗi allowance bằng 0 nên $\alpha_j=0$ và $p_{j,a}=w_{j,a}$ với mọi score. Tại history ban đầu,
-phân phối action giống nhau cho mọi $X$. Giả sử điều này đúng tới prefix $j-1$: cùng prefix tạo
-cùng support/masses và cùng provider law, nên conditional law của bước $j$ cũng giống nhau.
-Quy nạp rồi marginal hóa augmented history cho $\Pr_X(O_n\in B)=\Pr_{X'}(O_n\in B)$.
+Mức phân bổ cho mỗi lần chọn bằng 0 nên $\alpha_j=0$ và $p_{j,a}=w_{j,a}$ với mọi điểm số. Ở lần chọn đầu tiên, phân phối các đoạn giống nhau cho mọi $X$. Giả sử kết luận đúng đến bước $j-1$. Tại cùng lịch sử, hai quỹ đạo có cùng thư viện đoạn, xác suất nền và quy luật phản hồi của máy chủ. Do đó phân phối có điều kiện ở bước $j$ cũng giống nhau. Theo quy nạp, lấy xác suất biên trên phần lịch sử máy chủ quan sát được cho $\Pr_X(O_n\in B)=\Pr_{X'}(O_n\in B)$.
 \end{proof}
 
-Hệ quả này xác định đúng vai trò của $\Gamma$: nó cho phép một mức thích nghi theo thông tin đã
-bảo vệ, thay cho việc luôn chọn theo public base. Chứng minh không nói $\Gamma>0$ là cần thiết hoặc
-luôn có utility cao hơn $\Gamma=0$. Lợi ích đó cần điều kiện calibration hoặc bằng chứng thực nghiệm
-riêng. Việc giữ Geo-I/REM làm upstream của họ phương pháp không thay kết luận độc lập của nhánh
-Q khi $\Gamma=0$; lớp Geo-I vẫn có phạm vi spatial/accounting riêng như đã nêu.
+Khi $\Gamma_Q=0$, thiết bị vẫn có thể tạo mốc Z bằng REM nhưng mốc ấy không ảnh hưởng đến xác suất chọn đoạn Q. Khi $\Gamma_Q>0$, thiết bị có thể ưu tiên đoạn đi qua vùng mà người dùng có nhiều khả năng đang ở. Mức tăng Recall phụ thuộc vào việc ưu tiên đó có giúp truy hồi đúng địa điểm hay không. Chương~\ref{ch:experiments} đối chiếu hai cách chọn trên cùng các chuyến đi.
 
 \subsection{Từ cơ chế lý tưởng đến mô phỏng}\label{sec:proof-implementation}
 
