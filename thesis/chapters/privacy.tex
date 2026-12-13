@@ -124,7 +124,7 @@ Predict belief, phát/retry khung cũ & 0 & Không đọc thêm private GPS\\\bo
 
 Cap giới hạn tổng độ nhạy thông tin, không giới hạn tổng chiều dài đường đi. Ví dụ sau khi đã
 dùng hết 23 đơn vị, request vẫn có thể phát từ các trạng thái đã bảo vệ; điều mất dần là khả năng
-thích nghi với GPS mới. Ngược lại, đặt lại ledger mỗi lần restart sẽ làm hỏng cận của một phiên.
+thích nghi với GPS mới. Ngược lại, đặt lại ngân sách sau mỗi lần khởi động sẽ làm hỏng cận của một phiên.
 Nhiều phiên có thể liên kết cần một bài toán composition mới.
 
 Cận $C_sD_\infty$ thuận tiện nhưng có thể lỏng. Với $d_i=d(x_i,x_i')$, một envelope tinh hơn là
@@ -178,15 +178,12 @@ Trong biểu diễn integer \eqref{eq:integer-kernel}, phép cộng cho
 &=DT^2S.
 \label{eq:integer-sum}
 \end{align}
-Hơn nữa $W_a/(DT^2S)=p_a$. Lấy mẫu uniform integer bằng rejection với nguồn bit đều cho đúng PMF
-này, tránh việc chuyển các probabilities về số thực rồi tích lũy gây mất support nhỏ. Tính đúng
-PMF hữu hạn không chứng nhận rằng PCG của simulator là nguồn randomness mật mã hoặc nguồn bit lý tưởng.
+Vì $W_a/(DT^2S)=p_a$, lấy mẫu số nguyên đều bằng phương pháp loại bỏ với nguồn bit đều cho đúng phân phối hữu hạn đã đặc tả. Cách này tránh mất những ứng viên có xác suất rất nhỏ khi cộng dồn các số dấu phẩy động. Tính đúng của phân phối dưới giả thiết bit đều chưa xác lập chất lượng của nguồn giả ngẫu nhiên dùng trong mô phỏng.
 
 \subsection{Nhiều đoạn Q: cận không cần biết trước thời lượng}
 \begin{proposition}[Hợp thành thích nghi theo đoạn]\label{prop:segments}
-Giả sử Mệnh đề~\ref{prop:q} đúng tại mọi augmented prefix, counter không reset, và replies có cùng
-conditional law ở cùng history. Với allowance \eqref{eq:q-allowance}, toàn wire transcript qua
-$n$ lần chọn đoạn thỏa, cho mọi event $B$,
+Giả sử Mệnh đề~\ref{prop:q} đúng với mọi lịch sử mở rộng khả thi, số lần chọn được giữ qua gián đoạn và máy chủ có cùng phân phối phản hồi khi đã biết cùng lịch sử. Với mức phân bổ ở \eqref{eq:q-allowance}, sau $n$ lần chọn đoạn, mọi sự kiện quan sát $B$ đều thỏa
+
 \begin{equation}
 \Pr_X(O_n\in B)\le R_n\Pr_{X'}(O_n\in B),\qquad
 R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})\le e^{\Gamma_Q}.
@@ -194,10 +191,7 @@ R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})\le e^{\Gamma_Q}.
 \end{equation}
 \end{proposition}
 \begin{proof}
-Phân tích trên history chứa action/nhãn lane giả. Tại cùng history, conditional ratio của lần chọn
-$j$ bị chặn bởi $1+\varepsilon_{Q,j}$. Provider responses có cùng conditional law nên không thêm
-thừa số; phát các khung đã commit, cache suy từ replies và retry cố định là hậu xử lý. Nhân theo
-chain rule rồi marginal hóa history mở rộng cho \eqref{eq:q-session}.
+Xét lịch sử gồm cả đoạn đã chọn và nhãn làn đường của từng điểm Q. Với cùng lịch sử này, tỷ số xác suất ở lần chọn thứ $j$ không vượt quá $1+\varepsilon_{Q,j}$. Phân phối phản hồi của máy chủ giống nhau dưới hai giả thuyết. Việc phát tiếp đoạn đã chọn, lưu địa điểm nhận được hay gửi lại theo lịch công khai đều là hậu xử lý. Áp dụng quy tắc nhân cho các lần chọn rồi lấy xác suất biên trên phần lịch sử mà máy chủ quan sát được, ta thu được \eqref{eq:q-session}.
 
 Do $1/[j(j+1)]=1/j-1/(j+1)$,
 \begin{equation}
@@ -326,7 +320,7 @@ $\mathbf X,\mathbf X'$, giả sử conditional channel thứ $\ell$ thỏa
 \le R_\ell\Pr_{\mathbf X'}\{O^{(\ell)}\in B\mid h_{\ell-1},C\}.
 \label{eq:joint-conditional-assumption}
 \end{equation}
-Các cận phải đúng sau conditioning, với support chung, ledger đúng và randomness mới phù hợp;
+Các cận phải đúng khi đã biết lịch sử chung, với cùng miền đầu ra, ngân sách được ghi nhận đầy đủ và nguồn ngẫu nhiên mới phù hợp;
 không chỉ đúng cho từng marginal channel khi đứng riêng. Khi đó joint transcript thỏa cận
 $R_{\rm joint}=\prod_{\ell=1}^mR_\ell$. Các private inputs có thể tương quan.
 \end{corollary}
@@ -354,7 +348,7 @@ phải kiểm tra lại conditional channel và prior; prior target khi đó có
 
 \subsection{Public base là một thành viên có bảo đảm mạnh hơn của họ policy}
 \begin{proposition}[Độc lập output khi không có private adaptation]\label{prop:gamma-zero}
-Với $\Gamma_Q=0$ và cùng các điều kiện support, clock, ledger/provider, ngữ cảnh ngoại sinh của
+Với $\Gamma_Q=0$ và các điều kiện về miền đầu ra, lịch gửi, ngân sách, phản hồi và ngữ cảnh ngoại sinh của
 Mệnh đề~\ref{prop:segments}, phân phối wire $O_n$ không phụ thuộc $X$ tại cùng $C$, nếu toàn bộ
 private dependence chỉ đi qua bounded scores. Điều này không bao gồm đáp án local hoặc side channels.
 \end{proposition}

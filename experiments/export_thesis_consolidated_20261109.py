@@ -179,6 +179,8 @@ def generated():
         if name == 'related.tex':
             text = text.replace('chưa có comparator đã audit trong repo',
                                 'chưa đánh giá trực tiếp trên cùng tác vụ')
+            text = text.replace('Chạy Markov adaptation; không có checkpoint Transformer gốc',
+                                'Mô hình Markov thay cho Transformer của công trình gốc')
         cap,label=TABLES[name[:-4]]
         out[name]=longtable(text,cap,label,'footnotesize' if name in ('related.tex','privacy_ci.tex','sample_trace.tex') else 'small')
     for name,text in two.items():

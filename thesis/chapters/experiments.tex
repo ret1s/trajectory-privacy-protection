@@ -3,12 +3,13 @@
 Thực nghiệm là phép đối chiếu có kiểm soát trên các chuyến mô phỏng. Mỗi phương pháp phục vụ cùng hành trình và cùng nhu cầu tìm địa điểm. Từ dữ liệu công khai của từng phương pháp, người quan sát thử suy ra một mục tiêu xác định trước. Ba đại lượng được đối chiếu là sai số suy luận, chất lượng danh sách địa điểm mà người dùng nhận được và chi phí để có danh sách đó.
 
 \noindent\begin{tabularx}{\linewidth}{@{}P{1cm}P{4.1cm}Y@{}}\toprule
-\textbf{Case} & \textbf{Target} & \textbf{Quan sát thực sự dùng trong trial chính}\\\midrule
-S1 & GPS tại tick đang xét & Một packet tại tick dịch vụ công khai; không xem trước/sau.\\
-S2 & Proxy tọa độ cửa sổ muộn & Tất cả wire trong 540--600 s; target là trung bình bốn GPS ticks. Chưa đo suy luận nơi dừng ngữ nghĩa.\\
-S3 & Đường đã đi & Toàn wire 0--600 s; tái dựng 31 GPS theo timestamp, rồi gộp sai số.\\
-S9 & GPS đầu phiên & Toàn wire, biết public clock và mốc bắt đầu.\\
-S10 & GPS cuối phiên & Toàn wire, biết phiên đóng tại 600 s; không giả định attacker không biết lúc kết thúc.\\\bottomrule
+\textbf{Mã} & \textbf{Mục tiêu suy luận} & \textbf{Thông tin người quan sát được dùng}\\\midrule
+S1 & GPS ở thời điểm gửi & Một gói tại mốc đang xét. Các gói trước và sau mốc này được giữ kín.\\
+S2 & Vị trí đại diện trong phút cuối & Toàn bộ truy vấn từ giây 540 đến 600. Đáp án là trung bình của bốn vị trí GPS trong khoảng này.\\
+S3 & Đường đã đi & Toàn bộ truy vấn trong 600 giây. Sai số được tính ở từng mốc trong 31 mốc GPS rồi lấy trung bình.\\
+S9 & GPS đầu phiên & Toàn bộ chuỗi truy vấn, biết lịch gửi và thời điểm bắt đầu.\\
+S10 & GPS cuối phiên & Toàn bộ chuỗi truy vấn, biết phiên kết thúc ở giây 600.\\\bottomrule
+
 \end{tabularx}
 
 Với target $x_i$, ước lượng $\hat x_i$ và sai số Euclid theo mét $e_i=\|x_i-\hat x_i\|$:
@@ -20,17 +21,11 @@ Hit100 cho biết bao nhiêu lần người quan sát định vị đúng trong 
 
 \textbf{Chất lượng dịch vụ theo đáp án.} Tại thời điểm $t$, tập tham chiếu $T_{t,\psi}$ gồm tối đa năm địa điểm phù hợp nhất với GPS và nhu cầu thật. Gọi $U_t$ là tập ứng viên hợp lệ thiết bị thực sự có được. Khi đó Recall@5 bằng $|T_{t,\psi}\cap U_t|/|T_{t,\psi}|$. Vì thiết bị áp dụng cùng bộ lọc và thứ tự xếp hạng như khi lập đáp án tham chiếu, chỉ số này cho biết thiết bị tìm lại được bao nhiêu phần trong năm đáp án đầu. Ứng dụng vẫn trả toàn bộ danh sách phù hợp đã sắp xếp. Trường hợp tập tham chiếu rỗng được ghi là N/A và được thống kê riêng khi báo cáo mẫu số. Điểm chung (macro) lấy trung bình đều trên các mục đích có đáp án hợp lệ. Bốn mục đích gồm tìm địa điểm gần nhất, đến nhanh nhất theo chi phí di chuyển, nằm trong bán kính 1.000 m và ít phải đi vòng nhất khi đã biết đích đến trên thiết bị. Chi phí trên mạng đường có hướng được dùng để đánh giá dịch vụ, còn sai số định vị được tính theo khoảng cách Euclid.
 
-Gộp tick trong trip, các trip/draw trong family, rồi trung bình family. TEST có 20 family; mỗi family hai
-chuyến và ba defense draws. Bootstrap \textbf{10.000 lần theo family}, giữ ghép cùng family giữa các phương pháp,
-seed công khai 20261028. CI là percentile 95\% theo bootstrap~\cite{efron}; không coi 120 trip-draw là 120 family độc lập.
-Hit và MAE dùng model được chọn riêng theo loss; hai số trong một ô không nhất thiết từ cùng một estimator.
+Kết quả được gộp theo thứ tự từ mốc thời gian đến chuyến đi rồi đến nhóm tuyến. Tập kiểm tra có 20 nhóm, mỗi nhóm gồm hai chuyến và mỗi chuyến được đánh giá với ba lần lấy mẫu của cơ chế bảo vệ. Khoảng tin cậy 95\% được tính theo phân vị của 10.000 lần lấy mẫu lại các nhóm tuyến, giữ cùng nhóm cho mọi phương pháp trong mỗi lần lấy mẫu (hạt giống 20261028)~\cite{efron}. Như vậy, 120 lượt đánh giá vẫn chỉ đại diện cho 20 nhóm tuyến. Hit100 và MAE được dùng riêng để chọn bộ ước lượng, nên hai giá trị trong một ô có thể đến từ hai mô hình khác nhau.
 
-\textbf{Vì sao cần bộ đo này?} (i) Target và cửa sổ quan sát vẫn có cùng ý nghĩa khi output là một điểm hoặc
-nhiều điểm; (ii) utility đo đáp án thực nhận thay vì chỉ độ lệch điểm giả; (iii) request/response tính đủ các
-fake events; (iv) metrics gốc được giữ khi áp dụng được. Bộ đo là một \emph{protocol kết hợp metrics đã biết},
-không tuyên bố phát minh MAE/Recall hay thay thế mọi phép đo của nghiên cứu trước.
+Việc giữ cùng mục tiêu định vị và cùng cửa sổ quan sát cho phép so sánh phương pháp gửi một tọa độ với phương pháp gửi nhiều điểm. Về phía người dùng, Recall đo trực tiếp những địa điểm tìm lại được. Về phía dịch vụ, chi phí tính cả các gói giả và phản hồi phát sinh. Các thước đo gốc của từng công trình vẫn được báo cáo khi có đủ dữ liệu và đúng loại đầu ra.
 
-\subsection{Metrics cho liên kết, tương lai và nội dung truy vấn}
+\subsection{Thước đo cho liên kết phiên, dự đoán hành trình và nội dung truy vấn}
 Với S4, target nhị phân $y=1$ nghĩa hai phiên thuộc cùng route family. Balanced accuracy (BA) là
 $\frac12(\mathrm{TPR}+\mathrm{TNR})$, không bị tỷ lệ hai lớp chi phối như accuracy thường. Macro-F1
 lấy trung bình F1 của hai lớp. ROC-AUC đo xếp hạng probability; AUC trung bình block và AUC pooled
@@ -43,16 +38,9 @@ Với probability $p_i$ cho lớp 1 và $y_i\in\{0,1\}$, hai thước đo xác s
 \operatorname{Brier}&=\frac1N\sum_i(p_i-y_i)^2,\label{eq:brier}\\
 \operatorname{LogLoss}&=-\frac1N\sum_i[y_i\log p_i+(1-y_i)\log(1-p_i)].\label{eq:logloss}
 \end{align}
-Implementation áp dụng clipping probability theo protocol trước log. Brier/log loss thấp hơn có
-lợi cho attacker, không tự gọi là privacy budget hoặc ASR của paper khác. S6 còn đo Hit100/MAE
-của tọa độ đích ứng viên được chọn tới GPS cuối. Quan sát chỉ là prefix trước cutoff và phải kiểm
-tra target còn nằm trong tương lai.
+Trước khi lấy logarit, xác suất dự báo được giới hạn trong một khoảng nằm bên trong $(0,1)$ để tránh lấy logarit của 0. Giá trị Brier và mất mát logarit càng thấp thì dự báo của bên quan sát càng sát kết quả. Ở S6, thí nghiệm còn đo Hit100 và MAE giữa đích được dự đoán và GPS cuối chuyến. Bên quan sát chỉ thấy các truy vấn trước thời điểm dự đoán, khi xe chưa tới đích.
 
-S7 đo equality của wire khi thay request local nhưng giữ trajectory/context. Với prior cân bằng trên
-$m$ nhãn mà cùng wire, conditional Bayes vulnerability là $1/m$. Các mốc $1/4$, $1/6$, $1/24$ chỉ
-đúng trong phép thử purposes/categories cân bằng đã khai báo; không là prior của người dùng thực.
-S8 đo Hit100/MAE ở cùng target/cutoff dưới bốn quyền quan sát và chênh lệch joint trừ target-only.
-Số quan sát tính cả hai kênh; không thay common time window bằng cùng số packets.
+S7 kiểm tra xem khi chỉ đổi nhu cầu tìm kiếm trên máy thì chuỗi bản tin nhà cung cấp nhận được có thay đổi hay không. Nếu $m$ nhãn ban đầu đồng khả năng và đều tạo cùng bản tin, xác suất đoán đúng nhãn sau khi xem bản tin vẫn là $1/m$. Các mốc $1/4$, $1/6$ và $1/24$ lần lượt ứng với bốn mục đích, sáu loại địa điểm và tổ hợp của chúng trong phép thử cân bằng. Ngoài thực tế, các nhu cầu có thể xuất hiện với tần suất khác nhau. Ở S8, Hit100 và MAE được đo cho cùng mục tiêu và cùng cửa sổ thời gian dưới bốn điều kiện quan sát. Khi thêm kênh thứ hai, thí nghiệm tính tất cả các gói trên cả hai kênh.
 
 \subsection{Mẫu số, dữ liệu thiếu và độ bất định}
 Các tác vụ mở rộng S4--S8 được đo riêng ở Mục~\ref{sec:extended-scenarios}, với target và nhóm phụ thuộc
@@ -129,9 +117,7 @@ Semantic correlation* & GPS thật + bốn dummy & K5, pool128; semantic từ PO
 Fake-query insertion* & Tập real/dummy + fake packets & K5; tối đa hai fake giữa lần thật, chờ 5--15 s, 24 ứng viên, similarity 0,75; road/history adaptation.\\
 \textbf{GeoI-BQ v1} & Năm Q-only / tick & Cùng chuỗi tọa độ Q và thời điểm gửi cho các phép đo riêng tư, chất lượng và chi phí.\\\bottomrule
 \end{tabularx}
-\textbf{Dấu * luôn nghĩa adaptation}, không là implementation chính thức hoặc kết quả do tác giả paper báo cáo.
-Giữ những cơ chế có thể audit; thay predictor/data được công bố rõ. Không ép các epsilon hoặc K khác bản chất
-thành ``cùng mức privacy''. AnotherMe offline và DLS/RDG lịch sử không là đối chứng online gần đây.
+Dấu * đánh dấu ba phương pháp được điều chỉnh cho cùng mạng đường và dữ liệu thí nghiệm. Bảng trên ghi bộ dự đoán hoặc nguồn dữ liệu đã thay ở từng phương pháp. Do $K$ và $\varepsilon$ có ý nghĩa khác nhau giữa các cơ chế, việc dùng cùng một giá trị số cũng chưa bảo đảm cùng mức riêng tư. AnotherMe xét việc công bố dữ liệu ngoại tuyến; DLS và RDG là các phương pháp được khảo sát trước đó.
 
 \textbf{Người quan sát ước lượng vị trí như thế nào?} Thí nghiệm xét các cách ước lượng từ hình học và lịch sử di chuyển, hồi quy bằng \textbf{Extra Trees} (64 cây)~\cite{extratrees}, hồi quy bằng \textbf{k láng giềng gần nhất} ($k=1$ hoặc $5$) và dự đoán theo phân phối tiên nghiệm. Để ước lượng điểm đầu hoặc cuối, người quan sát còn có thể nối các điểm giữa hai lần gửi theo thứ tự công bố hoặc theo khoảng cách hình học. Họ thấy tọa độ và thời điểm gửi. Điểm Z nội bộ, phân phối vị trí trên thiết bị và nhãn phân biệt điểm thật với điểm giả được giữ kín.
 

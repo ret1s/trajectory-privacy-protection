@@ -9,7 +9,7 @@
 \midrule\endhead
 \midrule\multicolumn{6}{r}{\small\textit{Còn tiếp ở trang sau}}\\\endfoot
 \bottomrule\endlastfoot
-\textbf{TransProtect} 2024\cite{transprotect}\newline Học chuyển động + chọn miền + obfuscation & Một tọa độ thay thế/mốc & F: S1, S3\newline P: S2 & EIE; tấn công VehiTrack & Travel-cost distortion $\Delta$c; chi phí vận hành chưa có contract chung & Chạy Markov adaptation; không có checkpoint Transformer gốc \\
+\textbf{TransProtect} 2024\cite{transprotect}\newline Học chuyển động + chọn miền + obfuscation & Một tọa độ thay thế/mốc & F: S1, S3\newline P: S2 & EIE; tấn công VehiTrack & Travel-cost distortion $\Delta$c; chi phí vận hành chưa có contract chung & Mô hình Markov thay cho Transformer của công trình gốc \\
 \textbf{Semantic correlation} 2026\cite{semantic}\newline Tương quan ngữ nghĩa và thời gian & GPS thật + K-1 dummy & F: S1\newline P: S2, S3 & Anonymity success rate (ASR) & DER là chất lượng dummy; thời gian sinh & Chạy OSM/empirical adaptation; không tái lập AMap/LSTM \\
 \textbf{Fake queries} 2026\cite{fake}\newline Chèn query toàn giả giữa query thật & Real+dummy sets và fake packets & F: S1, S3\newline P: S2 & ASR; số đường khó phân biệt & Thời gian/RSS; chưa đo Recall POI chung & Chạy road/history adaptation, giữ fake timing và mọi chi phí \\
 \textbf{EV querying} 2024\cite{ev}\newline Approximate Geo-I + dummy + Edge & Vị trí nhiễu và dummy; chọn trạm sạc local & P: S1, S2, S3 & ($\varepsilon$,$\delta$)-AGeoI; IBU/Wasserstein & Cost of Privacy (CoP), tỷ lệ CoP=0 & Khảo sát; chưa có adaptation cùng dịch vụ và giả định Edge \\

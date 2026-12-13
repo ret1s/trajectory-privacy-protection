@@ -27,20 +27,20 @@ Tôi xin chân thành cảm ơn thầy Phan Trọng Nhân đã hướng dẫn t�
 LBS & Location-based Services -- dịch vụ dựa trên vị trí.\\
 LSP & Location Service Provider -- nhà cung cấp dịch vụ vị trí.\\
 POI & Point of Interest -- địa điểm được quan tâm.\\
-Geo-I & Geo-indistinguishability -- bảo đảm privacy theo khoảng cách vị trí.\\
-REM & Road Exponential Mechanism -- kernel mũ trên miền đường công khai trong luận văn.\\
+Geo-I & Geo-indistinguishability -- bảo đảm riêng tư theo khoảng cách giữa hai vị trí.\\
+REM & Road Exponential Mechanism -- cơ chế hàm mũ trên mạng đường công khai.\\
 DP & Differential Privacy -- riêng tư vi sai.\\
 SUMO & Simulation of Urban MObility -- mô phỏng giao thông vi mô.\\
 FCD & Floating Car Data -- trạng thái phương tiện theo thời gian từ mô phỏng.\\
 OSM & OpenStreetMap -- nguồn dữ liệu bản đồ mở.\\
-GPS/GNSS & Hệ thống định vị vệ tinh; phân biệt GPS dùng bảo vệ và GPS dùng xếp hạng local.\\
+GPS/GNSS & Hệ thống định vị vệ tinh; phân biệt lần đọc để cập nhật mốc và lần đọc để xếp hạng trên máy.\\
 PMF & Probability Mass Function -- hàm xác suất trên miền rời rạc.\\
-LR & Likelihood Ratio -- tỷ số xác suất/khả năng của cùng output dưới hai input.\\
+LR & Likelihood Ratio -- tỷ số khả dĩ của cùng quan sát dưới hai giả thuyết.\\
 TV & Total Variation -- khoảng cách biến thiên toàn phần giữa hai phân phối.\\
 CI & Confidence Interval -- khoảng tin cậy.\\
 BA/AUC & Balanced Accuracy; diện tích dưới đường ROC.\\
-MAE/EIE & Sai số tuyệt đối trung bình; sai số suy luận kỳ vọng theo contract tương ứng.\\
-ASR/DER & Các metrics trong paper dummy-based; chỉ tính khi đáp ứng đúng định nghĩa nguồn.\\
+MAE/EIE & Sai số tuyệt đối trung bình; sai số suy luận kỳ vọng theo định nghĩa của từng phép đo.\\
+ASR/DER & Các thước đo trong nghiên cứu về điểm giả, dùng theo định nghĩa của công trình gốc.\\
 kNN & k-Nearest Neighbors -- mô hình láng giềng gần nhất.\\
 JSON & Định dạng bản tin ứng dụng được dùng trong phép đếm byte.\\
 N/A & Không áp dụng hoặc chưa đủ đầu vào hợp lệ để tính; không mang giá trị 0.\\
@@ -51,23 +51,23 @@ N/A & Không áp dụng hoặc chưa đủ đầu vào hợp lệ để tính; k
 \begin{small}\setstretch{1.08}
 \begin{longtable}{@{}P{2.5cm}P{13cm}@{}}
 \textbf{Ký hiệu} & \textbf{Ý nghĩa và đơn vị}\\\midrule
-$X=(x_i)_i$ & Trajectory thật ở các mốc có thể đọc; tọa độ trong một hệ chiếu mét cố định.\\
-$C$ & Ngữ cảnh công khai: bản đồ, catalogue, clock, cấu hình, provider law.\\
+$X=(x_i)_i$ & Quỹ đạo thật ở các mốc có thể đọc; tọa độ trong một hệ chiếu mét cố định.\\
+$C$ & Ngữ cảnh công khai: bản đồ, danh mục địa điểm, lịch gửi, cấu hình và quy luật phản hồi.\\
 $V,a_v$ & Tập trạng thái đường công khai và tọa độ của trạng thái $v$.\\
-$Z_t,E$ & Điểm tham chiếu đã bảo vệ; lịch sử nội bộ gồm các Z và nhánh test.\\
-$b_t(s)$ & Belief gần đúng về trạng thái người dùng, tính từ thông tin đã bảo vệ.\\
-$Q_t,K$ & Khung gồm $K$ query slots gửi tại một mốc; prototype dùng $K=5$.\\
+$Z_t,E$ & Điểm tham chiếu đã bảo vệ; lịch sử nội bộ gồm các mốc Z và kết quả phép thử giữ hay đổi mốc.\\
+$b_t(s)$ & Phân phối ước lượng trạng thái đường của người dùng, tính từ thông tin đã bảo vệ.\\
+$Q_t,K$ & Khung gồm $K$ tọa độ truy vấn tại cùng một thời điểm; thí nghiệm dùng $K=5$.\\
 $A_a,\mathcal A_j$ & Một đoạn ba khung Q và thư viện các đoạn ở lần chọn $j$.\\
-$\mathcal H_j$ & Lịch sử phân tích có đoạn đã chọn, lane giả và replies; mạnh hơn wire tọa độ.\\
-$O_n$ & Transcript server sau $n$ lần chọn đoạn: Q, thứ tự, clock, request/reply, retry.\\
+$\mathcal H_j$ & Lịch sử mở rộng gồm đoạn đã chọn, nhãn làn của các điểm Q và phản hồi.\\
+$O_n$ & Chuỗi quan sát của máy chủ sau $n$ lần chọn đoạn, gồm các Q, thứ tự, thời điểm, nội dung trao đổi và lần gửi lại.\\
 $w_a,p_a$ & Phân phối nền và phân phối thích nghi khi chọn đoạn.\\
-$v_a,z_a$ & Điểm lập kế hoạch trước chuẩn hóa; điểm bị chặn đưa vào kernel.\\
-$u,C_s$ & Chi phí một đơn vị và cap Geo-I từng phiên, đơn vị m$^{-1}$.\\
-$B,H_{\rm cfg},M$ & Tham số ngân sách danh nghĩa, tham số accounting và số đơn vị cap; $M=2H_{\rm cfg}-1$.\\
-$\varepsilon_{Q,j},\Gamma_Q$ & Allowance chọn đoạn thứ $j$ và cap Q cả phiên, không có đơn vị.\\
-$L,k$ & Độ sâu phản hồi mỗi loại POI/tọa độ; độ sâu reference đánh giá, lần lượt 60 và 5.\\
-$\psi_t,U_t,T_{t,\psi}$ & Nhu cầu thật tại local; cache hợp lệ; tập POI reference tại GPS/nhu cầu đang xét.\\
-$D_\infty(X,X')$ & Độ lệch tọa độ lớn nhất giữa hai traces trên cùng lịch, đơn vị mét.\\
-$R_n,\delta_n$ & Cận LR của kênh Q và cận TV cả phiên so với matched public base.\\
-$\eta,\tau,\nu$ & Sai số calibration/proxy và chuyển miền có điều kiện; chưa biết không được đặt bằng 0.\\
+$v_a,z_a$ & Điểm lập kế hoạch trước chuẩn hóa; điểm bị chặn dùng để lấy mẫu.\\
+$u,C_s$ & Chi phí một đơn vị và trần ngân sách Geo-I của phiên, đơn vị m$^{-1}$.\\
+$B,H_{\rm cfg},M$ & Tham số ngân sách danh nghĩa, tham số phân bổ và số đơn vị ngân sách; $M=2H_{\rm cfg}-1$.\\
+$\varepsilon_{Q,j},\Gamma_Q$ & Mức phân bổ cho lần chọn đoạn thứ $j$ và ngân sách chọn Q cả phiên, không có đơn vị.\\
+$L,k$ & Độ sâu phản hồi mỗi loại POI/tọa độ; số địa điểm tham chiếu khi đánh giá, lần lượt 60 và 5.\\
+$\psi_t,U_t,T_{t,\psi}$ & Nhu cầu tìm kiếm trên máy, tập địa điểm đã nhận còn hiệu lực và tập địa điểm tham chiếu tại vị trí đang xét.\\
+$D_\infty(X,X')$ & Độ lệch tọa độ lớn nhất giữa hai quỹ đạo trên cùng lịch, đơn vị mét.\\
+$R_n,\delta_n$ & Cận LR của kênh Q và cận TV cả phiên so với phương án nền công khai tương ứng.\\
+$\eta,\tau,\nu$ & Sai số hiệu chuẩn, sai lệch phân phối và sai số đại diện khi chuyển sang miền đánh giá.\\
 \end{longtable}\end{small}

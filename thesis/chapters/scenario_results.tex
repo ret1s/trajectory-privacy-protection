@@ -66,33 +66,32 @@ Nhóm bộ ước lượng cơ sở (V1) dùng Extra Trees với 64 cây, kNN, p
 
 \input{generated/fusion}
 
-Semantic* tăng Hit100 từ 45 lên 75\%; Fake-query* từ 16,67 lên 68,33\%. Điều này minh họa vì sao
-một attacker bank thiếu thao tác cơ bản có thể làm defense trông mạnh hơn. REM-Z có MAE giảm nhưng
-selected Hit100 cũng giảm ở TEST; selection đúng protocol không bảo đảm mọi loss TEST đều cải thiện.
+Khi bộ ước lượng được phép đối chiếu hai tập tọa độ, Hit100 tăng từ 45 lên 75\% ở Semantic* và từ 16,67 lên 68,33\% ở Fake-query*. Nếu chỉ xét từng tập riêng, thí nghiệm sẽ đánh giá thấp khả năng định vị của người quan sát. Với REM-Z, sai số trung bình giảm nhưng tỷ lệ đoán trúng trong 100 m trên tập kiểm tra cũng giảm. Mô hình được chọn theo từng tiêu chí trên tập lựa chọn có thể cho kết quả khác trên các chuyến kiểm tra.
+
 Nhóm mở rộng được thiết kế sau khi đã xem kết quả cơ sở. Chênh lệch này đo độ nhạy với cách suy luận trên cùng tập chuyến. Kiểm định độc lập cần một tập khác.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/joint_attack_fusion.pdf}
-\caption{S8 protected-partner: readout V1 và V2. Fusion bổ sung làm rõ rủi ro giao hai tập chứa GPS thật.}
+\caption{S8 khi người đi cùng cũng bảo vệ vị trí. Đối chiếu hai tập tọa độ có thể giúp nhận diện vị trí thật xuất hiện ở cả hai.}
 \label{fig:fusion}
 \end{figure}
 
 Khi kênh thứ hai cung cấp GPS thật, người quan sát có thể lấy trực tiếp tâm các tọa độ trên kênh này và đạt Hit100 bằng 100\%. Ở TransProtect*, một bộ ước lượng kết hợp đồng hạng trên tập lựa chọn được chọn để đánh giá và chỉ đạt 98,33\% trên tập kiểm tra. Hai con số trả lời hai câu hỏi khác nhau: thông tin công khai cho phép làm tốt đến đâu với phép đọc trực tiếp, và mô hình được chọn trước đạt bao nhiêu trên dữ liệu kiểm tra. Phụ lục~\ref{app:repro} giải thích cách đối chiếu hai phép đo.
 
-\subsection{Tổng hợp mức hoàn thành theo scenario}
+\subsection{Kết quả và phạm vi suy luận theo tình huống}
 \begin{longtable}{@{}P{1cm}P{5.0cm}P{9.4cm}@{}}
-\caption{Mức bằng chứng hiện có; không đồng nhất coverage với bảo vệ tuyệt đối.}\label{tab:scenario-status}\\
-\toprule Case & Bằng chứng hiện có & Điều chưa được kết luận\\\midrule\endfirsthead
-\toprule Case & Bằng chứng hiện có & Điều chưa được kết luận\\\midrule\endhead
+\caption{Kết quả đã kiểm tra và giới hạn diễn giải trong mười tình huống.}\label{tab:scenario-status}\\
+\toprule Mã & Bằng chứng hiện có & Điều chưa được kết luận\\\midrule\endfirsthead
+\toprule Mã & Bằng chứng hiện có & Điều chưa được kết luận\\\midrule\endhead
 \bottomrule\endfoot
-S1 & Isolated-event Hit100/MAE & Không là chứng nhận mọi snapshot attacker.\\
-S2 & Late-window coordinate proxy & Chưa suy luận semantic stop/home/work.\\
-S3 & Whole-window reconstruction & Không là xác nhận ngoài cohort/thành phố.\\
-S4 & Route-family association và odds có điều kiện & Nhãn người/xe vật lý, account anonymity còn N/A.\\
-S5 & Causal two-edge diagnostic & Raw chance: chưa tách đóng góp defense.\\
-S6 & Two-destination post-turn, Raw có tín hiệu & Unrestricted destination/routine history còn ngoài trial.\\
-S7 & Conditional payload noninterference & Natural intent hoặc route-correlated purpose chưa đo.\\
-S8 & Aligned correlated channels, bank fusion & Native co-travel, association detection và joint theorem riêng.\\
-S9 & First GPS từ toàn transcript & Không dựa vào giấu public start clock.\\
-S10 & Last GPS từ toàn transcript & Không dựa vào giấu end clock hoặc bỏ packet cuối bằng delay.\\
+S1 & Hit100 và MAE từ một gói & Kết quả phụ thuộc các bộ ước lượng đã thử.\\
+S2 & Tọa độ trung bình trong phút cuối & Chưa xác định nơi dừng là nhà hay nơi làm việc.\\
+S3 & Tái dựng vị trí qua cả chuyến & Mới đánh giá trên mạng đường và các tuyến đã xét.\\
+S4 & Liên kết nhóm tuyến giữa hai phiên & Chưa có nhãn danh tính người hoặc xe.\\
+S5 & Dự đoán giữa hai nhánh đường & Ngay cả GPS thật cũng cho kết quả gần mức ngẫu nhiên.\\
+S6 & Chọn giữa hai đích sau khi rẽ & Chưa xét đích bất kỳ hay lịch sử đi lại thường ngày.\\
+S7 & So bản tin khi đổi nhu cầu trên máy & Ý định tương quan với tuyến đường vẫn có thể bị suy ra.\\
+S8 & Kết hợp hai chuỗi vị trí đã căn chỉnh & Chưa đánh giá trên các chuyến đồng hành thực tế. Cận nhiều kênh cần các giả thiết riêng.\\
+S9 & Ước lượng điểm đầu từ cả chuyến & Bên quan sát biết thời điểm bắt đầu.\\
+S10 & Ước lượng điểm cuối từ cả chuyến & Bên quan sát biết thời điểm kết thúc và thấy cả gói cuối.\\
 \end{longtable}

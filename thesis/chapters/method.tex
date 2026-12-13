@@ -37,16 +37,9 @@ từng tác vụ. Ngữ cảnh $C$ gồm bản đồ, cấu hình, public clock,
 Lịch sử nội bộ đã bảo vệ $E$ gồm các nhánh noisy test và điểm REM. Belief được tính từ thông tin
 này cùng bối cảnh cho phép; không đọc trực tiếp GPS để thay thư viện Q.
 
-Transcript $O_n$ của server gồm các Q theo thứ tự, timestamp, request/reply và retry sau $n$ lần chọn
-đoạn. GPS local, $\psi_t$, belief, ledger và cờ fresh/reuse không thuộc transcript. Đáp án đã lọc tại
-thiết bị cũng không được gửi ngược lại trong mô hình này. Nếu một ứng dụng gửi click, destination
-hoặc diagnostics riêng lên server, kênh quan sát đã thay đổi và phải được phân tích bổ sung.
+Sau $n$ lần chọn đoạn, chuỗi quan sát $O_n$ của nhà cung cấp gồm các điểm Q theo thứ tự, thời điểm gửi, nội dung trao đổi và các lần gửi lại. Thiết bị giữ GPS, nhu cầu $\psi_t$, phân phối vị trí, ngân sách đã dùng, quyết định giữ hay đổi mốc và danh sách kết quả đã lọc. Nếu ứng dụng gửi thêm địa điểm người dùng đã chọn, nhà cung cấp có thêm một kênh quan sát cần được phân tích riêng.
 
-Để chứng minh nhiều bước, lịch sử $\mathcal H_j$ giữ cả các đoạn đã chọn, nhãn lane giả và replies.
-Nó mạnh hơn wire chỉ gồm tọa độ: lane aliases có thể cùng tọa độ nhưng dẫn tới thư viện khác ở bước
-sau. Các nhãn lane đó thuộc hành động giả do mô hình sinh, không phải lane thật của người dùng.
-Phân tích trên lịch sử mở rộng rồi chiếu xuống wire tránh giả định sai rằng tọa độ xác định duy nhất
-toàn bộ trạng thái chuyển tiếp.
+Trong chứng minh, lịch sử $\mathcal H_j$ còn ghi đoạn đã chọn, làn đường gắn với từng điểm Q và các phản hồi. Hai làn đường có thể được biểu diễn bằng cùng một tọa độ nhưng dẫn tới những đoạn tiếp theo khác nhau. Nhãn làn ở đây thuộc về đoạn truy vấn do thiết bị chọn. Xét lịch sử mở rộng trước rồi chỉ giữ phần nhà cung cấp quan sát được giúp chứng minh bao quát cả trường hợp tọa độ công bố chưa xác định duy nhất trạng thái tiếp theo.
 
 \subsection{Bên suy luận và ranh giới bảo vệ}
 Bên suy luận là nhà cung cấp dịch vụ vị trí hoặc một bên có cùng quyền quan sát. Bên này biết thuật toán, tham số công khai, mạng đường, lịch phát và có thể lưu toàn bộ chuỗi trao đổi. Định lý so sánh phân phối quan sát dưới hai quỹ đạo $X,X'$ với cùng bối cảnh công khai. Hai quỹ đạo đóng vai trò giả thuyết trong phép so sánh. Cận thu được áp dụng cho mọi quy tắc suy luận dùng thông tin đã đặc tả, kể cả quy tắc khác các mô hình được đánh giá ở Chương~\ref{ch:experiments}.
@@ -59,28 +52,15 @@ không mặc định được bảo vệ.
 
 \subsection{Giả thiết dùng trong các định lý}\label{sec:assumptions}
 \begin{enumerate}[label=\textbf{A\arabic*.}]
-\item \textbf{Support chung.} Tại cùng $C,\mathcal H_{j-1}$, thư viện $\mathcal A_j$, thứ tự action và
-masses nền giống nhau, mọi mass dương. GPS, Z, belief và nhu cầu riêng không loại ứng viên. Có một
-đoạn đứng yên khả thi khi cần fallback.
-\item \textbf{Upstream Geo-I lý tưởng.} REM và noisy test dùng các kernel xác suất được đặc tả;
-downstream chỉ đọc $E$ và bối cảnh cho phép. Không có đường trực tiếp GPS $\rightarrow$ support,
-request hoặc quyết định gửi riêng. Nhánh không gian qua restart cần phục hồi đầy đủ history, chi phí
-và RNG state; khớp timestamp/config chưa đủ xác nhận việc phục hồi đó.
-\item \textbf{Kernel Q.} Điểm vào kernel nằm trong $[0,1]$. Sampler integer sử dụng bit đều mới,
-độc lập với private input và upstream randomness. Sai số belief không phá cận Q nếu score vẫn bị chặn.
-\item \textbf{Ledger và lịch phát.} Commit trước gửi; counter/allowance không rollback hoặc reset
-trong cùng phiên. Các khung còn lại và retry dùng đoạn đã chọn. Clock/mở/đóng phiên được giữ cùng
-nhau khi so hai input, hoặc dừng theo quy tắc chỉ dùng lịch sử công khai.
-\item \textbf{Provider law.} Tại cùng Q/history, server có cùng conditional response law cho hai
-input. Cache suy từ replies; thông tin riêng không được đưa thêm vào kênh request/reply.
-\item \textbf{Utility.} Metadata dùng chứng minh cache còn hợp lệ; client dùng cùng GPS, nhu cầu và
-total order khi so các tập ứng viên. Muốn dùng floor từ reply signatures, batch nhận được phải đầy đủ
-và khớp signatures. Calibration/proxy error chưa biết được giữ là chưa chứng nhận.
+\item \textbf{Miền đầu ra chung.} Tại cùng $C,\mathcal H_{j-1}$, hai quỹ đạo có cùng thư viện $\mathcal A_j$, cùng thứ tự ứng viên và cùng các xác suất nền dương. GPS, Z, phân phối vị trí và nhu cầu riêng không loại bỏ ứng viên. Thư viện luôn có một đoạn đứng yên khả thi.
+\item \textbf{Cơ chế không gian lý tưởng.} REM và phép thử giữ mốc tuân theo các phân phối đã đặc tả. Việc chọn đoạn và gửi truy vấn chỉ dùng lịch sử đã bảo vệ $E$ cùng bối cảnh cho phép. Nếu thiết bị khởi động lại, lịch sử, ngân sách đã dùng và trạng thái của quá trình lấy mẫu phải được khôi phục đầy đủ.
+\item \textbf{Lấy mẫu đoạn Q.} Điểm của mỗi đoạn nằm trong $[0,1]$. Phép lấy mẫu bằng trọng số nguyên dùng các bit ngẫu nhiên đều, mới và độc lập với dữ liệu riêng cũng như với nguồn ngẫu nhiên ở bước chọn mốc. Sai số ước lượng vị trí vẫn cho phép áp dụng cận Q khi điểm nằm trong miền này.
+\item \textbf{Ngân sách và lịch gửi.} Thiết bị ghi nhận đoạn đã chọn và chi phí trước lần gửi đầu. Số lần chọn và ngân sách đã dùng được giữ qua gián đoạn. Các khung còn lại và các lần gửi lại đều dùng đoạn đã chọn. Hai quỹ đạo được so ở cùng lịch và cùng mốc mở, đóng phiên, hoặc với quy tắc dừng chỉ dựa trên lịch sử công khai.
+\item \textbf{Phản hồi của nhà cung cấp.} Với cùng Q và cùng lịch sử, phân phối phản hồi giống nhau dưới hai quỹ đạo. Bộ nhớ địa điểm được cập nhật từ các phản hồi này. Kênh trao đổi không mang thêm thông tin riêng khác.
+\item \textbf{Chất lượng dịch vụ.} Dữ liệu địa điểm còn hiệu lực. Các tập ứng viên được so tại cùng GPS, cùng nhu cầu và cùng quy tắc xếp hạng, kể cả khi có hai địa điểm đồng hạng. Để áp dụng cận dưới dựa trên phản hồi dự kiến, thiết bị phải nhận đủ các phản hồi tương ứng. Việc suy ra chất lượng thực tế còn cần cận cho sai số hiệu chuẩn và sai số của đại lượng đại diện.
 \end{enumerate}
 
-Một phiên có cùng token/ledger. Restart tiếp tục phiên đó; mở nhiều phiên liên kết cần composition
-riêng. Những giả thiết này được dùng có chọn lọc: cận Q có thể đúng dù upstream không thỏa Geo-I,
-nhưng cận không gian và minimum của hai cận cần nhánh upstream hợp lệ.
+Khi thiết bị khởi động lại giữa chuyến, các lần gửi tiếp theo vẫn thuộc cùng phiên và dùng phần ngân sách còn lại. Với nhiều phiên có thể liên kết, cần áp dụng phép hợp thành riêng. Cận của bước chọn Q chỉ cần các giả thiết của kênh Q. Muốn dùng đồng thời cận theo khoảng cách, bước tạo và cập nhật mốc còn phải thỏa Geo-I.
 
 \subsection{Thiết bị biết gì về các địa điểm?}\label{sec:data-access}
 Khi đánh giá một dịch vụ tìm địa điểm, có hai câu hỏi dễ lẫn với nhau. Thiết bị biết những địa điểm nào để chọn vị trí gửi truy vấn? Sau khi truy vấn, thiết bị được dùng những địa điểm nào để trả lời người dùng?
@@ -127,7 +107,7 @@ Hình~\ref{fig:system} cho thấy GPS thật được dùng ở hai thời đi�
 
 \begin{figure}[htbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/system_architecture}}
-\caption{Kiến trúc hệ thống và ranh giới quan sát. Chỉ Q/request chung đi sang LBS; GPS và nhu cầu thật phục vụ client.}
+\caption{Kiến trúc hệ thống và ranh giới quan sát. Máy chủ nhận các tọa độ Q và yêu cầu truy hồi chung. Thiết bị dùng GPS và nhu cầu thật để xếp hạng.}
 \label{fig:system}
 \end{figure}
 
@@ -138,7 +118,7 @@ Nếu Hình~\ref{fig:system} cho thấy dữ liệu nào rời thiết bị, th�
 
 \begin{figure}[htbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/model_architecture}}
-\caption{Kiến trúc nội bộ GeoI-BQ. Một đoạn ba khung được chọn chung; từng khung và retry sau đó là hậu xử lý.}
+\caption{Kiến trúc nội bộ GeoI-BQ. Thiết bị chọn cả ba khung trong một lần. Phát tiếp hoặc gửi lại các khung đã chọn là hậu xử lý.}
 \label{fig:model}
 \end{figure}
 
@@ -283,15 +263,9 @@ Chọn một integer đều trên $[0,\sum_aW_a)$ rồi dò cumulative weights c
 đều mới; một PRNG dùng trong mô phỏng không tự là chứng chỉ entropy thông tin lý thuyết.
 
 \subsection{Phát khung, hợp nhất địa điểm và xếp hạng trên thiết bị}
-Sau khi lấy mẫu, commit cả đoạn, counter và ledger trước khi gửi khung đầu. Các khung 20/40 s dùng
-đoạn đã lưu; retry dùng lại bản tin. Request hỏi mọi loại POI với cùng L60 ở mỗi Q. Server không
-nhận purpose/radius/destination thật qua giao diện này.
+Trước khi gửi khung đầu, thiết bị lưu đoạn đã chọn, số lần chọn và ngân sách đã sử dụng. Ở giây 20 và 40, thiết bị gửi tiếp từng khung của đoạn đó. Nếu phải gửi lại, thiết bị dùng chính bản tin trước. Tại mỗi Q, máy chủ được hỏi tối đa 60 địa điểm cho mỗi loại, bất kể mục đích, bán kính hay đích đến mà người dùng đã chọn.
 
-Client hợp các metadata nhận được, loại trùng theo ID POI và giữ cache theo chính sách đã khai báo.
-Tại thời điểm dùng dịch vụ, GPS hiện tại và nhu cầu thật tạo bộ lọc/total order local. Danh sách
-được sắp xếp chỉ gồm các POI thực nhận và còn hợp lệ; local ranking không khôi phục metadata chưa
-được truy hồi. Catalogue tĩnh trong benchmark giúp cache tích lũy; trường hợp hết hạn/status động
-đòi kiểm tra lại giả thiết utility.
+Thiết bị hợp nhất phản hồi, loại trùng theo mã địa điểm rồi lọc và xếp hạng theo GPS hiện tại cùng nhu cầu thật. Danh sách trả cho người dùng chỉ gồm những địa điểm đã nhận và còn hiệu lực. Với danh mục tĩnh, kết quả từ đầu chuyến có thể còn dùng được ở lần hỏi sau. Nếu một địa điểm đóng cửa hoặc thông tin đã hết hạn, phải kiểm tra lại điều kiện này trước khi tính chất lượng dịch vụ.
 
 \subsection{Mã giả và chi phí vận hành}
 \begin{enumerate}
@@ -304,15 +278,10 @@ Tại thời điểm dùng dịch vụ, GPS hiện tại và nhu cầu thật t�
 
 \end{enumerate}
 
-Một REM trực tiếp duyệt $|V|$ weights; belief và planner có chi phí theo số trạng thái đại diện,
-transition và candidate segments. Public portfolio có thể dùng cache/tables nhưng không vì vậy
-mà suy ra latency của điện thoại. Khi score POI đã có, hợp các reply entries là tuyến tính theo số
-entries và sắp xếp $|U_t|$ ứng viên mất $O(|U_t|\log|U_t|)$ phép so sánh. Chi phí truy vấn đường và
-cập nhật metadata phụ thuộc provider/context; số liệu thời gian ở Chương~\ref{ch:experiments} ghi rõ
-phạm vi đo, đặc biệt output replay không đo lại generation của proposed.
+Mỗi lần chọn mốc bằng REM, thiết bị xét $|V|$ trọng số. Chi phí cập nhật phân phối vị trí và chọn đoạn phụ thuộc vào số trạng thái đường, số chuyển tiếp và số đoạn ứng viên. Sau khi đã có điểm xếp hạng, việc hợp nhất phản hồi có chi phí tuyến tính theo số địa điểm trả về, còn sắp xếp $|U_t|$ ứng viên cần $O(|U_t|\log|U_t|)$ phép so sánh. Chương~\ref{ch:experiments} báo riêng thời gian của các bước được đo. Khi dùng lại chuỗi Q đã tạo, thời gian xử lý không bao gồm bước sinh chuỗi đó.
 
 \subsection{Ví dụ từ belief tới một đoạn Q}
-Xét ba trạng thái mock ở 0, 100, 300 m với prior $(0{,}5;0{,}3;0{,}2)$ và $u=0{,}01$. Nếu Z đầu
+Xét ba trạng thái đường giả định ở 0, 100, 300 m với prior $(0{,}5;0{,}3;0{,}2)$ và $u=0{,}01$. Nếu Z đầu
 ở 100 m, likelihood REM của quan sát đó theo ba GPS giả thuyết xấp xỉ $(0{,}3315;0{,}5065;0{,}2312)$.
 Nhân prior và chuẩn hóa cho belief $(0{,}4554;0{,}4175;0{,}1271)$.
 

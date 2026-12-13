@@ -34,7 +34,7 @@ Lần lượt thay $f=z,r$. Viết $r=v+(r-v)$; phần sai số có trị tuyệ
 $\eta\sum_aw_a|z_a-\mu|$. Suy ra \eqref{eq:calibrated-gain}.
 \end{proof}
 
-Nếu $z$ là hàm đơn điệu của $v$, $\Cov_w(z,v)\ge0$: dùng hai action độc lập theo $w$ để viết
+Nếu $z$ là hàm không giảm của $v$, $\Cov_w(z,v)\ge0$: dùng hai action độc lập theo $w$ để viết
 $2\Cov_w(z,v)=\E[(z_A-z_{A'})(v_A-v_{A'})]\ge0$. Tuy nhiên min--max thay đổi thang, nên không suy
 $|z-v|\le1/S$ từ precision lượng tử hóa $S$. Gain score không âm không đủ chứng minh gain Recall
 không âm. Khi belief/proxy chưa hiệu chuẩn, $\eta$ là unknown, không được đặt bằng không.
@@ -167,7 +167,7 @@ Tiếp theo, xét một history cố định và ba case trong miền public h�
 \lambda=(0{,}47;0{,}30;0{,}23),\quad
 r=\widehat r-0{,}02.
 \]
-Ở ví dụ toy này, các bảng và hai laws đều được cho đầy đủ. Duyệt hết cho
+Trong ví dụ hữu hạn này, ta biết cả hai phân phối và giá trị của từng trường hợp. Duyệt hết cho
 $\E_\rho\widehat r=0{,}903\ge c=0{,}90$,
 $\TV(\lambda,\rho)=\tau=0{,}03$ và
 $\E_\lambda|r-\widehat r|=\nu=0{,}02$. Do đó \eqref{eq:floor-transfer} cho
@@ -178,35 +178,35 @@ $\E_\lambda|r-\widehat r|=\nu=0{,}02$. Do đó \eqref{eq:floor-transfer} cho
 \end{equation}
 Cận 85\% áp dụng cho miền ví dụ, nơi các đại lượng đều được kiểm tra bằng phân số chính xác. Muốn suy ra Recall cho các chuyến SUMO hoặc người dùng thực, cần biết sai số $\tau,\nu,\eta$ của chính dịch vụ đó. Các sai số này hiện chưa được chứng nhận. Còn cận 5,53 điểm phần trăm ở Định lý~\ref{thm:utility-session} chỉ giới hạn chênh lệch so với phương án nền công khai tương ứng. Muốn suy ra mức Recall tuyệt đối, cần biết thêm chất lượng của phương án nền.
 
-\subsection{S7: request giữ tại local và điều không được suy rộng}
+\subsection{S7: nhu cầu tìm kiếm được giữ trên thiết bị}
 Khi nhu cầu $\psi$ thay đổi nhưng GPS, ngữ cảnh, nguồn ngẫu nhiên và quy luật phản hồi của máy chủ giữ nguyên, thiết bị vẫn chọn cùng các Q vì bộ lập kế hoạch không dùng $\psi$. Mỗi truy vấn hỏi cùng các loại địa điểm với cùng độ sâu phản hồi. Vì vậy nhu cầu chỉ làm thay đổi danh sách xếp hạng trên thiết bị. Phép thử S7 ở Chương~\ref{ch:experiments} kiểm tra tính chất này. Bản thân tuyến đường vẫn có thể gợi ý ý định, chẳng hạn khi người dùng đi đến gần bệnh viện.
 
-\subsection{Bảng nối kết quả toán học với cơ chế triển khai}
+\subsection{Điều kiện áp dụng các kết quả toán học}
 \begingroup\small\setstretch{1.04}\begin{longtable}{@{}P{3.0cm}P{4.5cm}P{7.9cm}@{}}
-\caption{Định lý, giả thiết, cơ chế mã và giới hạn chứng nhận.}\label{tab:proof-map}\\
-\toprule Kết quả & Giả thiết thiết yếu & Cơ chế/kiểm chứng và phạm vi\\\midrule\endfirsthead
-\toprule Kết quả & Giả thiết thiết yếu & Cơ chế/kiểm chứng và phạm vi\\\midrule\endhead
+\caption{Giả thiết của từng kết quả và phạm vi đã kiểm tra.}\label{tab:proof-map}\\
+\toprule Kết quả & Giả thiết & Ý nghĩa và phạm vi kiểm tra\\\midrule\endfirsthead
+\toprule Kết quả & Giả thiết & Ý nghĩa và phạm vi kiểm tra\\\midrule\endhead
 \bottomrule\endfoot
-REM, MĐ~\ref{prop:rem} & Miền chung; metric; sampler lý tưởng &
-Liệt kê các đầu ra trên mạng đường nhỏ và kiểm tra tỷ số xác suất. Phép lấy mẫu bằng số dấu phẩy động chưa có bảo đảm Geo-I thuần túy cho mọi đầu vào.\\
-Reuse/cap, MĐ~\ref{prop:reuse} & Test riêng tư; dự toán trước GPS; restore đầy đủ &
-Noisy reuse và ledger upstream; kiểm tra mọi prefix/nhánh trên graph nhỏ. Full upstream restart cần caller bảo đảm.\\
-Đoạn Q, MĐ~\ref{prop:q} & Common library/masses; score chặn; bit đều mới &
-Dùng trọng số nguyên để lấy mẫu. Kiểm tra tập đoạn Q chung và khả năng đi tiếp trên mạng đường. Mô phỏng dùng bộ sinh số giả ngẫu nhiên; định lý giả thiết nguồn bit đều.\\
-Hit theo prior, HQ~\ref{cor:hit-prior} & Prior/side information hợp lệ; channel cùng context &
-Cận estimator bất kỳ và trung bình nhiều ticks. Độ tập trung prior thực chưa được chứng nhận.\\
-Joint channels, HQ~\ref{cor:joint-channels} & Cận đúng tại mọi conditional prefix; randomness phù hợp &
-Nhân các cận, không đòi private inputs độc lập. Raw partner không có finite guard tương ứng.\\
-Cả phiên, MĐ~\ref{prop:segments} & Commit, counter bền vững, public clock/provider &
-Ledger theo phiên; retry/khung sau dùng đoạn cũ. Restart không nhận thêm allowance; nhiều phiên phải hợp thành riêng.\\
-Gain, ĐL~\ref{thm:gain} & So tại cùng trạng thái; proxy calibration nếu nói actual gain &
-Score/centered kernel; kiểm tra đại số. Gain score không được đổi nhãn thành gain Recall thật.\\
-Cache, MĐ~\ref{prop:cache} & Metadata hợp lệ; cùng GPS/request/order &
-Union/ID-dedup và local ranking; replay reply masks. Không áp cho metadata hết hạn/thiếu trường.\\
-Utility phiên, ĐL~\ref{thm:utility-session} & Matched base và cùng conditional laws &
-Cận khoảng cách biến phân được tính từ tích vô hạn; $\Gamma=0$ ablation hỗ trợ. Không so mọi paper bằng cận này.\\
-Floor actual, \eqref{eq:floor-transfer} & Sai số có điều kiện và replies đúng signatures &
-Public table certificate tách conditional transfer. Sai số thực địa chưa được chứng nhận.\\
+Mốc REM, MĐ~\ref{prop:rem} & Miền đầu ra chung, hàm khoảng cách và phép lấy mẫu lý tưởng. &
+Trên mạng đường nhỏ có thể liệt kê hết đầu ra và kiểm tra tỷ số xác suất. Với số dấu phẩy động, bảo đảm Geo-I thuần túy cho mọi đầu vào vẫn còn bỏ ngỏ.\\
+Giữ hoặc đổi mốc, MĐ~\ref{prop:reuse} & Phép thử riêng tư, dự toán ngân sách trước khi đọc GPS. &
+Trên đồ thị nhỏ, ngân sách được kiểm tra ở mọi nhánh sau từng lần thử. Khi thiết bị khởi động lại, cận còn đòi hỏi khôi phục đủ mốc, lịch sử và chi phí đã dùng.\\
+Đoạn Q, MĐ~\ref{prop:q} & Cùng thư viện và xác suất nền, điểm bị chặn, bit ngẫu nhiên đều và mới. &
+Phép lấy mẫu dùng trọng số nguyên. Các đoạn ứng viên được kiểm tra về khả năng đi tiếp trên mạng đường. Mô phỏng dùng nguồn giả ngẫu nhiên.\\
+Định vị theo tiên nghiệm, HQ~\ref{cor:hit-prior} & Cùng ngữ cảnh và có phân phối vị trí ban đầu phù hợp với thông tin bên quan sát đã biết. &
+Cận áp dụng cho mọi bộ ước lượng và cho trung bình qua nhiều mốc. Chưa xác định được mức tập trung của phân phối vị trí ngoài thực địa.\\
+Nhiều kênh, HQ~\ref{cor:joint-channels} & Cận từng kênh còn đúng sau khi biết lịch sử quan sát chung. &
+Có thể nhân các cận dù các quỹ đạo tương quan, với điều kiện về nguồn ngẫu nhiên trong hệ quả. Kênh GPS thật của người đi cùng có thể tiết lộ trực tiếp vị trí.\\
+Cả phiên, MĐ~\ref{prop:segments} & Lưu lựa chọn và chi phí trước khi gửi, cùng lịch và quy luật phản hồi. &
+Gửi lại hoặc phát tiếp đều dùng đoạn đã chọn. Khởi động lại trong cùng phiên phải giữ phần ngân sách còn lại.\\
+Điểm lập kế hoạch, ĐL~\ref{thm:gain} & So sánh hai cách chọn tại cùng trạng thái. &
+Đẳng thức hiệp phương sai cho biết khi nào ưu tiên đoạn có điểm cao cũng cải thiện chất lượng thật.\\
+Bộ nhớ POI, MĐ~\ref{prop:cache} & Dữ liệu còn hiệu lực, cùng GPS, yêu cầu và thứ tự xếp hạng. &
+Thiết bị hợp các phản hồi và loại địa điểm trùng. Kết quả về độ phủ đòi hỏi mỗi địa điểm còn đủ thông tin để lọc và xếp hạng.\\
+Chất lượng cả phiên, ĐL~\ref{thm:utility-session} & Cùng quy luật có điều kiện với phương án nền tương ứng. &
+Tích vô hạn cho cận khoảng cách biến phân. Đối chứng ở đây là cùng cơ chế với $\Gamma_Q=0$.\\
+Cận dưới thực tế, \eqref{eq:floor-transfer} & Có cận sai số và nhận đủ phản hồi phù hợp với mô hình. &
+Có thể kiểm tra trực tiếp cận trên miền tham chiếu hữu hạn. Chuyển sang dữ liệu thực địa còn cần biết sai số của phân phối và điểm đại diện.\\
 \end{longtable}\endgroup
 
-Chương tiếp theo xét hai câu hỏi trên cùng những chuyến đi. Từ chuỗi truy vấn đã gửi, người quan sát định vị được đến đâu? Với chi phí gửi các truy vấn ấy, người dùng tìm lại được bao nhiêu địa điểm phù hợp?
+Chương tiếp theo đo sai số định vị, chất lượng tìm kiếm và chi phí truy vấn trên cùng những chuyến đi.
