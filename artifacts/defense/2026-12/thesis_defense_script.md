@@ -1,6 +1,6 @@
 # Lời trình bày bảo vệ luận văn của Ngô Minh Hạnh
 
-**Bài nói từ trang chiếu 1 đến 17.** Bấm giờ khi chào hội đồng. Phần giới thiệu kết thúc ở **2:10**, cả bài ở **19:30**. Dành 30 giây cuối cho những lần chuyển trang hoặc dừng lâu hơn dự kiến. Đọc thử bằng giọng máy tiếng Việt mất khoảng 2 phút 05 giây cho phần giới thiệu và 17 phút 51 giây cho toàn bài. Các dòng trích dẫn là chỉ dẫn khi tập. Bản đầy đủ của phần giới thiệu nằm sau phần hỏi đáp.
+**Bài nói từ trang chiếu 1 đến 17.** Bấm giờ khi chào hội đồng. Phần giới thiệu kết thúc ở **2:10**, cả bài ở **19:30**. Dành 30 giây cuối cho những lần chuyển trang hoặc dừng lâu hơn dự kiến. Đọc thử bằng giọng máy tiếng Việt mất khoảng 2 phút 05 giây cho phần giới thiệu và 17 phút 51 giây cho toàn bài. Các dòng trích dẫn là chỉ dẫn khi tập. Ở trang chiếu 2–4, nhấn phím mũi tên phải ngay trước cụm từ có dấu **[Bấm]**. Đếm lại từ 1 khi sang trang chiếu mới. Bản đầy đủ của phần giới thiệu nằm sau phần hỏi đáp.
 
 | Khi đồng hồ đến | Trang chiếu | Nội dung |
 |---|---|---|
@@ -18,17 +18,17 @@ Dạ, em xin phép trình bày đề tài luận văn của mình là Bảo vệ
 
 ## 2. Bối cảnh và phạm vi bài toán · 0:10–0:35
 
-> Chỉ ba vị trí của xe trên bản đồ. Mỗi mũi tên hai chiều là một lần hỏi và nhận thông tin từ máy chủ.
+> Chỉ tuyến đường trước, rồi đến các trạm sạc. Khi ba mũi tên xuất hiện, chỉ từng lần xe hỏi máy chủ.
 
-Khi dùng Google Maps, nếu đã tải bản đồ, chúng ta có thể tìm đường ngay trên thiết bị nhờ GPS. Nhưng nếu đang lái xe và muốn biết trạm sạc nào còn chỗ, lại thuận đường, ứng dụng có thể phải hỏi lại máy chủ nhiều lần. Luận văn tập trung vào bài toán truy vấn liên tục các địa điểm quan tâm trong lúc di chuyển.
+Khi dùng Google Maps, nếu đã tải bản đồ, chúng ta có thể tìm đường ngay trên thiết bị nhờ GPS. **[Bấm 1]** Nhưng nếu đang lái xe và muốn biết trạm sạc nào còn chỗ, lại thuận đường, **[Bấm 2]** ứng dụng có thể phải hỏi lại máy chủ nhiều lần. Luận văn tập trung vào bài toán truy vấn liên tục các địa điểm quan tâm trong lúc di chuyển.
 
 ## 3. Tại sao cần bảo vệ tính riêng tư về quỹ đạo? · 0:35–1:10
 
 > Chỉ đoạn đường chung rồi đến lượt hỏi sau ngã rẽ. Dành khoảng 10 giây cho kết quả của de Montjoye và cộng sự.
 
-Một người xuất hiện gần bệnh viện có thể đến khám, làm việc hoặc thăm người thân. Khi người dùng gửi vị trí ở mỗi lần hỏi, nhà cung cấp có thể ghép các lần đó để dựng lại đường đi, suy ra nơi ở, nơi làm việc, thậm chí cả thói quen đi khám bệnh.
+Một người xuất hiện gần bệnh viện có thể đến khám, làm việc hoặc thăm người thân. **[Bấm 1]** Khi người dùng gửi vị trí ở mỗi lần hỏi, nhà cung cấp có thể ghép các lần đó để dựng lại đường đi, suy ra nơi ở, nơi làm việc, thậm chí cả thói quen đi khám bệnh.
 
-Trong dữ liệu của 1,5 triệu người, nhóm de Montjoye cho thấy chỉ bốn quan sát ngẫu nhiên về vị trí và thời gian đã đủ để phân biệt duy nhất khoảng 95% dấu vết di chuyển.
+**[Bấm 2]** Trong dữ liệu của 1,5 triệu người, nhóm de Montjoye cho thấy chỉ bốn quan sát ngẫu nhiên về vị trí và thời gian đã đủ để phân biệt duy nhất khoảng 95% dấu vết di chuyển.
 
 ## 4. Vấn đề nghiên cứu và đóng góp của luận văn · 1:10–2:10
 
@@ -36,9 +36,9 @@ Trong dữ liệu của 1,5 triệu người, nhóm de Montjoye cho thấy chỉ
 
 Qua khảo sát, em nhận thấy hai vấn đề. Thứ nhất, các công trình khác nhau về mục tiêu bảo vệ, những gì bên quan sát được thấy, dạng dữ liệu công bố và thước đo. Vì vậy, rất khó đối chiếu trực tiếp kết quả.
 
-Thứ hai, dù từng vị trí đã được làm nhiễu, bên quan sát vẫn có thể dựa vào khoảng cách và thời gian giữa các lần hỏi để suy ra đường đi. Tăng nhiễu lại có thể làm giảm chất lượng dịch vụ.
+**[Bấm 1]** Thứ hai, dù từng vị trí đã được làm nhiễu, bên quan sát vẫn có thể dựa vào khoảng cách và thời gian giữa các lần hỏi để suy ra đường đi. Tăng nhiễu lại có thể làm giảm chất lượng dịch vụ.
 
-Từ đó, em đề xuất một khung đánh giá chung, gồm mô hình toán học cho bốn mục tiêu và mười kịch bản, các thước đo và bộ dữ liệu. Em cũng đề xuất GeoI-BQ dựa trên Geo-Indistinguishability, chứng minh cận riêng tư cho cả phiên và đánh giá chất lượng dịch vụ cùng chi phí truy vấn.
+**[Bấm 2]** Từ đó, em đề xuất một khung đánh giá chung, gồm mô hình toán học cho bốn mục tiêu và mười kịch bản, các thước đo và bộ dữ liệu. **[Bấm 3]** Em cũng đề xuất GeoI-BQ dựa trên Geo-Indistinguishability, chứng minh cận riêng tư cho cả phiên và đánh giá chất lượng dịch vụ cùng chi phí truy vấn.
 
 Sau đây, em xin trình bày các công trình liên quan.
 

@@ -1,4 +1,8 @@
-% Overleaf: select XeLaTeX. Locally, run "tectonic main.tex" in this directory.
+% Compile main.tex for the complete slides, or presenter.tex for timed reveals.
+% Both entry points support XeLaTeX and Tectonic.
+\ifdefined\PresenterMode\else
+  \PassOptionsToClass{handout}{beamer}
+\fi
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{fontspec,booktabs,tabularx,tikz}
 \usetikzlibrary{arrows.meta}
@@ -36,7 +40,10 @@
 \setbeamertemplate{footline}{%
   \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
     Ngô Minh Hạnh\enspace$\cdot$\enspace Trường Đại học Bách khoa, ĐHQG-HCM\hfill
-    \ifnum\phaseindex=0 Phản biện\else\ifnum\value{framenumber}>3 GeoI-BQ\fi\fi
+    \ifnum\phaseindex=0 Phản biện\else
+      \ifnum\value{framenumber}=4 \introbrand\fi
+      \ifnum\value{framenumber}>4 GeoI-BQ\fi
+    \fi
     \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,17\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
@@ -74,8 +81,8 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 \column{.434\linewidth}
 \pair{Tìm đường và dẫn đường}{Với GPS và bản đồ đã tải, thiết bị có thể tự tính tuyến đường.}
 \bigskip
-\pair{\accenttext{Truy vấn địa điểm liên tục}}{\textit{Continuous POI Queries}\par\smallskip
-Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để cập nhật thông tin về các địa điểm quanh xe.}
+\visible<3->{\pair{\accenttext{Truy vấn địa điểm liên tục}}{\textit{Continuous POI Queries}\par\smallskip
+Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để cập nhật thông tin về các địa điểm quanh xe.}}
 \column{.538\linewidth}
 \centering
 % Schematic road network. Each vertical arrow links a query location to the service.
@@ -92,47 +99,55 @@ Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để
 \draw[road] (0,2.58)--(2.67,1.48)--(3.93,1.48)--(5.38,.36);
 \draw[bk,line width=2pt,line join=round,-{Stealth[length=2.5mm]}]
   (.10,.95)--(2.67,.95)--(2.67,2.03)--(5.38,2.03)--(5.38,2.82)--(7.16,2.82);
-\foreach \x/\y in {.64/2.82,2.17/.36,3.15/2.82,4.83/.95,6.93/2.03}
-   \pic at (\x,\y) {station};
-\draw[bk!70,line width=.65pt] (.22,-.60)--(7.13,-.60);
-\foreach \x/\y/\i in {1.13/.95/1,3.70/2.03/2,5.96/2.82/3}{
-  \draw[ask] (\x,\y-.17)--(\x,-.57);
-  \node[visit] at (\x,\y) {};
-  \node[above=2pt,text=bk,fill=white,inner sep=1pt] at (\x,\y+.05) {$t_{\i}$};}
+\visible<2->{
+  \foreach \x/\y in {.64/2.82,2.17/.36,3.15/2.82,4.83/.95,6.93/2.03}
+    \pic at (\x,\y) {station};
+  \pic at (2.68,3.86) {station};
+  \node[right] at (2.95,3.86) {Trạm sạc};
+}
+\visible<3->{
+  \draw[bk!70,line width=.65pt] (.22,-.60)--(7.13,-.60);
+  \foreach \x/\y/\i in {1.13/.95/1,3.70/2.03/2,5.96/2.82/3}{
+    \draw[ask] (\x,\y-.17)--(\x,-.57);
+    \node[visit] at (\x,\y) {};
+    \node[above=2pt,text=bk,fill=white,inner sep=1pt] at (\x,\y+.05) {$t_{\i}$};}
+  \node[below=1pt,text=bk] at (3.675,-.60) {Máy chủ cập nhật tình trạng trạm sạc};
+}
 \begin{scope}[shift={(6.59,2.82)}]
   \draw[bk,fill=white,line width=.9pt,rounded corners=.6pt]
   (-.33,-.08)--(-.32,.06)--(-.21,.09)--(-.13,.22)--(.10,.22)--(.21,.09)--(.32,.06)--(.33,-.08)--cycle;
   \fill[bk] (-.20,.07)--(-.12,.18)--(.08,.18)--(.16,.07)--cycle;
   \foreach \x in {-.20,.20} \fill[ink] (\x,-.08) circle (.065);
 \end{scope}
-\node[below=1pt,text=bk] at (3.675,-.60) {Máy chủ cập nhật tình trạng trạm sạc};
-\pic at (2.68,3.86) {station};
-\node[right] at (2.95,3.86) {Trạm sạc};
 \end{tikzpicture}
 \end{columns}
-\bridge{Trạm sạc nào còn chỗ và thuận đường nhất với hành trình hiện tại?}
+\visible<2->{\bridge{Trạm sạc nào còn chỗ và thuận đường nhất với hành trình hiện tại?}}
 \end{frame}
 
 \begin{frame}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}
 \begin{columns}[c,onlytextwidth]
 \column{.49\linewidth}
-{\small Một lần xuất hiện gần bệnh viện có thể có nhiều lý do. Lịch sử đi lại có thể tiết lộ nơi ở, nơi làm việc và thói quen cá nhân.\par\smallskip
-Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa các lần gửi và mạng đường có thể giúp suy ra tuyến đã đi.}
+{\small Một lần xuất hiện gần bệnh viện có thể có nhiều lý do. \visible<2->{Lịch sử đi lại có thể tiết lộ nơi ở, nơi làm việc và thói quen cá nhân.\par\smallskip
+Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa các lần gửi và mạng đường có thể giúp suy ra tuyến đã đi.}}
 \column{.49\linewidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
 \draw[muted!22,line width=5pt,line join=round] (0,1.30)--(2.02,1.30)--(3.15,2.24)--(5.28,2.24);
 \draw[muted!22,line width=5pt,line join=round] (2.02,1.30)--(3.15,.36)--(5.28,.36);
 \draw[ink,line width=.95pt] (0,1.30)--(2.02,1.30)--(3.15,2.24)--(5.28,2.24);
-\draw[muted,dashed,line width=.9pt] (2.02,1.30)--(3.15,.36)--(5.28,.36);
+\alt<2->{\tikzset{branchB/.style={muted,dashed,line width=.9pt}}}
+         {\tikzset{branchB/.style={ink,line width=.95pt}}}
+\draw[branchB] (2.02,1.30)--(3.15,.36)--(5.28,.36);
 \foreach \x/\y/\lab in {1.00/1.30/1,4.35/2.24/2}{
-  \draw[bk,dashed,fill=bk!8] (\x,\y) circle (.30);
-  \fill[bk] (\x,\y) circle (1.7pt);
-  \node[above,text=bk] at (\x,\y+.32) {Lượt \lab};}
+  \visible<\lab->{
+    \draw[bk,dashed,fill=bk!8] (\x,\y) circle (.30);
+    \fill[bk] (\x,\y) circle (1.7pt);
+    \node[above,text=bk] at (\x,\y+.32) {Lượt \lab};}}
 \node[right] at (5.30,2.24) {Tuyến A};
 \node[right] at (5.30,.36) {Tuyến B};
 \end{tikzpicture}
 \end{columns}
+\begin{visibleenv}<3->
 \medskip
 {\color{linegray}\hrule}
 \vspace{3.5mm}
@@ -145,13 +160,17 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 {\Large\accenttext{95\%}\par}{\small dấu vết có thể phân biệt duy nhất trong tập dữ liệu}
 \end{columns}
 \medskip
-\sourcevi{\fontsize{8}{9.6}\selectfont\href{https://doi.org/10.1038/srep01376}{[12] de Montjoye et al. (2013). Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports, 3, 1376.}}
+\def\mobilitysource{[12] de Montjoye et al. (2013). Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports, 3, 1376.}
+\sourcevi{\fontsize{8}{9.6}\selectfont\alt<3->{\href{https://doi.org/10.1038/srep01376}{\mobilitysource}}{\mobilitysource}}
+\end{visibleenv}
 \end{frame}
 
 \begin{frame}{Vấn đề nghiên cứu và đóng góp của luận văn}
+% The footer is typeset after Beamer advances the overlay counter.
+\alt<4->{\gdef\introbrand{GeoI-BQ}}{\gdef\introbrand{}}
 \begin{columns}[T,onlytextwidth]
 \column{.46\linewidth}\textbf{Vấn đề nghiên cứu}
-\column{.48\linewidth}\textbf{Đóng góp của luận văn}
+\column{.48\linewidth}\visible<3->{\textbf{Đóng góp của luận văn}}
 \end{columns}
 \smallskip
 {\color{linegray}\hrule}
@@ -159,19 +178,19 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \begin{columns}[c,onlytextwidth]
 \column{.46\linewidth}
 \pair{P1. Khó so sánh các phương pháp}{Các nghiên cứu khác nhau về mục tiêu bảo vệ, dữ liệu bên quan sát được xem, dạng đầu ra và thước đo.}
-\column{.06\linewidth}\centering{\large\color{bk}$\longrightarrow$}
+\column{.06\linewidth}\centering\visible<3->{\large\color{bk}$\longrightarrow$}
 \column{.48\linewidth}
-\pair{\accenttext{C1. Khung đánh giá chung}}{Mô hình toán học mô tả 4 mục tiêu bảo vệ và 10 kịch bản suy luận, kèm bộ thước đo và dữ liệu thực nghiệm.}
+\visible<3->{\pair{\accenttext{C1. Khung đánh giá chung}}{Mô hình toán học mô tả 4 mục tiêu bảo vệ và 10 kịch bản suy luận, kèm bộ thước đo và dữ liệu thực nghiệm.}}
 \end{columns}
 \medskip
-{\color{linegray}\hrule}
+{\visible<2->{\color{linegray}\hrule}}
 \medskip
 \begin{columns}[c,onlytextwidth]
 \column{.46\linewidth}
-\pair{P2. Bảo vệ cả chuỗi truy vấn}{Lịch sử truy vấn có thể để lộ đường đi. Làm mờ vị trí nhiều hơn cũng có thể khiến kết quả tìm kiếm kém phù hợp.}
-\column{.06\linewidth}\centering{\large\color{bk}$\longrightarrow$}
+\visible<2->{\pair{P2. Bảo vệ cả chuỗi truy vấn}{Lịch sử truy vấn có thể để lộ đường đi. Làm mờ vị trí nhiều hơn cũng có thể khiến kết quả tìm kiếm kém phù hợp.}}
+\column{.06\linewidth}\centering\visible<4->{\large\color{bk}$\longrightarrow$}
 \column{.48\linewidth}
-\pair{\accenttext{C2. Phương pháp GeoI-BQ}}{Từ Geo-I, luận văn chứng minh cận cho cả phiên và đo sự đánh đổi giữa riêng tư, chất lượng dịch vụ và chi phí truy vấn.}
+\visible<4->{\pair{\accenttext{C2. Phương pháp GeoI-BQ}}{Từ Geo-I, luận văn chứng minh cận cho cả phiên và đo sự đánh đổi giữa riêng tư, chất lượng dịch vụ và chi phí truy vấn.}}
 \end{columns}
 \end{frame}
 

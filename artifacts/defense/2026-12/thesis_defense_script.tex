@@ -35,6 +35,7 @@
    Trang chiếu #1\hfill #3\par}\nobreak\vspace{-2pt}%
   {\fontsize{15}{19}\selectfont\bfseries\raggedright #2\par}\nobreak}
 \newcommand{\speechrule}{\par\addvspace{16pt}{\color{rulegray}\hrule height.5pt}\vspace{9pt}}
+\newcommand{\reveal}[1]{\textcolor{blue}{\sffamily\bfseries\fontsize{9.5}{11}\selectfont [Bấm~#1]}\nobreak\hspace{.35em}}
 \newcommand{\cue}[1]{%
   \par{\sffamily\fontsize{11}{14.5}\selectfont\raggedright
   \textcolor{blue}{\bfseries Gợi ý}\quad\color{muted}\itshape #1\par}\nobreak}
@@ -47,7 +48,7 @@
 \hypertarget{schedule}{}\pdfbookmark[1]{Mốc thời gian}{intro}
 \heading{Lời trình bày bảo vệ luận văn}
 {\sffamily\color{muted}\large Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí\par}
-\textbf{Bài nói từ trang chiếu 1 đến 17.} Bấm giờ khi chào hội đồng. Phần giới thiệu kết thúc ở \textbf{2:10}, cả bài ở \textbf{19:30}. Dành 30~giây cuối cho những lần chuyển trang hoặc dừng lâu hơn dự kiến. Đọc thử bằng giọng máy tiếng Việt mất khoảng 2 phút 05 giây cho phần giới thiệu và 17 phút 51 giây cho toàn bài. Các dòng “Gợi ý” là chỉ dẫn khi tập. \hyperlink{fullintro}{Bản đầy đủ của phần giới thiệu} nằm sau phần hỏi đáp.
+\textbf{Bài nói từ trang chiếu 1 đến 17.} Bấm giờ khi chào hội đồng. Phần giới thiệu kết thúc ở \textbf{2:10}, cả bài ở \textbf{19:30}. Dành 30~giây cuối cho những lần chuyển trang hoặc dừng lâu hơn dự kiến. Đọc thử bằng giọng máy tiếng Việt mất khoảng 2 phút 05 giây cho phần giới thiệu và 17 phút 51 giây cho toàn bài. Các dòng “Gợi ý” là chỉ dẫn khi tập. Ở trang chiếu 2--4, nhấn phím mũi tên phải ngay trước cụm từ có dấu \textcolor{blue}{\textbf{[Bấm]}}. Đếm lại từ 1 khi sang trang chiếu mới. \hyperlink{fullintro}{Bản đầy đủ của phần giới thiệu} nằm sau phần hỏi đáp.
 \smalltitle{Mốc thời gian}
 {\sffamily
 \renewcommand{\arraystretch}{1.08}
@@ -77,24 +78,24 @@ Dạ, em xin phép trình bày đề tài luận văn của mình là Bảo vệ
 
 \newtopic{Giới thiệu}
 \speech{2}{Bối cảnh và phạm vi bài toán}{0:10--0:35}
-\cue{Chỉ ba vị trí của xe trên bản đồ. Mỗi mũi tên hai chiều là một lần hỏi và nhận thông tin từ máy chủ.}
-Khi dùng Google Maps, nếu đã tải bản đồ, chúng ta có thể tìm đường ngay trên thiết bị nhờ GPS. Nhưng nếu đang lái xe và muốn biết trạm sạc nào còn chỗ, lại thuận đường, ứng dụng có thể phải hỏi lại máy chủ nhiều lần. Luận văn tập trung vào bài toán truy vấn liên tục các địa điểm quan tâm trong lúc di chuyển.
+\cue{Chỉ tuyến đường trước, rồi đến các trạm sạc. Khi ba mũi tên xuất hiện, chỉ từng lần xe hỏi máy chủ.}
+Khi dùng Google Maps, nếu đã tải bản đồ, chúng ta có thể tìm đường ngay trên thiết bị nhờ GPS. \reveal{1}Nhưng nếu đang lái xe và muốn biết trạm sạc nào còn chỗ, lại thuận đường, \reveal{2}ứng dụng có thể phải hỏi lại máy chủ nhiều lần. Luận văn tập trung vào bài toán truy vấn liên tục các địa điểm quan tâm trong lúc di chuyển.
 
 \speechrule
 \speech{3}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}{0:35--1:10}
 \cue{Chỉ đoạn đường chung rồi đến lượt hỏi sau ngã rẽ. Dành khoảng 10 giây cho kết quả của de Montjoye và cộng sự.}
-Một người xuất hiện gần bệnh viện có thể đến khám, làm việc hoặc thăm người thân. Khi người dùng gửi vị trí ở mỗi lần hỏi, nhà cung cấp có thể ghép các lần đó để dựng lại đường đi, suy ra nơi ở, nơi làm việc, thậm chí cả thói quen đi khám bệnh.
+Một người xuất hiện gần bệnh viện có thể đến khám, làm việc hoặc thăm người thân. \reveal{1}Khi người dùng gửi vị trí ở mỗi lần hỏi, nhà cung cấp có thể ghép các lần đó để dựng lại đường đi, suy ra nơi ở, nơi làm việc, thậm chí cả thói quen đi khám bệnh.
 
-Trong dữ liệu của 1,5 triệu người, nhóm de Montjoye cho thấy chỉ bốn quan sát ngẫu nhiên về vị trí và thời gian đã đủ để phân biệt duy nhất khoảng 95\% dấu vết di chuyển.
+\reveal{2}Trong dữ liệu của 1,5 triệu người, nhóm de Montjoye cho thấy chỉ bốn quan sát ngẫu nhiên về vị trí và thời gian đã đủ để phân biệt duy nhất khoảng 95\% dấu vết di chuyển.
 
 \speechrule
 \speech{4}{Vấn đề nghiên cứu và đóng góp của luận văn}{1:10--2:10}
 \cue{Từ 1:10 đến 1:45, trình bày hai vấn đề ở cột trái. Sau đó nối từng vấn đề với đóng góp tương ứng ở cột phải.}
 Qua khảo sát, em nhận thấy hai vấn đề. Thứ nhất, các công trình khác nhau về mục tiêu bảo vệ, những gì bên quan sát được thấy, dạng dữ liệu công bố và thước đo. Vì vậy, rất khó đối chiếu trực tiếp kết quả.
 
-Thứ hai, dù từng vị trí đã được làm nhiễu, bên quan sát vẫn có thể dựa vào khoảng cách và thời gian giữa các lần hỏi để suy ra đường đi. Tăng nhiễu lại có thể làm giảm chất lượng dịch vụ.
+\reveal{1}Thứ hai, dù từng vị trí đã được làm nhiễu, bên quan sát vẫn có thể dựa vào khoảng cách và thời gian giữa các lần hỏi để suy ra đường đi. Tăng nhiễu lại có thể làm giảm chất lượng dịch vụ.
 
-Từ đó, em đề xuất một khung đánh giá chung, gồm mô hình toán học cho bốn mục tiêu và mười kịch bản, các thước đo và bộ dữ liệu. Em cũng đề xuất GeoI-BQ dựa trên \mbox{Geo-Indistinguishability}, chứng minh cận riêng tư cho cả phiên và đánh giá chất lượng dịch vụ cùng chi phí truy vấn.
+\reveal{2}Từ đó, em đề xuất một khung đánh giá chung, gồm mô hình toán học cho bốn mục tiêu và mười kịch bản, các thước đo và bộ dữ liệu. \reveal{3}Em cũng đề xuất GeoI-BQ dựa trên \mbox{Geo-Indistinguishability}, chứng minh cận riêng tư cho cả phiên và đánh giá chất lượng dịch vụ cùng chi phí truy vấn.
 
 Sau đây, em xin trình bày các công trình liên~quan.
 
