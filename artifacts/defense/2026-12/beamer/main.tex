@@ -44,7 +44,7 @@
       \ifnum\value{framenumber}=4 \introbrand\fi
       \ifnum\value{framenumber}>4 GeoI-BQ\fi
     \fi
-    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,28\fi\hspace{8mm}}\vskip1.9mm}
+    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,29\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
 \newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
@@ -848,90 +848,198 @@ Lấy kỳ vọng có điều kiện qua từng lần chọn, rồi áp dụng b
 \textbf{Chênh lệch theo cả hai chiều dưới 5,53 điểm phần trăm.} Muốn có cận dưới tại GPS thật còn phải đo sai lệch phân phối và sai số của điểm đại diện.
 \end{visibleenv}
 \end{frame}
-\phase{5}{Thực nghiệm và kết quả}
-
-\begin{frame}{Sáu phương pháp được chấm trên cùng chuyến đi}
-SUMO mô phỏng các chuyến đi trên mạng đường Bắc Kinh. Thực nghiệm dùng danh mục tĩnh gồm 418 địa điểm, với cùng dữ liệu ở mọi lần truy vấn.
-\medskip
+\phase{5}{Thực nghiệm · Thiết kế đối chiếu · Mục 4.2--4.3}
+\begin{frame}{Sáu phương pháp trên cùng hành trình và nhu cầu}
+\bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.46\linewidth}
-\pair{48 nhóm tuyến tách biệt}{20 nhóm huấn luyện, 8 nhóm chọn bộ ước lượng, 20 nhóm kiểm tra.}
-\smallskip
-{\small Tập kiểm tra gồm hai chuyến mỗi nhóm, ba lần lấy mẫu mỗi chuyến. Cả sáu phương pháp hoàn tất 120/120 lượt.}
-\column{.51\linewidth}
-\pair{Cùng cửa sổ quan sát 600 giây}{Hai đối chứng là GPS thật và gửi trực tiếp mốc REM-Z. Ba bản điều chỉnh từ bài báo là TransProtect*, Semantic correlation* và Fake-query insertion*.}
-\smallskip
-{\small Mỗi phương pháp giữ lịch gửi riêng. Mọi gói chèn thêm đều được tính vào chi phí.}
+\begin{minipage}[c]{.318\linewidth}
+\includegraphics[width=\linewidth]{beijing_network.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.66\linewidth}
+\accenttext{SUMO · Bắc Kinh}\par
+66.189 trạng thái đường\par
+418 POI thuộc sáu loại\par
+384 chuyến trong tám ngày\par
+249.984 quan sát GPS\par
+{\smallmeta\color{muted}\href{https://www.openstreetmap.org/copyright}{© OpenStreetMap contributors}}
+\end{minipage}\par
+\begin{visibleenv}<2->
+\smallskip\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node (base) at (2.9,2.11) {\textbf{48 nhóm tuyến}};
+\draw[muted] (base.south)--(2.9,1.67);
+\draw[muted] (.92,1.48)--(.92,1.67)--(4.86,1.67)--(4.86,1.48);
+\draw[muted] (2.9,1.67)--(2.9,1.48);
+\foreach \x/\v/\lab in {.92/20/{Huấn luyện},2.9/8/{Lựa chọn},4.86/20/{Kiểm tra}}{
+\node[anchor=north,align=center,inner sep=1pt] at (\x,1.43) {\textcolor{bk}{\large\bfseries \v}\\\lab};}
+\draw[linegray] (0,.52)--(5.8,.52);
+\node at (2.9,.25) {Không có nhóm chung giữa ba tập.};
+\end{tikzpicture}\par
+\end{visibleenv}
+\column{.518\linewidth}
+\begin{visibleenv}<3->
+\accenttext{Dạng truy vấn của từng phương pháp}\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l@{\enspace}Y@{}}\toprule
+\textbf{Phương pháp} & \textbf{Dữ liệu máy chủ nhận}\\\midrule
+GPS thật & Một tọa độ thật\\
+REM-Z & Một mốc đã bảo vệ\\
+TransProtect* & Một tọa độ thay thế\\
+Semantic correlation* & GPS thật và bốn điểm giả\\
+Fake-query insertion* & Gói có GPS và gói giả\\
+\accenttext{GeoI-BQ} & \accenttext{Năm tọa độ Q mỗi khung}\\\bottomrule
+\end{tabularx}
+\end{visibleenv}
 \end{columns}
-\bridge{Chỉ dùng dữ liệu đã gửi. Chọn riêng bộ ước lượng cho Hit100 và MAE trên tám nhóm lựa chọn, rồi đánh giá trên 20 nhóm kiểm tra.}
+\begin{visibleenv}<3->
+\mathvi{20\ \text{nhóm kiểm tra}\times2\ \text{chuyến}\times3\ \text{lần chạy}=120\ \text{lượt mỗi phương pháp}}
+Chọn bộ suy luận trước khi kiểm tra. Trong 600 giây có 31 mốc cách nhau 20 giây. Khoảng tin cậy 95\% dùng 10.000 lần lấy mẫu lại theo nhóm tuyến. Dấu * chỉ bản điều chỉnh từ bài gốc.
+\end{visibleenv}
 \end{frame}
 
-\begin{frame}{Nhìn cả chuỗi giúp định vị chính xác hơn tới đâu?}
-\small
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
-& \multicolumn{2}{c}{Hit100 (\%)} & MAE (m)\\[-1pt]
-Phương pháp & S1, một gói & S3, cả chuyến & S3, cả chuyến\\\midrule
-GPS thật                & 100,000 & 100,000 & 0,0\\
-REM-Z                   & 18,522  & 18,522  & 338,5\\
-TransProtect*           & 82,984  & 82,984  & 54,4\\
-Semantic correlation*   & 82,258  & 82,258  & 41,9\\
-Fake-query insertion*   & 53,387  & \textbf{98,790} & 13,3\\
-\accenttext{GeoI-BQ}    & \textbf{0,188} & \textbf{0,188} & \textbf{2.104,6}\\\bottomrule
-\end{tabularx}
-\sourcevi{Hit100 là tỷ lệ định vị trúng trong 100 m. MAE là sai số định vị trung bình. Dấu * chỉ bản điều chỉnh từ bài báo.}
-\bridge{Ở S1, lấy trọng tâm năm điểm Q trúng 7/3.720 mốc. Để xét độ nhạy, lấy trung vị theo từng trục trên cùng gói thì trúng 18/3.720 mốc (0,484\%).}
+\phase{5}{Thực nghiệm · Tính riêng tư · Bảng 4.1}
+\begin{frame}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
+\bodyvi
+\textbf{Hit100} là tỷ lệ định vị trúng trong phạm vi 100 m. Chỉ số này càng thấp thì mức riêng tư đo được càng cao.
+\par\smallskip
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,-.82) rectangle (14.2,3.72);
+\foreach \tick in {0,25,50,75,100}{
+ \draw[linegray!60] (3.3+.059*\tick,-.17)--(3.3+.059*\tick,2.89);
+ \node[muted,below] at (3.3+.059*\tick,-.16) {\tick\%};}
+\node[anchor=west] at (0,3.36) {\textbf{Phương pháp}};
+\fill[gps!65] (3.3,3.28) rectangle (3.68,3.43);
+\node[right] at (3.72,3.36) {S1 · Một gói};
+\fill[bk] (6.38,3.28) rectangle (6.76,3.43);
+\node[right] at (6.8,3.36) {S3 · Cả chuyến};
+\node[anchor=east] at (10.88,3.36) {\textbf{S1 (\%)}};
+\node[anchor=east] at (12.35,3.36) {\textbf{S3 (\%)}};
+\node[anchor=east,align=right] at (14.2,3.36) {\textbf{MAE S3}\\[-2pt](m)};
+\draw[linegray] (0,3)--(14.2,3);
+\foreach \i/\method/\a/\b/\uval/\vval/\err in {
+0/GPS thật/100/100/{100,000}/{100,000}/{0,0},
+1/REM-Z/18.522/18.522/{18,522}/{18,522}/{338,5},
+2/TransProtect*/82.984/82.984/{82,984}/{82,984}/{54,4},
+3/Semantic correlation*/82.258/82.258/{82,258}/{82,258}/{41,9},
+4/Fake-query insertion*/53.387/98.790/{53,387}/{98,790}/{13,3},
+5/GeoI-BQ/0.188/0.188/{0,188}/{0,188}/{2.104,6}}{
+\begin{scope}[shift={(0,2.68-.516*\i)}]
+\ifnum\i=4\visible<2->{\fill[zcol!9] (0,-.24) rectangle (14.2,.24);}\fi
+\ifnum\i=5\visible<3->{\fill[bk!9] (0,-.24) rectangle (14.2,.24);}\fi
+\fill[gps!65] (3.3,.025) rectangle (3.3+.059*\a,.174);
+\fill[bk] (3.3,-.174) rectangle (3.3+.059*\b,-.025);
+\ifnum\i>3\tikzset{every node/.style={font=\bodyvi\bfseries}}\fi
+\node[anchor=west] at (0,0) {\method};
+\node[anchor=east] at (10.88,0) {\uval};
+\node[anchor=east] at (12.35,0) {\vval};
+\node[anchor=east] at (14.2,0) {\err};
+\end{scope}}
+\end{tikzpicture}\par\raggedright
+\visible<3->{\accenttext{GeoI-BQ đạt Hit100 từ 0 đến 0,188\% trên S1--S3, S9 và S10.} Đây là kết quả của các bộ suy luận đã chọn. Hai giá trị bằng nhau ở S1 và S3 chưa loại trừ khả năng khai thác thêm lịch sử.}
 \end{frame}
 
-\begin{frame}{Người quan sát xác định hai đầu chuyến ra sao?}
-\relax
-{\small S9 và S10 cho xem cả chuyến và giờ bắt đầu, kết thúc. S2 chỉ cho xem phút cuối.\par}
-\medskip
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
-& S9, điểm đầu & S2, phút cuối & S10, điểm cuối\\\midrule
-REM-Z  & 5,833 / 435,8 & 37,500 / 214,3 & 35,000 / 246,8\\
-\accenttext{GeoI-BQ} & 0 / 1.986,4 & 0 / 2.124,2 & 0 / 2.124,2\\\bottomrule
-\end{tabularx}
-\sourcevi{Mỗi ô ghi Hit100 (\%) / MAE (m). S2 dùng trung bình bốn vị trí GPS từ giây 540 đến 600 làm đại diện.}
-\bridge{Ở S10, bộ ước lượng đã chọn đoán trúng 42/120 lượt với REM-Z và 0/120 lượt với GeoI-BQ.}
-\medskip
-{\small S4--S8 đặt câu hỏi khác. Ví dụ, S6 cần dự báo đích khi xe còn trên đường. Trong hai đích, GPS thật cho tỷ lệ chọn đúng 100\%, GeoI-BQ cho 50,83\%.}
-\end{frame}
-
-\begin{frame}{Chất lượng tìm địa điểm và chi phí truy vấn}
+\newcommand{\resultrow}[6]{%
 \begin{columns}[T,onlytextwidth]
-\column{.41\linewidth}
-\pair{Recall@5 của GeoI-BQ}{\small Tỷ lệ tìm lại các POI chuẩn ở bốn mục đích, dùng bộ nhớ cả phiên.}
-{\small\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+\column{.32\linewidth}\centering\visible<#1->{\accenttext{\Large #2}\par\bodyvi #3}
+\column{.32\linewidth}\centering\visible<#4->{\accenttext{\Large #5}\par\bodyvi #6}
+\column{.32\linewidth}\centering\thirdresult
+\end{columns}}
+\phase{5}{Thực nghiệm · Chất lượng dịch vụ và chi phí · Bảng 4.2--4.4}
+\begin{frame}{Chất lượng tìm địa điểm và chi phí truy vấn}
+\bodyvi
+\def\thirdresult{\visible<3->{\accenttext{\Large 5×}\par\bodyvi Số tọa độ so với REM-Z}}
+\resultrow{1}{0,188\%}{Hit100 khi xem cả chuyến}{2}{99,595\%}{Recall@5 trung bình của GeoI-BQ}
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.365\linewidth}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+\textbf{Mục đích} & \textbf{Recall@5}\\\midrule
 Gần nhất & 99,638\%\\
 Nhanh nhất & 99,641\%\\
 Trong bán kính & 99,388\%\\
-Ít vòng đường & 99,712\%\\\midrule
-\accenttext{Trung bình} & \textbf{99,595\%}\\\bottomrule
-\end{tabularx}}
-{\footnotesize Khoảng tin cậy 95\% từ 99,224\% đến 99,903\%.}
-\column{.56\linewidth}
-\pair{Chi phí trung bình trong 600 giây}{\small Một lần hỏi tại một tọa độ bao gồm sáu loại POI.}
-{\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
-Phương pháp & Số tọa độ & Phản hồi (KB)\\\midrule
-REM-Z & 31 & 16,921\\
-TransProtect* & 31 & 16,847\\
-Semantic* & 155 & 84,770\\
-Fake-query* & 190,21 & 104,033\\
-\accenttext{GeoI-BQ} & \textbf{155} & \textbf{82,557}\\\bottomrule
-\end{tabularx}}
-{\footnotesize Chỉ tính dữ liệu chỉ mục phản hồi, 1 KB = 1.000 byte.}
+Ít vòng đường & 99,712\%\\\bottomrule
+\end{tabularx}
+\visible<2->{\smallskip\par Khoảng tin cậy 95\% cho trung bình từ 99,224\% đến 99,903\%.}
+\column{.594\linewidth}
+\begin{visibleenv}<2->
+\begin{tabularx}{\linewidth}{@{}Y@{\quad}rrr@{}}\toprule
+\textbf{Phương pháp} & \textbf{S3 (\%)} & \textbf{Recall (\%)} & \visible<3->{\textbf{Tọa độ}}\\\midrule
+GPS thật & 100,000 & 99,999 & \visible<3->{31}\\
+REM-Z & 18,522 & 99,700 & \visible<3->{31}\\
+TransProtect* & 82,984 & 99,996 & \visible<3->{31}\\
+Semantic correlation* & 82,258 & 99,999 & \visible<3->{155}\\
+Fake-query insertion* & 98,790 & 99,999 & \visible<3->{190,21}\\
+\accenttext{GeoI-BQ} & \textbf{0,188} & \textbf{99,595} & \visible<3->{\textbf{155}}\\\bottomrule
+\end{tabularx}
+\end{visibleenv}
 \end{columns}
-\bridge{Recall thấp hơn ba bản đối chứng từ bài báo khoảng 0,4 điểm phần trăm. Trong phép so cùng bộ lập kế hoạch, chỉ dùng thông tin công khai đạt 99,711\%.}
+\visible<3->{\bridge{Cả REM-Z và GeoI-BQ đều gửi 31 gói trong 600 giây. GeoI-BQ gửi năm tọa độ mỗi gói. Recall thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm.}}
 \end{frame}
 
-\phase{6}{Kết luận}
-\begin{frame}{Đóng góp và hướng kiểm chứng tiếp theo}
-\pair{Khung đánh giá}{Mỗi tình huống xác định người quan sát thấy gì, muốn suy ra điều gì và chấm ở thời điểm nào. Nhờ đó có thể so các cách công bố tọa độ khác nhau trên cùng hành trình.}
+\phase{5}{Thực nghiệm · Phân tích từng thành phần · Mục 4.6 và Phụ lục C}
+\begin{frame}{Thành phần nào giúp tìm lại đúng địa điểm?}
+\bodyvi
+Chênh lệch tính bằng điểm phần trăm, lấy Recall@5 của GeoI-BQ trừ kết quả đối chiếu.
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Yếu tố và cấu hình đối chiếu} & \textbf{Đối chiếu} & \textbf{GeoI-BQ} & \textbf{Chênh lệch}\\\midrule
+Bộ nhớ · Gói hiện tại so với cả phiên & 96,780\% & 99,595\% & \textcolor{qcol}{\textbf{+2,815}}\\
+\visible<2->{Phản hồi · 30 so với 60 POI mỗi loại tại mỗi tọa độ} & \visible<2->{94,170\%} & \visible<2->{99,595\%} & \visible<2->{\textcolor{qcol}{\textbf{+5,425}}}\\
+\visible<3->{Chọn Q · Nền công khai so với dùng belief} & \visible<3->{99,711\%} & \visible<3->{99,595\%} & \visible<3->{\textcolor{zcol}{\textbf{$-0{,}116$}}}\\\bottomrule
+\end{tabular*}\par
+\smallskip
+Bộ nhớ theo đoạn 60 giây đạt 97,123\%. \visible<2->{CI 95\% cho L60 trừ L30 là $[3{,}486\,;\,7{,}527]$.}\par
+\visible<3->{\textbf{Khi dùng belief}, khoảng tin cậy 95\% $[-0{,}253\,;\,-0{,}006]$ nghiêng nhẹ về phương án nền.}\par
+\begin{visibleenv}<4->
 \medskip
-\pair{Bảo vệ cả phiên}{GeoI-BQ kết hợp mốc Geo-I với việc lấy mẫu đoạn Q. Hai cận xác suất giới hạn lượng bằng chứng người quan sát thu được về một trong hai quỹ đạo giả thuyết.}
+\accenttext{Độ phủ danh mục}\quad Số POI khác nhau trên tổng số 418.\par
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\labelx/\pct/\num in {.56/{Gói đầu}/.9096/{380,2 POI · 90,96\%},0/{Cuối phiên}/.9949/{415,875 POI · 99,49\%}}{
+\node[anchor=west] at (0,\y) {\labelx};
+\fill[linegray!50] (2.05,\y-.095) rectangle (10.45,\y+.095);
+\fill[bk] (2.05,\y-.095) rectangle (2.05+8.4*\pct,\y+.095);
+\node[anchor=east] at (14.18,\y) {\num};}
+\end{tikzpicture}\par
+\textbf{Khi máy đã có gần hết danh mục, việc chọn Q theo vị trí ước lượng còn ít cơ hội cải thiện Recall.}
+\end{visibleenv}
+\end{frame}
+
+\phase{6}{Giới hạn nghiên cứu và hướng phát triển · Mục 4.7 và 5.2}
+\begin{frame}{Những điều cần kiểm chứng thêm}
+\bodyvi
+\begin{columns}[T,onlytextwidth]
+\column{.49\linewidth}
+\accenttext{Giới hạn của thí nghiệm hiện tại}
+\column{.47\linewidth}
+\accenttext{Hướng kiểm chứng tiếp theo}
+\end{columns}
+\par\vspace{2.5mm}
+\splitpair{Danh mục nhỏ và tĩnh}{Thiết bị đã nhận 99,49\% của danh mục ở cuối phiên. Bộ lập kế hoạch biết trước cả 418 POI.}{Khi địa điểm và trạng thái thay đổi}{Tăng quy mô danh mục, cập nhật trạng thái và giới hạn dữ liệu có sẵn trước khi hỏi máy chủ.}
+\begin{visibleenv}<2->
+\par\vspace{3.3mm}
+\splitpair{Ngân sách GPS chưa thể cạn}{Trong 600 giây, tối đa 11 lần đọc cách nhau 60 giây. Dù luôn tạo mốc mới, chi phí tối đa vẫn là $1+2(11-1)=21<23$ đơn vị.}{Khi chuyến đi kéo dài}{Đo Recall trước và sau lúc ngừng cập nhật GPS cho lớp bảo vệ. Thiết bị vẫn có thể gửi Q và xếp hạng địa điểm tại chỗ.}
+\end{visibleenv}
+\begin{visibleenv}<3->
+\par\vspace{3.3mm}
+\splitpair{Một địa bàn mô phỏng}{Ba bản đối chứng đã điều chỉnh, số bộ suy luận hữu hạn và chi phí đo trên bản tin mô phỏng.}{Khi dùng dịch vụ thực tế}{Thử GPS thực ở nhiều địa bàn và người quan sát có thông tin phụ. Đo độ trễ, lưu lượng và năng lượng trên thiết bị.}
+\end{visibleenv}
+\end{frame}
+
+\phase{6}{Kết luận · Hai đóng góp của luận văn}
+\begin{frame}{Bảo vệ quỹ đạo khi tìm địa điểm liên tục}
+\bodyvi
+\splitpair{\accenttext{1. Khung đánh giá chung}}{Bốn mục tiêu và mười kịch bản xác định điều cần bảo vệ. Cùng dữ liệu và thước đo giúp đối chiếu các dạng truy vấn khác nhau.}{\accenttext{2. Phương pháp GeoI-BQ}}{Chọn đoạn Q theo belief trong giới hạn tiết lộ của cả phiên. Phân tích khi nào điểm lập kế hoạch có thể cải thiện chất lượng thật.}
 \medskip
-\pair{Đánh đổi đã đo}{Trên 20 nhóm tuyến kiểm tra, năm tác vụ chính có Hit100 thấp với các bộ suy luận đã chọn. Thiết bị vẫn thu hồi phần lớn POI chuẩn, với 155 tọa độ gửi trong 600 giây.}
-\bridge{Bước kiểm chứng tiếp theo là thay mạng đường và danh mục POI, sau đó thử các bộ suy luận có thêm thông tin phụ.}
+\textbf{Bảo đảm có điều kiện cho toàn bộ chuỗi quan sát trong một phiên}
+\mathvi{\boxed{\Pr_X(O_n\in B)\le e^{\min\{C_sD_\infty(X,X'),\,\log R_n\}}\Pr_{X'}(O_n\in B)}}
+\begin{visibleenv}<2->
+\vspace{3.6mm}\par\def\thirdresult{\accenttext{\Large 155}\par\bodyvi Tọa độ trong 600 giây}
+\resultrow{2}{0--0,188\%}{Hit100 ở năm tác vụ định vị}{2}{99,595\%}{Recall@5 trung bình cả phiên}
+\medskip
+Trên các chuyến mô phỏng, thiết bị tìm lại phần lớn địa điểm tham chiếu. Các bộ suy luận đã thử ít khi định vị đúng người dùng trong phạm vi 100 m.
+\medskip\par\centering\accenttext{Em xin cảm ơn và mong nhận được góp ý của quý thầy cô.}
+\end{visibleenv}
 \end{frame}
 
 \phase{0}{Dự phòng · Chứng minh}
@@ -977,18 +1085,19 @@ S8 · Người đi cùng & Khi hai GPS trùng nhau tại mốc đánh giá, ngư
 \end{frame}
 
 \phase{0}{Dự phòng · Chất lượng dịch vụ}
-\begin{frame}{Phần nào đóng góp vào Recall cao?}
+\begin{frame}{Nếu bỏ belief thì kết quả có tốt hơn không?}
 \small
+Các đối chứng nội bộ dùng để kiểm tra vai trò của cách chọn Q. Chúng được báo cáo riêng với ba bản điều chỉnh từ bài báo.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
-Phép so & Thay đổi có kiểm soát & Recall@5 trung bình\\\midrule
-Bộ nhớ & Cùng chuỗi Q, chỉ dùng phản hồi ở mốc hiện tại & 96,780\%\\
- & Cùng chuỗi Q, giữ phản hồi suốt phiên & \textbf{99,595\%}\\\midrule
-Độ sâu & Cùng Q và thời điểm, giữ tối đa 30 POI mỗi loại & 94,170\%\\
- & Giữ tối đa 60 POI mỗi loại & \textbf{99,595\%}\\\midrule
-Chọn đoạn & Cùng quy tắc nền, đặt $\Gamma_Q=0$ & 99,711\%\\
- & Điều chỉnh theo belief, $\Gamma_Q=1$ & \textbf{99,595\%}\\\bottomrule
+\textbf{Phương án} & \textbf{Cách chọn tọa độ} & \textbf{Recall@5}\\\midrule
+Service-cover & Ưu tiên độ phủ dịch vụ với năm tọa độ. & 100,000\%\\
+Nền công khai & $\Gamma_Q=0$, chọn đoạn theo trọng số nền. & \textbf{99,711\%}\\
+GeoI-BQ & $\Gamma_Q=1$, điều chỉnh theo belief. & 99,595\%\\\bottomrule
 \end{tabularx}
-\bridge{Khung đầu lấy về trung bình khoảng 380 trong 418 địa điểm. Tác dụng của bộ nhớ và độ sâu phản hồi hiện rõ trên danh mục này. Lợi ích riêng của belief đối với Recall còn cần thử ở điều kiện khác.}
+\medskip
+\splitpair{\accenttext{Kết quả trên danh mục này}}{Phương án nền có bảo đảm riêng tư mạnh hơn theo Mệnh đề 3.6 và Recall cao hơn 0,116 điểm phần trăm.}{\accenttext{Điều đã chứng minh}}{GeoI-BQ cho phép thích nghi trong giới hạn tiết lộ. Định lý 3.4 chỉ bảo đảm điểm lập kế hoạch kỳ vọng không giảm tại cùng trạng thái.}
+\bridge{Chênh lệch cả phiên không cho biết dấu của hiệp phương sai ở từng bước. Cần thử lại trên danh mục lớn và có cập nhật.}
 \end{frame}
 
 \phase{0}{Dự phòng · Đối chiếu với bài báo gốc}
@@ -1138,5 +1247,130 @@ Chọn đoạn Q & Trọng số nguyên chính xác, nguồn bit đều và đ�
 Phiên và lịch gửi & Ghi nhận lựa chọn và chi phí trước khi gửi. Cùng quy luật phản hồi, gửi lại và dừng. & Khôi phục đúng bộ đếm sau gián đoạn. Kiểm tra thời điểm, dữ liệu kèm theo và kênh ngoài mô hình.\\\bottomrule
 \end{tabularx}
 \bridge{Định lý áp dụng cho cơ chế xác suất đã đặc tả. Mô phỏng kiểm tra hành vi trên mẫu hữu hạn, chưa chứng nhận riêng tư thuần túy cho mọi thiết bị.}
+\end{frame}
+
+\phase{0}{Phản biện · Thiết kế dữ liệu · Mục 4.2}
+\begin{frame}{Vì sao 384 chuyến chỉ cho 120 lượt kiểm tra?}
+\small
+\splitpair{\accenttext{Mô phỏng 8 ngày}}{Mỗi ngày có một chuyến cho mỗi nhóm tuyến. SUMO ghi 651 mốc GPS mỗi chuyến, cách nhau một giây. Hai ngày cuối dùng cho đối chiếu chính.}{\accenttext{Tuyến có chung đoạn đầu}}{Hai đích cách nhau ít nhất 600 m, tuyến dài tối đa 4 km. Hai mức tốc độ 6 và 8 m/s được cân bằng giữa các tập.}
+\medskip
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+& Huấn luyện & Lựa chọn & Kiểm tra\\\midrule
+Nhóm tuyến & 20 & 8 & 20\\
+Chuyến trong 8 ngày & 160 & 64 & 160\\
+Chuyến trong hai ngày cuối & 40 & 16 & 40\\\bottomrule
+\end{tabularx}
+\bridge{Mỗi phương pháp có 40 chuyến kiểm tra, mỗi chuyến chạy ba lần. Chia theo nhóm giúp tránh lặp tuyến giữa các tập, nhưng tất cả vẫn thuộc cùng một địa bàn.}
+\end{frame}
+
+\phase{0}{Phản biện · Đối chứng · Mục 4.3 và 4.7.2}
+\begin{frame}{Ba phương pháp từ bài báo được điều chỉnh gì?}
+\bodyvi
+Mỗi phương pháp giữ dạng dữ liệu gửi và lịch gửi riêng. Bản đồ, hành trình, nhu cầu, cửa sổ quan sát và cách chấm được giữ chung.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Phương pháp} & \textbf{Cấu hình được đánh giá} & \textbf{Điều chỉnh trong luận văn}\\\midrule
+TransProtect* & Mười ứng viên, tám đích từ tập huấn luyện. $\alpha=10\,000$, $\varepsilon=0{,}005\,\mathrm m^{-1}$. & Dự đoán chuyển động bằng Markov thay cho mạng nơ-ron của bài gốc.\\[4pt]
+Semantic correlation* & Một GPS thật và bốn điểm giả, chọn từ 128 ứng viên. & Dùng POI công khai và phân phối chuyển động thực nghiệm thay cho AMap và LSTM.\\[4pt]
+Fake-query insertion* & Năm tọa độ mỗi gói, chèn tối đa hai gói, chờ 5--15 giây. & Dùng mạng đường và lịch sử mô phỏng, 24 ứng viên, ngưỡng tương đồng 0,75.\\\bottomrule
+\end{tabularx}
+\bridge{Kết quả thuộc về các phiên bản đã điều chỉnh. Cùng số tọa độ hoặc cùng giá trị epsilon chưa đồng nghĩa với cùng bảo đảm riêng tư.}
+\end{frame}
+
+\phase{0}{Phản biện · Chọn bộ suy luận · Mục 4.3 và Phụ lục A}
+\begin{frame}{Hit100 thấp có thể do bộ suy luận còn yếu không?}
+\bodyvi
+\accenttext{Có.} Bên quan sát dùng tọa độ và thời điểm gửi. Với GeoI-BQ, họ không nhận mốc Z, belief hay trạng thái nội bộ của thiết bị.
+\par\medskip
+\splitpair{\accenttext{Huấn luyện trên 20 nhóm}}{Xét hình học và chuyển động, Extra Trees 64 cây, $k$ láng giềng gần nhất với $k=1,5$ và tiên nghiệm. Với hai đầu chuyến, còn xét cách nối các điểm qua nhiều gói.}{\accenttext{Lựa chọn trên 8 nhóm}}{Chọn riêng cho từng phương pháp và kịch bản. Tối đa hóa Hit100 trừ một sai số chuẩn hoặc tối thiểu hóa MAE cộng một sai số chuẩn. Giữ nguyên lựa chọn khi kiểm tra.}
+\medskip
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+S1 · GeoI-BQ, cùng 3.720 mốc & Số lần trúng & Hit100\\\midrule
+Trọng tâm, chọn trước trên tập lựa chọn & 7 & 0,188\%\\
+Trung vị từng trục, kiểm tra độ nhạy & 18 & 0,484\%\\\bottomrule
+\end{tabularx}
+\bridge{Trọng tâm được chọn cho Hit100 ở cả năm tác vụ. MAE dùng trung vị vị trí học từ tập huấn luyện. Hai chỉ số có thể đến từ hai bộ ước lượng khác nhau.}
+\end{frame}
+
+\phase{0}{Phản biện · Độ bất định · Mục 4.1 và Phụ lục A}
+\begin{frame}{Vì sao lấy mẫu lại theo nhóm tuyến?}
+\small
+Sáu lượt cùng nhóm có cấu trúc đường đi tương tự nên không thể coi là sáu mẫu độc lập.
+\medskip
+\splitpair{\accenttext{Gộp theo nhóm}}{Với Hit100 và MAE, lấy trung bình các mốc trong lượt, rồi sáu lượt trong nhóm. Với Recall, gộp mốc hợp lệ theo mục đích rồi lấy trung bình đều bốn mục đích.}{\accenttext{Bootstrap ghép cặp}}{Lấy lại 20 nhóm có hoàn lại, cùng danh sách nhóm cho mọi phương pháp. Lặp 10.000 lần, lấy phân vị 2,5\% và 97,5\%.}
+\medskip
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+GeoI-BQ & Ước lượng & Khoảng tin cậy 95\%\\\midrule
+S3 · Hit100 & 0,188\% & 0,000--0,565\%\\
+S3 · MAE & 2.104,6 m & 1.784,5--2.436,0 m\\
+Recall@5 cả phiên & 99,595\% & 99,224--99,903\%\\\bottomrule
+\end{tabularx}
+\sourcevi{Khoảng này mô tả biến thiên giữa các nhóm hiện có. Ở S4 và S8, đơn vị lấy mẫu là khối hai nhóm tạo cặp.}
+\end{frame}
+
+\phase{0}{Phản biện · Dự đoán hành trình · Mục 4.5.2--4.5.3}
+\begin{frame}{Cùng gần 50\%, vì sao S5 và S6 khác nhau?}
+\small
+Mỗi phép thử cho hai lựa chọn. Đoán đều có xác suất đúng 50\%. GPS thật giúp kiểm tra xem phần hành trình được quan sát đã đủ tín hiệu để phân biệt hay chưa.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Tác vụ & GPS thật & GeoI-BQ & CI 95\% của GeoI-BQ\\\midrule
+S5 · Nhánh trước ngã rẽ & 50,00\% & 52,50\% & 48,33--57,50\%\\
+S5 · Nhánh trong cửa sổ rẽ & 50,00\% & 50,83\% & 45,83--55,83\%\\
+S6 · Đích sau tín hiệu rẽ & \textbf{100,00\%} & \textbf{50,83\%} & 44,17--57,50\%\\\bottomrule
+\end{tabularx}
+\medskip
+\splitpair{\accenttext{S5 · Thiếu tín hiệu ở đối chứng}}{Xe có thể rẽ giữa hai lần gửi. Ngay cả khi có GPS thật, bộ dự đoán vẫn ở mức đoán đều.}{\accenttext{S6 · Đã có tín hiệu phân biệt}}{GPS thật cho phép chọn đúng một trong hai đích. Kết quả của GeoI-BQ vì thế có giá trị giải thích rõ hơn trong bài thử này.}
+\end{frame}
+
+\phase{0}{Phản biện · Liên kết và nội dung · Mục 4.5.1 và 4.5.4}
+\begin{frame}{S4 và S7 cho phép kết luận đến đâu?}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.475\linewidth}
+\pair{\accenttext{S4 · Hai chuyến có cùng nhóm tuyến?}}{120 cặp cân bằng giữa cùng nhóm và khác nhóm, từ hai ngày cuối.}
+\medskip
+\pair{Độ chính xác cân bằng 47,50\%}{Khoảng tin cậy 95\% từ 40,00\% đến 54,17\%. AUC đạt 0,450 với khoảng 0,386--0,514.}
+\medskip
+Dữ liệu không có nhãn người và nhãn xe riêng. Kết quả dưới 50\% chưa chứng tỏ lợi thế bảo vệ danh tính.
+\column{.475\linewidth}
+\pair{\accenttext{S7 · Đổi nhu cầu có đổi bản tin?}}{Giữ nguyên GPS, Q, lịch gửi và dịch vụ trả phản hồi rỗng. Thay bốn mục đích và sáu loại POI trên thiết bị.}
+\medskip
+\pair{1.056 chuỗi, 25.344 trường hợp}{Với mỗi chuỗi cố định, 24 kết hợp cho cùng nội dung gửi ở cả sáu phương pháp dùng giao diện chung.}
+\medskip
+Hướng đi và thời điểm truy vấn vẫn có thể gợi ý ý định của người dùng.
+\end{columns}
+\end{frame}
+
+\phase{0}{Phản biện · Người đi cùng · Mục 4.5.5--4.5.6}
+\begin{frame}{S8 thay đổi ra sao khi kết hợp hai chuỗi truy vấn?}
+\small
+So sánh hai nhóm bộ suy luận khi có thêm chuỗi đã bảo vệ của người đi cùng. Nhóm mở rộng còn ghép các cặp tọa độ gần nhau giữa hai chuỗi và kết hợp chuyển động với nhiều trọng số.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Hit100 & Nhóm cơ sở & Có thêm cách ghép hai chuỗi\\\midrule
+REM-Z & 10,83\% & 6,67\%\\
+Semantic correlation* & 45,00\% & 75,00\%\\
+Fake-query insertion* & 16,67\% & 68,33\%\\
+GeoI-BQ & 0,00\% & 0,00\%\\\bottomrule
+\end{tabularx}
+\bridge{Nếu người đi cùng công bố GPS thật đúng lúc hai người trùng vị trí, dùng trực tiếp tọa độ ấy định vị trúng 100\% trong phép thử. Cận của kênh Q không bao phủ GPS công bố riêng.}
+\end{frame}
+
+\phase{0}{Phản biện · Chi phí · Bảng 4.4}
+\begin{frame}{Số gói, số tọa độ và dung lượng khác nhau thế nào?}
+\small
+Trung bình mỗi phiên 600 giây. Chi phí gồm cả gói giả chèn thêm. Mỗi tọa độ dùng để truy vấn sáu loại POI.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Phương pháp & Gói & Tọa độ & Yêu cầu (KB) & Chỉ mục trả về (KB)\\\midrule
+GPS thật & 31 & 31 & 5,846 & 16,843\\
+REM-Z & 31 & 31 & 6,352 & 16,921\\
+TransProtect* & 31 & 31 & 6,351 & 16,847\\
+Semantic correlation* & 31 & 155 & 31,754 & 84,770\\
+Fake-query insertion* & 38,04 & 190,21 & 39,418 & 104,033\\
+\accenttext{GeoI-BQ} & \textbf{31} & \textbf{155} & \textbf{31,756} & \textbf{82,557}\\\bottomrule
+\end{tabularx}
+\bridge{Phép đo chỉ tính JSON của yêu cầu và chỉ mục phản hồi, với 1 KB bằng 1.000 byte. Chưa tính đủ dữ liệu POI, HTTP/TLS, độ trễ mạng và năng lượng thiết bị.}
 \end{frame}
 \end{document}
