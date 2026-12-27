@@ -44,7 +44,7 @@
       \ifnum\value{framenumber}=4 \introbrand\fi
       \ifnum\value{framenumber}>4 GeoI-BQ\fi
     \fi
-    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,17\fi\hspace{8mm}}\vskip1.9mm}
+    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,18\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
 \newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
@@ -194,20 +194,145 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \end{columns}
 \end{frame}
 
-\phase{1}{Công trình nghiên cứu liên quan}
+\phase{1}{Công trình liên quan và khoảng trống nghiên cứu}
+\definecolor{synthetic}{HTML}{CB590B}
+\definecolor{dummy}{HTML}{7546AE}
+\definecolor{gps}{HTML}{006BBC}
+% The three rows share the same true positions and clock. Colours are for the
+% examiner, not labels in the server's observations.
+\begin{frame}{Ba cách bảo vệ truy vấn vị trí liên tục}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  labeltext/.style={anchor=west,align=left,inner sep=0pt,font=\fontsize{9}{10.8}\selectfont},
+  truepath/.style={muted,densely dashed,line width=.8pt},
+  fake/.style={draw=dummy,dashed,line width=.65pt},
+  pics/route/.style={code={
+    \draw[truepath] (0,-.13)--(1.5,.14)--(3,.08)--(4.5,-.18)--(6,-.05);
+    \foreach \x/\y in {0/-.13,3/.08,6/-.05}
+      \fill[gps] (\x,\y) circle (2.4pt);
+  }},
+  pics/four/.style={code={
+    \foreach \x/\y in {-.20/.25,.17/.18,-.17/-.19,.20/-.26}
+      \fill[dummy] (\x,\y) circle (2pt);
+  }}]
+\path[use as bounding box] (0,0) rectangle (14.35,5.93);
+\draw[truepath] (0,5.67)--(.53,5.67);
+\node[labeltext] at (.65,5.67) {Quỹ đạo thật};
+\fill[gps] (2.96,5.67) circle (2.4pt);
+\node[labeltext] at (3.13,5.67) {GPS thật};
+\fill[synthetic] (4.87,5.67) circle (2.5pt);
+\node[labeltext] at (5.06,5.67) {Tọa độ thay thế};
+\visible<2->{
+  \fill[dummy] (7.9,5.67) circle (2pt);
+  \node[labeltext] at (8.08,5.67) {Điểm giả};
+}
+\visible<3->{
+  \draw[fake] (9.94,5.54) rectangle (10.32,5.80);
+  \node[labeltext] at (10.47,5.67) {Gói chỉ có điểm giả};
+}
+\draw[muted,->] (6.75,5.08)--(14.24,5.08);
+\node[labeltext,text=muted] at (0,5.08) {Cơ chế và dữ liệu máy chủ nhận được};
+\foreach \x/\i in {7.45/1,10.45/2,13.45/3}{
+  \draw[muted] (\x,5.15)--(\x,4.99);
+  \node[fill=white,font=\small,inner sep=1pt] at (\x,5.08) {$t_{\i}$};
+  \draw[linegray!65,dotted] (\x,4.88)--(\x,.62);
+}
+\node[labeltext] at (0,4.24) {\textbf{\color{bk}TransProtect (2024) [1]}\\
+  Máy chủ nhận một tọa độ thay thế dựa trên\\lịch sử di chuyển và mạng đường.};
+\begin{scope}[shift={(7.45,4.19)}]
+  \pic {route};
+  \draw[synthetic,line width=1pt] (0,.20)--(1.50,.40)--(3,.36)--(4.50,.10)--(6,.23);
+  \foreach \x/\y in {0/.20,3/.36,6/.23} \fill[synthetic] (\x,\y) circle (2.55pt);
+\end{scope}
+\visible<2->{
+  \draw[linegray] (0,3.51)--(14.35,3.51);
+  \node[labeltext] at (0,2.81) {\textbf{\color{bk}Semantic Correlation (2026) [2]}\\
+    Gửi GPS thật cùng các điểm giả, có xét\\thời gian và ý nghĩa của địa điểm.};
+  \begin{scope}[shift={(7.45,2.81)}]
+    \pic {route};
+    \foreach \x/\y in {0/-.13,3/.08,6/-.05} \pic at (\x,\y) {four};
+  \end{scope}
+}
+\visible<3->{
+  \draw[linegray] (0,2.09)--(14.35,2.09);
+  \node[labeltext] at (0,1.38) {\textbf{\color{bk}Fake-query Insertion (2026) [3]}\\
+    Chèn gói toàn điểm giả giữa các lượt\\gửi có chứa GPS thật.};
+  \begin{scope}[shift={(7.45,1.39)}]
+    \pic {route};
+    \foreach \x/\y in {0/-.13,3/.08,6/-.05} \pic at (\x,\y) {four};
+    \foreach \x/\y in {1.5/.05,4.5/-.06}{
+      \begin{scope}[shift={(\x,\y)}]
+        \draw[fake] (-.39,-.43) rectangle (.39,.43);
+        \pic {four};
+        \fill[dummy] (0,0) circle (2pt);
+      \end{scope}
+    }
+  \end{scope}
+}
+\node[labeltext,text=muted,font=\fontsize{8}{9.5}\selectfont\itshape] at (0,.24)
+  {Màu và khung chỉ dùng để minh họa. Máy chủ nhận tọa độ và thời điểm gửi, không nhận nhãn thật hay giả.};
+\end{tikzpicture}
+\end{frame}
 
-\begin{frame}{Cùng một hành trình, máy chủ thấy ba dạng dữ liệu}
-\relax
-{\small
-\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
-Công trình & Dữ liệu gửi đến nhà cung cấp & Ví dụ thước đo trong bài gốc\\\midrule
-TransProtect (2024) & Một tọa độ thay thế ở mỗi mốc & Sai lệch chi phí di chuyển tới đích\\
-Semantic correlation (2026) & Một vị trí thật cùng một nhóm điểm giả & Tỷ lệ giữ được ẩn danh, mức hợp lý của điểm giả\\
-Fake queries (2026) & Gói có điểm thật xen với gói chỉ gồm điểm giả & Số đường khả dĩ giữa hai lần gửi liên tiếp\\\bottomrule
-\end{tabularx}}
+% Same five reported coordinates on both schematic street maps. The location
+% in B is marked separately and does not add a sixth point to the packet.
+\newcommand{\packetmap}[1]{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \path[fill=black!2] (0,0) rectangle (3.78,1.56);
+    \begin{scope}
+      \clip (0,0) rectangle (3.78,1.56);
+      \foreach \a in {.62,1.66,2.88,3.48}
+        \draw[linegray!69,line width=2.4pt] (\a,-.05)--(\a,1.61);
+      \foreach \a in {.29,.78,1.26}
+        \draw[linegray!69,line width=2.4pt] (0,\a)--(3.78,\a);
+      \draw[linegray!65,line width=2.4pt] (0,1.46)--(1.66,.78)--(3.78,.05);
+    \end{scope}
+    \ifnum#1=1
+      \foreach \x/\y in {.62/1.26,1.66/.29,2.88/1.26,3.48/.78}
+        \fill[dummy] (\x,\y) circle (2.55pt);
+      \fill[gps] (1.66,.78) circle (2.8pt);
+      \draw[gps,thick] (1.66,.78) circle (4.9pt);
+    \else
+      \foreach \x/\y in {.62/1.26,1.66/.29,2.88/1.26,3.48/.78,1.66/.78}
+        \fill[synthetic] (\x,\y) circle (2.55pt);
+      \draw[gps,line width=1.3pt] (2.35,.67)--(2.57,.89) (2.35,.89)--(2.57,.67);
+    \fi
+  \end{tikzpicture}}
+\begin{frame}{Khoảng trống nghiên cứu}
+\begin{columns}[T,onlytextwidth]
+\column{.565\linewidth}
+\accenttext{P1. So sánh các dạng đầu ra}\par\smallskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+{\small\textbf{A. Một thật, bốn giả}\par}
+\smallskip
+\packetmap{1}\par
+{\footnotesize GPS thật luôn có trong gói. Bên quan sát có chọn đúng điểm ấy không?\par}
+\column{.48\linewidth}
+\begin{visibleenv}<2->
+{\small\textbf{B. Năm điểm truy vấn}\par}
+\smallskip
+\packetmap{2}\par
+{\footnotesize GPS thật (\textcolor{gps}{$\times$}) có thể nằm ngoài tập. Khi đó, chọn điểm nào cũng sai.\par}
+\end{visibleenv}
+\end{columns}
 \medskip
-\pair{Thước đo chung}{Cho cùng hành trình và cửa sổ quan sát, chấm sai số của vị trí mà bên quan sát ước lượng từ dữ liệu từng phương pháp.}
-\sourcevi{Đối chiếu các phiên bản điều chỉnh từ ba bài báo. Thí nghiệm giữ thêm thước đo gốc khi có đủ dữ liệu và đúng dạng đầu ra.}
+\visible<2->{\small\textbf{So sánh bằng cách nào?} Cả hai đều cho phép ước lượng vị trí rồi đo sai số so với GPS thật.\par}
+\smallskip
+\visible<3->{\small\textbf{Dịch vụ.} Độ lệch tọa độ chưa cho biết danh sách trả về có đủ địa điểm cần tìm hay không.\par}
+\column{.397\linewidth}
+\begin{visibleenv}<4->
+\accenttext{P2. Bảo vệ cả phiên truy vấn}\par\medskip
+{\small\textbf{Geo-Indistinguishability}\\Andrés và cộng sự (2013) [9]\par}
+\medskip
+{\centering\color{bk}\fontsize{9}{11}\selectfont
+$\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
+\medskip
+{\small Với cùng mức riêng tư $u$, hai vị trí $x,x'$ càng gần nhau, hai phân phối đầu ra càng khó phân biệt. $B$ là tập kết quả đang xét.\par}
+\medskip
+{\small\textbf{Khi máy chủ quan sát cả lịch sử truy vấn, lượng thông tin tiết lộ tích lũy được giới hạn thế nào?}\par}
+\end{visibleenv}
+\end{columns}
 \end{frame}
 
 \phase{1}{Khung đánh giá chung}
@@ -505,5 +630,27 @@ Chọn đoạn & Cùng quy tắc nền, đặt $\Gamma_Q=0$ & 99,711\%\\
 \keyeq{\Delta c=\sum_d\pi(d)\,\bigl|c(x,d)-c(y,d)\bigr|}
 \splitpair{Đủ đầu vào}{\small Với tám đích và trọng số lấy từ tập huấn luyện, TransProtect* đạt 47,44 m và REM-Z đạt 688,65 m. Đây là phép đo trên bản đồ và dữ liệu của luận văn.}{Khác dạng đầu ra}{\small GeoI-BQ gửi năm tọa độ trong mỗi khung. Công thức trên yêu cầu một $y$ duy nhất. Chọn tùy ý một trong năm điểm sẽ làm thay đổi phép đo.}
 \bridge{ASR cần xác suất gán cho thành viên thật, DER cần độ tương đồng và ngưỡng gốc. Số đường khả dĩ cần quy tắc kiểm tra đường của bài báo. Luận văn ghi rõ các phép chưa tái lập.}
+\end{frame}
+\phase{0}{Dự phòng · Công trình liên quan}
+\begin{frame}{GeoI-BQ kế thừa gì và đóng góp gì?}
+\relax
+{\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Công trình} & \textbf{Điểm liên quan đến luận văn}\\\midrule
+EV Querying (2024) [4] & Kết hợp Geo-I xấp xỉ, điểm giả và chọn trạm sạc trên thiết bị.\\
+CPCROK (2025) [5] & Hạn chế liên kết các lần phát tín hiệu của cùng một xe.\\
+DP-FETC (2025) [6] & Phát hành dữ liệu quỹ đạo tổng hợp sau chuyến đi.\\
+PTPPM (2025, 2026) [7] & Xét mạng đường, tương quan theo thời gian và ngân sách riêng tư.\\
+SoK (2024) [8] & Phân biệt đơn vị bảo vệ là điểm, quỹ đạo hay người dùng.\\
+\bottomrule
+\end{tabularx}\par}
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.485\linewidth}
+\vspace{1.6mm}\pair{\accenttext{Chọn đoạn truy vấn}}{\small Belief điều chỉnh xác suất trên cùng tập đoạn khả thi. Mỗi lần chọn có ngân sách riêng để kiểm soát cả phiên.}
+\column{.48\linewidth}
+\vspace{1.6mm}\pair{\accenttext{Phân tích và đối chiếu}}{\small Luận văn đưa ra hai cận cho cả phiên và đánh giá các dạng đầu ra theo cùng mục tiêu suy luận và chất lượng POI.}
+\end{columns}
+\sourcevi{Luận văn, Bảng 2.1 và Chương 3. PTPPM có bản tiền công bố năm 2025 và bản tạp chí năm 2026.}
 \end{frame}
 \end{document}
