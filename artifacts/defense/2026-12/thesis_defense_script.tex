@@ -1,6 +1,6 @@
 % Compile with XeLaTeX or Tectonic. This file is self-contained.
 \documentclass[11pt,a4paper]{article}
-\usepackage{fontspec,geometry,fancyhdr,xcolor,booktabs,tabularx,lmodern}
+\usepackage{fontspec,geometry,fancyhdr,xcolor,booktabs,tabularx,lmodern,amsmath,amssymb}
 \usepackage[unicode,hidelinks,bookmarksopen,bookmarksnumbered]{hyperref}
 \geometry{left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm}
 \setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
@@ -25,7 +25,7 @@
 \fancyhead[R]{\meta\color{muted}\topic}
 \renewcommand{\headrule}{\color{rulegray}\hrule width\headwidth height.5pt}
 \fancyfoot[L]{\meta\color{blue}\hyperlink{schedule}{Mốc thời gian}\quad
-  \textcolor{rulegray}{\textbar}\quad\hyperlink{questions}{Hỏi đáp}\quad \textcolor{rulegray}{\textbar}\quad\hyperlink{fullintro}{Giới thiệu}\quad \textcolor{rulegray}{\textbar}\quad\hyperlink{fullrelated}{Phần 2}\quad\hyperlink{more0}{Phần 3}\quad\hyperlink{more1}{Phần 4}}
+  \textcolor{rulegray}{\textbar}\quad\hyperlink{questions}{Hỏi đáp}\quad \textcolor{rulegray}{\textbar}\quad\hyperlink{fullintro}{Giới thiệu}\quad \textcolor{rulegray}{\textbar}\quad\hyperlink{fullrelated}{Phần 2}\quad\hyperlink{more0}{Phần 3}\quad\hyperlink{more1}{Phần 4}\quad\hyperlink{mathfull}{Phần 5}\quad\hyperlink{mathqa}{Hỏi đáp toán}}
 \fancyfoot[R]{\meta\color{muted}Trang \thepage}
 \newcommand{\heading}[1]{\par{\fontsize{21}{25}\selectfont\bfseries #1\par}}
 \newcommand{\smalltitle}[1]{\par\addvspace{8pt}{\sffamily\large\bfseries\color{blue}#1\par}}
@@ -48,10 +48,10 @@
 \hypertarget{schedule}{}\pdfbookmark[1]{Mốc thời gian}{intro}
 \heading{Lời trình bày bảo vệ luận văn}
 {\sffamily\color{muted}\large Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí\par}
-\textbf{Bài nói từ trang chiếu 1 đến 23.} Bấm giờ khi chào hội đồng. Phần chứng minh bắt đầu ở 9:35, phần thực nghiệm ở 15:35 và bài nói kết thúc ở 19:30. Dành 30 giây cuối để dự phòng. Ở trang chiếu 2--14, bấm phím mũi tên phải trước cụm từ có dấu \textcolor{blue}{\textbf{[Bấm]}}. Đếm lại từ 1 khi sang slide mới. Theo dõi số ở chân slide vì mỗi lần bấm tạo một trang PDF. Lời đầy đủ của bốn phần đầu nằm sau phần hỏi đáp. Giọng máy đọc thử mất khoảng 17 phút 37 giây, chưa tính lúc bấm và chỉ hình.
+\textbf{Bài nói từ trang chiếu 1 đến 28.} Bấm giờ khi chào hội đồng. Phần chứng minh bắt đầu ở 9:35, phần thực nghiệm ở 16:05 và bài nói kết thúc ở 19:30. Dành 30 giây cuối để dự phòng. Ở trang chiếu 2--23, bấm phím mũi tên phải trước cụm từ có dấu \textcolor{blue}{\textbf{[Bấm]}}. Đếm lại từ 1 khi sang slide mới. Theo dõi số ở chân slide vì mỗi lần bấm tạo một trang PDF. Lời đầy đủ của năm phần đầu nằm sau phần hỏi đáp. Giọng máy đọc thử mất khoảng 17 phút 55 giây, chưa tính lúc bấm và chỉ hình.
 \smalltitle{Mốc thời gian}
 {\sffamily
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.02}
 \begin{tabularx}{\linewidth}{@{}r@{\hspace{8mm}}r@{\hspace{8mm}}X@{}}
 \toprule
 \textbf{Đồng hồ} & \textbf{Trang chiếu} & \textbf{Nội dung}\\
@@ -61,17 +61,19 @@
 \hyperlink{slide10}{5:40} & \hyperlink{slide10}{10} & \hyperlink{slide10}{Kiến trúc GeoI-BQ}\\
 \hyperlink{slide14}{9:00} & \hyperlink{slide14}{14} & \hyperlink{slide14}{Ví dụ trong Bảng 3.1}\\
 \hyperlink{slide15}{9:35} & \hyperlink{slide15}{15} & \hyperlink{slide15}{Bắt đầu chứng minh}\\
-\hyperlink{slide17}{12:35} & \hyperlink{slide17}{17} & \hyperlink{slide17}{Cận toàn phiên và diễn giải Bayes}\\
-\hyperlink{slide19}{15:35} & \hyperlink{slide19}{19} & \hyperlink{slide19}{Thực nghiệm}\\
-\hyperlink{slide22}{17:45} & \hyperlink{slide22}{22} & \hyperlink{slide22}{Chất lượng dịch vụ và chi phí}\\
-\hyperlink{slide23}{18:50} & \hyperlink{slide23}{23} & \hyperlink{slide23}{Kết luận}\\
+\hyperlink{slide19}{12:45} & \hyperlink{slide19}{19} & \hyperlink{slide19}{Hai cận cho cùng chuỗi quan sát}\\
+\hyperlink{slide20}{13:35} & \hyperlink{slide20}{20} & \hyperlink{slide20}{Diễn giải theo Bayes}\\
+\hyperlink{slide21}{14:15} & \hyperlink{slide21}{21} & \hyperlink{slide21}{Chất lượng dịch vụ}\\
+\hyperlink{slide24}{16:05} & \hyperlink{slide24}{24} & \hyperlink{slide24}{Thực nghiệm}\\
+\hyperlink{slide27}{18:00} & \hyperlink{slide27}{27} & \hyperlink{slide27}{Chất lượng tìm địa điểm và chi phí}\\
+\hyperlink{slide28}{18:55} & \hyperlink{slide28}{28} & \hyperlink{slide28}{Kết luận}\\
 \bottomrule
 \end{tabularx}\par}
 \smalltitle{Khi tập có nguy cơ quá giờ}
 {\sffamily\fontsize{12}{15.5}\selectfont
-Nếu bắt đầu trang chiếu 17 sau 13:00, giữ phần diễn giải Bayes. Sang trang chiếu 18, bỏ ví dụ nhà thuốc và bắt đầu ở câu “Chứng minh cho thấy…”.\par
-Nếu tới trang chiếu 21 sau 17:30, chỉ nói đoạn đầu về S10 rồi chuyển sang trang chiếu 22. Giữ phần đánh đổi giữa chất lượng dịch vụ và chi phí.\par
-Kết ở trang chiếu 23 trước 19:30. Trang 24--29 dành cho hỏi đáp.\par
+Nếu đến trang chiếu 23 sau 15:25, lướt qua phép biến đổi và giữ kết quả 5,53 điểm phần trăm. Bắt đầu thực nghiệm ở 16:05.\par
+Nếu đến trang chiếu 26 sau 17:30, giữ kết quả S10 rồi chuyển sang đánh đổi giữa chất lượng và chi phí.\par
+Kết ở trang chiếu 28 lúc 19:30. Trang 29--44 dành cho hỏi đáp.\par
 }
 \speechrule
 \speech{1}{Mở đầu}{0:00--0:10}
@@ -205,73 +207,123 @@ Thiết bị hỏi sáu loại địa điểm tại mỗi điểm Q. Một khung
 
 Cập nhật Z, chọn đoạn và phát khung là ba thao tác riêng. Để biết cả chuỗi giúp phân biệt hai quỹ đạo đến đâu, em phân tích hai nhánh, từ GPS và từ cách chọn Q.
 
-\newtopic{Hai nhánh phân tích riêng tư}
-\speech{15}{Tạo mốc và kiểm tra giữ mốc đều dùng ngân sách}{9:35--11:05}
-Geo-I đặt một yêu cầu cụ thể. Nếu hai vị trí thật gần nhau, xác suất sinh ra cùng một mốc cũng chỉ được chênh nhau trong một giới hạn. Mệnh đề đầu tiên kiểm tra điều đó khi mốc phải nằm trên mạng đường. REM cho mọi trạng thái trong tập đường công khai một trọng số giảm theo khoảng cách tới GPS rồi lấy mẫu theo trọng số ấy. Bất đẳng thức tam giác chặn được mức thay đổi của từng trọng số. Cũng lập luận đó chặn được mức thay đổi của tổng trọng số dùng để chuẩn hóa. Nhân hai hệ số cho ra đúng cận Geo-I ở trên slide.
+\newtopic{Tính riêng tư của mốc và lịch sử GPS}
+\speech{15}{REM bảo toàn Geo-I trên mạng đường}{9:35--10:25}
+\cue{Dành khoảng 15 giây cho hai nhánh. Dùng hai màu trong công thức để chỉ từng thừa số.}
+Em xét hai quỹ đạo giả thuyết trong cùng bối cảnh công khai. Xác suất quan sát được cùng một chuỗi truy vấn có thể chênh lệch bao nhiêu lần giữa hai quỹ đạo? Em trả lời từ hai phía, thông tin đi vào từ GPS và các đoạn Q gửi ra ngoài.
 
-Mệnh đề hai xử lý những lần sau. Quyết định giữ hay đổi mốc cũng dùng GPS vì nó kiểm tra xe đã cách mốc cũ bao xa. Thiết bị thêm nhiễu vào khoảng cách trước khi so với ngưỡng. Mỗi lần kiểm tra tốn một đơn vị ngân sách. Nếu tạo mốc mới, lần lấy mẫu ấy tốn thêm một đơn vị. Trong cấu hình được thử, hai mươi ba đơn vị nhân với 0,01 cho ngân sách 0,23 trên mét. Khi hết ngân sách thiết bị vẫn có thể phát truy vấn dựa trên thông tin đã bảo vệ, nhưng khả năng thích nghi với vị trí mới giảm đi.
+\reveal{1}Trước hết, với hai vị trí thật, Geo-I giới hạn tỷ số xác suất sinh cùng một đầu ra theo khoảng cách giữa hai vị trí. REM lấy mẫu trên cùng tập trạng thái đường.
 
-\speechrule
-\speech{16}{Giới hạn ảnh hưởng của belief lên một lần chọn}{11:05--12:35}
-Bây giờ em xét nhánh thứ hai. Giả sử có hai ước lượng khác nhau về vị trí người dùng. Nếu nhà cung cấp quan sát thấy cùng một đoạn Q, xác suất chọn đoạn đó dưới hai belief có thể khác nhau đến đâu?
-
-Ở đây cần hai điều kiện. Thứ nhất, khi cố định lịch sử các đoạn đã chọn, kể cả làn đường và phản hồi, hai belief phải dùng chung thư viện và xác suất nền. Nếu một đoạn có thể xuất hiện ở bên này nhưng không thể xuất hiện ở bên kia thì chỉ cần thấy đoạn đó là ta đã loại được một giả thuyết.
-
-Thứ hai, điểm sau chuẩn hóa nằm trong khoảng từ không đến một. Lấy điểm của một đoạn trừ đi trung bình theo phân phối nền, hiệu này nằm giữa âm một và một. Thay hai đầu mút vào công thức chọn, ta có cận dưới và cận trên ở bên trái.
-
-Chia cận trên cho cận dưới, xác suất nền của cùng một đoạn triệt tiêu. Ở lần chọn đầu, tỷ số tối đa là một phẩy năm. Đây là cận cho hai belief bất kỳ. Còn 55 và 45 phần trăm trước đó là xác suất của hai đoạn khác nhau trong cùng một lần chọn.
-
-\newtopic{Bảo đảm toàn phiên và chất lượng dịch vụ}
-\speech{17}{Cả chuỗi truy vấn giúp phân biệt hai quỹ đạo đến đâu?}{12:35--14:15}
-\cue{Dừng một nhịp sau “ban đầu ngang nhau”. Đọc ý nghĩa của công thức, không đọc từng ký hiệu.}
-Đến lần chọn tiếp theo, nhà cung cấp đã biết những khung gửi trước đó. Vì vậy em xét xác suất của từng lần chọn khi đã biết lịch sử tương ứng, rồi nhân các tỷ số lại. Đây là quy tắc nhân xác suất có điều kiện, dùng được cả khi lần chọn sau phụ thuộc lần trước. Ngân sách cho những lần chọn sau nhỏ dần theo một lịch đã định. Các khung phát tiếp trong một đoạn dùng lại lựa chọn đầu đoạn. Cách phân bổ đó giữ được cận chung dù lúc khởi hành chưa biết chuyến đi dài bao lâu.
-
-Có hai cách chặn cùng một quan sát. Cách thứ nhất đi theo lịch sử GPS đã bảo vệ rồi lấy hậu xử lý để sang Q. Cách thứ hai đi thẳng theo xác suất chọn các đoạn Q. Khi các giả thiết cùng thỏa, em dùng cận nhỏ hơn.
-
-Giả sử sau khi đã biết bối cảnh và lịch công khai, người quan sát cân nhắc hai đường đi với xác suất ban đầu ngang nhau. Ở cấu hình ngân sách Q bằng một, cả chuỗi chỉ có thể nhân tỷ lệ cược giữa hai giả thuyết lên tối đa khoảng 2,44 lần. Theo Bayes, ngay cả khi thấy cả chuỗi, mức tin vào một trong hai tuyến vẫn chỉ lên tới khoảng 70,91\%. Đây là cận suy luận cho hai giả thuyết đang xét. Nếu người quan sát vốn biết người dùng thường đi đường nào, tỷ lệ cược ban đầu đã khác. Khi đó phải thay xác suất ban đầu tương ứng vào công thức.
+\reveal{2}Khi chia hai xác suất, em tách được tỷ số trọng số và tỷ số tổng chuẩn hóa theo chiều ngược lại. Bất đẳng thức tam giác chặn mỗi phần bằng cùng một thừa số. Đó là lý do có hệ số một phần hai. Nhân lại, ta thu được đúng cận Geo-I.
 
 \speechrule
-\speech{18}{Thiết bị tìm lại được bao nhiêu địa điểm cần thiết?}{14:15--15:35}
-Về phía người dùng, em cần biết sau tất cả những lần gửi ấy, ứng dụng còn trả về được bao nhiêu đáp án đúng. Có thể hình dung người dùng đang tìm một nhà thuốc trên đường về. Có hai nơi gần như nhau nếu đo thẳng, nhưng để vào nơi bên kia dải phân cách phải đi vòng. Việc tìm ra nhà thuốc phù hợp phụ thuộc cả nơi nào có trong phản hồi và tiêu chí người dùng áp dụng trên thiết bị.
+\speech{16}{Từ phép thử giữ mốc đến ngân sách cả phiên}{10:25--11:10}
+\cue{Chỉ cột chi phí khi nói “một đơn vị”. Phân biệt đơn vị ngân sách với số lần đọc GPS.}
+Ngay cả quyết định giữ hay đổi mốc cũng dùng GPS thật. Với cùng mốc cũ, khoảng cách tới mốc thay đổi nhiều nhất bằng khoảng cách giữa hai vị trí đầu vào.
 
-Chứng minh cho thấy việc ưu tiên đoạn có điểm cao làm tăng kỳ vọng của chính điểm lập kế hoạch ở cùng một trạng thái. Còn để đánh giá danh sách trả về, em lập đáp án chuẩn từ toàn bộ danh mục tại GPS thật. Trên hình, trong năm địa điểm đứng đầu, bộ nhớ đã nhận được B, C và E. Dùng cùng bộ lọc và thứ tự xếp hạng, thiết bị tìm lại đúng ba trong năm đáp án, cho Recall bằng 60\%. Ứng dụng vẫn trả toàn bộ danh sách phù hợp đã xếp. Năm chỉ là độ sâu dùng để chấm. Vậy trên các chuyến thử, những địa điểm cần tìm thực sự xuất hiện trong phản hồi thường xuyên đến đâu?
+\reveal{1}Vì vậy, cộng nhiễu Laplace với tham số tỷ lệ bằng một chia cho u cho ta cùng cận Geo-I. So với ngưỡng chỉ là hậu xử lý. Phép thử tốn một đơn vị. Tạo mốc mới tốn thêm một đơn vị.
+
+\reveal{2}Trước khi đọc GPS, máy kiểm tra xem có đủ cho trường hợp tốn nhất không. Nhân các xác suất có điều kiện rồi lấy log, em thu được cận bằng ngân sách phiên nhân với độ lệch lớn nhất giữa hai quỹ đạo tại cùng thời điểm.
+
+\newtopic{Tính riêng tư khi chọn đoạn Q}
+\speech{17}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}{11:10--12:00}
+\cue{Chỉ vào trọng số nền ở tử và mẫu. Ký hiệu epsilon ở đây là ngân sách của một lần chọn.}
+Bây giờ em xét trực tiếp một đoạn Q. Với cùng lịch sử, hai belief khác nhau phải dùng cùng tập đoạn và cùng phân phối nền. Nếu một đoạn chỉ có thể xuất hiện ở một phía, quan sát đoạn đó sẽ loại ngay giả thuyết còn lại.
+
+\reveal{1}Khi điều chỉnh xác suất, em trừ đi điểm trung bình có trọng số. Vì vậy các phần điều chỉnh cộng lại bằng không. Tổng xác suất vẫn bằng một. Điểm số nằm từ không đến một nên xác suất mỗi đoạn vẫn dương và nằm giữa hai cận này.
+
+\reveal{2}Chia cận trên cho cận dưới, trọng số nền triệt tiêu. Với cách chọn alpha của luận văn, tỷ số không vượt quá một cộng epsilon. Cận này vẫn đúng ngay cả khi belief chỉ là xấp xỉ.
+
+\speechrule
+\speech{18}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}{12:00--12:45}
+\cue{Lướt qua hai hàng đầu của bảng. Phép tính tích vô hạn nằm ở trang dự phòng 37.}
+Ở lần chọn tiếp theo, xác suất có thể phụ thuộc các đoạn đã chọn trước đó. Em so sánh hai quỹ đạo trên cùng lịch sử rồi nhân các tỷ số có điều kiện. Như vậy không cần giả sử các đoạn độc lập.
+
+\reveal{1}Vì chưa biết chuyến đi kéo dài bao lâu, em chia ngân sách theo lịch giảm dần. Khi viết mỗi phần thành hiệu hai phân số liên tiếp, các số hạng ở giữa triệt tiêu. Tổng luôn nằm trong ngân sách.
+
+\reveal{2}Với ngân sách Q bằng một, chặn trực tiếp tích cho kết quả dưới 2,437372 với mọi độ dài phiên. Đổi lại, càng về sau, belief càng ít ảnh hưởng đến quyết định chọn đoạn.
+
+\newtopic{Bảo đảm toàn phiên và diễn giải Bayes}
+\speech{19}{Hai cận cho cùng một chuỗi quan sát}{12:45--13:35}
+\cue{Đi từ trái sang phải rồi chỉ vào công thức đóng khung. Dừng một nhịp ở phép lấy giá trị nhỏ hơn.}
+Ở nhánh thứ nhất, sau khi có lịch sử đã bảo vệ, thiết bị chỉ cần lịch sử này và thông tin công khai để tính belief rồi chọn Q. Với cùng lịch sử đó, quy luật sinh truy vấn giống nhau dù người dùng đi tuyến nào. Vì vậy cận theo khoảng cách được giữ qua hậu xử lý.
+
+\reveal{1}Nhánh thứ hai cho một cận trực tiếp từ xác suất chọn các đoạn Q.
+
+\reveal{2}Hai cận cùng áp dụng cho xác suất quan sát chính chuỗi truy vấn này. Khi cả hai nhóm giả thiết đều đúng, em lấy cận nhỏ hơn. Đây là kết quả chính về riêng tư trong một phiên. Khi hai quỹ đạo rất gần nhau, cận theo khoảng cách có ích. Khi chúng ở xa nhau, cận Q vẫn giới hạn mức phân biệt.
+
+\speechrule
+\speech{20}{Từ xác suất ban đầu đến xác suất sau quan sát}{13:35--14:15}
+\cue{Chỉ mốc 50\% rồi hai đầu của khoảng. Không đọc 70,91\% thành tỷ lệ đoán đúng vị trí.}
+Trở lại hai tuyến ở phần đầu, theo Bayes, tỷ lệ cược sau quan sát bằng tỷ lệ cược ban đầu nhân với tỷ số khả năng quan sát được chuỗi truy vấn.
+
+\reveal{1}Giả sử ban đầu chỉ có hai tuyến và mỗi tuyến có xác suất năm mươi phần trăm. Với ngân sách Q bằng một, sau khi xem cả chuỗi, xác suất của mỗi tuyến không vượt quá khoảng 70,91\%.
+
+\reveal{2}Cơ chế giới hạn phần bằng chứng mà truy vấn bổ sung. Nếu nhà cung cấp đã biết khá chắc tuyến đi từ trước, xác suất sau quan sát vẫn có thể cao hơn con số này.
+
+\newtopic{Chất lượng dịch vụ}
+\speech{21}{Điểm lập kế hoạch tăng thì Recall có tăng không?}{14:15--14:55}
+\cue{Đọc hai dòng kết quả theo hai trường hợp của cùng một công thức.}
+Vậy điều chỉnh theo belief có giúp tìm đúng địa điểm hơn không? Em so hai cách chọn đoạn ở cùng trạng thái. Trừ hai kỳ vọng, ta được alpha nhân với hiệp phương sai giữa điểm lập kế hoạch và đại lượng cần đánh giá.
+
+\reveal{1}Với chính điểm lập kế hoạch, hiệp phương sai trở thành phương sai. Vì vậy điểm kỳ vọng không giảm.
+
+\reveal{2}Với chất lượng thật, dấu của hiệp phương sai mới quyết định kết quả. Nếu các đoạn điểm cao lại bỏ sót địa điểm cần tìm, Recall có thể giảm. Em sẽ quay lại điều này ở phần thực nghiệm.
+
+\speechrule
+\speech{22}{Khi nào độ phủ của bộ nhớ bằng Recall@5?}{14:55--15:25}
+\cue{Chỉ ba hàng từ trên xuống. Năm là độ sâu đánh giá, ứng dụng vẫn trả toàn bộ danh sách.}
+Đây là năm nhà thuốc tốt nhất nếu biết toàn bộ danh mục. Thiết bị chỉ nhận được một phần danh mục.
+
+\reveal{1}Trong năm nhà thuốc chuẩn, máy có B, C và E. Với cùng quy tắc xếp hạng, không nhà thuốc nào ngoài nhóm chuẩn có thể đẩy ba địa điểm này ra khỏi năm kết quả đầu.
+
+\reveal{2}Recall do đó bằng ba phần năm. Giữ nguyên GPS và nhu cầu, thêm địa điểm hợp lệ không làm giảm Recall.
+
+\speechrule
+\speech{23}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}{15:25--16:05}
+\cue{Nếu chậm giờ, bấm qua bước biến đổi và nói thẳng kết quả. Giữ 5 giây cuối để chuyển sang thực nghiệm.}
+Đoạn được chọn ở đầu phiên còn ảnh hưởng tới bộ nhớ ở các bước sau. Vì vậy em so sánh cả phiên với phương án nền dùng cùng quy tắc nhưng không điều chỉnh theo belief.
+
+\reveal{1}Từ điểm số bị chặn, em giới hạn độ lệch ở từng lần chọn, rồi dùng kỳ vọng có điều kiện để chặn khoảng cách biến phân của hai lịch sử.
+
+\reveal{2}Với ngân sách Q bằng một, chênh lệch chất lượng kỳ vọng theo cả hai chiều dưới 5,53 điểm phần trăm. Muốn biết chất lượng tại GPS thật còn phải đo sai số ước lượng. Sau đây em trình bày kết quả thực nghiệm.
 
 \newtopic{Thực nghiệm và kết quả định vị}
-\speech{19}{Sáu phương pháp được chấm trên cùng chuyến đi}{15:35--16:15}
-Em dùng SUMO để mô phỏng các chuyến đi trên mạng đường Bắc Kinh với danh mục tĩnh 418 địa điểm. Em tách 48 nhóm tuyến thành ba tập. Hai mươi nhóm kiểm tra cho 120 lượt với mỗi phương pháp.
+\speech{24}{Sáu phương pháp được chấm trên cùng chuyến đi}{16:05--16:40}
+Em dùng SUMO mô phỏng các chuyến đi trên mạng đường Bắc Kinh với 418 địa điểm. Trong 48 nhóm tuyến, em dành riêng 20 nhóm để kiểm tra, tương ứng 120 lượt cho mỗi phương pháp.
 
-Ngoài GeoI-BQ và ba bản điều chỉnh từ các công trình đã giới thiệu, em dùng thêm hai đối chứng. GPS thật giúp kiểm tra phép đo. REM-Z cho biết điều gì xảy ra nếu gửi thẳng mốc đã bảo vệ.
+Ngoài GeoI-BQ và ba phương pháp điều chỉnh từ các công trình vừa nêu, em dùng GPS thật để kiểm tra phép đo và REM-Z để xem điều gì xảy ra khi gửi thẳng mốc.
 
-Em chọn bộ suy luận trên tập lựa chọn, rồi giữ nguyên khi chấm trên tập kiểm tra. Mỗi phương pháp được quan sát trong cùng sáu trăm giây. Những gói chèn thêm đều được tính.
+Bộ suy luận được chọn trước khi kiểm tra. Mỗi lượt kéo dài mười phút, tính cả gói chèn thêm.
 
 \speechrule
-\speech{20}{Nhìn cả chuỗi giúp định vị chính xác hơn tới đâu?}{16:15--17:05}
+\speech{25}{Nhìn cả chuỗi giúp định vị chính xác hơn tới đâu?}{16:40--17:25}
 \cue{Đọc ngang hàng Fake-query trước, sau đó so sánh REM-Z với GeoI-BQ.}
-Với bản điều chỉnh của phương pháp chèn truy vấn giả, nếu chỉ nhìn một gói, bên quan sát định vị đúng trong vòng một trăm mét ở khoảng 53\% số mốc. Khi dùng cả chuỗi, tỷ lệ này lên gần 99\%. Như vậy, lịch sử có thể giúp khôi phục thông tin khó thấy ở một gói riêng lẻ.
+Với bản điều chỉnh chèn truy vấn giả, nếu chỉ nhìn một gói, bên quan sát định vị đúng trong vòng một trăm mét ở khoảng 53\% số mốc. Khi dùng cả chuỗi, tỷ lệ này lên gần 99\%. Lịch sử có thể giúp khôi phục thông tin khó thấy ở một gói riêng lẻ.
 
-Với S3, gửi trực tiếp REM-Z cho sai số trung bình khoảng 339 mét. Với GeoI-BQ, sai số khoảng 2,1 kilômét.
+Ở S3, gửi trực tiếp REM-Z cho sai số trung bình khoảng 339 mét. Với GeoI-BQ, sai số khoảng 2,1 kilômét.
 
-Các số này phụ thuộc vào cách suy luận. Chẳng hạn, ở S1 với GeoI-BQ, dùng trọng tâm thì trúng 7 lần trong 3.720 mốc. Đổi sang trung vị thì trúng 18 lần. Đó là lý do em báo cáo cả cận toán học và kết quả của từng phép thử.
+Kết quả còn phụ thuộc cách suy luận. Ở S1 với GeoI-BQ, dùng trọng tâm thì trúng 7 lần trong 3.720 mốc. Đổi sang trung vị thì trúng 18 lần. Vì thế em báo cáo cả cận toán học và kết quả từng phép thử.
 
 \speechrule
-\speech{21}{Người quan sát xác định hai đầu chuyến ra sao?}{17:05--17:45}
-Khi xem cả chuỗi, người quan sát có thể tìm lại nơi xuất phát và nơi kết thúc. Ở S10, khi gửi REM-Z, bộ suy luận đoán đúng điểm cuối trong vòng một trăm mét ở 35\% số lượt. Với GeoI-BQ, bộ suy luận đã chọn không trúng lần nào trong 120 lượt. Điều đó chỉ đúng trên mẫu đã chấm.
+\speech{26}{Người quan sát xác định hai đầu chuyến ra sao?}{17:25--18:00}
+Tại điểm cuối chuyến, khi gửi REM-Z, bộ suy luận đoán đúng trong vòng một trăm mét ở 35\% số lượt. Với GeoI-BQ, bộ suy luận đã chọn không trúng lần nào trong 120 lượt. Kết quả này chỉ đúng trên mẫu đã chấm.
 
-Cần phân biệt với S2, nơi em lấy vị trí trung bình của phút cuối, và S6, nơi phải đoán đích trước khi xe tới nơi. Với các tình huống mở rộng, dữ liệu có giới hạn riêng. Chẳng hạn, cùng nhóm tuyến chưa đủ để kết luận hai chuyến thuộc cùng một người.
+Cần phân biệt S10 với S2, nơi em lấy vị trí trung bình của phút cuối, và S6, nơi phải đoán đích trước khi xe tới nơi. Còn với danh tính, cùng nhóm tuyến chưa đủ để kết luận hai chuyến thuộc cùng một người.
 
 \newtopic{Chất lượng dịch vụ và kết luận}
-\speech{22}{Chất lượng tìm địa điểm và chi phí truy vấn}{17:45--18:50}
-Với bốn mục đích tìm kiếm, GeoI-BQ tìm lại trung bình khoảng 99,6\% địa điểm tham chiếu. Kết quả này thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm.
+\speech{27}{Chất lượng tìm địa điểm và chi phí truy vấn}{18:00--18:55}
+Với bốn mục đích tìm kiếm, GeoI-BQ tìm lại trung bình khoảng 99,6\% địa điểm tham chiếu, thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm.
 
-Vì sao sai số định vị lớn mà chất lượng dịch vụ vẫn cao? Ngay khung đầu, thiết bị đã nhận được khoảng 91\% danh mục. Khi xe di chuyển, bộ nhớ cho phép tiếp tục sử dụng những địa điểm đó. Đổi lại, trong mười phút, GeoI-BQ gửi 155 tọa độ, còn REM-Z chỉ gửi 31.
+Vì sao sai số định vị lớn mà chất lượng dịch vụ vẫn cao? Ngay khung đầu, thiết bị đã nhận khoảng 91\% danh mục. Khi xe di chuyển, máy tiếp tục dùng các địa điểm còn hiệu lực. Đổi lại, trong mười phút, GeoI-BQ gửi 155 tọa độ, còn REM-Z chỉ gửi 31.
 
-Em cũng thử bỏ ảnh hưởng của belief và chỉ lấy mẫu theo phân phối nền công khai. Recall khi đó khoảng 99,71\%, nhỉnh hơn bản có belief. Vì thế, thí nghiệm này cho thấy hệ thống vẫn tìm được phần lớn địa điểm cần thiết, nhưng chưa chứng minh được riêng belief làm tăng Recall. Muốn tách rõ tác dụng ấy, em cần thử trên danh mục lớn hơn hoặc thay đổi theo thời gian.
+Khi bỏ ảnh hưởng của belief và chọn theo phân phối nền, Recall đạt khoảng 99,71\%, nhỉnh hơn bản có belief. Điều này phù hợp với phân tích vừa rồi. Điểm lập kế hoạch kỳ vọng không giảm, nhưng trên danh mục tĩnh này em chưa chứng minh được lợi ích tăng thêm về Recall.
 
 \speechrule
-\speech{23}{Đóng góp và hướng kiểm chứng tiếp theo}{18:50--19:30}
-Trở lại ví dụ trạm sạc, điều em quan tâm là sau nhiều lần hỏi, nhà cung cấp có thể suy ra bao nhiêu về cả hành trình.
+\speech{28}{Đóng góp và hướng kiểm chứng tiếp theo}{18:55--19:30}
+Trở lại ví dụ trạm sạc, điều đáng quan tâm là sau nhiều lần hỏi, nhà cung cấp có thể suy ra bao nhiêu về cả hành trình.
 
-Luận văn có hai đóng góp chính. Thứ nhất là khung đánh giá chung cho các cách công bố vị trí khác nhau. Thứ hai là GeoI-BQ với cận riêng tư cho cả phiên. Trên những chuyến đã thử, người dùng vẫn tìm lại được phần lớn địa điểm cần thiết, với chi phí truy hồi cao hơn.
+Luận văn đề xuất một khung đánh giá chung cho các dạng truy vấn khác nhau và phương pháp GeoI-BQ với cận riêng tư cho cả phiên. Trên những chuyến đã thử, thiết bị tìm lại phần lớn địa điểm với chi phí truy hồi cao hơn.
 
 Bước tiếp theo là thử bộ suy luận có thêm thông tin và danh mục thay đổi theo thời gian. Em xin cảm ơn quý thầy cô và xin tiếp nhận câu hỏi của hội đồng.
 
@@ -279,31 +331,31 @@ Bước tiếp theo là thử bộ suy luận có thêm thông tin và danh mụ
 \smalltitle{Nguồn để ôn}
 \textbf{Nghiên cứu ở trang chiếu 3.} [12] de Montjoye và cộng sự (2013), \href{https://doi.org/10.1038/srep01376}{Unique in the Crowd: The privacy bounds of human mobility}. Nhóm tác giả khảo sát 15 tháng dữ liệu di động, ghi thời gian theo giờ và vị trí theo trạm phát sóng. 95\% là tỷ lệ dấu vết có thể phân biệt duy nhất trong tập dữ liệu. Để gắn một dấu vết với danh tính thật cần thêm thông~tin~bên~ngoài.
 
-Khung bốn mục tiêu và mười kịch bản ở Chương 1, đầu ra của từng công trình ở Chương~2. Công thức và điều kiện của các cận ở Chương 3, đặc biệt trang in 25--26. Hình bản đồ ở trang chiếu 14 dùng đúng chuyến ở Bảng 3.1, mục 3.4.8. Kết quả chính ở Chương 4, trang in 39--40. Thí nghiệm so với cách chọn đoạn hoàn toàn công khai ở trang~in~49.
+Khung bốn mục tiêu và mười kịch bản ở Chương 1, đầu ra của từng công trình ở Chương~2. Công thức và điều kiện của các cận ở Chương 3, đặc biệt trang in 22--32. Hình bản đồ ở trang chiếu 14 dùng đúng chuyến ở Bảng 3.1, mục 3.4.8. Kết quả chính ở Chương 4, trang in 39--40. Thí nghiệm so với cách chọn đoạn hoàn toàn công khai ở trang~in~49.
 
 \newtopic{Phản biện}
 \hypertarget{questions}{}\pdfbookmark[1]{Khi hội đồng hỏi}{responses}
 \heading{Khi hội đồng hỏi}
-{\sffamily\color{muted}\large Trang chiếu dự phòng 24--29, ngoài thời lượng trình bày.\par}
-\noindent{\meta\color{blue}\hyperlink{relatedqa}{29. GeoI-BQ có gì mới so với EV Querying? Xem trang tiếp theo.}\par}
-\question{24}{Tại sao lấy giá trị nhỏ hơn của hai cận? 0,23 có bắt buộc không?}
+{\sffamily\color{muted}\large Trang chiếu dự phòng 29--34. Phần toán ở \hyperlink{mathqa}{trang chiếu 35--44}.\par}
+\noindent{\meta\color{blue}\hyperlink{relatedqa}{34. GeoI-BQ có gì mới so với EV Querying? Xem trang tiếp theo.}\par}
+\question{29}{Tại sao lấy giá trị nhỏ hơn của hai cận? 0,23 có bắt buộc không?}
 Hai cận đều giới hạn tỷ số xác suất của cùng chuỗi quan sát dưới cùng hai quỹ đạo. Cận chặt hơn vẫn đúng khi cả hai nhóm giả thiết đều thỏa. 0,23 trên mét là kết quả của 23 đơn vị, mỗi đơn vị 0,01 trên mét, trong cấu hình tham chiếu. Bộ đếm phải theo suốt phiên. Nếu giờ kết thúc tự tiết lộ tuyến hoặc hai phiên được liên kết, cần xét lại bối cảnh và phép~hợp~thành.
 
-\question{25}{Có thể kết luận người quan sát không bao giờ đoán trúng điểm cuối không?}
+\question{30}{Có thể kết luận người quan sát không bao giờ đoán trúng điểm cuối không?}
 Với cách suy luận chọn trước, ở S10 có 0 lần trúng trong 120 lượt của 20 nhóm tuyến. Con số ấy mô tả mẫu đã chấm. Một bên có thông tin khác hoặc dữ liệu ở địa bàn khác có thể đạt tỷ lệ cao hơn.
 
-\question{26}{S5 và S6 đều đo tương lai, sao kết luận khác nhau?}
+\question{31}{S5 và S6 đều đo tương lai, sao kết luận khác nhau?}
 Ở S5, ngay cả khi thấy GPS thật, độ chính xác chọn nhánh cũng chỉ ở mức 50\% trong phép thử hai nhánh. Ở S6 sau rẽ, GPS thật phân biệt được hai đích với 100\%, còn GeoI-BQ đạt 50,83\%. Với S8, nếu người đi cùng công bố GPS và đang ở sát người dùng thì có thêm một kênh định vị ngoài dữ liệu Q.
 
-\question{27}{Nếu chỉ dùng thông tin công khai đã đạt Recall cao hơn, vì sao cần belief?}
+\question{32}{Nếu chỉ dùng thông tin công khai đã đạt Recall cao hơn, vì sao cần belief?}
 Belief cho phép điều chỉnh việc truy hồi theo vùng có khả năng chứa người dùng trong ngân sách cho phép. Định lý cho biết mức cải thiện của điểm dùng để chọn đoạn. Trên danh mục tĩnh này, bản công khai đạt 99,711\% so với 99,595\% của bản có belief. Thí nghiệm chưa chứng tỏ lợi ích tăng thêm về Recall của việc điều chỉnh đó.
 
-\question{28}{Tại sao vài thước đo của bài gốc ghi N/A?}
+\question{33}{Tại sao vài thước đo của bài gốc ghi N/A?}
 Mỗi phép đo đòi hỏi đúng đầu ra và đầu vào. Thước đo chênh lệch chi phí đường đi ở công thức 13 cho 47,44 m với TransProtect điều chỉnh và 688,65 m với REM-Z trên các trường hợp đủ điều kiện. GeoI-BQ gửi một tập tọa độ, nên không có một tọa độ báo cáo duy nhất để thay trực tiếp vào cùng công thức.
 
 \newtopic{Phản biện về đóng góp}
 \hypertarget{relatedqa}{}\pdfbookmark[1]{Phản biện về đóng góp}{relatedqabookmark}
-\heading{Điểm mới của GeoI-BQ}\par{\meta\color{muted}Trang chiếu dự phòng 29\par}
+\heading{Điểm mới của GeoI-BQ}\par{\meta\color{muted}Trang chiếu dự phòng 34\par}
 
 \smalltitle{EV Querying đã kết hợp Geo-I với điểm giả và xử lý cục bộ. Luận văn đóng góp thêm điều gì?}
 
@@ -321,7 +373,42 @@ EV Querying (2024) [4] là tiền lệ về truy vấn trạm sạc. CPCROK (202
 
 PTPPM [7] xét mạng đường, tương quan và ngân sách riêng tư. Bản tiền công bố ra năm 2025, bản tạp chí năm 2026. SoK (2024) [8] phân biệt bảo vệ một điểm, một quỹ đạo và một người dùng. Geo-I của Andrés và cộng sự (2013) [9] là nền tảng cho bất đẳng thức ở trang chiếu 6.
 
-\textbf{Đối chiếu luận văn.} Chương 2, mục 2.1 về Geo-I, mục 2.2--2.5 và Bảng 2.1 về các công trình. Trang chiếu 5 mô tả cơ chế gốc [1]--[3]. Trang chiếu 19 dùng các bản điều chỉnh có dấu sao. TransProtect dùng Markov, Semantic Correlation dùng dữ liệu POI công khai và chuyển động học từ tập huấn luyện, còn Fake-query Insertion dùng mạng đường và lịch sử.
+\textbf{Đối chiếu luận văn.} Chương 2, mục 2.1 về Geo-I, mục 2.2--2.5 và Bảng 2.1 về các công trình. Trang chiếu 5 mô tả cơ chế gốc [1]--[3]. Trang chiếu 24 dùng các bản điều chỉnh có dấu sao. TransProtect dùng Markov, Semantic Correlation dùng dữ liệu POI công khai và chuyển động học từ tập huấn luyện, còn Fake-query Insertion dùng mạng đường và lịch sử.
+
+\newtopic{Phản biện về phần toán}
+\hypertarget{mathqa}{}\pdfbookmark[1]{Phản biện về phần toán}{mqabook}
+\heading{Từ cận không gian đến nhiều kênh}
+\question{35}{Vì sao đôi lúc dùng cận theo từng thời điểm?}
+Mỗi lần cập nhật sau mốc đầu chỉ tốn tối đa hai đơn vị. Nếu hai tuyến chỉ cách xa ở một mốc, tính tất cả các đơn vị theo độ lệch tại mốc đó sẽ quá lỏng. Ta giữ mốc đầu rồi cộng các độ lệch lớn nhất có thể được tính phí.
+
+\question{36}{Tại sao lấy mẫu số nguyên vẫn đúng?}
+Chia trọng số nguyên của từng đoạn cho tổng cho đúng phân phối sau lượng tử hóa. Mỗi số nguyên được rút đều nên xác suất rơi vào khoảng của đoạn bằng đúng phần độ dài khoảng ấy. Cần nguồn bit đều và mới.
+
+\question{37}{Con số 2,437372 lấy từ đâu?}
+Giữ nguyên tích 11 thừa số đầu, rồi chặn phần đuôi bằng 12 chia 11. Tích hai phần nhỏ hơn 2,437372. Đây là cận trên. Tương tự, mốc 3,874 m dùng cận trên này và ngân sách 0,23 trên mét của cấu hình tham chiếu.
+
+\question{38}{Vì sao không dùng 70,91\% để dự đoán Hit100?}
+Để đo Hit100, câu hỏi đúng là trước khi xem truy vấn, một hình tròn bán kính một trăm mét chứa được bao nhiêu xác suất vị trí. Khi cận tỷ số đúng cho mọi cặp tuyến, ta áp dụng Bayes cho từng hình tròn và chặn bằng mức tập trung lớn nhất. Tiên nghiệm ấy chưa biết ngoài thực địa.
+
+\question{39}{Nếu quan sát nhiều chuyến hoặc người đi cùng thì sao?}
+Chỉ nhân các cận khi từng kênh vẫn thỏa cận sau khi biết lịch sử chung, với điều kiện về nguồn ngẫu nhiên. GPS thật của người đi cùng có thể tiết lộ vị trí qua kênh riêng.
+
+\newtopic{Phản biện về phần toán}
+\heading{Từ phân phối nền đến triển khai}
+\question{40}{Khi không dùng belief, truy vấn có độc lập với GPS không?}
+Có, nếu điểm số là đường duy nhất để dữ liệu riêng ảnh hưởng đến gói gửi. Khi ngân sách Q bằng không, mọi đoạn được chọn theo phân phối nền chung. Quy nạp theo lịch sử cho cùng phân phối truy vấn. Bản nền mạnh hơn về riêng tư và có Recall nhỉnh hơn trên danh mục đã thử.
+
+\question{41}{Phải kiểm tra gì để kết luận điều chỉnh theo belief có ích?}
+Cần biết sai số giữa điểm đại diện và chất lượng thật. Khi mức điều chỉnh dương, nếu hiệp phương sai giữa điểm lập kế hoạch và điểm đại diện lớn hơn phần phạt do sai số, chất lượng kỳ vọng tại lần chọn này tăng. Độ chính xác số học không thay thế được phép đo sai số dự báo.
+
+\question{42}{Cận 5,53 điểm phần trăm được kiểm tra thế nào?}
+Giới hạn phương sai tại từng lần chọn, rồi nhân các cận của mômen bậc hai bằng kỳ vọng có điều kiện. Cauchy--Schwarz chuyển kết quả sang khoảng cách biến phân. Tính 64 thừa số đầu bằng phân số và chặn phần đuôi bằng tích phân.
+
+\question{43}{Recall 99,595\% có phải mức tối thiểu được bảo đảm?}
+Đó là kết quả quan sát. Để chuyển cận dưới trên miền tham chiếu sang GPS thật, cần trừ sai lệch phân phối và sai số dự báo chất lượng. Cả hai chưa được hiệu chuẩn trên dữ liệu người dùng thực. Phản hồi và thông tin trong bộ nhớ cũng phải đủ, còn hiệu lực.
+
+\question{44}{Mô phỏng đã chứng nhận bảo đảm trên thiết bị chưa?}
+Chưa. Định lý dùng các phân phối lý tưởng. Khi triển khai còn phải kiểm tra sai số số học, nguồn ngẫu nhiên, việc khôi phục trạng thái sau gián đoạn và các tín hiệu ngoài tập quan sát đã mô hình hóa.
 
 \newtopic{Giới thiệu đầy đủ}
 \hypertarget{fullintro}{}\pdfbookmark[1]{Bản đầy đủ của phần giới thiệu}{fullintrobookmark}
@@ -553,4 +640,329 @@ Sau sáu mốc trong bảng, chi phí GPS tích lũy lần lượt là 1, 1, 1, 
 
 Bên trái là các tọa độ của mười khung từ giây 0 đến 180, gồm cả các điểm trùng nhau. Bên phải phóng to GPS và Z trên cùng mạng đường. Máy chủ chỉ nhận các tọa độ Q cùng các thông tin giao dịch. Sáu cột của bảng là các mốc chọn để minh họa.
 
+\newtopic{Từ ràng buộc Geo-I đến mốc trên đường}
+\hypertarget{mathfull}{}\pdfbookmark[1]{Phân tích toán học đầy đủ}{mfbook}
+\fontsize{11}{14.4}\selectfont\setlength{\parskip}{3pt}
+\abovedisplayskip=4pt\belowdisplayskip=4pt\abovedisplayshortskip=3pt\belowdisplayshortskip=3pt
+\fontsize{11.8}{16.4}\selectfont\setlength{\parskip}{4pt}\abovedisplayskip=5pt\belowdisplayskip=5pt\abovedisplayshortskip=3pt\belowdisplayshortskip=3pt
+\pdfbookmark[2]{Từ ràng buộc Geo-I đến mốc trên đường}{moreproof0}\heading{Từ ràng buộc Geo-I đến mốc trên đường}
+\smalltitle{Trang chiếu 15 · Hai nhánh chứng minh}
+Để phân tích tính riêng tư của GeoI-BQ, em xét hai quỹ đạo giả thuyết \(X\) và \(X'\) trong cùng một bối cảnh công khai.
+
+Câu hỏi đặt ra là xác suất quan sát được cùng một chuỗi truy vấn có thể chênh lệch bao nhiêu lần giữa hai quỹ đạo này.
+
+Em tiếp cận câu hỏi đó thông qua hai nhánh chứng minh. Nhánh thứ nhất kiểm soát thông tin từ GPS thật đi vào cơ chế. Nhánh thứ hai kiểm soát trực tiếp xác suất lựa chọn các đoạn truy vấn được gửi ra ngoài.
+
+\smalltitle{Trang chiếu 15 · Mệnh đề 3.2. REM trên mạng đường}
+Trước hết, em chứng minh REM thỏa ràng buộc Geo-I trên mạng đường.
+
+Theo định nghĩa Geo-I, với hai vị trí thật \(x\) và \(x'\), tỷ số xác suất tạo ra cùng một đầu ra phải được giới hạn bởi hàm mũ của khoảng cách giữa hai vị trí đó.
+
+\[
+\frac{\Pr[M(x)=z]}{\Pr[M(x')=z]}
+\leq e^{ud(x,x')}
+\]
+
+Đối với REM, xác suất lựa chọn một trạng thái đường được xác định bởi trọng số dạng hàm mũ và một hệ số chuẩn hóa.
+
+Với \(d=d(x,x')\), miền \(V\) hữu hạn, khác rỗng và giống nhau ở cả hai phía, ta đặt
+\[
+w_v(x)=e^{-u d(x,a_v)/2},\qquad N(x)=\sum_{v\in V}w_v(x),\qquad R_u(v\mid x)=\frac{w_v(x)}{N(x)}.
+\]
+
+Khi xét tỷ số giữa hai xác suất, ta có thể tách thành hai thành phần, tương ứng với tỷ số giữa các trọng số và tỷ số giữa các hệ số chuẩn hóa.
+
+Ta có \(|d(x,a_v)-d(x',a_v)|\le d\). Đổi vai hai điểm rồi cộng theo \(v\) để chặn tỷ số thứ hai. Mỗi thành phần vì vậy được chặn trên bởi \(e^{ud/2}\).
+
+\[
+\frac{R_u(v\mid x)}{R_u(v\mid x')}
+=\frac{w_v(x)}{w_v(x')}\frac{N(x')}{N(x)}
+\leq e^{ud/2}e^{ud/2}
+=e^{ud}
+\]
+
+Đây cũng là lý do xuất hiện hệ số một phần hai trong công thức REM. Như vậy, việc lấy mẫu trực tiếp trên miền mạng đường công khai vẫn đảm bảo tính chất Geo-I.
+
+\newtopic{Phép thử giữ mốc và ngân sách phiên}
+\fontsize{11.8}{16.4}\selectfont\setlength{\parskip}{4pt}\abovedisplayskip=5pt\belowdisplayskip=5pt\abovedisplayshortskip=3pt\belowdisplayshortskip=3pt
+\pdfbookmark[2]{Phép thử giữ mốc và ngân sách phiên}{moreproof2}\heading{Phép thử giữ mốc và ngân sách phiên}
+\smalltitle{Trang chiếu 16 · Mệnh đề 3.3. Phép thử và ngân sách phiên}
+Tiếp theo, em xét những lần cập nhật điểm tham chiếu trong quá trình di chuyển.
+
+Với cùng một điểm tham chiếu cũ \(h\), khoảng cách từ người dùng đến điểm này là một hàm 1-Lipschitz.
+
+\[
+|d(x,h)-d(x',h)|\leq d(x,x')
+\]
+
+Điều này có nghĩa là khi thay đổi vị trí đầu vào, mức thay đổi của đại lượng cần kiểm tra không vượt quá khoảng cách giữa hai vị trí đầu vào.
+
+Do đó, bằng cách bổ sung nhiễu Laplace với tham số tỷ lệ bằng \(1/u\), phép kiểm tra giữ hay đổi điểm tham chiếu cũng thỏa mãn cận Geo-I tương ứng. Việc so sánh với ngưỡng chỉ là một bước hậu xử lý. Trước khi đọc GPS, thiết bị kiểm tra ngân sách cho trường hợp tốn nhất.
+
+Cụ thể, gọi \(g_h(x)=d(x,h)\) và \(f_x\) là mật độ sau khi thêm nhiễu. Tại cùng giá trị quan sát \(y\),
+\[
+\frac{f_x(y)}{f_{x'}(y)}=e^{u(|y-g_h(x')|-|y-g_h(x)|)}
+\le e^{u|g_h(x)-g_h(x')|}\le e^{u d(x,x')}.
+\]
+
+Như vậy, mỗi lần kiểm tra tiêu tốn một đơn vị ngân sách. Nếu cần sinh điểm tham chiếu mới thì tiêu tốn thêm một đơn vị.
+
+Gọi \(c_i(e)\) là số đơn vị đã dùng ở bước \(i\) trên cùng lịch sử \(e\). Nếu bỏ qua bước cập nhật thì chi phí bằng 0. Đặt \(D_\infty=\max_i d(x_i,x_i')\).
+
+Khi xét toàn bộ lịch sử, em áp dụng quy tắc nhân xác suất có điều kiện và sử dụng giới hạn tổng số đơn vị ngân sách được phép sử dụng trong phiên.
+
+\[
+\log\frac{\Pr_X(E=e)}{\Pr_{X'}(E=e)}
+\leq u\sum_i c_i d(x_i,x'_i)
+\leq MuD_\infty(X,X')
+\]
+
+Từ đó, em thu được cận thứ nhất, phụ thuộc vào ngân sách Geo-I của phiên và khoảng cách lớn nhất giữa hai quỹ đạo tại cùng thời điểm.
+
+\[
+\boxed{C_sD_\infty(X,X')}
+\]
+
+Với \(M=23\) và \(u=0{,}01\,\mathrm{m}^{-1}\), cấu hình tham chiếu cho \(C_s=Mu=0{,}23\,\mathrm{m}^{-1}\). Tổng quát, \(M=\lfloor C_s/u\rfloor\), nên \(Mu\le C_s\). Khi không đủ ngân sách, máy vẫn có thể gửi truy vấn dựa trên thông tin đã bảo vệ.
+
+\newtopic{Bảo đảm khi chọn một đoạn Q}
+\fontsize{11.8}{16.4}\selectfont\setlength{\parskip}{4pt}\abovedisplayskip=5pt\belowdisplayskip=5pt\abovedisplayshortskip=3pt\belowdisplayshortskip=3pt
+\pdfbookmark[2]{Bảo đảm khi chọn một đoạn Q}{moreproof3}\heading{Bảo đảm khi chọn một đoạn Q}
+\smalltitle{Trang chiếu 17 · Mệnh đề 3.4. Phân phối chọn một đoạn}
+Ở nhánh chứng minh thứ hai, em xét trực tiếp cơ chế lựa chọn một đoạn truy vấn Q.
+
+Điều kiện đầu tiên là với cùng một lịch sử mở rộng gồm các lựa chọn, làn đường và phản hồi trước đó, hai belief khác nhau vẫn phải có cùng tập ứng viên và cùng phân phối xác suất nền.
+
+Lý do là nếu một đoạn truy vấn có xác suất xuất hiện dương dưới một giả thuyết nhưng bằng không dưới giả thuyết còn lại, việc quan sát đoạn đó có thể loại bỏ hoàn toàn một trong hai giả thuyết.
+
+Em sử dụng công thức centered kernel đã giới thiệu ở phần trước.
+
+\[
+p_a=w_a[1+\alpha(z_a-\mu)],\qquad\mu=\sum_a w_a z_a,\qquad\alpha=\frac{\varepsilon}{2+\varepsilon}.
+\]
+
+Do điểm số \(z_a\) và giá trị trung bình \(\mu\) đều thuộc đoạn từ 0 đến 1, hiệu của chúng luôn nằm trong khoảng từ âm 1 đến 1.
+
+Mặt khác, vì \(\mu\) là trung bình có trọng số của các điểm số, tổng phần điều chỉnh bằng không. Do đó, tổng xác suất sau khi điều chỉnh vẫn bằng 1.
+
+\[
+\sum_a p_a=1+\alpha\left(\sum_a w_a z_a-\mu\sum_a w_a\right)=1.
+\]
+Vì \(0\le\alpha<1\) và \(w_a>0\), mọi lựa chọn vẫn có xác suất dương. Ta thu được cận trên và cận dưới cho xác suất lựa chọn mỗi đoạn.
+
+\[
+w_a(1-\alpha)
+\leq p_a
+\leq w_a(1+\alpha)
+\]
+
+Vì vậy, khi so sánh cùng một đoạn truy vấn dưới hai belief bất kỳ, tỷ số xác suất được giới hạn như sau.
+
+\[
+\frac{p_a(b)}{p_a(b')}
+\leq\frac{1+\alpha}{1-\alpha}
+\]
+
+Thay giá trị của \(\alpha\) vào cận trên, ta được
+
+\[
+\frac{1+\alpha}{1-\alpha}
+=1+\varepsilon
+\leq e^\varepsilon
+\]
+
+Như vậy, dù hai belief khác nhau đến mức nào, mức thay đổi xác suất lựa chọn một đoạn Q vẫn được kiểm soát.
+
+Cận riêng tư vẫn đúng khi belief chỉ là xấp xỉ. Tuy nhiên, nếu đánh giá sai vùng có người dùng, máy có thể bỏ sót địa điểm cần tìm.
+
+\newtopic{Hợp thành qua nhiều đoạn Q}
+\fontsize{11.8}{16.4}\selectfont\setlength{\parskip}{4pt}\abovedisplayskip=5pt\belowdisplayskip=5pt\abovedisplayshortskip=3pt\belowdisplayshortskip=3pt
+\pdfbookmark[2]{Hợp thành qua nhiều đoạn Q}{moreproof4}\heading{Hợp thành qua nhiều đoạn Q}
+\smalltitle{Trang chiếu 18 · Mệnh đề 3.5. Hợp thành thích nghi}
+Sau khi có cận cho một đoạn truy vấn, em mở rộng kết quả cho toàn bộ phiên.
+
+Tại mỗi lần lựa chọn, em xét xác suất có điều kiện trên cùng lịch sử trước đó. Theo quy tắc nhân xác suất, tỷ số xác suất của toàn bộ chuỗi được chặn bởi tích các tỷ số tương ứng với từng đoạn.
+
+\[
+R_n=\prod_{j=1}^{n}(1+\varepsilon_{Q,j})
+\]
+
+Lập luận này không yêu cầu các đoạn truy vấn phải độc lập với nhau. Phản hồi phải có cùng quy luật ở cùng lịch sử. Thiết bị giữ bộ đếm xuyên suốt phiên và không chọn lại đoạn khi gửi lại.
+
+Một vấn đề đặt ra là tại thời điểm bắt đầu, chúng ta có thể chưa biết người dùng sẽ di chuyển trong bao lâu. Vì vậy, em phân bổ ngân sách cho lần lựa chọn thứ \(j\) theo công thức:
+
+\[
+\varepsilon_{Q,j}
+=\frac{\Gamma_Q}{j(j+1)}
+\]
+
+Mỗi phần bằng \(\Gamma_Q(1/j-1/(j+1))\). Khi cộng, các số hạng ở giữa triệt tiêu.
+
+\[
+\sum_{j=1}^{n}\varepsilon_{Q,j}
+=\Gamma_Q\frac{n}{n+1}
+\leq\Gamma_Q
+\]
+
+Kết hợp với bất đẳng thức \(1+x\leq e^x\), ta thu được:
+
+\[
+\boxed{R_n\leq e^{\Gamma_Q}}
+\]
+
+Như vậy, cận riêng tư vẫn được duy trì ngay cả khi chưa biết trước thời lượng của phiên.
+
+Đổi lại, mức độ thích nghi theo belief sẽ giảm dần khi số đoạn truy vấn tăng lên.
+
+Với \(\Gamma_Q=1\), ta còn có thể giữ nguyên tích 11 thừa số đầu và chỉ chặn phần đuôi. Phần ngân sách còn lại bằng \(1/12\), nên
+\[
+R_\infty\le R_{11}e^{1/12}\le R_{11}\frac{12}{11}<2{,}437372.
+\]
+Đây là cách thu được cận chặt hơn để dùng ở phần diễn giải Bayes.
+
+\newtopic{Định lý toàn phiên và Bayes}
+\fontsize{11}{14.4}\selectfont\setlength{\parskip}{3pt}
+\pdfbookmark[2]{Định lý toàn phiên và Bayes}{moreproof5}\heading{Định lý toàn phiên và Bayes}
+\smalltitle{Trang chiếu 19 · Định lý 3.1. Bảo đảm cho chuỗi quan sát}
+Đến đây, em đã có hai kết quả riêng biệt. Một cận cho lịch sử quan sát GPS đã được bảo vệ và một cận cho quá trình lựa chọn các đoạn truy vấn.
+
+Để kết nối hai kết quả này, em sử dụng tính chất hậu xử lý của Geo-I.
+
+Trong kiến trúc đề xuất, sau khi tạo ra lịch sử tham chiếu đã bảo vệ, việc ước lượng belief và lựa chọn các đoạn Q chỉ sử dụng lịch sử này cùng với những thông tin công khai được phép.
+
+Do đó, cận riêng tư của lịch sử tham chiếu tiếp tục được bảo toàn trên transcript mà nhà cung cấp quan sát được.
+
+Mặt khác, mệnh đề trước đó đã cho một cận trực tiếp trên chính transcript này.
+
+Khi các giả thiết của cả hai nhánh đều được thỏa mãn, cùng một tỷ số xác suất phải đồng thời thỏa mãn cả hai bất đẳng thức. Vì vậy, ta có thể sử dụng cận nhỏ hơn. Với sự kiện có xác suất dương dưới mẫu số, ta viết
+
+\[
+\boxed{
+\frac{\Pr_X(O_n\in B)}
+{\Pr_{X'}(O_n\in B)}
+\leq
+\exp\left(
+\min\left\{
+C_sD_\infty(X,X'),\log R_n
+\right\}
+\right)
+}
+\]
+
+Đây là kết quả chính về bảo đảm riêng tư của luận văn, trong một phiên và dưới các giả thiết của cơ chế lý tưởng.
+
+Cận thứ nhất có ý nghĩa khi hai quỹ đạo ở gần nhau. Cận thứ hai đặt ra một giới hạn chung, ngay cả khi khoảng cách giữa hai quỹ đạo trở nên rất lớn.
+
+\smalltitle{Trang chiếu 20 · Diễn giải theo Bayes}
+Để diễn giải ý nghĩa của kết quả này, em sử dụng định lý Bayes.
+
+Theo Bayes, tỷ lệ cược hậu nghiệm giữa hai giả thuyết bằng tỷ lệ cược tiên nghiệm nhân với tỷ số khả năng quan sát cùng chuỗi truy vấn.
+
+\[
+\underbrace{\frac{P(X\mid O)}{P(X'\mid O)}}_{\text{Cược hậu nghiệm}}
+=
+\underbrace{\frac{P(X)}{P(X')}}_{\text{Cược tiên nghiệm}}
+\cdot
+\underbrace{\frac{P(O\mid X)}{P(O\mid X')}}_{\text{Tỷ số xác suất}}
+\]
+
+Với cấu hình thực nghiệm sử dụng ngân sách Q bằng 1, luận văn tính được một cận chặt hơn cho tích các hệ số, nhỏ hơn 2,437372 với mọi độ dài phiên.
+
+Giả sử ban đầu nhà cung cấp đang cân nhắc đúng hai quỹ đạo với xác suất ngang nhau.
+
+Ngay cả sau khi quan sát toàn bộ chuỗi truy vấn, xác suất hậu nghiệm của một trong hai giả thuyết cũng không vượt quá khoảng 70,91\%.
+
+\[
+P_{\text{posterior}}
+\leq\frac{R_n}{1+R_n}
+<70{,}91\%
+\]
+
+Điều mà cơ chế kiểm soát ở đây là lượng bằng chứng bổ sung từ transcript. Nếu nhà cung cấp đã có thông tin tiên nghiệm rất mạnh về người dùng, chúng ta vẫn phải tính đến thông tin đó khi đánh giá khả năng suy luận.
+
+\newtopic{Điểm lập kế hoạch và xếp hạng}
+\pdfbookmark[2]{Điểm lập kế hoạch và xếp hạng}{moreproof7}\heading{Điểm lập kế hoạch và xếp hạng}
+\smalltitle{Trang chiếu 21 · Định lý 3.4. Điểm lập kế hoạch và chất lượng thật}
+Sau khi phân tích tính riêng tư, câu hỏi tiếp theo là việc điều chỉnh xác suất lựa chọn theo belief có thực sự cải thiện chất lượng dịch vụ hay không.
+
+Tại cùng lịch sử và trạng thái thiết bị, từ công thức centered kernel, với một đại lượng bất kỳ \(f\) trên tập các đoạn truy vấn, ta có thể khai triển chênh lệch kỳ vọng giữa phân phối đã điều chỉnh và phân phối nền.
+
+\[
+\mathbb E_p[f]-\mathbb E_w[f]
+=
+\alpha\operatorname{Cov}_w(z,f)
+\]
+
+Nếu chọn \(f\) là chính điểm số dùng để lập kế hoạch, kết quả trở thành phương sai, luôn không âm.
+
+\[
+\mathbb E_p[z]-\mathbb E_w[z]
+=
+\alpha\operatorname{Var}_w(z)\geq0
+\]
+
+Tuy nhiên, nếu thay bằng chất lượng dịch vụ thực tế \(r\), ta thu được:
+
+\[
+\mathbb E_p[r]-\mathbb E_w[r]
+=
+\alpha\operatorname{Cov}_w(z,r)
+\]
+
+Như vậy, centered kernel đảm bảo kỳ vọng của điểm lập kế hoạch không giảm. Còn chất lượng dịch vụ thực tế có được cải thiện hay không phụ thuộc vào mối tương quan giữa điểm số này và lợi ích thực sự của từng đoạn truy vấn.
+
+Kết quả này sẽ giúp giải thích một trong những quan sát ở phần thực nghiệm.
+
+\smalltitle{Trang chiếu 22 · Mệnh đề 3.7. Truy hồi và xếp hạng cục bộ}
+Tiếp theo, em xét mối quan hệ giữa những địa điểm được truy hồi và danh sách cuối cùng mà người dùng nhận được.
+
+Gọi \(T_t\) là tập năm địa điểm tốt nhất khi biết toàn bộ danh mục tại GPS thật, \(U_t\) là tập địa điểm còn đủ thông tin hợp lệ mà thiết bị đã nhận được và \(A_t\) là năm kết quả đầu sau khi xếp hạng cục bộ.
+
+Khi sử dụng cùng bộ lọc và cùng thứ tự xếp hạng, kể cả cách xử lý đồng hạng, một địa điểm thuộc năm kết quả tốt nhất của toàn bộ danh mục, nếu đã được truy hồi, sẽ không thể bị một địa điểm nằm ngoài nhóm này đẩy khỏi năm kết quả đầu trên thiết bị.
+
+Do đó, ta có:
+
+\[
+\boxed{
+\frac{|T_t\cap A_t|}{|T_t|}
+=
+\frac{|T_t\cap U_t|}{|T_t|}
+}
+\]
+
+Kết quả này cho thấy tại cùng vị trí và nhu cầu, việc mở rộng tập địa điểm hợp lệ trong bộ nhớ sẽ không làm giảm Recall.
+
+\newtopic{Sai khác chất lượng kỳ vọng}
+\pdfbookmark[2]{Sai khác chất lượng kỳ vọng}{moreproof9}\heading{Sai khác chất lượng kỳ vọng}
+\smalltitle{Trang chiếu 23 · Định lý 3.5. Chất lượng cả phiên}
+Cuối cùng, để phân tích chất lượng dịch vụ trên toàn phiên, em so sánh phương pháp đề xuất với một phương án nền sử dụng cùng cơ chế truy vấn nhưng không điều chỉnh xác suất theo belief.
+
+Từ giới hạn mức thay đổi xác suất của centered kernel, em chặn độ lệch giữa hai phân phối lịch sử thông qua khoảng cách Total Variation.
+
+Với cùng các điều kiện ngoại sinh và cùng quy luật cho mọi bước khác, khi ngân sách Q bằng 1, cận sai khác kỳ vọng của một đại lượng utility chuẩn hóa trong đoạn từ 0 đến 1 nhỏ hơn 0,0553.
+
+\[
+|\mathbb E_{P_n}[h]-\mathbb E_{W_n}[h]|
+\leq\delta_n<0{,}0553
+\]
+
+Trong đó \(P_n,W_n\) là hai phân phối lịch sử, còn \(h\) là cùng một thước đo chất lượng. Cụ thể,
+\[
+\operatorname{TV}(P_n,W_n)\le\delta_n=\frac12\sqrt{\prod_{j=1}^{n}(1+\alpha_j^2/4)-1}.
+\]
+
+Cận này cho biết mức độ mà việc thích nghi có thể làm thay đổi utility so với phương án nền, theo cả hai chiều.
+
+Để có một bảo đảm tuyệt đối về chất lượng tại GPS thật, chúng ta còn cần kiểm soát sai số của mô hình ước lượng và điểm đại diện. Đây là những đại lượng cần được kiểm chứng thêm trên dữ liệu thực tế.
+
+Nếu \(c_t\) là mức tối thiểu đã kiểm tra trên phân phối tham chiếu, \(\tau_t\) là cận sai lệch phân phối và \(\nu_t\) là cận sai số dự báo chất lượng, thì với các điều kiện về phản hồi và bộ nhớ,
+\[
+\mathbb E[r_t\mid H_t]\ge\max\{0,c_t-\tau_t-\nu_t\}.
+\]
+Không thể coi hai sai số chưa hiệu chuẩn này bằng 0.
+
+Sau đây, em xin trình bày kết quả thực nghiệm để đánh giá các đặc tính vừa phân tích.
+
+\smalltitle{Mạch chứng minh cần nhớ}
+Từ điểm số bị chặn, giới hạn phương sai và độ lệch ở từng lần chọn. Hợp thành bằng kỳ vọng có điều kiện, rồi dùng Cauchy--Schwarz để chặn khoảng cách biến phân. Khi thiếu thời gian, chỉ nói kết quả ở trang 23. Phép tính đầy đủ ở trang dự phòng 42.
 \end{document}
