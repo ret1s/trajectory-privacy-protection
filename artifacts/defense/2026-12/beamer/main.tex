@@ -44,7 +44,7 @@
       \ifnum\value{framenumber}=4 \introbrand\fi
       \ifnum\value{framenumber}>4 GeoI-BQ\fi
     \fi
-    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,18\fi\hspace{8mm}}\vskip1.9mm}
+    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,23\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
 \newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
@@ -335,64 +335,265 @@ $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 \end{columns}
 \end{frame}
 
-\phase{1}{Khung đánh giá chung}
-\begin{frame}{Bốn mục tiêu bảo vệ dẫn đến mười kịch bản}
+\phase{1}{Mô hình bài toán và khung đánh giá}
+\definecolor{zcol}{HTML}{BB5100}
+\definecolor{qcol}{HTML}{00766B}
+\newcommand{\gpsx}{\textcolor{gps}{$x_t$}}
+\newcommand{\anchorz}{\textcolor{zcol}{$Z$}}
+\newcommand{\packetq}{\textcolor{qcol}{$Q$}}
+\newcommand{\bodyvi}{\fontsize{9}{11}\selectfont}
+\newcommand{\mathvi}[1]{\par\vspace{1mm}{\centering\color{bk}\bodyvi$\displaystyle #1$\par}\vspace{1mm}}
+\tikzset{routeflow/.style={->,>=Stealth,draw=muted,line width=.8pt},
+  methodstep/.style={draw=muted!60,align=center,minimum height=.74cm,inner xsep=4pt,font=\bodyvi}}
+\begin{frame}{Mô hình bài toán và bên quan sát}
 \begin{columns}[T,onlytextwidth]
-\column{.47\linewidth}
-\pair{Vị trí và quỹ đạo đã đi}{\accenttext{S1} Định vị từ một gói.\\
-\accenttext{S2} Suy ra nơi dừng từ phút cuối.\\
-\accenttext{S3} Dựng lại các vị trí từ cả chuyến.\\
-\accenttext{S9, S10} Suy ra điểm đầu và điểm cuối.}
-\smallskip
-{\small S8 cũng hỏi về vị trí, khi có thêm chuỗi truy vấn của người đi cùng.}
-\column{.49\linewidth}
-\pair{Danh tính}{S4. Hai chuyến có thuộc cùng người hoặc cùng phương tiện?}
-\medskip
-\pair{Tuyến tiếp theo}{S5. Xe sắp đi vào nhánh nào?\\S6. Xe đang hướng tới đích nào?}
-\medskip
-\pair{Nội dung truy vấn}{S7. Người dùng thật sự đang tìm gì?}
+\column{.45\linewidth}
+\pair{\accenttext{Trên thiết bị}}{\small Quỹ đạo GPS thật và nhu cầu riêng $\Psi$.}
+\mathvi{X=(x_0,x_1,\ldots,x_T)}
+\column{.51\linewidth}
+\begin{visibleenv}<2->
+\pair{\accenttext{Lịch sử máy chủ thấy (transcript)}}{\small Tọa độ, thời điểm gửi, yêu cầu, phản hồi và các lần gửi lại.}
+\mathvi{O=(o_1,o_2,\ldots,o_n)}
+\end{visibleenv}
 \end{columns}
-\bridge{Năm kịch bản trọng tâm S1--S3, S9 và S10 có thể đối chiếu trực tiếp với các tọa độ của hành trình đã đi.}
+\medskip
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[methodstep,text=gps] (x) at (.9,1.55) {Dữ liệu riêng\\$X,\Psi$};
+\visible<2->{
+\node[methodstep] (m) at (4.1,1.55) {Cơ chế bảo vệ $M$};
+\node[methodstep] (o) at (7.15,1.55) {Lịch sử $O$};
+\draw[routeflow] (x)--(m);\draw[routeflow] (m)--(o);
+}
+\visible<3->{
+\node[methodstep] (a) at (10,1.55) {Suy luận $A$};
+\node[methodstep,text=bk] (t) at (13,1.55) {Ước lượng\\mục tiêu};
+\draw[routeflow] (o)--(a);\draw[routeflow] (a)--(t);
+\node[font=\small,text=bk,inner sep=0pt] (c) at (7.05,.24) {Ngữ cảnh công khai $C$};
+\draw[routeflow] (c.west)-|(m.south);\draw[routeflow] (c.east)-|(a.south);
+}
+\end{tikzpicture}\par
+\raggedright
+\begin{visibleenv}<3->
+\smallskip
+{\small Máy chủ biết thuật toán, tham số công khai, mạng đường và lịch gửi. Máy chủ có thể lưu cả phiên nhưng không đọc được trạng thái riêng trên thiết bị.\par}
+\bridge{Từ $O$ và $C$, máy chủ có thể suy ra điều gì về người dùng?}
+\end{visibleenv}
 \end{frame}
 
-\phase{2}{Kiến trúc và thuật toán}
-
-\begin{frame}{Từ GPS trên thiết bị đến danh sách địa điểm}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
- stage/.style={draw=ink!60,fill=black!2,align=center,minimum height=.69cm,inner xsep=5pt},
- flow/.style={->,thick,draw=ink!82}]
-\draw[bk,line width=.8pt] (0,0) rectangle (9.8,3.8);
-\node[anchor=west,text=bk,font=\bfseries] at (.15,3.49) {GeoI-BQ trên thiết bị};
-\node[stage] (x) at (.86,2.60) {GPS $x_t$};
-\node[stage] (z) at (3.33,2.60) {Mốc $Z$};
-\node[stage] (b) at (5.67,2.60) {Belief $b$};
-\node[stage] (q) at (8.35,2.60) {Đoạn $Q$};
-\draw[flow] (x)--node[above,font=\scriptsize]{REM}(z);
-\draw[flow] (z)--(b);\draw[flow] (b)--(q);
-\node[stage,draw=bk,fill=bk!6] (lbs) at (12.08,1.77) {Máy chủ\\dịch vụ vị trí};
-\draw[flow] (q.east)-| node[pos=.23,above,font=\scriptsize]{khung $Q$} (lbs.north);
-\node[stage] (cache) at (8.33,.78) {Hợp nhất POI};
-\node[stage] (rank) at (4.37,.78) {Lọc, xếp hạng};
-\node[stage] (answer) at (1.45,.78) {Danh sách};
-\node[font=\scriptsize] at (4.37,1.66) {GPS và nhu cầu thật};
-\draw[flow] (4.37,1.46)--(rank);
-\draw[flow] (lbs.south)|- node[pos=.72,below,font=\scriptsize]{địa điểm} (cache.east);
-\draw[flow] (cache)--(rank);\draw[flow] (rank)--(answer);
-\end{tikzpicture}
-\par\smallskip\small
-Cứ 60 giây, thiết bị chọn một đoạn gồm ba khung để gửi cách nhau 20 giây. Mỗi khung có năm tọa độ. Tại mỗi tọa độ, máy chủ trả tối đa 60 địa điểm cho mỗi loại trong sáu loại công khai.
+\begin{frame}{Bốn mục tiêu bảo vệ và mười kịch bản suy luận}
+\begin{columns}[T,onlytextwidth]
+\column{.485\linewidth}
+\textbf{Vị trí và quỹ đạo đã đi}\par\smallskip
+{\small
+\accenttext{S1}\quad Vị trí hiện tại từ một gói.\\
+\accenttext{S2}\quad GPS trung bình trong phút cuối.\\
+\accenttext{S3}\quad Dựng lại đường đi từ cả phiên.\\
+\accenttext{S9}\quad Điểm xuất phát.\\
+\accenttext{S10}\quad Điểm kết thúc.\\
+S8\quad Định vị khi biết thêm lịch sử truy vấn của người đi cùng.\par}
+\column{.49\linewidth}
+\pair{Danh tính}{\small S4\quad Liên kết hai phiên của một người hoặc xe. Dữ liệu chỉ có nhãn nhóm tuyến.}
+\smallskip
+\pair{Chuyển động trong tương lai}{\small S5\quad Nhánh đường tiếp theo.\\S6\quad Đích đến khi xe còn đang chạy.}
+\smallskip
+\pair{Nội dung truy vấn}{\small S7\quad Nhu cầu tìm kiếm của người dùng.}
+\end{columns}
+\medskip
+\begin{visibleenv}<2->
+{\color{linegray}\hrule}\smallskip
+{\small \textbf{Cùng ước lượng $x_t$, khác số gói}\quad
+S1\enspace $\hat x_t=A(o_{j(t)},C)$\qquad S3\enspace $\hat x_t=A(O_{1:n},C)$\par}
+\end{visibleenv}
+\visible<3->{\bridge{S6 dự đoán đích khi xe còn chạy. S10 xác định điểm cuối sau khi kết thúc chuyến.}}
+\visible<4->{\sourcevi{Năm kịch bản màu xanh là trọng tâm vì có thể đối chiếu trực tiếp với GPS của hành trình đã đi.}}
 \end{frame}
 
-\begin{frame}{Ba phút đầu của một chuyến có nhiều lần rẽ}
+\begin{frame}{Khung đánh giá chung}
+\begin{columns}[T,onlytextwidth]
+\column{.365\linewidth}
+\accenttext{Riêng tư}\par\smallskip
+{\bodyvi Sai số định vị tính bằng mét\\$e_i=\|\hat x_i-x_i\|_2$.\par}
+\mathvi{\mathrm{Hit100}\,{(\downarrow)}=\frac1N\sum_{i=1}^N\mathbf1[e_i\le100]}
+\mathvi{\mathrm{MAE}\,{(\uparrow)}=\frac1N\sum_{i=1}^N e_i}
+\column{.336\linewidth}
+\begin{visibleenv}<2->
+\accenttext{Chất lượng dịch vụ}
+\mathvi{\mathrm{Recall@5}\,{(\uparrow)}=\frac{|T_{t,\psi}\cap U_t|}{|T_{t,\psi}|}}
+{\bodyvi $T_{t,\psi}$ gồm tối đa 5 POI tốt nhất theo GPS và nhu cầu thật. $U_t$ là tập POI đã nhận còn hiệu lực.\par}
+\end{visibleenv}
+\column{.241\linewidth}
+\begin{visibleenv}<3->
+\accenttext{Chi phí}\par\smallskip
+{\bodyvi Số gói và tổng số tọa độ gửi đi.\par\medskip
+Dung lượng yêu cầu và phản hồi, kể cả các gói chèn thêm.\par}
+\end{visibleenv}
+\end{columns}
+\medskip
+\begin{visibleenv}<4->
+{\color{linegray}\hrule}\medskip
+{\small\textbf{Điều kiện đối chiếu.} Cùng hành trình, nhu cầu và cửa sổ quan sát. Mỗi phương pháp giữ dạng đầu ra và lịch gửi riêng. Mọi trao đổi đều tính vào chi phí.\par}
+\sourcevi{Mũi tên chỉ chiều tốt hơn. $N$ là số lần định vị. Khi tập tham chiếu rỗng, Recall@5 không áp dụng.}
+\end{visibleenv}
+\visible<5->{\bridge{Nếu bên quan sát đoán sai, cơ chế đã bảo vệ tốt hay bộ suy luận chưa đủ mạnh?}}
+\end{frame}
+
+\phase{2}{GeoI-BQ trên thiết bị người dùng}
+\begin{frame}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}
+\relax
+{\small Để tìm năm trạm sạc gần nhất, thiết bị có thể hỏi từ nhiều nơi rồi dùng GPS thật để xếp hạng các trạm đã nhận.\par}
+\medskip
 \centering
-\includegraphics[trim=4bp 109bp 4bp 0bp,clip,height=3.49cm]{figure_walkthrough.pdf}\par
-{\small\begin{tabularx}{.96\linewidth}{@{}Yrrrrrr@{}}\toprule
-Thời điểm (giây)&0&20&40&60&120&180\\
-Bước bảo vệ GPS&Tạo $Z$&Không đọc&Không đọc&Đổi $Z$&Đổi $Z$&Đổi $Z$\\
-Số POI khác nhau đã nhận&381&381&381&384&403&415\\\bottomrule
-\end{tabularx}}\par\vspace{1mm}
-{\footnotesize Chuyến minh họa trong bài báo. Bên trái là các điểm $Q$ đã gửi. Bên phải phóng to vùng B với GPS (chấm tròn) và mốc $Z$ (hình thoi).\par}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bk,line width=.8pt] (0,0) rectangle (10.33,3.99);
+\node[anchor=west,text=bk,font=\bfseries] at (.12,3.63) {Thiết bị người dùng};
+\draw[muted,line width=.65pt] (11.13,0) rectangle (14.25,3.99);
+\node[font=\bfseries] at (12.69,3.63) {Máy chủ LBS};
+\node[methodstep] (srv) at (12.69,1.86) {Tìm POI theo\\yêu cầu chung};
+\node[methodstep,text=qcol,draw=qcol] (q) at (8.86,2.62) {Đoạn $Q$};
+\node[methodstep] (cache) at (8.86,.67) {Bộ nhớ POI};
+\draw[routeflow,qcol] (q.east)-|(srv.north);
+\node[font=\scriptsize,text=qcol] at (11.71,2.97) {Khung $Q$};
+\draw[routeflow] (srv.south)|-(cache.east);
+\node[font=\scriptsize] at (12.04,.94) {Phản hồi};
+\visible<2->{
+\node[methodstep,text=gps,draw=gps] (x) at (1.01,2.62) {GPS $x_t$};
+\node[methodstep] (rank) at (4.77,.67) {Lọc và xếp hạng};
+\node[methodstep] (out) at (1.24,.67) {Danh sách};
+\draw[routeflow] (cache)--(rank);\draw[routeflow] (rank)--(out);
+\draw[routeflow,gps] (x.south)--(1.01,1.58)-|(3.99,1.04);
+\node[font=\bodyvi] (need) at (6.72,1.58) {Nhu cầu thật $\psi_t$};
+\draw[routeflow] (need.west)-|(5.36,1.04);
+}
+\visible<3->{
+\node[methodstep,text=zcol,draw=zcol] (z) at (3.98,2.62) {Mốc $Z$};
+\node[methodstep] (b) at (6.28,2.62) {Belief $b$};
+\draw[routeflow] (x)--node[above,font=\scriptsize]{Geo-I}(z);
+\draw[routeflow] (z)--(b);\draw[routeflow] (b)--(q);
+}
+\end{tikzpicture}\par
+\raggedright
+\visible<3->{\bridge{Trong ba loại tọa độ, chỉ \packetq{} được gửi đi. GPS \gpsx{} và mốc \anchorz{} ở lại trên thiết bị.}}
+\end{frame}
+
+\begin{frame}{Từ GPS đến phân phối vị trí trên mạng đường}
+\begin{columns}[T,onlytextwidth]
+\column{.473\linewidth}
+\accenttext{1. Tạo mốc bằng REM}\par
+{\bodyvi Road Exponential Mechanism chọn trạng thái $v$ trên mạng đường công khai $V$.\par}
+\mathvi{R_u(v\mid x)=\frac{\exp(-u\|x-a_v\|_2/2)}
+{\sum_{w\in V}\exp(-u\|x-a_w\|_2/2)}}
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\draw[linegray,line width=2pt] (0,.42)--(5.95,.42) (1,.12)--(1,.78) (2.32,.10)--(2.32,.84) (4.95,.11)--(4.95,.79);
+\fill[gps] (1.52,.42) circle (2.1pt);
+\node[text=gps,above] at (1.52,.49) {$x_t$};
+\foreach \x/\s in {.25/2,1.00/3.5,2.32/3,3.36/2,4.95/1.5,5.78/1.2}
+  \fill[zcol] (\x,.42) circle (\s pt);
+\end{tikzpicture}\par
+{\bodyvi Các mốc $\textcolor{zcol}{Z_t}=a_{V_t}$ gần \gpsx{} dễ được chọn hơn.\par}
+}
+\column{.494\linewidth}
+\begin{visibleenv}<2->
+\accenttext{2. Giữ hay đổi mốc cũ $h$?}
+\mathvi{D_t=\mathbf1[\|x_t-h\|_2+\xi_t>\theta]}
+{\bodyvi $\xi_t\sim\operatorname{Lap}(0,1/u)$, ngưỡng $\theta=200$ m.\par\smallskip
+$D_t=0$ giữ $h$. Nếu $D_t=1$, lấy mẫu REM mới. Kiểm tra và lấy mẫu đều tốn ngân sách.\par\smallskip
+\textbf{Chưa đến lịch hoặc thiếu ngân sách.} Lớp bảo vệ bỏ qua lần đọc GPS này.\par}
+\end{visibleenv}
+\end{columns}
+\medskip
+\begin{visibleenv}<3->
+{\color{linegray}\hrule}\smallskip
+\accenttext{3. Cập nhật belief bằng bộ lọc Bayes}\par
+\mathvi{b_t^-(s)=\sum_r b_{t-1}(r)T_{\Delta t}(r,s)
+\qquad b_t(s)\propto b_t^-(s)\,\ell_t(Z_t\mid s,h)}
+{\bodyvi Không đọc GPS thì chỉ dự đoán. Nếu có kiểm tra, thiết bị cập nhật cả khi giữ mốc cũ.\par}
+\end{visibleenv}
+\end{frame}
+
+\begin{frame}{Chọn một đoạn Q cho ba lần gửi}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node[anchor=west,align=left] at (0,.57) {\textbf{Một lần chọn đoạn}\\$A_a=(Q_a^{(0)},Q_a^{(1)},Q_a^{(2)})$};
+\draw[routeflow] (5.10,.54)--(14,.54);
+\foreach \x/\t in {6/0,9.2/20,12.4/40}{
+ \node at (\x,.99) {\t{} giây};
+ \fill[white] (\x-.91,.30) rectangle (\x+.91,.76);
+ \foreach \k in {-2,...,2} \fill[qcol] (\x+.34*\k,.54) circle (2.5pt);
+ \node[text=qcol] at (\x,.10) {5 tọa độ};
+}
+\end{tikzpicture}\par
+\raggedright\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.49\linewidth}
+\begin{visibleenv}<2->
+\pair{\accenttext{Thư viện đoạn khả thi}}{\bodyvi Mạng đường và lịch sử các đoạn đã chọn, kể cả làn đường và phản hồi, xác định tập ứng viên chung. Belief không loại đoạn nào.}
+\mathvi{v_a=\sum_s b(s)\,g_a(s)}
+{\bodyvi $b(s)$ là xác suất ở trạng thái $s$. Điểm $g_a(s)$ ước lượng khả năng truy hồi của đoạn $a$ tại đó.\par}
+\end{visibleenv}
+\column{.477\linewidth}
+\begin{visibleenv}<3->
+\accenttext{Lấy mẫu bằng centered kernel}
+\mathvi{p_a=w_a[1+\alpha_j(z_a-\mu)]}
+{\bodyvi\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Ví dụ ở lần chọn đầu & Đoạn A & Đoạn B\\\midrule
+Điểm kỳ vọng $v_a$ &0,686 & 0,543\\
+Điểm chuẩn hóa $z_a$ & 1 & 0\\
+Xác suất nền $w_a$ & 50\% & 50\%\\
+Xác suất chọn $p_a$ & \accenttext{55\%} & \accenttext{45\%}\\\bottomrule
+\end{tabularx}\par}
+\end{visibleenv}
+\end{columns}
+\visible<3->{\bridge{Với $\mu=\sum_a w_a z_a=0{,}5$ và $\alpha_1=0{,}2$, đoạn A được ưu tiên. Cả hai vẫn có thể được chọn.}}
+\end{frame}
+
+\begin{frame}{Truy hồi và xếp hạng địa điểm trên thiết bị}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[methodstep,text=qcol,draw=qcol] (a) at (.93,.5) {5 điểm $Q$};
+\node[methodstep] (b) at (3.43,.5) {Máy chủ\\trả POI};
+\draw[routeflow] (a)--(b);
+\visible<2->{
+\node[methodstep] (c) at (6,.5) {Gộp và\\loại trùng};
+\node[methodstep] (d) at (8.61,.5) {Bộ nhớ\\của phiên};
+\draw[routeflow] (b)--(c);\draw[routeflow] (c)--(d);}
+\visible<3->{
+\node[methodstep] (e) at (11.14,.5) {Lọc và\\xếp hạng};
+\node[methodstep] (f) at (13.55,.5) {Danh sách};
+\node[font=\bodyvi,text=gps] (g) at (11.14,1.65) {GPS thật và nhu cầu $\psi_t$};
+\draw[routeflow,gps] (g)--(e);
+\draw[routeflow] (d)--(e);\draw[routeflow] (e)--(f);}
+\end{tikzpicture}\par\medskip
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\column{.482\linewidth}
+\pair{\accenttext{Cùng yêu cầu tại mỗi tọa độ}}{\small Máy chủ trả tối đa 60 kết quả cho mỗi loại trong 6 loại địa điểm.}
+\mathvi{5\times6\times60=1\,800}
+{\small Đây là số lượt POI tối đa trong một khung trước khi loại trùng.\par}
+\column{.485\linewidth}
+\begin{visibleenv}<2->
+\pair{\accenttext{418 POI khác nhau trong danh mục}}{\small Mô phỏng cho phép dùng toàn bộ danh mục để lập kế hoạch. Thiết bị chỉ trả những POI đã nhận và còn hiệu lực.}
+\end{visibleenv}
+\end{columns}
+\visible<3->{\bridge{Trên thiết bị, người dùng có thể tìm nơi gần nhất, đến nhanh nhất, trong bán kính đã chọn hoặc ít phải đi vòng nhất.}}
+\end{frame}
+
+\phase{2}{Mô phỏng SUMO trên mạng đường Bắc Kinh, © OpenStreetMap contributors}
+\begin{frame}{Ba phút đầu của chuyến đi trong Bảng 3.1}
+\centering
+\includegraphics[width=.956\linewidth]{figure_walkthrough.pdf}\par
+\vspace{.8mm}
+{\fontsize{8}{9.2}\selectfont\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}\toprule
+Thời điểm (giây)&0&20&40&60&120&180\\\midrule
+Lớp bảo vệ GPS&Tạo \anchorz&Không đọc&Không đọc&Tạo \anchorz&Tạo \anchorz&\textbf{Giữ \anchorz}\\
+Belief&Cập nhật&Dự đoán&Dự đoán&Cập nhật&Cập nhật&Cập nhật\\
+Đoạn truy vấn&$A_1$&$A_1$&$A_1$&$A_2$&$A_3$&\textcolor{qcol}{$A_4$}\\
+Đơn vị Geo-I tích lũy&1&1&1&3&5&6\\
+POI trong bộ nhớ&381&381&381&385&402&407\\\bottomrule
+\end{tabularx}\par}
+\visible<2->{\par\smallskip{\bodyvi\bfseries Ở giây 180, thiết bị giữ mốc cũ và chọn đoạn mới. Chi phí Geo-I tích lũy là $6u=0{,}06\,\mathrm{m}^{-1}$.\par}}
 \end{frame}
 
 \phase{3}{Chứng minh riêng tư}
@@ -416,24 +617,20 @@ Kiểm tra rồi tạo mới & $2u$\\\bottomrule
 \medskip
 \bridge{Trước khi đọc GPS cho bước bảo vệ, máy kiểm tra ngân sách còn lại. Với $u=0{,}01\,\mathrm{m}^{-1}$ và 23 đơn vị, cả phiên dùng tối đa $0{,}23\,\mathrm{m}^{-1}$.}
 \end{frame}
-\begin{frame}{Belief điều chỉnh xác suất chọn đoạn Q đến đâu?}
+\begin{frame}{Giới hạn ảnh hưởng của belief lên một lần chọn}
+\pair{\accenttext{Mệnh đề 3. So sánh cùng một đoạn dưới hai belief}}{\small Giữ cố định lịch sử các đoạn, làn đường và phản hồi. Hai belief $b,b'$ dùng cùng tập ứng viên và cùng xác suất nền $w_a>0$.}
+\medskip
 \begin{columns}[T,onlytextwidth]
-\column{.46\linewidth}
-\pair{Ước lượng người dùng ở đâu}{Hai vùng A, B ban đầu ngang nhau. Mốc $Z$ vừa thấy dễ xuất hiện ở A gấp ba lần ở B.}
-\keyeq{b(s)\propto b^-(s)\Pr(Z\mid s,h)}
-{\small Sau cập nhật: $b(A)=75\%$, $b(B)=25\%$.}
-\column{.49\linewidth}
-\pair{Dùng ước lượng để chọn nơi hỏi}{Điểm của mỗi đoạn là trung bình có trọng số theo hai vùng.}
-{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
-Đoạn & A & B & Điểm\\\midrule
-1 & 0,8 & 0,2 & 0,65\\
-2 & 0,2 & 0,8 & 0,35\\\bottomrule
-\end{tabularx}}
+\column{.47\linewidth}
+\pair{Từ điểm đến xác suất}{\small Điểm $z_a$ và trung bình $\mu$ đều trong $[0,1]$. Vì thế $-1\le z_a-\mu\le1$.}
+\mathvi{w_a(1-\alpha_j)\le p_a(b)\le w_a(1+\alpha_j)}
+{\small Cận dưới dương vì $\alpha_j<1$. Không có đoạn nào bị loại do belief.\par}
+\column{.48\linewidth}
+\pair{Từ xác suất đến cận riêng tư}{\small Chia cận trên cho cận dưới của cùng đoạn. Hai thừa số $w_a$ triệt tiêu.}
+\mathvi{\frac{p_a(b)}{p_a(b')}\le\frac{1+\alpha_j}{1-\alpha_j}=1+\varepsilon_{Q,j}}
+{\small Với $\alpha_j=\varepsilon_{Q,j}/(2+\varepsilon_{Q,j})$, cận trên chỉ phụ thuộc ngân sách được cấp.\par}
 \end{columns}
-\smallskip
-\keyeq{p_a=w_a[1+\alpha_j(z_a-\mu)],\quad \mu=\mathbb E_w z,\quad \alpha_j=\varepsilon_j/(2+\varepsilon_j)}
-\bridge{Từ mức nền $50/50$, điểm chuẩn hóa $z=(1,0)$ cho xác suất $55/45$ ở lần rút đầu ($\Gamma_Q=1$).}
-\sourcevi{Mệnh đề 3. Giữ cùng các đoạn đã chọn, làn đường và phản hồi trước đó. Với cùng thư viện và xác suất nền $w$, tỷ số xác suất chọn cùng đoạn giữa hai belief tối đa là $1+\varepsilon_j$.}
+\bridge{Lần đầu $\varepsilon_{Q,1}=0{,}5$. Tỷ số tối đa là $1{,}5$, kể cả khi hai belief rất khác nhau.}
 \end{frame}
 
 \begin{frame}{Cả chuỗi truy vấn giúp phân biệt hai quỹ đạo đến đâu?}
