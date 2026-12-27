@@ -24,6 +24,7 @@
   \hbox to\linewidth{\foreach \i in {1,...,6}{\ifnum\i=\phaseindex\color{bk}\else\color{linegray!60}\fi
   \rule{.156\linewidth}{1.05pt}\ifnum\i<6\hfil\fi}}\else{\color{linegray}\hrule height .4pt}\fi}
 \newcommand{\keyeq}[1]{\par\vspace{1.4mm}{\centering\color{bk}\large$\displaystyle #1$\par}\vspace{1.4mm}}
+\DeclareMathSizes{7.7}{7.7}{5.4}{5}
 \newcommand{\smallmeta}{\sffamily\fontsize{7.7}{9.5}\selectfont}
 \newcommand{\logoBK}[1]{\includegraphics[height=#1]{hcmut.png}}
 \setbeamertemplate{frametitle}{%
@@ -35,8 +36,8 @@
 \setbeamertemplate{footline}{%
   \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
     Ngô Minh Hạnh\enspace$\cdot$\enspace Trường Đại học Bách khoa, ĐHQG-HCM\hfill
-    \ifnum\phaseindex=0 Phản biện\else GeoI-BQ\fi
-    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,15\fi\hspace{8mm}}\vskip1.9mm}
+    \ifnum\phaseindex=0 Phản biện\else\ifnum\value{framenumber}>3 GeoI-BQ\fi\fi
+    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,17\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
 \newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
@@ -66,14 +67,58 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 \vfill
 {\smallmeta\color{muted} Thành phố Hồ Chí Minh, tháng 12 năm 2026\par}
 \end{frame}
-\phase{1}{Bài toán và nghiên cứu liên quan}
+\phase{1}{Giới thiệu}
 
-\begin{frame}{Một lượt tìm nhà thuốc để lộ gì về đường đi?}
+\begin{frame}{Bối cảnh và phạm vi bài toán}
 \begin{columns}[c,onlytextwidth]
-\column{.46\linewidth}
-Hai đường đi cùng qua một khu phố rồi tách ra ở ngã rẽ. Nếu chỉ thấy lượt hỏi đầu tiên, nhà cung cấp có thể cân nhắc cả hai tuyến.
-\medskip\par Lượt hỏi sau ngã rẽ có thể cung cấp thêm bằng chứng. Thời điểm gửi và các đoạn đường có thể đi tiếp giúp người quan sát thu hẹp suy đoán.
-\column{.50\linewidth}
+\column{.434\linewidth}
+\pair{Tìm đường và dẫn đường}{Với GPS và bản đồ đã tải, thiết bị có thể tự tính tuyến đường.}
+\bigskip
+\pair{\accenttext{Truy vấn địa điểm liên tục}}{\textit{Continuous POI Queries}\par\smallskip
+Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để cập nhật thông tin về các địa điểm quanh xe.}
+\column{.538\linewidth}
+\centering
+% Schematic road network. Each vertical arrow links a query location to the service.
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+  road/.style={line width=3pt,linegray!70,line join=round},
+  visit/.style={circle,draw=white,line width=1pt,fill=bk,inner sep=2.5pt},
+  ask/.style={{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]},bk!75,dashed,line width=.65pt},
+  station/.pic={
+    \fill[teal!75!black,rounded corners=1.2pt] (-.18,-.21) rectangle (.18,.21);
+    \fill[white] (.02,.16)--(-.115,-.025)--(-.015,-.025)--(-.04,-.16)--(.115,.045)--(.015,.045)--cycle;}]
+\fill[blue!2] (0,0) rectangle (7.35,3.41);
+\foreach \x in {.40,1.13,2.67,4.30,5.38,6.40} \draw[road] (\x,0)--(\x,3.41);
+\foreach \y in {.36,.95,2.03,2.82} \draw[road] (0,\y)--(7.35,\y);
+\draw[road] (0,2.58)--(2.67,1.48)--(3.93,1.48)--(5.38,.36);
+\draw[bk,line width=2pt,line join=round,-{Stealth[length=2.5mm]}]
+  (.10,.95)--(2.67,.95)--(2.67,2.03)--(5.38,2.03)--(5.38,2.82)--(7.16,2.82);
+\foreach \x/\y in {.64/2.82,2.17/.36,3.15/2.82,4.83/.95,6.93/2.03}
+   \pic at (\x,\y) {station};
+\draw[bk!70,line width=.65pt] (.22,-.60)--(7.13,-.60);
+\foreach \x/\y/\i in {1.13/.95/1,3.70/2.03/2,5.96/2.82/3}{
+  \draw[ask] (\x,\y-.17)--(\x,-.57);
+  \node[visit] at (\x,\y) {};
+  \node[above=2pt,text=bk,fill=white,inner sep=1pt] at (\x,\y+.05) {$t_{\i}$};}
+\begin{scope}[shift={(6.59,2.82)}]
+  \draw[bk,fill=white,line width=.9pt,rounded corners=.6pt]
+  (-.33,-.08)--(-.32,.06)--(-.21,.09)--(-.13,.22)--(.10,.22)--(.21,.09)--(.32,.06)--(.33,-.08)--cycle;
+  \fill[bk] (-.20,.07)--(-.12,.18)--(.08,.18)--(.16,.07)--cycle;
+  \foreach \x in {-.20,.20} \fill[ink] (\x,-.08) circle (.065);
+\end{scope}
+\node[below=1pt,text=bk] at (3.675,-.60) {Máy chủ cập nhật tình trạng trạm sạc};
+\pic at (2.68,3.86) {station};
+\node[right] at (2.95,3.86) {Trạm sạc};
+\end{tikzpicture}
+\end{columns}
+\bridge{Trạm sạc nào còn chỗ và thuận đường nhất với hành trình hiện tại?}
+\end{frame}
+
+\begin{frame}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}
+\begin{columns}[c,onlytextwidth]
+\column{.49\linewidth}
+{\small Một lần xuất hiện gần bệnh viện có thể có nhiều lý do. Lịch sử đi lại có thể tiết lộ nơi ở, nơi làm việc và thói quen cá nhân.\par\smallskip
+Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa các lần gửi và mạng đường có thể giúp suy ra tuyến đã đi.}
+\column{.49\linewidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
 \draw[muted!22,line width=5pt,line join=round] (0,1.30)--(2.02,1.30)--(3.15,2.24)--(5.28,2.24);
@@ -88,10 +133,65 @@ Hai đường đi cùng qua một khu phố rồi tách ra ở ngã rẽ. Nếu 
 \node[right] at (5.30,.36) {Tuyến B};
 \end{tikzpicture}
 \end{columns}
-\bigskip
-\bridge{Câu hỏi của luận văn là cả chuỗi truy vấn có thể làm người quan sát nghiêng về một quỹ đạo thật đến mức nào.}
+\medskip
+{\color{linegray}\hrule}
+\vspace{3.5mm}
+\begin{columns}[T,onlytextwidth]
+\column{.25\linewidth}\centering
+{\Large\accenttext{1,5 triệu}\par}{\small người dùng di động}
+\column{.35\linewidth}\centering
+{\Large\accenttext{4}\par}{\small quan sát ngẫu nhiên về vị trí và thời gian}
+\column{.36\linewidth}\centering
+{\Large\accenttext{95\%}\par}{\small dấu vết có thể phân biệt duy nhất trong tập dữ liệu}
+\end{columns}
+\medskip
+\sourcevi{\fontsize{8}{9.6}\selectfont\href{https://doi.org/10.1038/srep01376}{[12] de Montjoye et al. (2013). Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports, 3, 1376.}}
 \end{frame}
 
+\begin{frame}{Vấn đề nghiên cứu và đóng góp của luận văn}
+\begin{columns}[T,onlytextwidth]
+\column{.46\linewidth}\textbf{Vấn đề nghiên cứu}
+\column{.48\linewidth}\textbf{Đóng góp của luận văn}
+\end{columns}
+\smallskip
+{\color{linegray}\hrule}
+\medskip
+\begin{columns}[c,onlytextwidth]
+\column{.46\linewidth}
+\pair{P1. Khó so sánh các phương pháp}{Các nghiên cứu khác nhau về mục tiêu bảo vệ, dữ liệu bên quan sát được xem, dạng đầu ra và thước đo.}
+\column{.06\linewidth}\centering{\large\color{bk}$\longrightarrow$}
+\column{.48\linewidth}
+\pair{\accenttext{C1. Khung đánh giá chung}}{Mô hình toán học mô tả 4 mục tiêu bảo vệ và 10 kịch bản suy luận, kèm bộ thước đo và dữ liệu thực nghiệm.}
+\end{columns}
+\medskip
+{\color{linegray}\hrule}
+\medskip
+\begin{columns}[c,onlytextwidth]
+\column{.46\linewidth}
+\pair{P2. Bảo vệ cả chuỗi truy vấn}{Lịch sử truy vấn có thể để lộ đường đi. Làm mờ vị trí nhiều hơn cũng có thể khiến kết quả tìm kiếm kém phù hợp.}
+\column{.06\linewidth}\centering{\large\color{bk}$\longrightarrow$}
+\column{.48\linewidth}
+\pair{\accenttext{C2. Phương pháp GeoI-BQ}}{Từ Geo-I, luận văn chứng minh cận cho cả phiên và đo sự đánh đổi giữa riêng tư, chất lượng dịch vụ và chi phí truy vấn.}
+\end{columns}
+\end{frame}
+
+\phase{1}{Công trình nghiên cứu liên quan}
+
+\begin{frame}{Cùng một hành trình, máy chủ thấy ba dạng dữ liệu}
+\relax
+{\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Công trình & Dữ liệu gửi đến nhà cung cấp & Ví dụ thước đo trong bài gốc\\\midrule
+TransProtect (2024) & Một tọa độ thay thế ở mỗi mốc & Sai lệch chi phí di chuyển tới đích\\
+Semantic correlation (2026) & Một vị trí thật cùng một nhóm điểm giả & Tỷ lệ giữ được ẩn danh, mức hợp lý của điểm giả\\
+Fake queries (2026) & Gói có điểm thật xen với gói chỉ gồm điểm giả & Số đường khả dĩ giữa hai lần gửi liên tiếp\\\bottomrule
+\end{tabularx}}
+\medskip
+\pair{Thước đo chung}{Cho cùng hành trình và cửa sổ quan sát, chấm sai số của vị trí mà bên quan sát ước lượng từ dữ liệu từng phương pháp.}
+\sourcevi{Đối chiếu các phiên bản điều chỉnh từ ba bài báo. Thí nghiệm giữ thêm thước đo gốc khi có đủ dữ liệu và đúng dạng đầu ra.}
+\end{frame}
+
+\phase{1}{Khung đánh giá chung}
 \begin{frame}{Bốn mục tiêu bảo vệ dẫn đến mười kịch bản}
 \begin{columns}[T,onlytextwidth]
 \column{.47\linewidth}
@@ -109,20 +209,6 @@ Hai đường đi cùng qua một khu phố rồi tách ra ở ngã rẽ. Nếu 
 \pair{Nội dung truy vấn}{S7. Người dùng thật sự đang tìm gì?}
 \end{columns}
 \bridge{Năm kịch bản trọng tâm S1--S3, S9 và S10 có thể đối chiếu trực tiếp với các tọa độ của hành trình đã đi.}
-\end{frame}
-
-\begin{frame}{Cùng một hành trình, máy chủ thấy ba dạng dữ liệu}
-\relax
-{\small
-\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
-Công trình & Dữ liệu gửi đến nhà cung cấp & Ví dụ thước đo trong bài gốc\\\midrule
-TransProtect (2024) & Một tọa độ thay thế ở mỗi mốc & Sai lệch chi phí di chuyển tới đích\\
-Semantic correlation (2026) & Một vị trí thật cùng một nhóm điểm giả & Tỷ lệ giữ được ẩn danh, mức hợp lý của điểm giả\\
-Fake queries (2026) & Gói có điểm thật xen với gói chỉ gồm điểm giả & Số đường khả dĩ giữa hai lần gửi liên tiếp\\\bottomrule
-\end{tabularx}}
-\medskip
-\pair{Thước đo chung}{Cho cùng hành trình và cửa sổ quan sát, chấm sai số của vị trí mà bên quan sát ước lượng từ dữ liệu từng phương pháp.}
-\sourcevi{Đối chiếu các phiên bản điều chỉnh từ ba bài báo. Thí nghiệm giữ thêm thước đo gốc khi có đủ dữ liệu và đúng dạng đầu ra.}
 \end{frame}
 
 \phase{2}{Kiến trúc và thuật toán}
@@ -254,7 +340,7 @@ Kiểm tra rồi tạo mới & $2u$\\\bottomrule
 \phase{5}{Thực nghiệm và kết quả}
 
 \begin{frame}{Sáu phương pháp được chấm trên cùng chuyến đi}
-Mô phỏng SUMO trên mạng đường Bắc Kinh cho biết GPS thật và danh sách địa điểm chuẩn tại mỗi mốc. Danh mục tĩnh có 418 địa điểm.
+SUMO mô phỏng các chuyến đi trên mạng đường Bắc Kinh. Thực nghiệm dùng danh mục tĩnh gồm 418 địa điểm, với cùng dữ liệu ở mọi lần truy vấn.
 \medskip
 \begin{columns}[T,onlytextwidth]
 \column{.46\linewidth}
