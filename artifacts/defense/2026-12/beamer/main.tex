@@ -55,6 +55,19 @@
 \title{Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí}
 \author{Ngô Minh Hạnh}
 \hypersetup{pdfauthor={Ngô Minh Hạnh},pdftitle={Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí}}
+% In presenter mode the title page counts the slide. The content reuses
+% that number and keeps its normal overlay sequence. Backups use plain frames.
+\newcommand{\introbrand}{}
+\ifdefined\PresenterMode
+  \newenvironment{talkframe}[1]{%
+    \frame{\frametitle{#1}\null}%
+    \begin{frame}[environment=talkframe,noframenumbering]{#1}%
+  }{\end{frame}}
+\else
+  \newenvironment{talkframe}[1]{%
+    \begin{frame}[environment=talkframe]{#1}%
+  }{\end{frame}}
+\fi
 \begin{document}
 
 \begin{frame}[plain]
@@ -76,7 +89,7 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 \end{frame}
 \phase{1}{Giới thiệu}
 
-\begin{frame}{Bối cảnh và phạm vi bài toán}
+\begin{talkframe}{Bối cảnh và phạm vi bài toán}
 \begin{columns}[c,onlytextwidth]
 \column{.434\linewidth}
 \pair{Tìm đường và dẫn đường}{Với GPS và bản đồ đã tải, thiết bị có thể tự tính tuyến đường.}
@@ -122,9 +135,9 @@ Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để
 \end{tikzpicture}
 \end{columns}
 \visible<2->{\bridge{Trạm sạc nào còn chỗ và thuận đường nhất với hành trình hiện tại?}}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}
+\begin{talkframe}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}
 \begin{columns}[c,onlytextwidth]
 \column{.49\linewidth}
 {\small Một lần xuất hiện gần bệnh viện có thể có nhiều lý do. \visible<2->{Lịch sử đi lại có thể tiết lộ nơi ở, nơi làm việc và thói quen cá nhân.\par\smallskip
@@ -163,9 +176,9 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \def\mobilitysource{[12] de Montjoye et al. (2013). Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports, 3, 1376.}
 \sourcevi{\fontsize{8}{9.6}\selectfont\alt<3->{\href{https://doi.org/10.1038/srep01376}{\mobilitysource}}{\mobilitysource}}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Vấn đề nghiên cứu và đóng góp của luận văn}
+\begin{talkframe}{Vấn đề nghiên cứu và đóng góp của luận văn}
 % The footer is typeset after Beamer advances the overlay counter.
 \alt<4->{\gdef\introbrand{GeoI-BQ}}{\gdef\introbrand{}}
 \begin{columns}[T,onlytextwidth]
@@ -192,7 +205,7 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \column{.48\linewidth}
 \visible<4->{\pair{\accenttext{C2. Phương pháp GeoI-BQ}}{Từ Geo-I, luận văn chứng minh cận cho cả phiên và đo sự đánh đổi giữa riêng tư, chất lượng dịch vụ và chi phí truy vấn.}}
 \end{columns}
-\end{frame}
+\end{talkframe}
 
 \phase{1}{Công trình liên quan và khoảng trống nghiên cứu}
 \definecolor{synthetic}{HTML}{CB590B}
@@ -200,7 +213,7 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \definecolor{gps}{HTML}{006BBC}
 % The three rows share the same true positions and clock. Colours are for the
 % examiner, not labels in the server's observations.
-\begin{frame}{Ba cách bảo vệ truy vấn vị trí liên tục}
+\begin{talkframe}{Ba cách bảo vệ truy vấn vị trí liên tục}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
   labeltext/.style={anchor=west,align=left,inner sep=0pt,font=\fontsize{9}{10.8}\selectfont},
@@ -272,7 +285,7 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \node[labeltext,text=muted,font=\fontsize{8}{9.5}\selectfont\itshape] at (0,.24)
   {Màu và khung chỉ dùng để minh họa. Máy chủ nhận tọa độ và thời điểm gửi, không nhận nhãn thật hay giả.};
 \end{tikzpicture}
-\end{frame}
+\end{talkframe}
 
 % Same five reported coordinates on both schematic street maps. The location
 % in B is marked separately and does not add a sixth point to the packet.
@@ -298,7 +311,7 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
       \draw[gps,line width=1.3pt] (2.35,.67)--(2.57,.89) (2.35,.89)--(2.57,.67);
     \fi
   \end{tikzpicture}}
-\begin{frame}{Khoảng trống nghiên cứu}
+\begin{talkframe}{Khoảng trống nghiên cứu}
 \begin{columns}[T,onlytextwidth]
 \column{.565\linewidth}
 \accenttext{P1. So sánh các dạng đầu ra}\par\smallskip
@@ -333,7 +346,7 @@ $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 {\small\textbf{Khi máy chủ quan sát cả lịch sử truy vấn, lượng thông tin tiết lộ tích lũy được giới hạn thế nào?}\par}
 \end{visibleenv}
 \end{columns}
-\end{frame}
+\end{talkframe}
 
 \phase{1}{Mô hình bài toán và khung đánh giá}
 \definecolor{zcol}{HTML}{BB5100}
@@ -345,7 +358,7 @@ $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 \newcommand{\mathvi}[1]{\par\vspace{1mm}{\centering\color{bk}\bodyvi$\displaystyle #1$\par}\vspace{1mm}}
 \tikzset{routeflow/.style={->,>=Stealth,draw=muted,line width=.8pt},
   methodstep/.style={draw=muted!60,align=center,minimum height=.74cm,inner xsep=4pt,font=\bodyvi}}
-\begin{frame}{Mô hình bài toán và bên quan sát}
+\begin{talkframe}{Mô hình bài toán và bên quan sát}
 \begin{columns}[T,onlytextwidth]
 \column{.45\linewidth}
 \pair{\accenttext{Trên thiết bị}}{\small Quỹ đạo GPS thật và nhu cầu riêng $\Psi$.}
@@ -379,9 +392,9 @@ $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 {\small Máy chủ biết thuật toán, tham số công khai, mạng đường và lịch gửi. Máy chủ có thể lưu cả phiên nhưng không đọc được trạng thái riêng trên thiết bị.\par}
 \bridge{Từ $O$ và $C$, máy chủ có thể suy ra điều gì về người dùng?}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Bốn mục tiêu bảo vệ và mười kịch bản suy luận}
+\begin{talkframe}{Bốn mục tiêu bảo vệ và mười kịch bản suy luận}
 \begin{columns}[T,onlytextwidth]
 \column{.485\linewidth}
 \textbf{Vị trí và quỹ đạo đã đi}\par\smallskip
@@ -407,9 +420,9 @@ S1\enspace $\hat x_t=A(o_{j(t)},C)$\qquad S3\enspace $\hat x_t=A(O_{1:n},C)$\par
 \end{visibleenv}
 \visible<3->{\bridge{S6 dự đoán đích khi xe còn chạy. S10 xác định điểm cuối sau khi kết thúc chuyến.}}
 \visible<4->{\sourcevi{Năm kịch bản màu xanh là trọng tâm vì có thể đối chiếu trực tiếp với GPS của hành trình đã đi.}}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Khung đánh giá chung}
+\begin{talkframe}{Khung đánh giá chung}
 \begin{columns}[T,onlytextwidth]
 \column{.365\linewidth}
 \accenttext{Riêng tư}\par\smallskip
@@ -436,10 +449,10 @@ Dung lượng yêu cầu và phản hồi, kể cả các gói chèn thêm.\par}
 \sourcevi{Mũi tên chỉ chiều tốt hơn. $N$ là số lần định vị. Khi tập tham chiếu rỗng, Recall@5 không áp dụng.}
 \end{visibleenv}
 \visible<5->{\bridge{Nếu bên quan sát đoán sai, cơ chế đã bảo vệ tốt hay bộ suy luận chưa đủ mạnh?}}
-\end{frame}
+\end{talkframe}
 
 \phase{2}{GeoI-BQ trên thiết bị người dùng}
-\begin{frame}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}
+\begin{talkframe}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}
 \relax
 {\small Để tìm năm trạm sạc gần nhất, thiết bị có thể hỏi từ nhiều nơi rồi dùng GPS thật để xếp hạng các trạm đã nhận.\par}
 \medskip
@@ -474,9 +487,9 @@ Dung lượng yêu cầu và phản hồi, kể cả các gói chèn thêm.\par}
 \end{tikzpicture}\par
 \raggedright
 \visible<3->{\bridge{Trong ba loại tọa độ, chỉ \packetq{} được gửi đi. GPS \gpsx{} và mốc \anchorz{} ở lại trên thiết bị.}}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Từ GPS đến phân phối vị trí trên mạng đường}
+\begin{talkframe}{Từ GPS đến phân phối vị trí trên mạng đường}
 \begin{columns}[T,onlytextwidth]
 \column{.473\linewidth}
 \accenttext{1. Tạo mốc bằng REM}\par
@@ -510,9 +523,9 @@ $D_t=0$ giữ $h$. Nếu $D_t=1$, lấy mẫu REM mới. Kiểm tra và lấy m�
 \qquad b_t(s)\propto b_t^-(s)\,\ell_t(Z_t\mid s,h)}
 {\bodyvi Không đọc GPS thì chỉ dự đoán. Nếu có kiểm tra, thiết bị cập nhật cả khi giữ mốc cũ.\par}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Chọn một đoạn Q cho ba lần gửi}
+\begin{talkframe}{Chọn một đoạn Q cho ba lần gửi}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
 \node[anchor=west,align=left] at (0,.57) {\textbf{Một lần chọn đoạn}\\$A_a=(Q_a^{(0)},Q_a^{(1)},Q_a^{(2)})$};
@@ -546,9 +559,9 @@ Xác suất chọn $p_a$ & \accenttext{55\%} & \accenttext{45\%}\\\bottomrule
 \end{visibleenv}
 \end{columns}
 \visible<3->{\bridge{Với $\mu=\sum_a w_a z_a=0{,}5$ và $\alpha_1=0{,}2$, đoạn A được ưu tiên. Cả hai vẫn có thể được chọn.}}
-\end{frame}
+\end{talkframe}
 
-\begin{frame}{Truy hồi và xếp hạng địa điểm trên thiết bị}
+\begin{talkframe}{Truy hồi và xếp hạng địa điểm trên thiết bị}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[methodstep,text=qcol,draw=qcol] (a) at (.93,.5) {5 điểm $Q$};
@@ -577,10 +590,10 @@ Xác suất chọn $p_a$ & \accenttext{55\%} & \accenttext{45\%}\\\bottomrule
 \end{visibleenv}
 \end{columns}
 \visible<3->{\bridge{Trên thiết bị, người dùng có thể tìm nơi gần nhất, đến nhanh nhất, trong bán kính đã chọn hoặc ít phải đi vòng nhất.}}
-\end{frame}
+\end{talkframe}
 
 \phase{2}{Mô phỏng SUMO trên mạng đường Bắc Kinh, © OpenStreetMap contributors}
-\begin{frame}{Ba phút đầu của chuyến đi trong Bảng 3.1}
+\begin{talkframe}{Ba phút đầu của chuyến đi trong Bảng 3.1}
 \centering
 \includegraphics[width=.956\linewidth]{figure_walkthrough.pdf}\par
 \vspace{.8mm}
@@ -594,10 +607,10 @@ Belief&Cập nhật&Dự đoán&Dự đoán&Cập nhật&Cập nhật&Cập nh�
 POI trong bộ nhớ&381&381&381&385&402&407\\\bottomrule
 \end{tabularx}\par}
 \visible<2->{\par\smallskip{\bodyvi\bfseries Ở giây 180, thiết bị giữ mốc cũ và chọn đoạn mới. Chi phí Geo-I tích lũy là $6u=0{,}06\,\mathrm{m}^{-1}$.\par}}
-\end{frame}
+\end{talkframe}
 
 \phase{3}{Tính riêng tư · Nhánh GPS · Mệnh đề 3.2}
-\begin{frame}{REM bảo toàn Geo-I trên mạng đường}
+\begin{talkframe}{REM bảo toàn Geo-I trên mạng đường}
 \bodyvi
 Với cùng bối cảnh, xác suất thấy cùng chuỗi truy vấn dưới $X$ và $X'$ chênh nhau bao nhiêu lần?
 \par\smallskip
@@ -615,10 +628,10 @@ Bất đẳng thức tam giác cho $|d(x,a_v)-d(x',a_v)|\le d$. Đổi vai $x,x'
 \ \le e^{ud}}}
 \textbf{Miền đường $V$ hữu hạn, khác rỗng và chung cho hai GPS.} Cộng theo các trạng thái trong $B$ cho cận Geo-I. Ánh xạ trạng thái $v$ sang tọa độ $Z$ là hậu xử lý.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{3}{Tính riêng tư · Nhánh GPS · Mệnh đề 3.3}
-\begin{frame}{Từ phép thử giữ mốc đến ngân sách cả phiên}
+\begin{talkframe}{Từ phép thử giữ mốc đến ngân sách cả phiên}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.54\linewidth}
@@ -647,10 +660,10 @@ Với cùng lịch sử $e$, nhân các xác suất có điều kiện. Đặt $
 \le u\sum_i c_i(e)d_i\le uD_\infty\sum_i c_i(e)\le MuD_\infty\le\boxed{C_sD_\infty}}
 \textbf{Trước khi đọc GPS,} thiết bị phải đủ ngân sách cho nhánh tốn nhất. Nếu thiếu, thiết bị bỏ qua cập nhật. Với $M=23$ và $u=0{,}01\,\mathrm m^{-1}$, cấu hình này có $C_s=Mu=0{,}23\,\mathrm m^{-1}$.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.4}
-\begin{frame}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}
+\begin{talkframe}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}
 \bodyvi
 \accenttext{Cùng lịch sử mở rộng} gồm các đoạn đã chọn, trạng thái làn đường và phản hồi. Hai belief $b,b'$ dùng cùng tập đoạn và cùng trọng số $w_a>0$, $\sum_a w_a=1$.
 \mathvi{z_a\in[0,1],\qquad \mu=\sum_a w_a z_a,\qquad p_a=w_a[1+\alpha(z_a-\mu)],\qquad\alpha=\frac{\varepsilon}{2+\varepsilon}}
@@ -670,10 +683,10 @@ Vì $-1\le z_a-\mu\le1$ và $0\le\alpha<1$, không belief nào có thể loại 
 =\boxed{\frac{1+\alpha}{1-\alpha}=1+\varepsilon\le e^\varepsilon}}
 \textbf{Cận này vẫn đúng khi belief chỉ là xấp xỉ.} Sai số belief có thể làm giảm chất lượng truy hồi, nhưng cận dựa vào miền điểm số, phân phối nền chung và phép lấy mẫu đúng.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.5}
-\begin{frame}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}
+\begin{talkframe}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.602\linewidth}
@@ -703,10 +716,10 @@ $\infty$ & $\to0$ & $\to1$\\\bottomrule
 \qquad\quad \Gamma_Q=1:\ \boxed{R_\infty\le R_{11}\cdot12/11<2{,}437372}}
 \textbf{Mức thích nghi giảm dần.} Cùng lịch sử thì phản hồi có cùng quy luật. Gửi lại dùng đoạn cũ. Khởi động lại vẫn giữ bộ đếm.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{3}{Tính riêng tư · Định lý 3.1 · Mục 3.5.5}
-\begin{frame}{Hai cận cho cùng một chuỗi quan sát}
+\begin{talkframe}{Hai cận cho cùng một chuỗi quan sát}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.49\linewidth}
@@ -736,10 +749,10 @@ Sau khi gộp các lịch sử cho cùng quan sát, cận tích vẫn đúng v�
 Với $C_s=0{,}23\,\mathrm m^{-1}$, hai cận dùng $\log(2{,}437372)$ và $C_sD_\infty$ giao nhau ở khoảng \textbf{3,874 m}. Xa hơn, cận Q chặt hơn.
 \sourcevi{Cơ chế xác suất lý tưởng trong một phiên, với các giả thiết ở Mục 3.1.5 của luận văn.}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{3}{Tính riêng tư · Diễn giải theo Bayes · Mục 3.5.6}
-\begin{frame}{Từ xác suất ban đầu đến xác suất sau quan sát}
+\begin{talkframe}{Từ xác suất ban đầu đến xác suất sau quan sát}
 \bodyvi
 Với hai tuyến A và B, đặt $\pi=\Pr(A\mid C)$ sau khi đã biết bối cảnh công khai $C$. Gọi $O$ là chuỗi quan sát.
 \mathvi{\underbrace{\frac{\Pr(A\mid O,C)}{1-\Pr(A\mid O,C)}}_{\text{Tỷ lệ cược sau quan sát}}
@@ -777,10 +790,10 @@ Với hai tuyến A và B, đặt $\pi=\Pr(A\mid C)$ sau khi đã biết bối c
 \end{tikzpicture}\par
 \raggedright\textbf{Cận giới hạn bằng chứng bổ sung từ truy vấn.} Nếu một tuyến đã có xác suất ban đầu cao, hậu nghiệm có thể vượt 70,91\%. Con số này không phải tỷ lệ định vị đúng trong 100 m.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.4 · Mục 3.6.1}
-\begin{frame}{Điểm lập kế hoạch tăng thì Recall có tăng không?}
+\begin{talkframe}{Điểm lập kế hoạch tăng thì Recall có tăng không?}
 \bodyvi
 Giữ cùng lịch sử và trạng thái thiết bị trước khi chọn đoạn. So sánh xác suất đã điều chỉnh $p$ với phân phối nền $w$. Với mỗi đoạn $a$, ta có $p_a-w_a=\alpha w_a(z_a-\mu)$.
 \mathvi{\mathbb E_p[f]-\mathbb E_w[f]=\sum_a(p_a-w_a)f_a
@@ -801,10 +814,10 @@ Khi $\alpha>0$, chất lượng tăng, giữ nguyên hay giảm tùy theo dấu 
 \end{visibleenv}
 \end{columns}
 \visible<3->{\bridge{Kết quả này chỉ xét một lần chọn. Đoạn được chọn còn làm thay đổi bộ nhớ POI và các đoạn khả thi ở lần kế tiếp.}}
-\end{frame}
+\end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Mệnh đề 3.7 · Mục 3.6.2}
-\begin{frame}{Khi nào độ phủ của bộ nhớ bằng Recall@5?}
+\begin{talkframe}{Khi nào độ phủ của bộ nhớ bằng Recall@5?}
 \bodyvi
 Cùng GPS, nhu cầu, bộ lọc và thứ tự xếp hạng, kể cả cách xử lý đồng hạng. Dữ liệu địa điểm phải đầy đủ, còn hiệu lực. Tập tham chiếu $T_t$ khác rỗng.
 \par\medskip
@@ -827,10 +840,10 @@ Một nhà thuốc thuộc $T_t$ đã về máy luôn đứng trước mọi nh�
 \operatorname{Recall}(U_t^{(1)})\le\operatorname{Recall}(U_t^{(2)})}
 \textbf{Thêm POI hợp lệ không làm giảm Recall tại cùng thời điểm.} Thiết bị trả cả danh sách đã sắp xếp.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.5 · Mục 3.6.3}
-\begin{frame}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}
+\begin{talkframe}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}
 \bodyvi
 \splitpair{\accenttext{GeoI-BQ thích nghi · $P_n$}}{Với $\Gamma_Q=1$, điểm $z$ điều chỉnh xác suất chọn đoạn.}{\accenttext{Phương án nền tương ứng · $W_n$}}{Với $\Gamma_Q=0$, mọi lần chọn đều theo trọng số nền.}
 \smallskip
@@ -847,9 +860,9 @@ Lấy kỳ vọng có điều kiện qua từng lần chọn, rồi áp dụng b
 \boxed{|\mathbb E_{P_n}[h]-\mathbb E_{W_n}[h]|\le\delta_n\le\delta_\infty<0{,}0553}}
 \textbf{Chênh lệch theo cả hai chiều dưới 5,53 điểm phần trăm.} Muốn có cận dưới tại GPS thật còn phải đo sai lệch phân phối và sai số của điểm đại diện.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 \phase{5}{Thực nghiệm · Thiết kế đối chiếu · Mục 4.2--4.3}
-\begin{frame}{Sáu phương pháp trên cùng hành trình và nhu cầu}
+\begin{talkframe}{Sáu phương pháp trên cùng hành trình và nhu cầu}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.46\linewidth}
@@ -895,10 +908,10 @@ Fake-query insertion* & Gói có GPS và gói giả\\
 \mathvi{20\ \text{nhóm kiểm tra}\times2\ \text{chuyến}\times3\ \text{lần chạy}=120\ \text{lượt mỗi phương pháp}}
 Chọn bộ suy luận trước khi kiểm tra. Trong 600 giây có 31 mốc cách nhau 20 giây. Khoảng tin cậy 95\% dùng 10.000 lần lấy mẫu lại theo nhóm tuyến. Dấu * chỉ bản điều chỉnh từ bài gốc.
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{5}{Thực nghiệm · Tính riêng tư · Bảng 4.1}
-\begin{frame}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
+\begin{talkframe}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
 \bodyvi
 \textbf{Hit100} là tỷ lệ định vị trúng trong phạm vi 100 m. Chỉ số này càng thấp thì mức riêng tư đo được càng cao.
 \par\smallskip
@@ -937,7 +950,7 @@ Chọn bộ suy luận trước khi kiểm tra. Trong 600 giây có 31 mốc cá
 \end{scope}}
 \end{tikzpicture}\par\raggedright
 \visible<3->{\accenttext{GeoI-BQ đạt Hit100 từ 0 đến 0,188\% trên S1--S3, S9 và S10.} Đây là kết quả của các bộ suy luận đã chọn. Hai giá trị bằng nhau ở S1 và S3 chưa loại trừ khả năng khai thác thêm lịch sử.}
-\end{frame}
+\end{talkframe}
 
 \newcommand{\resultrow}[6]{%
 \begin{columns}[T,onlytextwidth]
@@ -946,7 +959,7 @@ Chọn bộ suy luận trước khi kiểm tra. Trong 600 giây có 31 mốc cá
 \column{.32\linewidth}\centering\thirdresult
 \end{columns}}
 \phase{5}{Thực nghiệm · Chất lượng dịch vụ và chi phí · Bảng 4.2--4.4}
-\begin{frame}{Chất lượng tìm địa điểm và chi phí truy vấn}
+\begin{talkframe}{Chất lượng tìm địa điểm và chi phí truy vấn}
 \bodyvi
 \def\thirdresult{\visible<3->{\accenttext{\Large 5×}\par\bodyvi Số tọa độ so với REM-Z}}
 \resultrow{1}{0,188\%}{Hit100 khi xem cả chuyến}{2}{99,595\%}{Recall@5 trung bình của GeoI-BQ}
@@ -975,10 +988,10 @@ Fake-query insertion* & 98,790 & 99,999 & \visible<3->{190,21}\\
 \end{visibleenv}
 \end{columns}
 \visible<3->{\bridge{Cả REM-Z và GeoI-BQ đều gửi 31 gói trong 600 giây. GeoI-BQ gửi năm tọa độ mỗi gói. Recall thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm.}}
-\end{frame}
+\end{talkframe}
 
 \phase{5}{Thực nghiệm · Phân tích từng thành phần · Mục 4.6 và Phụ lục C}
-\begin{frame}{Thành phần nào giúp tìm lại đúng địa điểm?}
+\begin{talkframe}{Thành phần nào giúp tìm lại đúng địa điểm?}
 \bodyvi
 Chênh lệch tính bằng điểm phần trăm, lấy Recall@5 của GeoI-BQ trừ kết quả đối chiếu.
 \par\smallskip
@@ -1003,10 +1016,10 @@ Bộ nhớ theo đoạn 60 giây đạt 97,123\%. \visible<2->{CI 95\% cho L60 t
 \end{tikzpicture}\par
 \textbf{Khi máy đã có gần hết danh mục, việc chọn Q theo vị trí ước lượng còn ít cơ hội cải thiện Recall.}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{6}{Giới hạn nghiên cứu và hướng phát triển · Mục 4.7 và 5.2}
-\begin{frame}{Những điều cần kiểm chứng thêm}
+\begin{talkframe}{Những điều cần kiểm chứng thêm}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.49\linewidth}
@@ -1024,10 +1037,10 @@ Bộ nhớ theo đoạn 60 giây đạt 97,123\%. \visible<2->{CI 95\% cho L60 t
 \par\vspace{3.3mm}
 \splitpair{Một địa bàn mô phỏng}{Ba bản đối chứng đã điều chỉnh, số bộ suy luận hữu hạn và chi phí đo trên bản tin mô phỏng.}{Khi dùng dịch vụ thực tế}{Thử GPS thực ở nhiều địa bàn và người quan sát có thông tin phụ. Đo độ trễ, lưu lượng và năng lượng trên thiết bị.}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{6}{Kết luận · Hai đóng góp của luận văn}
-\begin{frame}{Bảo vệ quỹ đạo khi tìm địa điểm liên tục}
+\begin{talkframe}{Bảo vệ quỹ đạo khi tìm địa điểm liên tục}
 \bodyvi
 \splitpair{\accenttext{1. Khung đánh giá chung}}{Bốn mục tiêu và mười kịch bản xác định điều cần bảo vệ. Cùng dữ liệu và thước đo giúp đối chiếu các dạng truy vấn khác nhau.}{\accenttext{2. Phương pháp GeoI-BQ}}{Chọn đoạn Q theo belief trong giới hạn tiết lộ của cả phiên. Phân tích khi nào điểm lập kế hoạch có thể cải thiện chất lượng thật.}
 \medskip
@@ -1040,7 +1053,7 @@ Bộ nhớ theo đoạn 60 giây đạt 97,123\%. \visible<2->{CI 95\% cho L60 t
 Trên các chuyến mô phỏng, thiết bị tìm lại phần lớn địa điểm tham chiếu. Các bộ suy luận đã thử ít khi định vị đúng người dùng trong phạm vi 100 m.
 \medskip\par\centering\accenttext{Em xin cảm ơn và mong nhận được góp ý của quý thầy cô.}
 \end{visibleenv}
-\end{frame}
+\end{talkframe}
 
 \phase{0}{Dự phòng · Chứng minh}
 \begin{frame}{Từ ngân sách từng thao tác đến cận cả phiên}
