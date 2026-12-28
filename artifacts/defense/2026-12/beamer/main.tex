@@ -110,13 +110,33 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 \end{frame}
 \phase{1}{Giới thiệu}
 
+% Reuse one journey for the service request and the server observation.
+\newcommand{\introstreets}{%
+\fill[blue!2] (0,0) rectangle (7.35,3.41);
+\foreach \x in {.40,1.13,2.67,4.30,5.38,6.40} \draw[road] (\x,0)--(\x,3.41);
+\foreach \y in {.36,.95,2.03,2.82} \draw[road] (0,\y)--(7.35,\y);
+\draw[road] (0,2.58)--(2.67,1.48)--(3.93,1.48)--(5.38,.36);
+}
+\newcommand{\introroute}{%
+\draw[bk,line width=2pt,line join=round,-{Stealth[length=2.5mm]}]
+  (.10,.95)--(2.67,.95)--(2.67,2.03)--(5.38,2.03)--(5.38,2.82)--(7.16,2.82);
+}
+
 \begin{talkframe}{Bối cảnh và phạm vi bài toán}
 \begin{columns}[c,onlytextwidth]
-\column{.434\linewidth}
-\pair{Tìm đường và dẫn đường}{Với GPS và bản đồ đã tải, thiết bị có thể tự tính tuyến đường.}
-\bigskip
-\visible<3->{\pair{\accenttext{Truy vấn địa điểm liên tục}}{\textit{Continuous POI Queries}\par\smallskip
-Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để cập nhật thông tin về các địa điểm quanh xe.}}
+\column{.44\linewidth}
+{\small
+\accenttext{Dịch vụ dựa trên vị trí (LBS)}\par
+\textit{Location-Based Services}\par\smallskip
+Tìm đường, dẫn đường và tìm kiếm địa điểm quan tâm (POI, \textit{Point of Interest}).\par
+\smallskip
+Google Maps, Apple Maps, Baidu Maps.\par
+\medskip
+\visible<2->{\textbf{Dẫn đường trên thiết bị}\par
+Với GPS và bản đồ đã tải, thiết bị có thể tự tính đường đi.\par}
+\medskip
+\visible<3->{\textbf{Tìm trạm sạc thuận đường}\par
+Khi xe di chuyển, ứng dụng có thể truy vấn máy chủ nhiều lần để cập nhật kết quả.\par}}
 \column{.538\linewidth}
 \centering
 % Schematic road network. Each vertical arrow links a query location to the service.
@@ -127,13 +147,9 @@ Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để
   station/.pic={
     \fill[teal!75!black,rounded corners=1.2pt] (-.18,-.21) rectangle (.18,.21);
     \fill[white] (.02,.16)--(-.115,-.025)--(-.015,-.025)--(-.04,-.16)--(.115,.045)--(.015,.045)--cycle;}]
-\fill[blue!2] (0,0) rectangle (7.35,3.41);
-\foreach \x in {.40,1.13,2.67,4.30,5.38,6.40} \draw[road] (\x,0)--(\x,3.41);
-\foreach \y in {.36,.95,2.03,2.82} \draw[road] (0,\y)--(7.35,\y);
-\draw[road] (0,2.58)--(2.67,1.48)--(3.93,1.48)--(5.38,.36);
-\draw[bk,line width=2pt,line join=round,-{Stealth[length=2.5mm]}]
-  (.10,.95)--(2.67,.95)--(2.67,2.03)--(5.38,2.03)--(5.38,2.82)--(7.16,2.82);
-\visible<2->{
+\introstreets
+\visible<2->{\introroute}
+\visible<3->{
   \foreach \x/\y in {.64/2.82,2.17/.36,3.15/2.82,4.83/.95,6.93/2.03}
     \pic at (\x,\y) {station};
   \pic at (2.68,3.86) {station};
@@ -145,40 +161,39 @@ Luận văn xét trường hợp ứng dụng liên tục hỏi máy chủ để
     \draw[ask] (\x,\y-.17)--(\x,-.57);
     \node[visit] at (\x,\y) {};
     \node[above=2pt,text=bk,fill=white,inner sep=1pt] at (\x,\y+.05) {$t_{\i}$};}
-  \node[below=1pt,text=bk] at (3.675,-.60) {Máy chủ cập nhật tình trạng trạm sạc};
+  \node[below=1pt,text=bk] at (3.675,-.60) {Máy chủ LBS};
 }
-\begin{scope}[shift={(6.59,2.82)}]
+\visible<2->{\begin{scope}[shift={(6.59,2.82)}]
   \draw[bk,fill=white,line width=.9pt,rounded corners=.6pt]
   (-.33,-.08)--(-.32,.06)--(-.21,.09)--(-.13,.22)--(.10,.22)--(.21,.09)--(.32,.06)--(.33,-.08)--cycle;
   \fill[bk] (-.20,.07)--(-.12,.18)--(.08,.18)--(.16,.07)--cycle;
   \foreach \x in {-.20,.20} \fill[ink] (\x,-.08) circle (.065);
-\end{scope}
+\end{scope}}
 \end{tikzpicture}
 \end{columns}
-\visible<2->{\bridge{Trạm sạc nào còn chỗ và thuận đường nhất với hành trình hiện tại?}}
+\visible<4->{\bridge{Làm thế nào để bảo vệ tính riêng tư về quỹ đạo khi người dùng liên tục tìm kiếm địa điểm?}}
 \end{talkframe}
 
 \begin{talkframe}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}
 \begin{columns}[c,onlytextwidth]
-\column{.49\linewidth}
-{\small Một lần xuất hiện gần bệnh viện có thể có nhiều lý do. \visible<2->{Lịch sử đi lại có thể tiết lộ nơi ở, nơi làm việc và thói quen cá nhân.\par\smallskip
-Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa các lần gửi và mạng đường có thể giúp suy ra tuyến đã đi.}}
-\column{.49\linewidth}
+\column{.44\linewidth}
+{\small
+\textbf{Một lần truy vấn}\par
+Ứng dụng thường gửi vị trí GPS hiện tại đến máy chủ LBS để nhận kết quả. Một vị trí riêng lẻ có thể chưa tiết lộ nhiều thông tin.\par
+\medskip
+\visible<2->{\accenttext{Cả chuỗi truy vấn}\par
+Từ lịch sử các lần hỏi, người quan sát có thể nhận ra thói quen đi lại và suy đoán nơi ở hoặc nơi làm việc.\par}}
+\column{.538\linewidth}
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
-\draw[muted!22,line width=5pt,line join=round] (0,1.30)--(2.02,1.30)--(3.15,2.24)--(5.28,2.24);
-\draw[muted!22,line width=5pt,line join=round] (2.02,1.30)--(3.15,.36)--(5.28,.36);
-\draw[ink,line width=.95pt] (0,1.30)--(2.02,1.30)--(3.15,2.24)--(5.28,2.24);
-\alt<2->{\tikzset{branchB/.style={muted,dashed,line width=.9pt}}}
-         {\tikzset{branchB/.style={ink,line width=.95pt}}}
-\draw[branchB] (2.02,1.30)--(3.15,.36)--(5.28,.36);
-\foreach \x/\y/\lab in {1.00/1.30/1,4.35/2.24/2}{
-  \visible<\lab->{
-    \draw[bk,dashed,fill=bk!8] (\x,\y) circle (.30);
-    \fill[bk] (\x,\y) circle (1.7pt);
-    \node[above,text=bk] at (\x,\y+.32) {Lượt \lab};}}
-\node[right] at (5.30,2.24) {Tuyến A};
-\node[right] at (5.30,.36) {Tuyến B};
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+  road/.style={line width=3pt,linegray!70,line join=round}]
+\introstreets
+\visible<2->{\draw[bk,dashed,line width=1.4pt,line join=round]
+  (1.13,.95)--(2.67,.95)--(2.67,2.03)--(5.38,2.03)--(5.38,2.82)--(5.96,2.82);}
+\foreach \x/\y/\i/\step in {1.13/.95/1/1,3.70/2.03/2/2,5.96/2.82/3/2}{
+  \visible<\step->{
+    \fill[bk,draw=white,line width=1pt] (\x,\y) circle (3.2pt);
+    \node[above=3pt,text=bk,fill=white,inner sep=1pt] at (\x,\y) {$t_{\i}$};}}
 \end{tikzpicture}
 \end{columns}
 \begin{visibleenv}<3->
@@ -211,20 +226,20 @@ Ngay cả khi từng vị trí đã được làm nhiễu, thời gian giữa c�
 \medskip
 \begin{columns}[c,onlytextwidth]
 \column{.46\linewidth}
-\pair{P1. Khó so sánh các phương pháp}{Các nghiên cứu khác nhau về mục tiêu bảo vệ, dữ liệu bên quan sát được xem, dạng đầu ra và thước đo.}
+\pair{Khó so sánh các phương pháp}{Các công trình khác nhau về mục tiêu bảo vệ, giả thiết về bên quan sát, dạng dữ liệu công bố và thước đo.}
 \column{.06\linewidth}\centering\visible<3->{\large\color{bk}$\longrightarrow$}
 \column{.48\linewidth}
-\visible<3->{\pair{\accenttext{C1. Khung đánh giá chung}}{Mô hình toán học mô tả 4 mục tiêu bảo vệ và 10 kịch bản suy luận, kèm bộ thước đo và dữ liệu thực nghiệm.}}
+\visible<3->{\pair{\accenttext{Khung đánh giá chung}}{Hệ thống hóa bài toán và đề xuất cách đánh giá chung cho các phương pháp bảo vệ quỹ đạo.}}
 \end{columns}
 \medskip
 {\visible<2->{\color{linegray}\hrule}}
 \medskip
 \begin{columns}[c,onlytextwidth]
 \column{.46\linewidth}
-\visible<2->{\pair{P2. Bảo vệ cả chuỗi truy vấn}{Lịch sử truy vấn có thể để lộ đường đi. Làm mờ vị trí nhiều hơn cũng có thể khiến kết quả tìm kiếm kém phù hợp.}}
+\visible<2->{\pair{Rủi ro khi ghép các truy vấn}{Dù từng vị trí đã được bảo vệ, tương quan về không gian và thời gian giữa các truy vấn vẫn có thể làm lộ đường đi.}}
 \column{.06\linewidth}\centering\visible<4->{\large\color{bk}$\longrightarrow$}
 \column{.48\linewidth}
-\visible<4->{\pair{\accenttext{C2. Phương pháp GeoI-BQ}}{Từ Geo-I, luận văn chứng minh cận cho cả phiên và đo sự đánh đổi giữa riêng tư, chất lượng dịch vụ và chi phí truy vấn.}}
+\visible<4->{\pair{\accenttext{Phương pháp GeoI-BQ}}{Đưa ra bảo đảm toán học về tính riêng tư cho toàn bộ phiên tương tác và đánh giá sự đánh đổi giữa tính riêng tư, chất lượng dịch vụ và chi phí truy vấn.}}
 \end{columns}
 \end{talkframe}
 

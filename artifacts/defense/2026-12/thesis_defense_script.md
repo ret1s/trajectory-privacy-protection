@@ -18,33 +18,39 @@ Trang 2–31 mở bằng tiêu đề. Bấm theo số trong lời nói. Ở tran
 
 Ở phần kiến trúc, theo chuyến đi trong Bảng 3.1 từ mốc Z đến các gói Q. Sang phần chứng minh, giữ cùng đầu ra và đổi giả thuyết đầu vào. Ba mốc đường và hai đoạn A, B là ví dụ tính tay để giải thích quy tắc.
 
-## 1. Mở đầu · 0:00–0:09
+## 1. Mở đầu · 0:00–0:10
 
-Dạ, em xin trình bày đề tài Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí.
+Chào mọi người, em xin trình bày đề tài của mình là Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí.
 
-## 2. Bối cảnh và phạm vi bài toán · 0:09–0:25
+## 2. Bối cảnh và phạm vi bài toán · 0:10–0:30
 
-> Chỉ tuyến đường, các trạm sạc rồi ba lần hỏi.
+> Giới thiệu LBS và POI trước. Chỉ đường đi, các lượt hỏi trạm sạc rồi chốt phạm vi luận văn.
 
-**[Bấm 1]** Khi có sẵn bản đồ, xe có thể tự tìm đường. **[Bấm 2]** Nhưng trạm sạc nào thuận đường và còn chỗ? **[Bấm 3]** Để cập nhật câu trả lời khi xe di chuyển, ứng dụng có thể phải hỏi máy chủ nhiều lần.
+**[Bấm 1]** Các dịch vụ dựa trên vị trí như Google Maps giúp ta tìm đường và tìm địa điểm quan tâm, hay POI.
 
-## 3. Tại sao cần bảo vệ tính riêng tư về quỹ đạo? · 0:25–0:48
+**[Bấm 2]** Có bản đồ và GPS, máy tự dẫn đường được. **[Bấm 3]** Nhưng để tìm trạm sạc thuận đường, máy có thể phải hỏi nhiều lần.
 
-> Để hình ngã rẽ hiện trước khi nói đến thói quen đi lại.
+**[Bấm 4]** Khi đó, làm sao bảo vệ quỹ đạo?
 
-**[Bấm 1]** Một lần xuất hiện gần bệnh viện chưa nói lên điều gì. **[Bấm 2]** Nhưng ghép nhiều lần hỏi, nhà cung cấp có thể dựng lại đường đi và nhận ra những nơi người dùng thường ghé.
+## 3. Tại sao cần bảo vệ tính riêng tư về quỹ đạo? · 0:30–0:51
 
-**[Bấm 3]** Trong nghiên cứu của nhóm de Montjoye, chỉ bốn quan sát không gian và thời gian đã phân biệt được khoảng 95% dấu vết trong tập dữ liệu.
+> Đi từ một vị trí GPS đến cả chuỗi. Khi dẫn nghiên cứu, nhấn mạnh phạm vi tập dữ liệu.
 
-## 4. Vấn đề nghiên cứu và đóng góp của luận văn · 0:48–1:20
+**[Bấm 1]** Mỗi lần hỏi, ứng dụng thường gửi vị trí GPS lên máy chủ. **[Bấm 2]** Ghép nhiều lần, người quan sát có thể suy ra thói quen, nơi ở hoặc nơi làm việc.
 
-> Nêu hai vấn đề rồi nối mỗi vấn đề với một đóng góp.
+**[Bấm 3]** Trong nghiên cứu của de Montjoye và cộng sự, bốn quan sát vị trí và thời gian đã phân biệt được khoảng 95% dấu vết.
 
-**[Bấm 1]** Các nghiên cứu dùng dữ liệu và thước đo khác nhau nên khó so sánh.
+## 4. Vấn đề nghiên cứu và đóng góp của luận văn · 0:51–1:20
 
-**[Bấm 2]** Mặt khác, dù từng vị trí đã được làm nhiễu, cả chuỗi vẫn có thể tiết lộ đường đi.
+> Nêu hai vấn đề trước khi chuyển sang cột đóng góp. Sau lần bấm cuối, dẫn sang phần công trình liên quan.
 
-**[Bấm 3]** Vì vậy, em xây dựng một khung đánh giá chung với bốn mục tiêu và mười kịch bản. **[Bấm 4]** Em đề xuất GeoI-BQ để giới hạn mức tiết lộ cả phiên, đồng thời đánh giá chất lượng dịch vụ và chi phí truy vấn.
+**[Bấm 1]** Khác biệt về mục tiêu, giả thiết, dữ liệu công bố và thước đo khiến các phương pháp khó so sánh.
+
+**[Bấm 2]** Dù từng điểm được bảo vệ, tương quan không gian và thời gian vẫn có thể làm lộ đường đi.
+
+**[Bấm 3]** Em hệ thống hóa bài toán, đề xuất khung đánh giá chung **[Bấm 4]** và phương pháp GeoI-BQ với bảo đảm riêng tư cho cả phiên. Em cũng đánh giá sự đánh đổi với chất lượng dịch vụ và chi phí truy vấn.
+
+Em xin chuyển sang các công trình liên quan.
 
 ## 5. Ba cách bảo vệ truy vấn vị trí liên tục · 1:20–1:52
 
@@ -543,45 +549,43 @@ Bên trái, em lấy hai vị trí ở giây 0 và 20 làm hai đầu vào giả
 
 Phần này dùng để ôn và lựa chọn cách diễn đạt. Khi bấm giờ, dùng lời trình bày ở trang chiếu 1–4.
 
-### Trang chiếu 1–2 · Bối cảnh và phạm vi bài toán
+### Trang chiếu 1 · Mở đầu
 
-Dạ, em xin phép trình bày đề tài luận văn của mình là Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí.
+Chào mọi người, em xin trình bày đề tài của mình là Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí.
 
-Để đặt vấn đề, em xin bắt đầu từ một ứng dụng khá quen thuộc là Google Maps. Khi sử dụng những ứng dụng như thế này, chúng ta có thể có nhiều nhu cầu khác nhau, chẳng hạn như tìm đường, dẫn đường hay tìm kiếm các địa điểm xung quanh.
+### Trang chiếu 2 · Bối cảnh và phạm vi bài toán
 
-Đối với bài toán tìm đường thông thường, về nguyên tắc, chúng ta hoàn toàn có thể tải trước bản đồ và thực hiện việc tìm đường ngay trên thiết bị thông qua GPS.
+Những dịch vụ dựa trên vị trí, hay còn gọi là LBS, viết tắt của Location-Based Services, giúp chúng ta tìm đường, dẫn đường và tìm kiếm các địa điểm quan tâm. Những địa điểm này thường được gọi là POI, viết tắt của Point of Interest. Một số ứng dụng quen thuộc là Google Maps, Apple Maps và Baidu Maps.
 
-Tuy nhiên, với những dịch vụ cần thông tin được cập nhật từ phía nhà cung cấp, ví dụ như tìm kiếm các trạm sạc còn khả dụng trong quá trình di chuyển, người dùng vẫn có nhu cầu thường xuyên tương tác với máy chủ.
+Về nguyên tắc, để giữ riêng tư khi tìm đường hoặc dẫn đường, chúng ta có thể tải trước bản đồ về thiết bị và sử dụng GPS để tự xác định vị trí.
 
-Đây cũng là phạm vi bài toán mà luận văn tập trung nghiên cứu, cụ thể là truy vấn liên tục các địa điểm quan tâm, hay Continuous Point of Interest Queries.
+Tuy nhiên, giả sử trong quá trình di chuyển, chúng ta muốn tìm một trạm sạc thuận đường nhất. Khi xe đi tiếp và cần cập nhật kết quả theo vị trí hiện tại, ứng dụng có thể phải truy vấn máy chủ LBS nhiều lần.
 
-### Trang chiếu 3 · Động cơ nghiên cứu
+Đây cũng chính là bài toán mà luận văn của em tập trung giải quyết. Làm thế nào để bảo vệ tính riêng tư về quỹ đạo khi người dùng liên tục truy vấn các địa điểm quan tâm?
 
-Để cung cấp dịch vụ, cách tiếp cận thông thường là người dùng gửi vị trí hiện tại của mình đến nhà cung cấp tại mỗi lần truy vấn.
+### Trang chiếu 3 · Từ một vị trí đến cả chuỗi truy vấn
 
-Một thông tin vị trí riêng lẻ có thể chưa tiết lộ quá nhiều về người dùng. Chẳng hạn, một người xuất hiện gần bệnh viện có thể đến khám bệnh, làm việc hoặc thăm người thân.
+Thông thường, ở mỗi lần truy vấn, ứng dụng gửi vị trí GPS hiện tại của người dùng lên máy chủ LBS để nhận kết quả. Một vị trí riêng lẻ có thể chưa tiết lộ nhiều thông tin về người dùng.
 
-Tuy nhiên, khi tích lũy những thông tin này theo thời gian, nhà cung cấp có thể dần tái dựng quỹ đạo di chuyển, từ đó suy luận về nơi ở, nơi làm việc, thói quen sinh hoạt, thậm chí là những thông tin nhạy cảm về sức khỏe của người dùng.
+Tuy nhiên, khi xem lại toàn bộ chuỗi truy vấn theo thời gian, người quan sát có thể nhận ra thói quen đi lại, từ đó suy đoán nơi ở hoặc nơi làm việc của người dùng.
 
-Trên thực tế, một nghiên cứu của de Montjoye và cộng sự trên dữ liệu của 1,5 triệu người cho thấy chỉ với bốn quan sát ngẫu nhiên về vị trí và thời gian, đã có thể phân biệt duy nhất khoảng 95% dấu vết di chuyển trong tập dữ liệu này.
-
-Đó là lý do em quan tâm đến việc bảo vệ tính riêng tư ở cấp độ quỹ đạo.
+Trên thực tế, nghiên cứu của de Montjoye và cộng sự năm 2013 trên dữ liệu của 1,5 triệu người dùng cho thấy chỉ với bốn quan sát ngẫu nhiên về vị trí và thời gian, nhóm tác giả đã có thể phân biệt duy nhất khoảng 95% dấu vết di chuyển trong tập dữ liệu này.
 
 ### Trang chiếu 4 · Hai vấn đề nghiên cứu
 
-Trong quá trình khảo sát các công trình liên quan, em nhận thấy có hai vấn đề chính.
+Trong quá trình khảo sát các công trình liên quan, em nhận thấy hai vấn đề chính.
 
-Thứ nhất, mặc dù cùng nghiên cứu về bảo vệ quỹ đạo, các công trình lại có sự khác biệt về mục tiêu bảo vệ, giả thiết về khả năng của bên quan sát, hình thức dữ liệu được công bố cũng như các thước đo được sử dụng. Điều này gây khó khăn trong việc đánh giá và so sánh hiệu quả giữa các phương pháp.
+Thứ nhất, mặc dù cùng nghiên cứu về bảo vệ quỹ đạo, các công trình lại khác nhau về mục tiêu bảo vệ, giả thiết về bên quan sát, hình thức dữ liệu công bố và các thước đo được sử dụng. Điều này gây khó khăn cho việc đánh giá và so sánh các phương pháp.
 
-Thứ hai, ngay cả khi từng vị trí đã được bảo vệ, bên quan sát vẫn có thể khai thác sự tương quan về không gian và thời gian giữa các lần truy vấn để suy luận lại đường đi. Trong khi đó, việc tăng mức độ bảo vệ vị trí cũng có thể ảnh hưởng đến chất lượng dịch vụ mà người dùng nhận được.
+Thứ hai, ngay cả khi từng vị trí đã được bảo vệ, bên quan sát vẫn có thể khai thác sự tương quan về không gian và thời gian giữa các lần truy vấn để suy luận lại quỹ đạo.
 
 ### Trang chiếu 4 · Hai đóng góp của luận văn
 
-Xuất phát từ hai vấn đề trên, luận văn của em tập trung vào hai đóng góp chính.
+Xuất phát từ hai vấn đề này, luận văn của em có hai đóng góp chính.
 
-Thứ nhất là hệ thống hóa bài toán bảo vệ quỹ đạo và đề xuất một khung đánh giá chung, bao gồm các kịch bản suy luận, mô hình toán học, các thước đo tương ứng và bộ dữ liệu phục vụ thực nghiệm.
+Thứ nhất là hệ thống hóa bài toán và đề xuất một khung đánh giá chung.
 
-Thứ hai là đề xuất phương pháp GeoI-BQ dựa trên nền tảng Geo-Indistinguishability, xây dựng bảo đảm toán học cho toàn bộ chuỗi tương tác trong một phiên di chuyển, đồng thời đánh giá sự đánh đổi giữa tính riêng tư, chất lượng dịch vụ và chi phí truy vấn.
+Thứ hai là đề xuất phương pháp GeoI-BQ với bảo đảm toán học về tính riêng tư cho toàn bộ phiên tương tác, đồng thời đánh giá sự đánh đổi giữa tính riêng tư, chất lượng dịch vụ và chi phí truy vấn.
 
 Sau đây, em xin đi vào các công trình nghiên cứu liên quan để làm rõ hơn hai vấn đề vừa nêu.
 
