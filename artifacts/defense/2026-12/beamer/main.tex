@@ -364,7 +364,7 @@ $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 \pair{\accenttext{Trên thiết bị}}{\small Quỹ đạo GPS thật và nhu cầu riêng $\Psi$.}
 \mathvi{X=(x_0,x_1,\ldots,x_T)}
 \column{.51\linewidth}
-\begin{visibleenv}<2->
+\begin{visibleenv}<3->
 \pair{\accenttext{Lịch sử máy chủ thấy (transcript)}}{\small Tọa độ, thời điểm gửi, yêu cầu, phản hồi và các lần gửi lại.}
 \mathvi{O=(o_1,o_2,\ldots,o_n)}
 \end{visibleenv}
@@ -375,49 +375,52 @@ $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 \node[methodstep,text=gps] (x) at (.9,1.55) {Dữ liệu riêng\\$X,\Psi$};
 \visible<2->{
 \node[methodstep] (m) at (4.1,1.55) {Cơ chế bảo vệ $M$};
-\node[methodstep] (o) at (7.15,1.55) {Lịch sử $O$};
-\draw[routeflow] (x)--(m);\draw[routeflow] (m)--(o);
-}
+\draw[routeflow] (x)--(m);}
 \visible<3->{
+\node[methodstep] (o) at (7.15,1.55) {Lịch sử $O$};
+\draw[routeflow] (m)--(o);}
+\visible<4->{
+\node[font=\small,text=bk,inner sep=0pt] (c) at (7.05,.24) {Ngữ cảnh công khai $C$};
+\draw[routeflow] (c.west)-|(m.south);}
+\visible<5->{
 \node[methodstep] (a) at (10,1.55) {Suy luận $A$};
 \node[methodstep,text=bk] (t) at (13,1.55) {Ước lượng\\mục tiêu};
-\draw[routeflow] (o)--(a);\draw[routeflow] (a)--(t);
-\node[font=\small,text=bk,inner sep=0pt] (c) at (7.05,.24) {Ngữ cảnh công khai $C$};
-\draw[routeflow] (c.west)-|(m.south);\draw[routeflow] (c.east)-|(a.south);
-}
+\draw[routeflow] (o)--(a);\draw[routeflow] (c.east)-|(a.south);
+\draw[routeflow] (a)--(t);}
 \end{tikzpicture}\par
 \raggedright
-\begin{visibleenv}<3->
+\begin{visibleenv}<4->
 \smallskip
 {\small Máy chủ biết thuật toán, tham số công khai, mạng đường và lịch gửi. Máy chủ có thể lưu cả phiên nhưng không đọc được trạng thái riêng trên thiết bị.\par}
-\bridge{Từ $O$ và $C$, máy chủ có thể suy ra điều gì về người dùng?}
+\visible<5->{\bridge{Từ $O$ và $C$, máy chủ có thể suy ra điều gì về người dùng?}}
 \end{visibleenv}
 \end{talkframe}
 
+% Show the two comparisons before highlighting all five localization tasks.
+\newcommand{\primarycase}[1]{\alt<4->{\accenttext{#1}}{#1}}
 \begin{talkframe}{Bốn mục tiêu bảo vệ và mười kịch bản suy luận}
 \begin{columns}[T,onlytextwidth]
 \column{.485\linewidth}
 \textbf{Vị trí và quỹ đạo đã đi}\par\smallskip
 {\small
-\accenttext{S1}\quad Vị trí hiện tại từ một gói.\\
-\accenttext{S2}\quad GPS trung bình trong phút cuối.\\
-\accenttext{S3}\quad Dựng lại đường đi từ cả phiên.\\
-\accenttext{S9}\quad Điểm xuất phát.\\
-\accenttext{S10}\quad Điểm kết thúc.\\
-S8\quad Định vị khi biết thêm lịch sử truy vấn của người đi cùng.\par}
+\visible<2->{\primarycase{S1}\quad Vị trí hiện tại từ một gói.}\\
+\visible<4->{\accenttext{S2}\quad GPS trung bình trong phút cuối.}\\
+\visible<2->{\primarycase{S3}\quad Dựng lại đường đi từ cả phiên.}\\
+\visible<4->{\accenttext{S9}\quad Điểm xuất phát.}\\
+\visible<3->{\primarycase{S10}\quad Điểm kết thúc.}\\
+\visible<4->{S8\quad Định vị khi biết thêm lịch sử truy vấn của người đi cùng.}\par}
 \column{.49\linewidth}
-\pair{Danh tính}{\small S4\quad Liên kết hai phiên của một người hoặc xe. Dữ liệu chỉ có nhãn nhóm tuyến.}
+\pair{Danh tính}{\small\visible<4->{S4\quad Liên kết hai phiên của một người hoặc xe. Dữ liệu chỉ có nhãn nhóm tuyến.}}
 \smallskip
-\pair{Chuyển động trong tương lai}{\small S5\quad Nhánh đường tiếp theo.\\S6\quad Đích đến khi xe còn đang chạy.}
+\pair{Chuyển động trong tương lai}{\small\visible<4->{S5\quad Nhánh đường tiếp theo.}\\\visible<3->{S6\quad Đích đến khi xe còn đang chạy.}}
 \smallskip
-\pair{Nội dung truy vấn}{\small S7\quad Nhu cầu tìm kiếm của người dùng.}
+\pair{Nội dung truy vấn}{\small\visible<4->{S7\quad Nhu cầu tìm kiếm của người dùng.}}
 \end{columns}
 \medskip
-\begin{visibleenv}<2->
 {\color{linegray}\hrule}\smallskip
-{\small \textbf{Cùng ước lượng $x_t$, khác số gói}\quad
-S1\enspace $\hat x_t=A(o_{j(t)},C)$\qquad S3\enspace $\hat x_t=A(O_{1:n},C)$\par}
-\end{visibleenv}
+{\small\alt<1|handout:0>{\accenttext{Người quan sát muốn biết gì, được xem dữ liệu nào và suy luận vào lúc nào?}}{%
+\textbf{Cùng ước lượng $x_t$, khác số gói}\quad
+S1\enspace $\hat x_t=A(o_{j(t)},C)$\qquad S3\enspace $\hat x_t=A(O_{1:n},C)$}\par}
 \visible<3->{\bridge{S6 dự đoán đích khi xe còn chạy. S10 xác định điểm cuối sau khi kết thúc chuyến.}}
 \visible<4->{\sourcevi{Năm kịch bản màu xanh là trọng tâm vì có thể đối chiếu trực tiếp với GPS của hành trình đã đi.}}
 \end{talkframe}
@@ -427,8 +430,8 @@ S1\enspace $\hat x_t=A(o_{j(t)},C)$\qquad S3\enspace $\hat x_t=A(O_{1:n},C)$\par
 \column{.365\linewidth}
 \accenttext{Riêng tư}\par\smallskip
 {\bodyvi Sai số định vị tính bằng mét\\$e_i=\|\hat x_i-x_i\|_2$.\par}
-\mathvi{\mathrm{Hit100}\,{(\downarrow)}=\frac1N\sum_{i=1}^N\mathbf1[e_i\le100]}
 \mathvi{\mathrm{MAE}\,{(\uparrow)}=\frac1N\sum_{i=1}^N e_i}
+\mathvi{\mathrm{Hit100}\,{(\downarrow)}=\frac1N\sum_{i=1}^N\mathbf1[e_i\le100]}
 \column{.336\linewidth}
 \begin{visibleenv}<2->
 \accenttext{Chất lượng dịch vụ}

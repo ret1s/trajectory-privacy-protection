@@ -69,25 +69,25 @@ Cùng một chuyến đi, máy chủ thấy những gì? **[Bấm 1]** TransProt
 
 ## 7. Mô hình bài toán và bên quan sát · 2:30–2:56
 
-> Đi từ X đến O rồi chỉ phần máy chủ có thể quan sát.
+> Đi theo X, M và O. Chỉ C ở dưới sơ đồ trước khi nối O và C vào bộ suy luận A.
 
-**[Bấm 1]** Em gọi X là quỹ đạo thật. Người dùng còn có nhu cầu riêng, chẳng hạn tìm trạm sạc.
+**[Bấm 1]** X là quỹ đạo thật. Người dùng có nhu cầu riêng, chẳng hạn tìm trạm sạc.
 
-**[Bấm 2]** O là lịch sử máy chủ thấy, gồm tọa độ, thời điểm, yêu cầu, phản hồi và cả những lần gửi lại.
+**[Bấm 2]** Cơ chế M tạo truy vấn đã bảo vệ. **[Bấm 3]** Máy chủ thấy lịch sử O gồm tọa độ, thời điểm và nội dung trao đổi.
 
-**[Bấm 3]** Máy chủ biết thuật toán và bản đồ nhưng không đọc được trạng thái riêng trên thiết bị.
+**[Bấm 4]** Máy chủ còn biết ngữ cảnh C như bản đồ, lịch gửi. **[Bấm 5]** Từ O và C, bộ suy luận A có thể đoán được gì?
 
 ## 8. Bốn mục tiêu bảo vệ và mười kịch bản suy luận · 2:56–3:30
 
-> Chỉ bốn nhóm, hai cặp kịch bản rồi năm tác vụ màu xanh.
+> Giới thiệu bốn nhóm trước, rồi đối chiếu từng cặp. Đến lần bấm cuối mới chỉ năm mã màu xanh.
 
-**[Bấm 1]** Với mỗi mục tiêu, em xác định người quan sát muốn suy ra điều gì và được xem những dữ liệu nào.
+**[Bấm 1]** Với từng mục tiêu, em xét người quan sát muốn biết gì, được xem gì và suy luận lúc nào.
 
 **[Bấm 2]** Cùng định vị xe, S1 chỉ xem một gói còn S3 xem cả chuyến.
 
-**[Bấm 3]** S6 dự đoán đích khi xe đang chạy. S10 xác định điểm cuối khi chuyến đi đã kết thúc.
+**[Bấm 3]** S6 dự đoán đích khi xe đang chạy. S10 xác định điểm cuối sau chuyến đi.
 
-**[Bấm 4]** Em tập trung vào năm kịch bản màu xanh vì có thể đối chiếu trực tiếp với quỹ đạo thật. Riêng S2, em dùng vị trí trung bình trong phút cuối để đại diện cho nơi dừng.
+**[Bấm 4]** Năm kịch bản màu xanh là trọng tâm vì có thể đối chiếu với quỹ đạo thật. Riêng S2 dùng vị trí trung bình trong phút cuối để đại diện cho nơi dừng.
 
 ## 9. Khung đánh giá chung · 3:30–4:00
 
@@ -534,15 +534,13 @@ Từ những quan sát trên, trước khi đi vào phương pháp bảo vệ đ
 
 ### Bài toán và giả thiết về bên quan sát
 
-Để xây dựng một khung đánh giá chung, trước tiên em mô hình hóa bài toán bằng cách phân biệt hai chuỗi thông tin.
+Để đối chiếu các phương pháp, em phân biệt hai chuỗi thông tin. Chuỗi thứ nhất là quỹ đạo thật \(X\), gồm các vị trí GPS theo thời gian. Thiết bị dùng cơ chế bảo vệ \(M\) để tạo truy vấn và giữ nhu cầu tìm kiếm cụ thể ở máy.
 
-Chuỗi thứ nhất là quỹ đạo thực tế của người dùng, ký hiệu là \(X\), bao gồm các vị trí GPS theo thời gian.
+Chuỗi thứ hai là lịch sử tương tác \(O\), hay transcript. Máy chủ có thể lưu tọa độ truy vấn, thời điểm gửi, yêu cầu, phản hồi và cả những lần gửi lại.
 
-Chuỗi thứ hai là toàn bộ thông tin mà nhà cung cấp dịch vụ có thể quan sát được trong quá trình tương tác, ký hiệu là \(O\), hay transcript. Thông tin này có thể bao gồm các tọa độ truy vấn, thời điểm gửi, nội dung yêu cầu và phản hồi tương ứng.
+Em giả định máy chủ biết ngữ cảnh công khai \(C\), gồm thuật toán, tham số công khai, mạng đường và lịch gửi. Máy chủ không đọc được trạng thái riêng trên thiết bị.
 
-Trong mô hình này, em giả định nhà cung cấp dịch vụ biết thuật toán bảo vệ, các tham số công khai, cấu trúc mạng đường và có khả năng lưu trữ toàn bộ lịch sử tương tác.
-
-Bài toán đặt ra là từ những thông tin quan sát được, nhà cung cấp có thể suy luận được bao nhiêu thông tin về người dùng.
+Vậy từ \(O\) và \(C\), bộ suy luận \(A\) của máy chủ có thể ước lượng điều gì về người dùng?
 
 ### Bốn mục tiêu và mười kịch bản
 
