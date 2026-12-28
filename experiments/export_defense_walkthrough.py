@@ -12,6 +12,7 @@ import tempfile
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.collections import LineCollection
 from matplotlib.patches import Rectangle
 import matplotlib.patheffects as effects
@@ -72,11 +73,9 @@ def streets(origin):
                 yield np.array(xy) * SCALE - origin
 
 
-def render():
-    gps, z, q = load_trip()
-    roads = list(streets(gps[0]))
-    gps, z, q = (arr - gps[0] for arr in (gps, z, q))
-    plt.rcParams.update({"pdf.fonttype": 42, "font.size": 10})
+def draw_step(pdf, roads, gps, z, q):
+    """Draw only the released prefix, keeping both map extents fixed."""
+    elapsed = 20 * (len(gps) - 1)
     fig = plt.figure(figsize=(9.4, 2.1))
     wide, detail = fig.add_axes([0, .01, .25, .88]), fig.add_axes([.275, .01, .724, .88])
     box = (-210, 820, -118, 162)
@@ -86,7 +85,7 @@ def render():
         ax.add_collection(LineCollection(roads, colors="#CBD3DA", linewidths=width))
         for spine in ax.spines.values():
             spine.set_color("#B2BFCA")
-    wide.set_title("Q đã gửi trong 180 giây", color=TEAL, weight="bold", pad=4, fontsize=10)
+    wide.set_title(f"Q đã gửi đến giây {elapsed}", color=TEAL, weight="bold", pad=4, fontsize=10)
     detail.set_title("Trên thiết bị", loc="left", weight="bold", pad=4, fontsize=10)
     detail.set_title("●  GPS thật", loc="center", color=BLUE, pad=4, fontsize=10)
     detail.set_title("◆  Mốc Z", loc="right", color=AMBER, pad=4, fontsize=10)
@@ -96,21 +95,36 @@ def render():
     wide.annotate("Vùng phóng to", xy=(310, 162), xytext=(-2800, 1320), color=BLUE,
                   fontsize=9, arrowprops=dict(arrowstyle="-", color=BLUE), zorder=6)
     detail.plot(*gps.T, color=BLUE, lw=1.7, marker="o", ms=5, mec="white", mew=.65, zorder=5)
-    detail.scatter(*z[[0,3,6]].T, s=46, marker="D", c=AMBER, edgecolors="white", lw=.7, zorder=6)
+    detail.scatter(*z[:7:3].T, s=46, marker="D", c=AMBER, edgecolors="white", lw=.7, zorder=6)
     for pts, color, labels in [
         (gps, BLUE, [(0, "0 s", -25, -77), (3, "60 s", 365, -68),
                      (6, "120 s", 728, -62), (9, "180 s", 507, 115)]),
         (z, AMBER, [(0, "Z đầu", -120, 109), (3, "Z ở 60 s", 325, 120),
-                    (6, "Z ở 120 và 180 s", 124, 110)])]:
+                    (6, "Z ở 120 và 180 s" if elapsed == 180 else "Z ở 120 s", 124, 110)])]:
         for i, label, x, y in labels:
+            if i >= len(pts):
+                continue
             ann = detail.annotate(label, xy=pts[i], xytext=(x,y), ha="center", va="center",
                                   color=color, weight="bold", zorder=7,
                                   arrowprops=dict(arrowstyle="-", color=color, lw=.85, shrinkB=5))
             ann.set_path_effects([effects.withStroke(linewidth=3, foreground="white")])
     detail.plot([55,155], [-78,-78], color="#374755", lw=1.5)
     detail.text(105,-68,"100 m", fontsize=8, ha="center")
-    fig.savefig(DEST, metadata={"CreationDate": None, "Title": "GeoI-BQ | SUMO, OpenStreetMap | Table 3.1"})
+    pdf.savefig(fig)
     plt.close(fig)
+
+
+def render():
+    gps, z, q = load_trip()
+    roads = list(streets(gps[0]))
+    gps, z, q = (arr - gps[0] for arr in (gps, z, q))
+    plt.rcParams.update({"pdf.fonttype": 42, "font.size": 10})
+    metadata = {"CreationDate": None, "Title": "GeoI-BQ | SUMO, OpenStreetMap | Table 3.1"}
+    with PdfPages(DEST, metadata=metadata) as pdf:
+        # Slide 14 reveals the start, two sends, two updates, then reuse.
+        for end in (0, 40, 120, 180):
+            n = 1 + end // 20
+            draw_step(pdf, roads, gps[:n], z[:n], q[:n])
 
 
 if __name__ == "__main__":

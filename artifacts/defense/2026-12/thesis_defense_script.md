@@ -1,6 +1,6 @@
 # Lời trình bày bảo vệ luận văn của Ngô Minh Hạnh
 
-Bài nói gồm 31 trang chiếu, kết thúc ở 19:30 và còn 30 giây dự phòng. Giọng máy đọc mất khoảng 15 phút 41 giây, chưa tính lúc bấm, chỉ hình và dừng để giải thích. Trên bản presenter, trang 2–31 mở đầu chỉ với tiêu đề. **[Bấm 1]** hiện ý đầu tiên. Theo dõi số ở chân trang. Bản đầy đủ để ôn nằm sau phần hỏi đáp.
+Bài nói gồm 31 trang chiếu, kết thúc ở 19:30 và còn 30 giây dự phòng. Giọng máy đọc mất khoảng 15 phút 46 giây, chưa tính lúc bấm, chỉ hình và dừng để giải thích. Trên bản presenter, trang 2–31 mở đầu chỉ với tiêu đề. **[Bấm 1]** hiện ý đầu tiên. Theo dõi số ở chân trang. Bản đầy đủ để ôn nằm sau phần hỏi đáp.
 
 | Thời gian | Trang chiếu | Nội dung | Thời lượng |
 |---|---|---|---:|
@@ -101,35 +101,41 @@ Cùng một chuyến đi, máy chủ thấy những gì? **[Bấm 1]** TransProt
 
 ## 10. Ý tưởng và kiến trúc tổng thể của GeoI-BQ · 4:00–4:52
 
-> Từ ví dụ trạm sạc, lần theo cả hai đường đi từ GPS.
+> Hai lần bấm đầu minh họa trạm sạc. Từ lần thứ ba, đi theo nhánh trên từ trái sang phải, rồi theo phản hồi trở về thiết bị.
 
 **[Bấm 1]** Trở lại ví dụ trạm sạc. Nếu chỉ hỏi từ một điểm đã làm nhiễu, trạm gần điểm ấy chưa chắc đã gần xe. Em cho thiết bị hỏi từ nhiều nơi để thu được một danh sách rộng hơn.
 
 **[Bấm 2]** Khi đã có danh sách, máy dùng vị trí thật để xếp lại. Như vậy, nơi gửi truy vấn và nơi dùng để chọn kết quả có thể khác nhau.
 
-**[Bấm 3]** Ở nhánh trên, GPS qua cơ chế bảo vệ tạo ra mốc Z màu cam. Từ lịch sử các mốc, máy ước lượng vị trí rồi chọn các điểm Q màu xanh lá. Máy chủ chỉ nhận Q. Ở nhánh dưới, GPS và nhu cầu thật được dùng ngay trên thiết bị.
+**[Bấm 3]** Ở nhánh trên, GPS qua cơ chế bảo vệ tạo ra mốc Z màu cam. **[Bấm 4]** Từ lịch sử các mốc, máy ước lượng vị trí rồi chọn các điểm Q màu xanh lá.
+
+**[Bấm 5]** Máy chủ chỉ nhận Q và trả về danh sách địa điểm. **[Bấm 6]** Ở nhánh dưới, GPS và nhu cầu thật được dùng để xếp hạng ngay trên thiết bị.
 
 ## 11. Từ GPS đến phân phối vị trí trên mạng đường · 4:52–5:38
 
-> Chỉ kích thước chấm cam rồi chuyển sang bộ lọc Bayes.
+> Chỉ kích thước chấm cam rồi đến phép thử giữ mốc. Ở hàng dưới, đọc công thức dự đoán trước và công thức cập nhật sau.
 
 **[Bấm 1]** Sau khi kiểm tra lịch và ngân sách, lần đầu thiết bị dùng REM lấy mẫu mốc Z trên mạng đường. Chấm cam càng lớn, xác suất chọn càng cao.
 
 **[Bấm 2]** Nếu cứ cách mốc cũ hơn hai trăm mét là đổi, quyết định ấy cũng tiết lộ vị trí. Máy cộng nhiễu Laplace vào khoảng cách trước khi so với ngưỡng. Kiểm tra và tạo mốc đều tốn ngân sách.
 
-**[Bấm 3]** Vì nhiều vị trí có thể sinh cùng một Z, máy duy trì phân phối xác suất trên các vùng, gọi là belief. Mô hình chuyển động dự đoán nơi xe có thể tới. Bộ lọc Bayes cập nhật cả khi giữ mốc.
+**[Bấm 3]** Vì nhiều vị trí có thể sinh cùng một Z, máy duy trì phân phối xác suất trên các vùng, gọi là belief. Mô hình chuyển động dự đoán nơi xe có thể tới.
+
+**[Bấm 4]** Bộ lọc Bayes cập nhật cả khi giữ mốc.
 
 ## 12. Chọn một đoạn Q cho ba lần gửi · 5:38–6:16
 
-> Đọc từng hàng của ví dụ A và B ở mục 3.4.7.
+> Chỉ ba khung trên cùng rồi đến tập ứng viên. So sánh điểm A và B trước khi hiện hai xác suất cuối.
 
 **[Bấm 1]** Một đoạn gồm ba khung, mỗi khung năm tọa độ, gửi cách nhau hai mươi giây.
 
-**[Bấm 2]** Bản đồ và lịch sử công khai xác định các đoạn khả thi. Máy chấm điểm từng đoạn theo khả năng tìm lại địa điểm ở mỗi vùng, có trọng số theo belief.
+**[Bấm 2]** Bản đồ và lịch sử công khai xác định các đoạn khả thi. **[Bấm 3]** Máy chấm điểm từng đoạn theo khả năng tìm lại địa điểm ở mỗi vùng, có trọng số theo belief.
 
-**[Bấm 3]** Nếu luôn chọn đoạn tốt nhất, máy chủ có thể loại ngay một số giả thuyết. Vì vậy em chỉ điều chỉnh xác suất. Trong ví dụ, đoạn A tăng lên 55%, đoạn B vẫn còn 45%.
+Nếu luôn chọn đoạn tốt nhất, máy chủ có thể loại ngay một số giả thuyết. **[Bấm 4]** Vì vậy em chỉ điều chỉnh xác suất. Trong ví dụ, đoạn A tăng lên 55%, đoạn B vẫn còn 45%.
 
 ## 13. Truy hồi và xếp hạng địa điểm trên thiết bị · 6:16–6:36
+
+> Theo mũi tên từ máy chủ về bộ nhớ. Chỉ vào GPS và nhu cầu khi bắt đầu nói về xếp hạng.
 
 **[Bấm 1]** Mỗi điểm Q hỏi sáu loại địa điểm. **[Bấm 2]** Máy lập kế hoạch với cả danh mục, nhưng chỉ trả lời từ các kết quả đã nhận, còn hiệu lực và đã loại trùng.
 
@@ -137,11 +143,11 @@ Cùng một chuyến đi, máy chủ thấy những gì? **[Bấm 1]** TransProt
 
 ## 14. Ba phút đầu của chuyến đi trong Bảng 3.1 · 6:36–7:00
 
-> Bản đồ trái là Q, bản đồ phải phóng to GPS và Z.
+> Bản đồ trái là Q đã gửi. Bên phải là GPS và Z. Mỗi lần bấm, chỉ các cột vừa hiện dưới bản đồ.
 
-**[Bấm 1]** Đầu chuyến, máy tạo Z và chọn đoạn đầu. Sau hai mươi và bốn mươi giây, máy gửi tiếp hai khung đã chọn.
+**[Bấm 1]** Đầu chuyến, máy tạo Z và chọn đoạn đầu. **[Bấm 2]** Ở giây hai mươi và bốn mươi, máy gửi tiếp hai khung đã chọn.
 
-**[Bấm 2]** Đến giây một trăm tám mươi, máy giữ Z cũ nhưng chọn đoạn thứ tư. Như vậy cập nhật mốc, chọn đoạn và gửi khung là ba thao tác riêng.
+**[Bấm 3]** Ở giây sáu mươi và một trăm hai mươi, máy đổi mốc. **[Bấm 4]** Đến giây một trăm tám mươi, máy giữ Z cũ nhưng chọn đoạn thứ tư. Cập nhật mốc, chọn đoạn và gửi khung là ba thao tác riêng.
 
 ## 15. REM bảo toàn Geo-I trên mạng đường · 7:00–7:55
 
@@ -654,7 +660,7 @@ Tại thời điểm bắt đầu, thiết bị tạo điểm tham chiếu đầ
 
 Đến giây thứ 20 và 40, mặc dù người dùng vẫn đang di chuyển, thiết bị chỉ cần phát tiếp hai khung đã lựa chọn mà không cần đọc lại GPS cho cơ chế bảo vệ.
 
-Đến giây thứ 60, thiết bị mới thực hiện phép kiểm tra cập nhật điểm tham chiếu và lựa chọn đoạn truy vấn tiếp theo.
+Ở giây thứ 60 và 120, thiết bị kiểm tra rồi tạo mốc mới để chọn đoạn tiếp theo. Đến giây thứ 180, thiết bị giữ mốc cũ nhưng vẫn chọn đoạn thứ tư.
 
 Qua ví dụ này, có thể thấy việc truy cập GPS cho lớp bảo vệ, việc lựa chọn một đoạn truy vấn và việc gửi một gói truy vấn là ba thao tác riêng biệt.
 
