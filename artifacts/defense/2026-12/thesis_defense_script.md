@@ -8,7 +8,7 @@ Lịch 25 phút 30 giây dành cho phần trình bày, tính từ trang 1. Lời
 | 2:30–4:30 | 5–6 | Công trình liên quan và Geo-I | 2:00 |
 | 4:30–5:45 | 7–9 | Bài toán và khung đánh giá | 1:15 |
 | 5:45–9:45 | 10–14a | Kiến trúc và chuyến đi minh họa | 4:00 |
-| 9:45–10:45 | 14b | Chiến lược chứng minh | 1:00 |
+| 9:45–10:45 | 14b | Ý tưởng chứng minh | 1:00 |
 | 10:45–16:45 | 15–20 | Chứng minh tính riêng tư | 6:00 |
 | 16:45–18:45 | 21–23 | Chất lượng dịch vụ | 2:00 |
 | 18:45–19:45 | 24 | Thiết lập thực nghiệm | 1:00 |
@@ -220,19 +220,19 @@ Nhìn ô 505. Từ giây bốn mươi sang giây sáu mươi, dự đoán giảm
 
 Cập nhật Z, chọn đoạn Q và gửi khung là ba việc khác nhau. GPS thật, mốc, belief và nhu cầu đều ở lại thiết bị. Từ truy vấn và phản hồi, máy chủ phân biệt hai tuyến đến mức nào?
 
-## 14b. Chiến lược chứng minh tính riêng tư của GeoI-BQ · 9:45–10:45
+## 14b. Thông tin từ GPS đi đến máy chủ như thế nào? · 9:45–10:45
 
-[Sơ đồ hai cận](thesis_defense_script.pdf#nameddest=slide14b) · [Hình gốc](beamer/proof_strategy.tex)
+[Đường đi của thông tin](thesis_defense_script.pdf#nameddest=slide14b) · [Hình gốc](beamer/proof_strategy.tex)
 
-> Khi mở trang, chỉ tỷ số ở góc phải. Bấm theo thứ tự cam, xanh lá rồi xanh dương. Để phần chứng minh từng cận cho trang 15–19.
+> Khi mở trang, chỉ từ GPS đến máy chủ. Lần lượt chỉ hai nhánh màu cam và xanh lá. Đến lần bấm cuối mới đọc câu hỏi dưới hình.
 
-Ở phần Geo-I, em đã so hai vị trí thật khi cùng thấy một đầu ra. Bây giờ, em mở rộng lên cấp độ quỹ đạo. Nếu xe đi theo tuyến X hoặc X phẩy thì xác suất máy chủ thấy cùng chuỗi tương tác O có thể chênh nhau bao nhiêu lần? Em tiếp cận theo hai hướng.
+Máy chủ không nhận GPS thật. Nhưng nếu người dùng đổi tuyến thì những truy vấn máy chủ nhận được cũng có thể thay đổi. Vậy ta kiểm soát thông tin về vị trí ở đâu?
 
-**[Bấm 1]** Ở nhánh cam, máy dùng GPS thật để tạo mốc và quyết định giữ hay đổi mốc. Em giới hạn tổng ngân sách cả phiên. Các bước tạo truy vấn chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai nên kế thừa cận này.
+**[Bấm 1]** Ở đầu vào, REM dùng GPS để tạo mốc Z. Noisy reuse dùng GPS để quyết định giữ hay đổi mốc. Em giới hạn mức tiết lộ qua các lần dùng GPS. Nhờ tính chất hậu xử lý, các bước tạo truy vấn tiếp theo kế thừa bảo đảm này.
 
-**[Bấm 2]** Nhưng hai tuyến càng xa, cận càng lỏng. Vì vậy, em giới hạn ảnh hưởng của belief lên xác suất chọn từng đoạn Q. Ghép các lần chọn, ta có cận thứ hai, độc lập với khoảng cách.
+**[Bấm 2]** Ở đầu ra, belief giúp chọn đoạn Q phù hợp hơn, nhưng lựa chọn ấy cũng có thể tiết lộ vị trí. Em giới hạn ảnh hưởng của belief lên xác suất chọn từng đoạn rồi xét cả phiên.
 
-**[Bấm 3]** Cả hai cùng chặn một tỷ số nên em lấy cận nhỏ hơn. Em bắt đầu với REM.
+**[Bấm 3]** Cả hai hướng cùng trả lời một câu hỏi. Nếu xe đi theo tuyến X hoặc X phẩy, xác suất máy chủ thấy cùng chuỗi O có thể chênh nhau tối đa bao nhiêu lần? Em bắt đầu với REM.
 
 ### Ôn phản biện · Không tính giờ
 
@@ -296,13 +296,15 @@ Dạ, riêng Geo-I đã cho em một cận cho cả phiên nếu các bước t�
 
 ## 19. Hai cận cho cùng một chuỗi quan sát · 14:56–16:09
 
-> Dành khoảng một phút cho giao điểm. Trục đứng là cận trên của log tỷ số. Di ngón tay theo đường đậm, từ trái qua phải.
+> Khi mở trang, nhắc lại hai câu hỏi ở 14b. Chỉ đường cam, đường xanh lá rồi đường đậm. Sau định lý, quay lại vai trò của hai lần lấy mẫu.
 
-**[Bấm 1]** Bây giờ xét đúng thứ máy chủ nhìn thấy, tức cả chuỗi truy vấn. Ta so khả năng hai quỹ đạo cùng tạo ra chuỗi ấy. Trục ngang đo khoảng cách lớn nhất giữa hai vị trí ở cùng thời điểm. Đường cam đi từ GPS. Khi đã có lịch sử được bảo vệ, việc tạo truy vấn chỉ xử lý tiếp lịch sử này và dữ liệu công khai, nên cận GPS vẫn đúng.
+**[Bấm 1]** Ở đầu vào, GPS ảnh hưởng đến lịch sử đã bảo vệ. Với cùng lịch sử và bối cảnh công khai, quy luật tạo truy vấn giống nhau. Vì vậy, cận GPS vẫn đúng cho những gì máy chủ thấy. Đường cam biểu diễn cận trên của log tỷ số theo độ lệch lớn nhất giữa hai tuyến tại cùng thời điểm.
 
-**[Bấm 2]** Đường xanh đi từ cách chọn Q. Với cùng lịch sử, máy chủ có cùng quy luật phản hồi. Gửi lại vẫn dùng đoạn cũ. Khi cộng trên các lịch sử dẫn đến cùng một quan sát, cận vẫn được giữ. Vì cận này đúng với mọi cặp belief, hai tuyến dù xa nhau vẫn dùng được cùng một trần.
+**[Bấm 2]** Ở đầu ra, em giới hạn ảnh hưởng của belief lên xác suất chọn đoạn Q. Khi gộp các lịch sử dẫn đến cùng một quan sát, ta vẫn giữ được cận của cả phiên. Đó là đường xanh lá.
 
-**[Bấm 3]** Cả hai cùng chặn một tỷ số, nên em lấy giá trị nhỏ hơn. Nếu hai tuyến lệch nhau nhiều nhất một mét, ta theo đường cam. Nếu lệch năm mét, đường xanh trên hình chặt hơn. Điểm chuyển nằm ở khoảng 3,874 mét. Đó là giao điểm khi dùng cận chung cho mọi độ dài phiên. Nó không cho biết xe cách điểm nhiễu bao xa.
+**[Bấm 3]** Theo Định lý 3.1, cả hai cùng giới hạn một tỷ số nên em lấy cận nhỏ hơn. Với cấu hình trên hình và cận Q chung, hai đường giao nhau ở khoảng 3,874 mét.
+
+Quay lại kiến trúc, lấy mẫu mốc Z và kiểm tra có nhiễu giúp bảo vệ các tuyến gần nhau. Lấy mẫu đoạn Q với xác suất được kiểm soát giúp duy trì một giới hạn ngay cả khi hai tuyến cách xa nhau.
 
 ## 20. Từ xác suất ban đầu đến xác suất sau quan sát · 16:09–16:45
 
@@ -836,39 +838,47 @@ Sau đây, em xin đi vào phần phân tích và chứng minh toán học của
 
 ## 5 · Phân tích và chứng minh toán học
 
-### 5.1 · Chiến lược chứng minh
+### 5.1 · Ý tưởng và chiến lược chứng minh
 
-#### Trang chiếu 14b · Chiến lược chứng minh tính riêng tư của GeoI-BQ · 9:45–10:45
+#### Trang chiếu 14b · Thông tin từ GPS đi đến máy chủ như thế nào? · 9:45–10:45
 
-Sau khi đã trình bày kiến trúc và cách thức hoạt động của GeoI-BQ, em xin đi vào phần phân tích toán học về tính riêng tư của phương pháp.
+Trước khi đi vào các chứng minh toán học cụ thể, em xin trình bày ý tưởng mà em sử dụng để xây dựng bảo đảm riêng tư cho phương pháp này.
 
-Như em đã giới thiệu ở phần nghiên cứu liên quan, ý tưởng của Geo-I là giới hạn khả năng phân biệt hai vị trí thật khác nhau thông qua cùng một đầu ra quan sát được.
+Nếu nhìn lại toàn bộ kiến trúc, chúng ta có thể đặt ra một câu hỏi khá tự nhiên. Mặc dù thiết bị không gửi GPS thật đến máy chủ, những truy vấn \(Q\) mà máy chủ nhận được vẫn bắt nguồn từ GPS thật.
 
-Ở đây, em mở rộng bài toán này lên cấp độ quỹ đạo.
+Vậy làm thế nào để kiểm soát mức độ thông tin về GPS thật có thể bị tiết lộ qua các truy vấn này?
 
-Cụ thể, với hai quỹ đạo thật \(X\) và \(X'\), em muốn xác định xem xác suất để máy chủ quan sát được cùng một chuỗi tương tác O có thể chênh lệch nhau tối đa bao nhiêu lần.
-
-Để thực hiện điều này, em tiếp cận theo hai hướng.
+Ở đây, em tiếp cận vấn đề từ hai phía.
 
 **[Bấm 1 — Nhánh GPS, màu cam]**
 
-Ở hướng thứ nhất, nếu nhìn lại kiến trúc, chúng ta có thể thấy trong quá trình tạo truy vấn có hai thành phần trực tiếp sử dụng GPS thật, đó là quá trình tạo mốc Z thông qua REM và quyết định giữ hay thay đổi mốc thông qua noisy reuse.
+Thứ nhất, em kiểm soát ngay từ nguồn thông tin riêng tư. GPS thật ảnh hưởng đến lịch sử nội bộ \(E\) như thế nào?
 
-Do đó, em sẽ chứng minh bảo đảm Geo-I cho từng thành phần này, sau đó kiểm soát tổng ngân sách riêng tư được sử dụng trong toàn bộ phiên.
+Trong quá trình tạo truy vấn, chỉ hai thành phần trực tiếp sử dụng GPS thật. REM dùng GPS để tạo mốc \(Z\), còn noisy reuse dùng GPS để quyết định giữ hay đổi mốc.
 
-Các bước xử lý tiếp theo sẽ kế thừa bảo đảm này thông qua tính chất hậu xử lý.
+Nếu giới hạn được mức tiết lộ của từng thành phần và kiểm soát sự tích lũy qua nhiều lần sử dụng, em có thể xác lập một bảo đảm cho cả lịch sử \(E\). Các bước tạo truy vấn tiếp theo chỉ dựa vào lịch sử đã bảo vệ và thông tin công khai nên kế thừa bảo đảm này theo tính chất hậu xử lý.
+
+Đó là mục tiêu của Mệnh đề 3.2 và 3.3.
 
 **[Bấm 2 — Nhánh Q, màu xanh lá]**
 
-Tuy nhiên, một đặc điểm của cận Geo-I là khi khoảng cách giữa hai quỹ đạo càng lớn, cận bảo đảm càng trở nên lỏng.
+Thứ hai, em nhìn từ phía máy chủ. Belief ảnh hưởng như thế nào đến những truy vấn \(Q\) mà máy chủ thực sự quan sát được?
 
-Vì vậy, ở hướng thứ hai, em tiếp tục kiểm soát mức độ ảnh hưởng của belief lên xác suất lựa chọn các đoạn truy vấn Q, từ đó xây dựng một cận độc lập với khoảng cách giữa hai quỹ đạo.
+Belief giúp thiết bị ưu tiên những đoạn truy vấn có khả năng phục vụ người dùng tốt hơn. Tuy nhiên, nếu quyết định chọn \(Q\) phụ thuộc quá nhiều vào belief, các truy vấn này cũng có thể phản ánh rõ hơn vị trí của người dùng.
 
-**[Bấm 3 — Kết hợp hai cận]**
+Do đó, em giới hạn mức độ ảnh hưởng của belief lên xác suất lựa chọn từng phương án, sau đó mở rộng giới hạn này cho toàn bộ phiên.
 
-Cuối cùng, vì cả hai cận đều áp dụng cho cùng một likelihood ratio, em có thể sử dụng cận chặt hơn để đưa ra bảo đảm riêng tư cho toàn bộ phiên tương tác.
+Đây là mục tiêu của Mệnh đề 3.4 và 3.5.
 
-Sau đây, em xin bắt đầu với hướng thứ nhất.
+**[Bấm 3 — Một câu hỏi chung]**
+
+Cuối cùng, cả hai hướng tiếp cận đều nhằm trả lời cùng một câu hỏi.
+
+Với hai quỹ đạo thật \(X\) và \(X'\), xác suất để máy chủ quan sát được cùng một chuỗi tương tác \(O\) có thể chênh lệch nhau tối đa bao nhiêu lần?
+
+Đó chính là tỷ số xác suất, hay likelihood ratio, mà em cần giới hạn trong định lý bảo đảm riêng tư của toàn bộ phương pháp.
+
+Sau đây, em xin bắt đầu với cơ chế REM.
 
 ### 5.2 · Mệnh đề 3.2 · REM
 
@@ -1151,41 +1161,33 @@ Nghĩa là dù phiên tương tác kéo dài, cận likelihood ratio của nhán
 
 #### Trang chiếu 19 · Hai cận cho cùng một chuỗi quan sát · 14:56–16:09
 
-Đến đây, em đã xây dựng được hai cận bảo đảm riêng tư khác nhau.
-
-Câu hỏi tiếp theo là làm thế nào để kết hợp hai kết quả này thành một bảo đảm cho toàn bộ thông tin mà máy chủ thực sự quan sát được.
+Đến đây, em đã có hai cận. Để kết hợp được chúng, em cần chỉ ra rằng cả hai đều áp dụng cho cùng một sự kiện mà máy chủ quan sát được.
 
 **[Bấm 1 — Cận GPS]**
 
-Đối với nhánh thứ nhất, sau khi đã tạo ra lịch sử được bảo vệ E thông qua REM và noisy reuse, các bước tiếp theo như cập nhật belief, chấm điểm và lựa chọn đoạn truy vấn đều chỉ sử dụng lịch sử đã được bảo vệ cùng các thông tin được phép.
+Sau khi REM và noisy reuse tạo ra lịch sử đã bảo vệ \(E\), các bước cập nhật belief, chấm điểm và chọn đoạn truy vấn chỉ dùng lịch sử này và thông tin công khai. Với cùng lịch sử và bối cảnh, quy luật sinh truy vấn giống nhau dưới hai giả thuyết quỹ đạo.
 
-Ở đây em giữ cố định bối cảnh công khai, kể cả lịch gửi. GPS thật và nhu cầu riêng chỉ tham gia xếp hạng cục bộ sau khi truy hồi, không chi phối việc gửi thêm truy vấn hay gửi lại.
+Trong bước xếp hạng kết quả, thiết bị có thể dùng GPS thật và nhu cầu riêng, nhưng kết quả xếp hạng phải ở lại thiết bị và không làm thay đổi lịch gửi hay gửi lại.
 
-Do đó, theo tính chất hậu xử lý của Geo-I, các bước này tiếp tục kế thừa bảo đảm riêng tư đã được chứng minh trước đó.
-
-Ta thu được cận thứ nhất, tương ứng với đường màu cam trên hình.
+Nhờ tính chất hậu xử lý, cận GPS vẫn đúng cho chuỗi tương tác mà máy chủ thấy. Đây là đường màu cam trên hình.
 
 \[
 LR\leq e^{C_sD_\infty}
 \]
 
-**[Bấm 2 — Cận Query]**
+**[Bấm 2 — Cận Q]**
 
-Đối với nhánh thứ hai, em đã chứng minh được giới hạn likelihood ratio cho toàn bộ quá trình lựa chọn các đoạn truy vấn.
+Ở nhánh thứ hai, em đã giới hạn được tỷ số xác suất cho cả chuỗi lựa chọn đoạn truy vấn. Với cùng lịch sử truy vấn, em giả định máy chủ có cùng quy luật phản hồi. Nếu cần gửi lại, thiết bị vẫn dùng đoạn đã chọn.
 
-Với cùng lịch sử truy vấn, quy luật phản hồi của nhà cung cấp được giả định giống nhau giữa hai giả thuyết quỹ đạo. Các lần gửi lại cũng sử dụng đoạn đã được lựa chọn trước đó.
-
-Khi gộp những lịch sử nội bộ có thể dẫn đến cùng một chuỗi tương tác quan sát được, cận likelihood ratio vẫn được duy trì.
-
-Đây là cận thứ hai, tương ứng với đường màu xanh lá và độc lập với khoảng cách giữa hai quỹ đạo.
+Khi gộp các lịch sử có thể dẫn đến cùng một quan sát, ta vẫn giữ được cận này. Trên hình, đó là đường màu xanh lá.
 
 \[
 LR\leq R_n
 \]
 
-**[Bấm 3 — Kết hợp hai cận]**
+**[Bấm 3 — Định lý 3.1 và giao điểm]**
 
-Vì cả hai bất đẳng thức đều giới hạn cùng một likelihood ratio của cùng một sự kiện quan sát được, nên em có thể lấy giá trị nhỏ hơn giữa hai cận.
+Định lý 3.1 cho phép dùng đồng thời cả hai cận cho cùng một tỷ số xác suất.
 
 \[
 \boxed{
@@ -1193,17 +1195,19 @@ LR\leq\min\{e^{C_sD_\infty},R_n\}
 }
 \]
 
-Trên biểu đồ, trục ngang thể hiện khoảng cách lớn nhất giữa hai quỹ đạo tại các thời điểm tương ứng, còn trục đứng thể hiện cận trên của log-likelihood ratio.
+Trục ngang biểu diễn độ lệch lớn nhất giữa hai quỹ đạo tại các thời điểm tương ứng. Trục đứng biểu diễn cận trên của logarit tỷ số xác suất. Với cấu hình hiện tại và cận Q chung cho mọi độ dài phiên, hai đường giao nhau ở khoảng 3,874 mét.
 
-Chẳng hạn, khi hai quỹ đạo chỉ lệch nhau tối đa một mét, cận GPS trên hình sẽ chặt hơn.
+Chẳng hạn, nếu độ lệch lớn nhất là một mét thì cận GPS trên hình chặt hơn. Nếu độ lệch là năm mét thì cận Q chung chặt hơn.
 
-Khi khoảng cách tăng lên năm mét, cận Q chung sẽ chặt hơn.
+**[Sau định lý — Quay lại hai câu hỏi ở trang 14b]**
 
-Với cấu hình hiện tại và khi sử dụng cận Q chung cho mọi độ dài phiên, hai đường giao nhau tại khoảng 3,874 mét.
+Quay lại đầu vào, GPS thật ảnh hưởng đến lịch sử nội bộ như thế nào? Qua REM, noisy reuse và ngân sách của cả phiên, em kiểm soát mức tiết lộ từ GPS. Bảo đảm này đặc biệt có ý nghĩa khi hai quỹ đạo ở gần nhau.
 
-Điều này cho phép phương pháp vừa duy trì tính chất bảo vệ theo khoảng cách của Geo-I, vừa có một giới hạn riêng tư toàn cục ngay cả khi hai quỹ đạo cách xa nhau.
+Ở đầu ra, belief ảnh hưởng đến những truy vấn máy chủ thấy như thế nào? Bằng cách giới hạn mức thay đổi xác suất chọn đoạn \(Q\), em vẫn giới hạn được khả năng phân biệt ngay cả khi hai quỹ đạo cách xa nhau.
 
-Đây là kết quả bảo đảm riêng tư chính của phương pháp GeoI-BQ.
+Đó là lý do GeoI-BQ dùng tính ngẫu nhiên ở cả hai giai đoạn. Khi tạo mốc \(Z\) và kiểm tra xem có cần đổi mốc, em bảo vệ nguồn thông tin. Khi chọn đoạn \(Q\), em kiểm soát cách thông tin ấy thể hiện qua truy vấn.
+
+Vì cả hai cận cùng giới hạn một likelihood ratio, em có thể lấy cận chặt hơn làm bảo đảm riêng tư cuối cùng.
 
 ### 5.7 · Diễn giải theo Bayes
 

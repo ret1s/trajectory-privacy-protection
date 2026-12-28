@@ -722,10 +722,10 @@ POI trong bộ nhớ&381&\visible<2->{381}&\visible<2->{381}&\visible<3->{385}&\
 \picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{timeline}{Giây 180, máy giữ Z, chọn đoạn 19 và gửi khung đầu. Bộ nhớ vẫn có 407 địa điểm.}
 
 \begingroup
-\phase{3}{Tính riêng tư · Từ kiến trúc đến Định lý 3.1}
+\phase{3}{Tính riêng tư · Hai điểm kiểm soát trong GeoI-BQ}
 \def\visualsuffix{b}
 \newcommand{\proofstage}[2]{\visible<#1->{#2}}
-\begin{frame}[noframenumbering]{Chiến lược chứng minh tính riêng tư của GeoI-BQ}
+\begin{frame}[noframenumbering]{Thông tin từ GPS đi đến máy chủ như thế nào?}
 \centering
 \input{proof_strategy.tex}
 \end{frame}
@@ -909,13 +909,13 @@ $\displaystyle R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})$ là cận cho cả chuỗ
 \bodyvi
 \begin{columns}[c,onlytextwidth]
 \column{.47\linewidth}
-\textcolor{zcol}{\textbf{Cận GPS · Mệnh đề 3.2 và 3.3}}\par
-Cùng lịch sử bảo vệ $e$ và bối cảnh $C$ thì quy luật sinh truy vấn $K$ giống nhau.
+\textcolor{zcol}{\textbf{Đầu vào · GPS thật ảnh hưởng đến $E$ thế nào?}}\par
+Cùng lịch sử đã bảo vệ $e$ và bối cảnh $C$ thì quy luật sinh truy vấn $K$ giống nhau.
 \mathvi{\Pr_X(O_n\in B)=\int K(B\mid e,C)\,dP_X(e)}
-Hậu xử lý giữ cận $C_sD_\infty$.\par\medskip
+\par\smallskip
 \begin{visibleenv}<2->
-\textcolor{qcol}{\textbf{Cận Q · Mệnh đề 3.4 và 3.5}}\par
-Gộp các lịch sử có cùng đầu ra vẫn giữ cận tích.
+\textcolor{qcol}{\textbf{Đầu ra · Belief ảnh hưởng đến $Q$ thế nào?}}\par
+Cận $R_n$ cho các lần chọn đoạn vẫn đúng khi chỉ xét phần máy chủ quan sát được.
 \mathvi{\Pr_X(O_n\in B)\le R_n\Pr_{X'}(O_n\in B)}
 \end{visibleenv}
 \column{.49\linewidth}
@@ -940,9 +940,11 @@ Gộp các lịch sử có cùng đầu ra vẫn giữ cận tích.
 \end{columns}
 \begin{visibleenv}<3->
 \smallskip
-\accenttext{Tại $D_\infty\approx3{,}874$ m, hai đường cắt nhau. Bên trái dùng cận GPS, bên phải dùng cận Q chung.}
+\accenttext{Định lý 3.1.} Cả hai cận cùng giới hạn một tỷ số xác suất, nên ta chọn cận nhỏ hơn.
 \mathvi{\boxed{\Pr_X(O_n\in B)\le e^{\min\{C_sD_\infty(X,X'),\,\log R_n\}}\Pr_{X'}(O_n\in B)}}
-\sourcevi{Đây là giao điểm của hai cận trên hình. Với $n$ hữu hạn, cận Q có thể chặt hơn. Giả thiết cho một phiên ở Mục 3.1.5.}
+{\centering\textcolor{zcol}{\textbf{Khi hai tuyến gần nhau, cận GPS chặt hơn.}}\quad
+\textcolor{qcol}{\textbf{Khi hai tuyến ở xa nhau, cận Q vẫn hữu ích.}}\par}
+\sourcevi{Giao điểm $3{,}874$ m ứng với cận Q chung trên hình. Khi biết số đoạn $n$, có thể dùng cận $R_n$ chặt hơn.}
 \end{visibleenv}
 \end{talkframe}
 
