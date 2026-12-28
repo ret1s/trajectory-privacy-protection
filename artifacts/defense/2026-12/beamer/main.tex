@@ -37,14 +37,38 @@
     \raisebox{-.9mm}{\logoBK{6.7mm}}}\par
   \vspace{-.7mm}{\rmfamily\fontsize{16.5}{20}\selectfont\mdseries\insertframetitle\par}
   \vspace{1mm}\nointerlineskip\phaserule}
+% Keep the 31 numbered frames stable. The lettered figures can be skipped via the footer.
+\newcommand{\visualsuffix}{}
+\newcommand{\nextcore}[1]{\hyperlink{main-#1}{\textcolor{bk}{\bfseries Tiếp #1\enspace$\rightarrow$}}\hspace{6mm}}
+\newcommand{\skipvisuals}{%
+  \ifnum\value{framenumber}=11\relax\nextcore{12}\fi%
+  \ifnum\value{framenumber}=12\relax\nextcore{13}\fi%
+  \ifnum\value{framenumber}=14\relax\nextcore{15}\fi%
+  \ifnum\value{framenumber}=15\relax\nextcore{16}\fi%
+  \ifnum\value{framenumber}=17\relax\nextcore{18}\fi%
+  \ifnum\value{framenumber}=18\relax\nextcore{19}\fi%
+  \ifnum\value{framenumber}=20\relax\nextcore{21}\fi%
+  \ifnum\value{framenumber}=22\relax\nextcore{23}\fi%
+}
+\newcommand{\picturestep}[5]{%
+  \begingroup
+  \renewcommand{\visualsuffix}{#1}%
+  \renewcommand{\partnamevi}{#2}%
+  \begin{frame}[noframenumbering]{#3}
+  \centering
+  \includegraphics[width=.99\linewidth,height=.548\paperheight,keepaspectratio]{../architecture_review/figures/#4.pdf}\par
+  \vspace{1.6mm}
+  {\bodyvi\color{bk}\bfseries #5\par}
+  \end{frame}
+  \endgroup}
 \setbeamertemplate{footline}{%
   \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
     Ngô Minh Hạnh\enspace$\cdot$\enspace Trường Đại học Bách khoa, ĐHQG-HCM\hfill
-    \ifnum\phaseindex=0 Phản biện\else
+    \skipvisuals\ifnum\phaseindex=0 Phản biện\else
       \ifnum\value{framenumber}=4 \introbrand\fi
       \ifnum\value{framenumber}>4 GeoI-BQ\fi
     \fi
-    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,31\fi\hspace{8mm}}\vskip1.9mm}
+    \quad\color{bk}\bfseries\insertframenumber\visualsuffix\ifnum\phaseindex>0\,/\,31\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
 \newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
@@ -60,12 +84,12 @@
 \newcommand{\introbrand}{}
 \ifdefined\PresenterMode
   \newenvironment{talkframe}[1]{%
-    \frame{\frametitle{#1}\null}%
+    \frame{\frametitle{#1}\hypertarget{main-\theframenumber}{}\null}%
     \begin{frame}[environment=talkframe,noframenumbering]{#1}%
   }{\end{frame}}
 \else
   \newenvironment{talkframe}[1]{%
-    \begin{frame}[environment=talkframe]{#1}%
+    \begin{frame}[environment=talkframe]{#1}\hypertarget{main-\theframenumber}{}%
   }{\end{frame}}
 \fi
 \begin{document}
@@ -566,6 +590,8 @@ Ví dụ ba vị trí, $u=0{,}01\,\mathrm m^{-1}$. Giả sử lần đầu lấy
 \end{columns}
 \end{visibleenv}
 \end{talkframe}
+\picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Từ 890 ô vị trí đến 36 điểm chấm đoạn Q}{grid}{Mỗi chấm cam đại diện cho một ô 200 m. Máy cộng xác suất của các ô này vào điểm 18.}
+\picturestep{b}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Một mốc mới làm thay đổi ước lượng ra sao?}{heat}{Ô 505 chỉ còn 4,63\% sau dự đoán. Khi nhận mốc Z mới, xác suất của ô này tăng lên 28,49\%.}
 
 \begin{talkframe}{Chọn một đoạn Q cho ba lần gửi}
 \centering
@@ -616,6 +642,8 @@ Vị trí giả định & 0 m & 100 m & 300 m\\\midrule
 \end{columns}
 \visible<4->{\bridge{Belief gán xác suất cho vị trí của xe. Tỷ lệ 55\% và 45\% áp dụng cho hai đoạn Q.}}
 \end{talkframe}
+\picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Ba cách bố trí năm điểm truy vấn}{segments}{Giây 60 có 52 đoạn khả thi. Trong ba đoạn này, đoạn 40 có điểm cao nhất. Máy chọn đoạn 48.}
+\picturestep{b}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Một điểm Q di chuyển qua ba khung}{track}{Cùng xuất phát ở giây 40, điểm Q4 có thể dừng lại hoặc tiếp tục di chuyển theo mạng đường.}
 
 \begin{talkframe}{Truy hồi và xếp hạng địa điểm trên thiết bị}
 \centering
@@ -679,6 +707,7 @@ POI trong bộ nhớ&381&\visible<2->{381}&\visible<2->{381}&\visible<3->{385}&\
 \end{tabularx}\par}
 \visible<4->{\par\smallskip{\bodyvi\bfseries Ở giây 180, thiết bị giữ mốc cũ và chọn đoạn mới. Chi phí Geo-I tích lũy là $6u=0{,}06\,\mathrm{m}^{-1}$.\par}}
 \end{talkframe}
+\picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{timeline}{Giây 180, máy giữ Z, chọn đoạn 19 và gửi khung đầu. Bộ nhớ vẫn có 407 địa điểm.}
 
 \phase{3}{Tính riêng tư · Nhánh GPS · Mệnh đề 3.2}
 \begin{talkframe}{REM bảo toàn Geo-I trên mạng đường}
@@ -725,6 +754,7 @@ Bất đẳng thức tam giác cho $|d(x,a_v)-d(x',a_v)|\le d(x,x')=d$. Đổi v
 Cận đúng theo cả hai chiều. Cộng trên tập trạng thái sinh ra cùng sự kiện $Z\in B$ cho cận Geo-I.
 \end{visibleenv}
 \end{talkframe}
+\picturestep{a}{Tính riêng tư · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Mốc Z có thể nằm ở đâu trên mạng đường?}{rem}{Mốc đầu cách GPS 123,49 m. Bảy trạng thái đường trùng tọa độ này, với tổng xác suất lý tưởng 1,214\%.}
 
 \phase{3}{Tính riêng tư · Nhánh GPS · Mệnh đề 3.3}
 \begin{talkframe}{Từ phép thử giữ mốc đến ngân sách cả phiên}
@@ -809,6 +839,7 @@ Vì $\sum_a w_a(z_a-\mu)=0$, các điều chỉnh bù nhau. Với $0\le z_a\le1$
 Cận dựa vào miền điểm số và phân phối nền chung, vẫn đúng khi belief là xấp xỉ.
 \end{visibleenv}
 \end{talkframe}
+\picturestep{a}{Tính riêng tư · Chuyến mô phỏng ở Bảng 3.1}{Belief thay đổi xác suất chọn đoạn bao nhiêu?}{kernel}{Ở giây 60, xác suất của đoạn 48 giảm từ 7,58\% xuống 7,49\%. Đoạn này vẫn có thể được chọn.}
 
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.5}
 \begin{talkframe}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}
@@ -846,6 +877,7 @@ Nhân các tỷ số có điều kiện. Không cần giả sử các đoạn đ
 \textbf{Càng về sau, belief càng ít ảnh hưởng.} Gửi lại dùng đoạn cũ. Khởi động lại vẫn giữ bộ đếm trong phiên.
 \end{visibleenv}
 \end{talkframe}
+\picturestep{a}{Tính riêng tư · Bảng 3.1 và cận lý thuyết}{Hai giới hạn tích lũy trong một phiên}{bounds}{Sau bốn lần chọn đoạn, GPS đã dùng 6 trong 23 đơn vị. Cận tỷ số của kênh Q là 1,991.}
 
 \phase{3}{Tính riêng tư · Định lý 3.1 · Mục 3.5.5}
 \begin{talkframe}{Hai cận cho cùng một chuỗi quan sát}
@@ -928,6 +960,7 @@ Gộp các lịch sử có cùng đầu ra vẫn giữ cận tích.
 \end{visibleenv}
 \visible<3->{\textbf{70,91\% chỉ áp dụng khi hai tuyến ban đầu ngang nhau.} Đây là cận xác suất của một giả thuyết sau quan sát, khác với tỷ lệ định vị trúng trong 100 m.}
 \end{talkframe}
+\picturestep{a}{Tính riêng tư · Hai ví dụ giả định · REM và Bayes}{Từ xác suất sinh mốc đến mức tin vào một tuyến}{proof}{Bên trái xét cùng một Z từ hai vị trí. Bên phải là ví dụ riêng khi xác suất ban đầu của tuyến A bằng 80\%.}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.4 · Mục 3.6.1}
 \begin{talkframe}{Điểm lập kế hoạch tăng thì Recall có tăng không?}
@@ -1008,6 +1041,7 @@ Trạm chuẩn trong bộ nhớ $U_t$ luôn thuộc nhóm năm kết quả đầ
 \textbf{Thêm POI hợp lệ không làm giảm Recall} tại cùng thời điểm, với dữ liệu đầy đủ, còn hiệu lực và $T_t\ne\varnothing$.
 \end{visibleenv}
 \end{talkframe}
+\picturestep{a}{Chất lượng dịch vụ · Chuyến mô phỏng ở Bảng 3.1}{Vì sao có thêm địa điểm mà Recall vẫn giảm?}{utility}{Từ giây 120 đến 140, bộ nhớ tăng từ 402 lên 404 địa điểm. Recall@5 nhà hàng giảm từ 80\% xuống 60\%.}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.5 · Mục 3.6.3}
 \begin{talkframe}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}
