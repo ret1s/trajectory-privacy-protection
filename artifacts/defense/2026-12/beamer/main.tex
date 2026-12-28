@@ -37,7 +37,7 @@
     \raisebox{-.9mm}{\logoBK{6.7mm}}}\par
   \vspace{-.7mm}{\rmfamily\fontsize{16.5}{20}\selectfont\mdseries\insertframetitle\par}
   \vspace{1mm}\nointerlineskip\phaserule}
-% Keep the 31 numbered frames stable. The lettered figures can be skipped via the footer.
+% Keep the 31 numbered frames stable. Only 12b and 22a are optional.
 \def\visualsuffix{}
 \newcommand{\nextcore}[1]{\hyperlink{main-#1}{\textcolor{bk}{\bfseries Tiếp #1\enspace$\rightarrow$}}\hspace{6mm}}
 \newcommand{\skipvisuals}{%
@@ -714,6 +714,16 @@ POI trong bộ nhớ&381&\visible<2->{381}&\visible<2->{381}&\visible<3->{385}&\
 \visible<4->{\par\smallskip{\bodyvi\bfseries Ở giây 180, thiết bị giữ mốc cũ và chọn đoạn mới. Chi phí Geo-I tích lũy là $6u=0{,}06\,\mathrm{m}^{-1}$.\par}}
 \end{talkframe}
 \picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{timeline}{Giây 180, máy giữ Z, chọn đoạn 19 và gửi khung đầu. Bộ nhớ vẫn có 407 địa điểm.}
+
+\begingroup
+\phase{3}{Tính riêng tư · Từ kiến trúc đến Định lý 3.1}
+\def\visualsuffix{b}
+\newcommand{\proofstage}[2]{\visible<#1->{#2}}
+\begin{frame}[noframenumbering]{Chiến lược chứng minh tính riêng tư của GeoI-BQ}
+\centering
+\input{proof_strategy.tex}
+\end{frame}
+\endgroup
 
 \phase{3}{Tính riêng tư · Nhánh GPS · Mệnh đề 3.2}
 \begin{talkframe}{REM bảo toàn Geo-I trên mạng đường}

@@ -1,0 +1,56 @@
+% Shared by the Beamer presentation and the rehearsal script.
+% Stage 1 poses the question. The three clicks reveal GPS, Q and the theorem.
+\begingroup
+\definecolor{proofGPS}{HTML}{BB5100}
+\definecolor{proofQ}{HTML}{00766B}
+\definecolor{proofBelief}{HTML}{485864}
+\definecolor{proofBoth}{HTML}{073D81}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{11}\selectfont,
+  item/.style={align=center,inner sep=2pt,minimum height=1cm,draw=#1!75,
+               fill=#1!7,text=#1,line width=.6pt},
+  flow/.style={->,>=stealth,line width=.85pt,draw=#1},
+  bound/.style={item=#1,minimum width=4.19cm,minimum height=1.47cm}]
+\path[use as bounding box] (0,0) rectangle (14.25,5.34);
+\node[anchor=west,align=left,inner sep=0pt] at (.04,4.82)
+  {\textbf{Từ chuỗi tương tác $O$, máy chủ phân biệt hai quỹ đạo $X$ và $X'$ đến mức nào?}\\
+   Giữ nguyên bản đồ, lịch gửi và các thông tin công khai khác.};
+\node[anchor=east,text=proofBoth,inner sep=0pt] at (14.17,4.82)
+  {$\displaystyle\boxed{\mathrm{LR}=\frac{\Pr(O\mid X)}{\Pr(O\mid X')}\leq\,?}$};
+\draw[black!19] (.04,4.17)--(14.17,4.17);
+\proofstage{2}{
+  \node[item=proofGPS,minimum width=1.42cm] (x) at (.77,2.88) {Quỹ đạo\\$X$};
+  \node[item=proofGPS,minimum height=.89cm,minimum width=2.52cm] (rem) at (3.18,3.42)
+    {\textbf{REM tạo mốc}\\Mệnh đề 3.2};
+  \node[item=proofGPS,minimum height=.89cm,minimum width=2.52cm] (reuse) at (3.18,2.34)
+    {\textbf{Giữ hay đổi mốc}\\Mệnh đề 3.3};
+  \node[item=proofGPS,minimum width=1.92cm] (e) at (5.85,2.88)
+    {Lịch sử $E$\\đã bảo vệ};
+  \foreach \m in {rem,reuse}{
+    \draw[flow=proofGPS] (x.east)--(\m.west);
+    \draw[flow=proofGPS] (\m.east)--(e.west);}
+  \node[bound=proofGPS] (gps) at (2.18,.81)
+    {\textbf{Cận GPS sau hậu xử lý}\\$e^{C_s D_\infty(X,X')}$\\Tăng theo khoảng cách};
+  \draw[flow=proofGPS] (e.south)--(5.85,1.73)-|(gps.north);
+}
+\proofstage{3}{
+  \node[item=proofBelief,minimum width=1.56cm] (belief) at (8.03,2.88)
+    {Cập nhật\\belief $b$};
+  \node[item=proofQ,minimum width=2.22cm] (q) at (10.32,2.88)
+    {\textbf{Chọn đoạn $Q$}\\Mệnh đề 3.4};
+  \node[item=proofQ,minimum width=2.31cm] (o) at (12.99,2.88)
+    {\textbf{Ghép thành $O$}\\Mệnh đề 3.5};
+  \draw[flow=black!55] (e)--(belief);
+  \draw[flow=proofQ] (belief)--(q);
+  \draw[flow=proofQ] (q)--(o);
+  \node[bound=proofQ] (cap) at (12.07,.81)
+    {\textbf{Cận Q cho cả phiên}\\$R_n$\\Không phụ thuộc khoảng cách};
+  \draw[flow=proofQ] (o.south)--(12.99,1.94)-|(cap.north);
+}
+\proofstage{4}{
+  \node[item=proofBoth,minimum width=4.66cm,minimum height=1.47cm] (joint) at (7.125,.81)
+    {\textbf{Định lý 3.1 · Toàn phiên}\\$\mathrm{LR}\leq\min\{e^{C_sD_\infty},R_n\}$\\Cùng một tỷ số, lấy cận nhỏ hơn};
+  \draw[flow=proofGPS] (gps)--(joint);
+  \draw[flow=proofQ] (cap)--(joint);
+}
+\end{tikzpicture}
+\endgroup
