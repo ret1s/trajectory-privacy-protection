@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,geometry,fancyhdr,xcolor,booktabs,tabularx,graphicx,amsmath,amssymb}
+\usepackage[unicode,hidelinks,bookmarksopen]{hyperref}
+\geometry{left=21mm,right=21mm,top=22mm,bottom=21mm,headheight=16pt,headsep=6mm,footskip=11mm}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-RegularIt,BoldItalicFont=*-SemiboldIt]
+\hypersetup{pdftitle={GeoI-BQ từ vị trí đến kết quả dịch vụ},pdfauthor={Ngô Minh Hạnh}}
+\definecolor{ink}{HTML}{172F42}\definecolor{blue}{HTML}{094A86}\definecolor{muted}{HTML}{496478}
+\definecolor{light}{HTML}{B5CAD8}\definecolor{teal}{HTML}{007562}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\topic}{}
+\newcommand{\meta}{\sffamily\fontsize{9.6}{11.7}\selectfont}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\meta\color{blue}\bfseries GeoI-BQ\quad\textcolor{muted}{\mdseries Ngô Minh Hạnh}}
+\fancyhead[R]{\meta\color{muted}\topic}
+\renewcommand{\headrule}{\color{light}\hrule width\headwidth height.5pt}
+\fancyfoot[L]{\meta\color{muted}\hyperlink{start}{Tổng quan}\quad\hyperlink{toy}{Ví dụ tính tay}\quad\hyperlink{data}{Chuyến mô phỏng}\quad\hyperlink{trace}{Sáu mốc}\quad\hyperlink{proof}{Chứng minh}\quad\hyperlink{sources}{Mã nguồn}}
+\fancyfoot[R]{\meta\color{blue}\thepage}
+\newcommand{\page}[4]{\clearpage\renewcommand{\topic}{#1}\hypertarget{#2}{}\pdfbookmark[1]{#3}{bk#2}%
+{\fontsize{20}{24}\selectfont\bfseries #3\par}{\sffamily\large\color{blue}#4\par}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par{\meta\raggedright\color{muted}#1\par}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\src}[1]{\par\vfill{\color{light}\hrule}\note{\textbf{Đối chiếu}\quad #1}}
+\newcommand{\id}[1]{{\sffamily\small\detokenize{#1}}}
+\newenvironment{tbl}[1]{\par\begingroup\sffamily\small\setlength{\tabcolsep}{4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}{\bottomrule\end{tabular*}\par\endgroup}
+\begin{document}\color{ink}
+\page{Kiến trúc · Lời trình bày}{start}{Từ một vị trí đến danh sách nhà hàng}{Người dùng muốn tìm nhà hàng gần xe. Máy chủ cần biết những gì để trả lời?}
+
+Em tách việc \textbf{lấy danh sách ứng viên} khỏi việc \textbf{quyết định địa điểm nào phù hợp nhất}. Máy chủ nhận một số vị trí truy vấn và trả về địa điểm quanh đó. Điện thoại mới là nơi biết xe đang ở đâu và người dùng muốn tìm gì. Cách tách này đặt ra hai câu hỏi. Hỏi ở đâu để lấy đủ địa điểm? Và nhìn cả chuỗi câu hỏi, máy chủ có đoán được đường đi không?
+
+\sub{Ba quyết định trên thiết bị}
+\textbf{1. Khi nào cần lấy thêm thông tin từ GPS?} Cứ một phút, nếu còn đủ ngân sách, máy xem có thể giữ mốc cũ hay cần tạo mốc mới. Mốc $Z$ nằm trên đường và đã qua cơ chế ngẫu nhiên. Gửi thẳng mốc này vẫn có bảo vệ Geo-I, nhưng máy chủ sẽ thấy mốc và chỉ trả kết quả quanh một vị trí.
+
+\textbf{2. Nên hỏi ở đâu?} Một mốc có thể xuất phát từ nhiều vị trí thật. Máy ước lượng xác suất xe ở từng vùng, gọi là belief. Từ các đoạn truy vấn đi được trên đường, máy tăng nhẹ cơ hội chọn những đoạn có triển vọng tìm đủ địa điểm. Máy chọn một lần cho ba lần gửi.
+
+\textbf{3. Nên trả gì cho người dùng?} Mỗi 20 giây, máy hỏi từ năm tọa độ, cùng sáu loại địa điểm. Máy gộp phản hồi, bỏ trùng, lọc nhà hàng rồi xếp theo vị trí thật. GPS dùng để xếp hạng không đi vào bản tin. Năm kết quả đầu chỉ dùng khi chấm Recall@5.
+
+\fig{timeline}
+\note{Chuyến ở Bảng 3.1, từ giây 0 đến 180. Dấu chấm chỉ nhịp không đọc GPS cho lớp bảo vệ. Mã đoạn đánh từ 0 trong từng thư viện. Đoạn thứ tư còn hai khung ở giây 200 và 220.}
+
+\sub{Một chi tiết đáng chỉ trên hình}
+Giây 180, máy giữ $Z$ nhưng vẫn cập nhật belief, chọn đoạn mới và phát một khung mới. Số POI trong bộ nhớ vẫn là 407. Vì vậy, nhìn số lượng POI không cho biết máy có vừa đổi mốc hay chọn đoạn mới hay không.
+\[
+ X\xrightarrow{\text{bảo vệ}} Z\xrightarrow{\text{ước lượng}} b
+ \xrightarrow{\text{chấm đoạn}}v\xrightarrow{\text{chuẩn hóa}}z
+ \xrightarrow{\text{điều chỉnh}}p\xrightarrow{\text{lấy mẫu}}Q
+ \longrightarrow U_t\xrightarrow{x_t,\psi_t}\text{danh sách}.
+\]
+\note{Chữ hoa $Z$ là tọa độ tham chiếu. Chữ thường $z$ là điểm số của đoạn. $U_t$ là tập địa điểm còn hiệu lực trên máy. Máy chủ thấy cả thời điểm, thứ tự, cấu hình truy vấn và phản hồi của chính nó.}
+\src{Trang 2 dùng dữ liệu giả định. Từ trang 3, các số liệu thực nghiệm đến từ cùng một chuyến mô phỏng SUMO. Đây là tài liệu ôn tập riêng, không thay đổi bản trình chiếu.}
+
+\page{Ví dụ tính tay · Dữ liệu giả định}{toy}{Một con đường, sáu quán, hai cách hỏi}{Giữ công thức của mô hình và thu nhỏ bản đồ để tự tính từng bước.}
+Có sáu vị trí ở $0,100,\ldots,500$ m trên đường hai chiều, mỗi vị trí có một quán cùng số thứ tự từ 0 đến 5. Xe ở $X=100$ m. Chỉ xét tìm quán gần nhất. Để thấy rõ sự khác nhau, mỗi tọa độ chỉ trả một quán. Ta cho sẵn hai đoạn đứng yên, mỗi đoạn có ba khung giống nhau. Ví dụ bỏ qua bước tìm thư viện và ngưỡng chất lượng ban đầu.
+
+\sub{Từ vị trí đến mốc}
+Với $u=0{,}01$ m$^{-1}$, trọng số REM tại $y$ bằng $e^{-|100-y|/200}$. Tổng là $2{,}9394$. Chia mỗi trọng số cho tổng ta được hàng cuối.
+\begin{tbl}{lrrrrrr}
+Vị trí (m)&0&100&200&300&400&500\\\midrule
+Trọng số&0,6065&1&0,6065&0,3679&0,2231&0,1353\\
+Xác suất (\%)&20,63&34,02&20,63&12,52&7,59&4,60\\
+\end{tbl}
+Giả sử rút được $Z=100$ m, tốn một đơn vị. Ba ô 200 m có đại diện ở 100, 300, 500 m. Theo quy tắc chia đều khối lượng cho năm ô 120 m có điểm, hai điểm đầu chia nhau một phần, bốn điểm sau mỗi điểm một phần. Gộp lại được prior $(0{,}2;0{,}4;0{,}4)$.
+
+\sub{Đảo câu hỏi để có belief}
+Giữ $Z$ cố định. Với từng giả thuyết xe ở $s$, tính lại cả mẫu số REM. Lấy prior nhân likelihood rồi chia cho tổng các tích, xấp xỉ $0{,}13685$.
+\begin{tbl}{lrrrrr}
+$s$ (m)&Tổng trọng số&$P(Z=100\mid s)$&Prior&Tích&Belief\\\midrule
+100&2,9394&0,34020&0,20&0,06804&49,72\%\\
+300&3,1720&0,11598&0,40&0,04639&33,90\%\\
+500&2,4150&0,05604&0,40&0,02242&16,38\%\\
+\end{tbl}
+
+\sub{Chọn đoạn rồi lấy kết quả}
+A hỏi ở quán 0 đến 4. B hỏi ở quán 1 đến 5. Tại $s=100$, A có đủ năm quán gần nhất còn B thiếu quán 0. Tại 300 và 500 m, B có đủ, A thiếu quán 5. Điểm $g$ gồm 90\% độ phủ và 10\% độ gần $1/(1+d_{\min}/1000)$. Chỉ A ở $s=500$ có $d_{\min}=100$ m, các trường hợp khác đều bằng 0.
+\begin{tbl}{lrrrrrr}
+Đoạn&$g(100)$&$g(300)$&$g(500)$&$v=\sum_s b_sg(s)$&$z$&$p$\\\midrule
+A&1&0,82&0,81091&0,90801&0&45\%\\
+B&0,82&1&1&0,91050&1&55\%\\
+\end{tbl}
+Nền đều nên $\mu=0{,}5$. Với $\alpha=0{,}2$, $p_B=0{,}5[1+0{,}2(1-0{,}5)]=0{,}55$. Giả sử số rút chuẩn hóa là $0{,}70$, thuộc khoảng $[0{,}45;1)$ của B. Máy nhận quán 1 đến 5. Ở GPS thật, danh sách chuẩn là $1,0,2,3,4$ theo thứ tự tăng dần khoảng cách rồi mã. Máy trả $1,2,3,4,5$. \textbf{Recall@5 bằng $4/5$.} Đoạn có kỳ vọng tốt hơn vẫn có thể bỏ sót quán.
+\sub{Sau 20 giây}
+Máy gửi khung thứ hai và chỉ dự đoán. Áp dụng công thức trang 5, các hàng của $T$ lần lượt ứng với ba điểm 100, 300 và 500 m. Mỗi hàng cho biết sẽ phân bổ khối lượng của điểm đó như thế nào.
+\[
+  b^-_{20}=b_0
+  \begin{pmatrix}
+    0{,}76105&0{,}19536&0{,}04359\\
+    0{,}06352&0{,}80945&0{,}12704\\
+    0{,}01617&0{,}14491&0{,}83892
+  \end{pmatrix}
+  \simeq(0{,}40257,\ 0{,}39527,\ 0{,}20216).
+\]
+
+
+\page{Bản đồ · Quan sát đầu tiên}{data}{Vì sao mốc đầu cách xe 123 mét?}{Mốc được lấy mẫu trực tiếp trên mạng đường. Không có bước tạo một điểm ngoài đường rồi kéo về làn gần nhất.}
+\sub{Dựng miền đầu ra trước khi có GPS}
+Đọc mạng SUMO gồm cả làn trong nút giao, giữ làn cho phép xe con. Trên làn $\ell$, lấy chiều dài lớn hơn giữa khai báo SUMO và đường gấp khúc hình học rồi tính
+\[
+ n_\ell=\max\left(1,\left\lceil\frac{\max(L_\ell,L_\ell^{\rm hình})}{40\ {\rm m}}\right\rceil\right).
+\]
+Nội suy theo chiều dài hình học ở các tỷ lệ $j/n_\ell$, từ 0 đến 1. Ví dụ làn dài 93 m có 3 khoảng, tức 4 trạng thái. Làn kế tiếp có thể có đầu mút trùng tọa độ mà vẫn giữ mã khác. Nối theo chiều làn và các kết nối SUMO cho phép, qua làn trung gian nếu có. Mỗi cung có giá thời gian bằng chiều dài chia cho tốc độ, giới hạn tối đa 8 m/s và theo tốc độ làn.
+
+\textbf{Kết quả dựng lại.} 26.028 làn, 66.189 trạng thái, 78.439 cung có hướng và 25.576 cặp tọa độ phân biệt. Đồ thị không mô phỏng chuyển làn tự do, đèn tín hiệu hay ùn tắc khi lập kế hoạch.
+
+\fig{rem}
+\note{Trái, chấm lớn và đậm hơn ứng với tọa độ có xác suất REM cao hơn, đã cộng các trạng thái trùng tọa độ. Phải, tích lũy theo khoảng cách trên toàn miền. Khung phóng to không phải ngưỡng cắt của thuật toán.}
+
+\sub{Tính xác suất của chính tọa độ đã thấy}
+Dùng khoảng cách Euclid trên mặt phẳng mét sau phép chiếu địa phương, với vĩ độ chuẩn bằng trung bình vĩ độ các trạng thái. Khoảng cách này khác chi phí lái xe một chiều. Với $a_i$ là vị trí trạng thái $i$, $m(y)$ là số trạng thái trùng $y$,
+\[
+ N(x)=\sum_{i=1}^{66189} e^{-u\|x-a_i\|/2},\qquad
+ R_x(y)=\frac{m(y)e^{-u\|x-y\|/2}}{N(x)}.
+\]
+Lúc 0 s, khoảng cách đến $Z$ đã lưu là 123,487 m. Có 7 trạng thái ở đó. Xác suất lý tưởng của \emph{tọa độ} này là $7\times0{,}539325/310{,}939136=1{,}2142\%$. Không thể xác định riêng làn đã thắng từ tọa độ này.
+
+\textbf{Trong mã.} REM xét đủ 66.189 log-trọng số, cộng nhiễu Gumbel độc lập rồi lấy chỉ số lớn nhất. Cách này tương đương phân phối trên khi tính bằng số thực lý tưởng. Không có bán kính tối thiểu buộc mốc phải cách xe một khoảng cố định.
+\src{\id{data/lane_states.py} · \id{build_lane_states}. \id{core/road_network.py} · \id{LocalProjection}. \id{core/mechanisms.py} · \id{RoadExponential._candidate_logits}, \id{_sample}.}
+
+\page{Nhịp đọc · Ngân sách GPS}{budget}{Khi nào máy giữ mốc cũ?}{Một quyết định giữ mốc cũng dùng GPS. Vì thế phải bảo vệ và tính chi phí ngay cả khi Z không đổi.}
+
+\sub{Tách nhịp phục vụ khỏi nhịp quan sát riêng}
+Cấu hình dùng 20 giây cho một khung truy vấn và 60 giây cho một lần có thể đọc GPS để bảo vệ. Như vậy cứ ba khung mới cần một quyết định riêng. Ở 8 m/s, một nhịp 20 giây cho phép mỗi điểm Q tiến tối đa 160 m theo chiều dài cung. Đây là lựa chọn thiết kế để duy trì dịch vụ và giảm số lần dùng GPS trong kênh công khai. Không có định lý tối ưu cho hai khoảng này.
+
+\textbf{Tại sao là 23 đơn vị?} Cấu hình đặt $B=0{,}24$ m$^{-1}$ và $H=12$. Đặt $u=B/(2H)=0{,}01$ m$^{-1}$. Bộ điều khiển giữ trần so sánh của cấu hình cũ, một lần tạo đầu và tối đa hai đơn vị cho mỗi lần tiếp theo trong $H$ lượt. Trần là $(2H-1)u=0{,}23$ m$^{-1}$. $H$ dùng để định cỡ, không phải lệnh dừng sau 12 lượt.
+
+\sub{Trước mỗi lần đọc, dành đủ cho nhánh tốn nhất}
+Lần đầu cần 1 đơn vị để tạo mốc bằng REM. Những lần sau phải còn ít nhất 2 đơn vị mới đọc cho lớp bảo vệ. Gọi $h$ là mốc trước. Máy lấy $\xi\sim{\rm Laplace}(0,100\,{\rm m})$ rồi so sánh
+\[
+ Y=\|x-h\|+\xi,\qquad
+ \begin{cases}
+ Y\le 200\ {\rm m}:&\text{giữ }h,\ \text{trừ 1 đơn vị},\\
+ Y>200\ {\rm m}:&\text{lấy mẫu REM mới, trừ 2 đơn vị}.
+ \end{cases}
+\]
+Khi còn 0 hoặc 1 đơn vị sau lần đầu, máy ngừng đọc GPS cho kênh này, giữ mốc và chỉ dự đoán belief. Việc gửi Q theo lịch và xếp hạng cục bộ vẫn tiếp tục. Ngân sách chọn đoạn Q được theo dõi riêng.
+
+\sub{Kiểm tra trên ba quyết định của chuyến đã lưu}
+\begin{tbl}{rrrrll}
+Giây&$d(x,h)$&$P(\text{giữ}\mid x,h)$&Điều kiện của $\xi$&Kết quả&Đơn vị còn\\\midrule
+60&476,40 m&3,15\%&$>{-}276{,}40$ m&Tạo mới&$22\to20$\\
+120&394,63 m&7,14\%&$>{-}194{,}63$ m&Tạo mới&$20\to18$\\
+180&178,03 m&59,86\%&$\le21{,}97$ m&Giữ&$18\to17$\\
+\end{tbl}
+Các xác suất tính từ hàm phân phối Laplace $F(200-d)$ với thang 100 m. Nhật ký có quyết định và chi phí. Không lưu $\xi$ hay $Y$, nên chỉ biết phía của ngưỡng, với số liệu làm tròn như trên.
+
+\textbf{Điều dễ nhầm.} Ở giây 120, xe cách \emph{mốc cũ} 394,63 m. Sau khi đổi, \emph{mốc mới} lại cách xe 476,31 m. Tạo mốc mới không bảo đảm đưa mốc về gần GPS hơn. Ngưỡng 200 m chỉ dùng trong phép thử.
+
+\sub{Nếu chuyến đi kéo dài thì sao?}
+Trong 600 giây, kể cả hai đầu, có 31 khung và 11 thời điểm đủ lịch đọc. Kể cả đổi mọi lần cũng chỉ dùng $1+10\times2=21$ đơn vị. Chuyến mẫu không chạm trần. Ví dụ giả định sau 11 lần đều tạo mốc mới, máy còn 2 đơn vị. Nếu lần thứ 12 chỉ giữ mốc, máy còn 1 đơn vị. Từ lần kế tiếp, máy không đủ 2 đơn vị để dự phòng nên chỉ dự đoán. Vì thế chuyến đi không bị giới hạn ở 600 giây, nhưng khả năng bám sát xe có thể giảm.
+\src{\id{benchmark/engines/paced_guard.py} · \id{_PublicPacing.protect_step}. \id{matched_filter.py} · \id{_MatchFixedHBound.reset}. \id{filtered_cover.py} · \id{FilteredCoverLaneDummy.protect_step}. \id{core/mechanisms.py} · \id{PrivateReuseSMREM.perturb}.}
+
+\page{Ước lượng · Không gian và chuyển động}{cells}{Ba độ phân giải cho ba công việc}{Miền tạo mốc, lưới ước lượng và bảng chấm điểm đều lấy từ bản đồ công khai. Mỗi lớp trả lời một câu hỏi khác nhau.}
+
+\textbf{1.951 ô cạnh 120 m để tạo prior.} Trên mặt phẳng mét, gán trạng thái $v$ vào ô $\lfloor a_v/120\rfloor$ theo từng trục. Mỗi ô có đường nhận khối lượng bằng nhau. Nếu có $n_c$ trạng thái trong ô $c$, mỗi trạng thái nhận $1/(1951n_c)$. Cách này giảm ảnh hưởng của chỗ có nhiều trạng thái trùng hoặc làn ngắn. Đây là giả định ban đầu, chưa hiệu chỉnh theo mật độ xe.
+
+\textbf{890 ô cạnh 200 m để ước lượng.} Chia lại bằng $\lfloor a_v/200\rfloor$. Chỉ giữ ô có trạng thái. Cộng trọng số của \emph{từng trạng thái} thuộc ô để có $\pi_i$. Chọn điểm đường trong ô gần tâm nhất, nếu hòa lấy mã nhỏ hơn. Ví dụ ô số 505 có 125 trạng thái, đại diện là 51130, prior bằng 0,13892\%. Số thứ tự ô bắt đầu từ 0.
+
+\fig{grid}
+\note{Trái, chấm xám là trạng thái đường và chấm xanh là đại diện ô. Viền cam đánh dấu hai ô dùng ở trang sau. Phải, các ô có đại diện màu cam cùng đóng góp cho điểm chấm 18. Hình chỉ vẽ ô có đường.}
+
+\textbf{36 điểm để chấm đoạn.} Lấy hộp bao các vị trí tiếp cận POI trên đường. Trên mỗi trục đặt sáu tỷ lệ $0{,}10;0{,}26;0{,}42;0{,}58;0{,}74;0{,}90$. Ghép lưới, tìm trạng thái gần nhất, bỏ trùng và điểm không có đáp án. Cộng khối lượng của các đại diện 200 m gần mỗi điểm nhất. Chẳng hạn 30 đại diện góp vào điểm 18, mã đường 54555. Việc gộp này làm sau khi cập nhật belief.
+
+\sub{Nếu chưa có Z mới, xe có thể đi đâu?}
+Gọi $d_{ij}$ là khoảng cách thẳng giữa hai đại diện. Với $0<\Delta\le120$ giây, đặt $\sigma=\max(200,4\Delta)$ và $r=8\Delta+400$ theo mét. Mã dùng
+\[
+ W_{ij}=\pi_j e^{-d_{ij}^2/(2\sigma^2)}\mathbf1\{d_{ij}\le r\},\qquad
+ T_{ij}=0{,}6\mathbf1\{i=j\}+0{,}4\,\frac{W_{ij}}{\sum_k W_{ik}}.
+\]
+Mỗi nhịp 20 s cho $\sigma=200$ m, $r=560$ m. Một phần khối lượng giữ nguyên, phần còn lại lan sang các ô lân cận, kể cả chính nó. Đây là mô hình gần đúng, có thể lan qua đường một chiều. Ràng buộc đi được trên đường áp dụng riêng khi tạo Q. Nếu $\Delta>120$, mã trộn belief cũ với prior theo tỷ trọng cũ $0{,}6^{\Delta/20}$.
+\src{\id{experiments/main_depth_study_20261014.py} · \id{generate}. \id{benchmark/anchor_belief.py} · \id{PublicAnchorModel.__init__}, \id{transition}, \id{predict}. \id{experiments/query_bundle_audit_20261010.py} · \id{resources}.}
+
+\page{Ước lượng · Phép cập nhật Bayes}{bayes}{Điều gì thay đổi ở giây 60?}{Tại ô 505, bước dự đoán làm xác suất giảm nhẹ. Chính mốc quan sát mới khiến nó tăng từ 4,63\% lên 28,49\%.}
+\fig{heat}
+\note{Ba bản đồ cùng phạm vi và thang màu căn bậc hai để nhìn rõ xác suất nhỏ. Ô viền cam là ô 505. Hình thoi là $Z$ ở giây 60. Tổng khối lượng tính trên cả 890 ô, kể cả ngoài khung hình.}
+
+\sub{Bước 1. Dự đoán từ giây 40 đến giây 60}
+Với $b^-_j=\sum_i b_iT_{ij}$, hàng 435 có 20 đích kể cả chính nó, $T_{435,435}=0{,}70985$ và $T_{435,505}=0{,}02122$. Từ riêng ô 435, ô 505 nhận $0{,}145085\times0{,}021221=0{,}003079$. Cộng mọi nguồn, ô 505 giảm từ $0{,}048454$ xuống $0{,}046350$. Hai nhịp 20 và 40 giây cũng dự đoán như vậy, không nhân lại likelihood của mốc cũ.
+
+\sub{Bước 2. Nếu xe ở ô này, có dễ quan sát được Z vừa rồi?}
+Với $s_j$ là đại diện ô, đặt $\rho_j=F_{\rm Lap(0,100)}(200-\|s_j-h\|)$. Hàm likelihood của \emph{tọa độ quan sát được} là
+\[
+ \ell_j(y)=\begin{cases}
+ R_{s_j}(y) & \text{lần đầu},\\
+ (1-\rho_j)R_{s_j}(y)& y\ne h,\\
+ \rho_j+(1-\rho_j)R_{s_j}(h)& y=h .
+ \end{cases}
+\]
+Tọa độ cũ có thể xuất hiện do giữ mốc hoặc rút mới trùng mốc. Bộ lọc dùng cả hai khả năng, dù nhật ký đánh giá biết nhánh thật. Không có lần đọc thì bỏ hẳn bước cập nhật.
+
+\sub{Bước 3. Nhân và chuẩn hóa}
+Ở ô 505, khoảng cách đến mốc cũ là 317,64 m nên $\rho=0{,}15420$. Mốc mới cách đại diện 120,84 m, có 5 trạng thái trùng. Do đó $\ell_{505}\simeq(1-0{,}15420)\,5e^{-120{,}84/200}/302{,}55=0{,}007639$. Mẫu số bên dưới cộng tất cả các ô.
+\[
+ b_{505}=\frac{b^-_{505}\ell_{505}}{\sum_i b^-_i\ell_i}
+ \simeq\frac{0{,}0463496\times0{,}00763926}{0{,}00124300}=0{,}284856.
+\]
+Ở giây 180, $y=h$. Cũng tại ô 505, likelihood là 0,89876. Khối lượng dự đoán 12,75\% tăng lên 43,13\%. \textbf{Giữ mốc vẫn cung cấp thông tin.} Các con số này là ước lượng của bộ lọc, chưa phải xác suất đã được kiểm định trên người dùng thật.
+\src{\id{benchmark/anchor_belief.py} · \id{PublicAnchorModel.emission}, \id{AnchorBelief.update}. \id{benchmark/engines/filtered_cover.py} · \id{_FilterBelief.update}. Mẫu số REM luôn tính trên 66.189 trạng thái.}
+
+\page{Lập kế hoạch · Miền lựa chọn công khai}{library}{Năm tọa độ đến từ đâu?}{Thiết bị chọn cả đoạn có ba khung. Mỗi cột trong đoạn là một chuỗi vị trí phải nối được theo chiều đường.}
+
+\sub{Lúc khởi hành, tìm những bộ năm điểm bổ sung cho nhau}
+Với mỗi trạng thái, tra trước tập ID mà máy chủ mô phỏng sẽ trả về. Các trạng thái trả đúng cùng tập được gộp lại. Có \textbf{1.024 tập khác nhau}. Mỗi tập dùng mã trạng thái đầu tiên làm đại diện. Bắt đầu với bộ rỗng, lần lượt thêm một đại diện chưa dùng, gộp các bộ trùng và giữ tối đa 24 phương án mỗi vòng. Đây là tìm kiếm theo chùm.
+
+Tiêu chí chính là tổng trọng số tham chiếu được phủ. Khi hòa, ưu tiên nhiều POI hơn rồi thứ tự mã. Sau năm vòng, giữ bộ đạt ít nhất 99\% khối lượng tham chiếu trung bình công khai. Kiểm tra thêm mỗi khung đạt điểm tốt nhất ban đầu trừ 0,005, tức khoảng 0,98851. Chuyến này có 24 đoạn đầu. Vì đã ở đúng bộ đích, năm điểm đứng yên ở cả ba khung đầu.
+
+\sub{Từ giây 60, xuất phát từ năm trạng thái vừa dùng}
+\textbf{Giữ hoặc tiến đến bộ đích.} Luôn có đoạn đứng yên. Với mỗi bộ đích, từng điểm tiến theo đường thời gian ngắn nhất, tối đa 20 giây mỗi khung. Khi không tới được đích thì giữ nguyên. Cùng tọa độ có thể có nhiều làn. Việc nối đường dùng mã làn đã chọn.
+
+\textbf{Tìm gần.} Với tám hướng cách nhau $45^\circ$, thử di chuyển một trong năm điểm hoặc lần lượt cả năm. Ưu tiên thu thêm POI, rồi độ tiến theo hướng, thời gian ngắn và mã nhỏ. \textbf{Tìm xa.} Thử năm thứ tự xoay vòng. Mỗi lượt chọn đích tối đa hóa số POI mới chia cho $1+\text{thời gian tới đích}/60$. Trừ phần các điểm đã nhắm tới khi giao đích kế tiếp.
+
+{\centering\includegraphics[width=.88\linewidth]{figures/segments.pdf}\par
+\includegraphics[width=.88\linewidth]{figures/track.pdf}\par}
+\note{Trên, dấu × chỉ POI mới, vòng tròn là điểm đầu, chấm xanh là điểm cuối. Dưới, phóng to Q4. Đoạn 48 tiến ở cả ba khung, đoạn 40 dừng sau khung đầu. Nét nối chỉ thứ tự mẫu. Cả 228 cặp chuyển trạng thái khác nhau của 141 ứng viên đã qua kiểm tra đường đi có hướng trong 20 giây.}
+
+Sau khi bỏ trùng, ở giây 60, 120 và 180 lần lượt có \textbf{52, 35 và 30 đoạn}. Ngưỡng 0,98851 chỉ áp dụng lần đầu. GPS, belief và nhu cầu thật không loại đoạn nào.
+\src{\id{benchmark/} · \id{public_pool_portfolio.py} (goals), \id{exact_public_reference.py} (certified\_goals), \id{query_segments.py} (build, advance), \id{cache_exploration.py} (move\_one), \id{targeted_cache_exploration.py} (targeted).}
+
+\page{Lập kế hoạch · Điểm và xác suất}{kernel}{Vì sao lại chọn đoạn số 10?}{Trong 24 đoạn đầu, số 4 có điểm cao nhất. Số 10 được rút trúng với xác suất 4,2361\%.}
+
+\sub{Từ bản đồ dịch vụ tới điểm $v$}
+Tại mỗi điểm chấm $s$, lập đáp án chuẩn tối đa năm POI cho từng mục đích và loại. Riêng đi ít vòng thử chín đích công khai từ lưới ba tỷ lệ 0,15, 0,50 và 0,85 trên mỗi trục bản đồ. Chia đều khối lượng lần lượt cho các mục đích, đích, loại và POI có đáp án. Tổng trọng số các POI lấy được là độ phủ $C_s$. Các mẫu số đều cố định trước khi dùng belief.
+
+Với khung $F_k$ của đoạn $a$, $D_s(F_k)$ là khoảng cách thẳng từ $s$ tới Q gần nhất. $U_k$ là hợp phản hồi dự kiến đến khung đó và cache sẵn có. Đoạn đầu chấm từng khung riêng, cả ba giống nhau.
+\[
+ g_a(s)=\frac13\sum_{k=1}^3\left(0{,}9\,C_s(U_k)+\frac{0{,}1}{1+D_s(F_k)/1000}\right),
+ \qquad v_a=\sum_{s=1}^{36}\bar b_s g_a(s).
+\]
+Với đoạn 10 ở giây 0, điểm 18 có $\bar b=0{,}700541$. Độ phủ 0,980208 và khoảng cách 1.901,96 m cho $g=0{,}916647$. Cộng đủ 36 tích thu được $v_{10}=0{,}924776524$. Hai trọng số 90/10 là lựa chọn thiết kế. Khoảng cách chỉ bổ sung thông tin khi các đoạn phủ gần như nhau.
+
+\sub{Từ điểm đến xác suất chọn}
+Đặt $L_z=65536$, $f_a=\lfloor L_z(v_a-v_{\min})/(v_{\max}-v_{\min})\rfloor$ và $z_a=f_a/L_z$. Nếu mọi điểm bằng nhau thì $f_a=0$. Lần đầu $v_{\min}=0{,}923786309$, $v_{\max}=0{,}924776709$. Dùng số chưa làm tròn cho $f_{10}=65523$, $z_{10}=0{,}999802$. Với $w$ là xác suất nền,
+\[
+ \mu=\sum_a w_az_a,\quad
+ \alpha=\frac{\varepsilon_j}{2+\varepsilon_j},\quad
+ p_a=w_a[1+\alpha(z_a-\mu)].
+\]
+Lần đầu $\varepsilon_1=1/2$, $\mu=0{,}916516$. Suy ra $p_{10}=[1+0{,}2(0{,}999802-0{,}916516)]/24=0{,}042361$.
+
+\fig{kernel}
+\note{Gạch xám là xác suất nền, chấm xanh là xác suất sau điều chỉnh. Chấm cam chỉ đoạn đã rút. Hai trục đứng khác thang. Độ chênh $v$ ban đầu rất nhỏ vẫn có thể trải hết miền $z$ sau chuẩn hóa.}
+
+Ở giây 60, nền ưu tiên địa điểm mới. Đoạn 48 có khối lượng $1+4\times17+4\times3=81$ trên tổng 1.068. Xác suất từ 7,5843\% giảm còn 7,4902\% vì $z=0{,}42984<\mu=0{,}59114$. Đoạn vẫn được chọn.
+\src{\id{benchmark/public_segment_scores.py} · \id{FixedPublicPurposeTable}. \id{defined_service_scores.py} · \id{DefinedPublicPurposeTable}. \id{cache_exploration.py} · \id{CacheExplorePolicy.public_tables}. \id{finite_query_kernel.py} · \id{quantize_scores}.}
+
+\page{Lấy mẫu · Kiểm tra từ nhật ký}{draw}{Từ xác suất đến năm điểm được gửi}{Có thể xác định đúng khoảng chứa số đã rút, dù không biết số ngẫu nhiên cụ thể.}
+\sub{Hai lý do làm thay đổi xác suất}
+Đoạn đầu dùng $m_a=1$. Từ đoạn thứ hai, đặt $m_a=1+4G_a+4J_a$ và $w_a=m_a/M$ với $M=\sum_bm_b$. $G_a$ đếm số POI dự kiến bổ sung sau ba khung. Với đoạn nhắm đích xa, $J_a$ bằng số POI mới dự kiến ở các đích chia lấy phần nguyên cho $\max(1,\lceil t_{\max}/60\rceil)$, với $t_{\max}$ là thời gian dài nhất để một điểm đến đích. Nếu nhiều phân công tạo cùng đoạn, lấy tiềm năng lớn nhất. Đoạn không có đích xa nhận $J_a=0$.
+
+Thành phần $1$ giữ khối lượng dương. Hai hệ số 4 là lựa chọn thiết kế. Lịch sử Q và phản hồi đã biết quyết định nền này. Sau đó belief mới tác động lên $p$. Không dùng GPS để loại những đoạn ở xa. Ví dụ ở giây 60, 17 POI mới là dự kiến cho \emph{cả đoạn}. Chỉ 4 POI mới đến ngay trong khung đầu.
+
+\begin{tbl}{rrrrrrrr}
+Giây & Số đoạn & Mã chọn & $m_a/M$ & $v_a$ & $z_a$ & Nền (\%) & Chọn (\%)\\\midrule
+0 &24&10&1/24&0,924777&0,999802&4,1667&4,2361\\
+60&52&48&81/1068&0,918199&0,429840&7,5843&7,4902\\
+120&35&2&37/639&0,922597&0,509460&5,7903&5,7975\\
+180&30&19&13/278&0,934728&0,999985&4,6763&4,7209\\
+\end{tbl}
+\note{Chỉ số đánh từ 0 theo thứ tự từ điển của các khung trong mỗi thư viện. Không so trực tiếp $z$ của hai lần vì cực trị chuẩn hóa khác nhau. Toàn bộ 141 ứng viên có trong \id{actions.csv}.}
+
+\sub{Chia một dãy số nguyên thành các khoảng}
+Mã tránh làm tròn xác suất khi rút đoạn. Lấy $\varepsilon$ biểu diễn bằng số thực máy không vượt phần được cấp, viết $\alpha=n/d$ chính xác dưới dạng phân số. Với $S=\sum_bm_bf_b$, đoạn $a$ nhận số vé
+\[
+ I_a=m_a[dML_z+n(Mf_a-S)],\quad N=dM^2 L_z,\quad p_a=I_a/N.
+\]
+Cộng tất cả $I_a$ được đúng $N$ vì các phần hiệu chỉnh triệt tiêu. Lấy số nguyên đều trong $[0,N)$ rồi chọn khoảng cộng dồn chứa số đó. Bộ mô phỏng lấy bit và bỏ các giá trị từ $N$ trở lên để không thiên lệch do phép chia dư.
+
+\textbf{Giây 0.} $d=5$, $M=24$, nên $N=188.743.680$. Đoạn 10 chiếm khoảng $[76.808.714,\ 84.804.031)$ gồm 7.995.317 vé. Chia cho $N$ khôi phục xác suất 4,2361\%. Đoạn đã lưu khớp cả hai biên hợp lệ của khoảng. Không suy ra được số rút chính xác.
+
+\sub{Ba khung thực sự được phát từ đoạn 48}
+\begin{tbl}{lrrrrr}
+Thời điểm&Q1&Q2&Q3&Q4&Q5\\\midrule
+60 s&57369&44066&52179&35078&48310\\
+80 s&57347&53394&28183&50804&28842\\
+100 s&36067&53398&28183&50851&48291\\
+\end{tbl}
+\note{Đây là mã trạng thái nội bộ. Máy chủ nhận tọa độ. Cột Q3 đứng yên ở hai khung cuối. Không lấy mẫu đoạn lần nữa ở giây 80 hay 100.}
+\src{\id{benchmark/targeted_cache_exploration.py} · \id{TargetedCachePolicy.public_tables}. \id{benchmark/finite_query_kernel.py} · \id{integer_weights}, \id{sample}, \id{simulator_randbelow}. \id{core/query_budget.py} · \id{PersistentQueryBudget.frame}.}
+
+\page{Dịch vụ · Phản hồi và xếp hạng}{service}{381 địa điểm nhưng chỉ đúng một nhà hàng}{Số địa điểm đã nhận và mức đáp ứng nhu cầu là hai đại lượng khác nhau.}
+
+\sub{Máy biết gì trước khi hỏi?}
+Trong benchmark, bộ lập kế hoạch có bản đồ, danh mục POI công khai, điểm tiếp cận, bảng phản hồi dự kiến và các đáp án mẫu. Danh mục có 418 POI. Dịch vụ gắn POI vào trạng thái đường gần nhất, với ngưỡng tiếp cận 250 m. Mã dựng trước danh sách theo đường có hướng bằng Dijkstra trên đồ thị đảo. Khi nhiều làn trùng tọa độ, dịch vụ ánh xạ lại tọa độ sang trạng thái gần nhất, có thể khác mã làn tạo Q.
+
+\textbf{Giây 0.} Máy gửi năm yêu cầu. Mỗi yêu cầu chứa một tọa độ, thời gian, chỉ số khoảng thời gian, sáu loại địa điểm và độ sâu phản hồi 60. Máy chủ trả chỉ số POI cho từng loại, tối đa 60 và chỉ lấy địa điểm đi tới được. Tại mỗi Q trong khung đầu, kết quả có 60 quán cà phê, 3 phòng khám, 1 trạm nhiên liệu, 7 bệnh viện, 13 nhà thuốc và 60 nhà hàng. Tổng cộng $5\times144=720$ lượt, còn 381 ID khác nhau.
+
+\sub{Máy làm gì với danh sách này?}
+Phản hồi hiện tại là hợp năm nhóm. Bộ nhớ theo phút hợp các khung của cùng $\lfloor t/60\rfloor$. Bộ nhớ phiên tích lũy từ đầu chuyến, dùng cho các con số dưới đây. Mỗi POI có một bit nên không đếm trùng. Tại GPS thật đã ánh xạ lên đường, máy giữ POI đúng loại, có chi phí hữu hạn, sắp tăng theo chi phí và phân xử hòa bằng ID gốc.
+
+\begin{tbl}{lp{11.2cm}}
+Mục đích&Chi phí dùng để xếp hạng tại thiết bị\\\midrule
+Gần nhất&Độ dài đường có hướng $d(x,p)$.\\
+Nhanh nhất&Thời gian ngắn nhất, mỗi cung tốn chiều dài chia tốc độ.\\
+Trong bán kính&Chỉ giữ $d(x,p)\le1.000$ m, rồi xếp theo $d(x,p)$.\\
+Ít vòng đường&$\max(0,d(x,p)+d(p,D)-d(x,D))$ khi các đường cần thiết tồn tại.\\
+\end{tbl}
+Đích $D$ khi đánh giá lấy từ cuối chuyến ở giây 600. Đây là giả thiết về nhu cầu cục bộ của phép đo, không đi vào chọn đoạn. Chín đích dùng lập kế hoạch ở trang 8 là các điểm công khai.
+
+\sub{Tính Recall cho đúng câu hỏi}
+Với nhà hàng gần nhất, năm mã chuẩn là \textbf{323}, 315, 317, 370, 318. Năm mã đầu trên máy là \textbf{323}, 164, 326, 316, 327. Chỉ trùng một mã nên Recall@5 bằng 20\%. Năm loại kia đều đạt 100\% trên đáp án có sẵn, kể cả loại chỉ có một POI. Trung bình sáu loại là $(5+0{,}2)/6=86{,}67\%$.
+
+\sub{Nếu biết danh mục, vì sao còn hỏi máy chủ?}
+Trong mô phỏng, chỉ ID được trả về mới đủ điều kiện để xếp hạng. Nếu thiết bị đã có toàn bộ dữ liệu tĩnh, chính xác và được quyền dùng trực tiếp, nó có thể tự trả lời mà không cần mạng. Thí nghiệm kiểm tra giao thức truy hồi dưới hạn chế trên. Dịch vụ thật có thể cần thông tin mới như tình trạng còn chỗ. Khi ấy phải kiểm tra độ tươi của dữ liệu và hiệu chỉnh lại mô hình dự báo phản hồi.
+\src{\id{benchmark/public_poi_context.py} · \id{_build}, \id{query_indices}. \id{query_purpose.py} · \id{scores}, \id{step}. \id{session_poi_cache.py} · \id{SessionCoverClient.step}. \id{public_segment_scores.py} · \id{local_sorted_pois}.}
+
+\page{Bảng 3.1 · Đối chiếu từng nhịp}{trace}{Sáu mốc trong một chuyến mô phỏng}{Nhóm cache-029, ngày 7, lượt rút 1. Tính cả các khung trung gian.}
+
+\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.12}
+\sub{1. Dữ liệu thật và mốc giữ trên máy}
+\begin{tbl}{rlllr}
+Giây&GPS (vĩ độ, kinh độ)&$Z$ (vĩ độ, kinh độ)&Quyết định&Đã chi\\\midrule
+0&(39.965994, 116.329421)&(39.966204, 116.327998)&Tạo đầu&$0\to1$\\
+20&(39.966017, 116.330826)&(39.966204, 116.327998)&Bỏ lượt&$1\to1$\\
+40&(39.966228, 116.332186)&(39.966204, 116.327998)&Bỏ lượt&$1\to1$\\
+60&(39.966262, 116.333589)&(39.966358, 116.333139)&Tạo mới&$1\to3$\\
+120&(39.966160, 116.337764)&(39.966228, 116.332174)&Tạo mới&$3\to5$\\
+180&(39.966291, 116.334262)&(39.966228, 116.332174)&Giữ&$5\to6$\\
+\end{tbl}
+\note{Dùng dấu chấm thập phân cho tọa độ. Bỏ lượt chỉ áp dụng cho lớp bảo vệ. GPS thật vẫn dùng cục bộ. Tại 60 và 120 s, xác suất REM lý tưởng của tọa độ mới, có điều kiện đã đổi, là 1,2400\% và 0,0643\%.}
+
+\sub{2. Theo dõi ô có xác suất cao nhất sau mỗi nhịp}
+\begin{tbl}{rrrrrrr}
+Giây&Ô&Trước (\%)&Dự đoán (\%)&Likelihood&Sau (\%)&Điểm 18 (\%)\\\midrule
+0&435&0,185&0,185&0,014343&20,453&70,054\\
+20&435&20,453&17,045&--&17,045&66,364\\
+40&435&17,045&14,508&--&14,508&63,164\\
+60&505&4,845&4,635&0,007639&28,486&94,874\\
+120&505&17,664&14,452&0,001829&22,324&97,694\\
+180&505&15,081&12,753&0,898761&43,134&99,772\\
+\end{tbl}
+\note{Mỗi hàng theo dõi cùng một ô từ trái qua phải, trừ cột cuối đã gộp nhiều ô. Cột trước lấy từ nhịp ngay trước đó, ví dụ 100 s cho hàng 120 s. Dấu gạch chỉ bước không có phép đo mới.}
+
+\sub{3. Khung đã gửi và kết quả thực sự thu được}
+\begin{tbl}{rrrrrrrrr}
+Giây&Đoạn&Q1&Q2&Q3&Q4&Q5&Hiện tại&Phiên\\\midrule
+0&10&4604&16238&18030&35024&36988&381&381\\
+20&10&4604&16238&18030&35024&36988&381&381\\
+40&10&4604&16238&18030&35024&36988&381&381\\
+60&48&57369&44066&52179&35078&48310&370&385\\
+120&2&2988&16974&28183&35157&46100&362&402\\
+180&19&57010&44463&48039&33448&46112&361&407\\
+\end{tbl}
+\note{Mỗi Q là mã trạng thái trước khi đổi sang tọa độ. Ví dụ Q1 ở giây 0 là (39.977062, 116.358768). Tệp dữ liệu kèm theo có đủ tọa độ của cả năm điểm ở mọi nhịp. Hai cột cuối đếm POI duy nhất.}
+
+\sub{4. Recall@5 theo nhu cầu với bộ nhớ phiên}
+\begin{tbl}{rrrrrr}
+Giây&Gần nhất&Nhanh nhất&Trong 1 km&Ít vòng&Riêng nhà hàng gần nhất\\\midrule
+0, 20, 40, 60&86,67\%&86,67\%&100\% (2/6)&86,67\%&20\%\\
+120&96,67\%&96,67\%&100\% (4/6)&100\%&80\%\\
+180&96,67\%&96,67\%&N/A (0/6)&100\%&80\%\\
+\end{tbl}
+\note{Trong ngoặc là số loại có đáp án trên sáu loại. Giây 180 không có đáp án chuẩn trong bán kính, nên không tính Recall cho mục đích này. Tại đây 407 địa điểm trong cache vẫn không tạo được một địa điểm hợp lệ trong 1 km.}
+\renewcommand{\arraystretch}{1.19}\setlength{\parskip}{5pt}
+\src{\id{thesis/generated/sample_trace.tex}. Hai bản lưu \id{main_depth_20261014_v1} và \id{paper_comparison_20261028_v1}, cùng tệp \id{families/cache-029.json.gz}.}
+
+\page{Chứng minh · Từ một mốc đến cả chuỗi}{proof}{Máy chủ phân biệt hai tuyến đến mức nào?}{Cố định cùng một đầu ra. Thay đổi giả thuyết về đầu vào và hỏi xác suất tạo đầu ra ấy có thể thay đổi bao nhiêu lần.}
+
+\sub{1. Giữ nguyên Z, thay đổi GPS}
+Thử đặt hai GPS của chuyến ở giây 0 và 20 vào \emph{cùng một lần REM đầu tiên}. Đây là phép so sánh giả định, không có lần tạo mốc ở giây 20. Hai vị trí cách nhau 119,73 m. Với cùng tọa độ $Z$ đầu tiên, tỷ số là $1{,}2142/0{,}7280\simeq1{,}668$, thấp hơn $e^{0{,}01\times119{,}73}\simeq3{,}311$.
+\[
+ \frac{R_x(y)}{R_{x'}(y)}
+ =\underbrace{\frac{e^{-u d(x,y)/2}}{e^{-u d(x',y)/2}}}_{\le e^{u d(x,x')/2}}
+ \underbrace{\frac{N(x')}{N(x)}}_{\le e^{u d(x,x')/2}}\le e^{u d(x,x')}.
+\]
+Điều làm bất đẳng thức đúng với mọi $y$ là bất đẳng thức tam giác và cùng miền đầu ra. Số trạng thái trùng tọa độ triệt tiêu. Cận cho tổng có được bằng cách đổi vai hai đầu vào và cộng bất đẳng thức từng trọng số.
+
+\sub{2. Giữ nguyên lịch sử, thay đổi GPS ở nhịp tiếp}
+Cùng mốc $h$, chênh lệch hai khoảng cách đến $h$ không vượt $d(x,x')$. So tỷ số mật độ Laplace của cùng giá trị $Y$ cho cận $e^{u d(x,x')}$. Lấy ngưỡng không tăng cận. Nếu tạo mới, nhân thêm cận REM. Xét lịch sử mở rộng gồm cả nhánh riêng tư, mỗi bước tính đúng 0, 1 hoặc 2 đơn vị trên lịch sử ấy. Dành trước cho nhánh đắt nhất giữ tổng không vượt 23 đơn vị trên mọi lịch sử.
+\fig{bounds}
+\note{Trái là số đơn vị thực chi của chuyến. Phải là cận theo lịch phân bổ công khai, không phải kết quả đo tấn công. Hai đại lượng khác đơn vị nên không cộng trực tiếp.}
+
+\sub{3. Giữ thư viện và nền, thay đổi belief}
+Với cùng lịch sử mở rộng của Q, cùng mã làn và phản hồi trước đó, mọi đoạn giữ $w_a>0$. Vì $0\le z_a,\mu\le1$, mỗi $p_a$ nằm giữa $w_a(1-\alpha)$ và $w_a(1+\alpha)$. Cộng các điều chỉnh được 0. So hai belief bất kỳ cho
+\[
+ \frac{p_a(b)}{p_a(b')}\le\frac{1+\alpha}{1-\alpha}=1+\varepsilon_j.
+\]
+Ở giây 0, đoạn 10 có nền $1/24$, nên xác suất luôn trong khoảng $[3{,}33\%;5\%]$ khi làm tròn. Xác suất thực tính 4,2361\% nằm trong khoảng. Cận tỷ số 1,5 xét hai belief, còn $4{,}2361/4{,}1667$ chỉ so một belief với nền.
+\src{\id{core/mechanisms.py} · \id{RoadExponential}, \id{PrivateReuseSMREM}. \id{benchmark/finite_query_kernel.py} · \id{FiniteCenteredKernel}. Chương 3, Mệnh đề 3.2 đến 3.4.}
+
+\page{Chứng minh · Hợp thành và Bayes}{odds}{Một lần rút cho ba khung}{Số lần lấy mẫu mới quyết định số thừa số trong cận. Số gói nhận được có thể lớn hơn nhiều.}
+
+\sub{4. Cùng một sự kiện quan sát, hai đường chứng minh}
+Với $\Gamma_Q=1$ và $\varepsilon_j=1/[j(j+1)]$, tổng phần phân bổ sau $n$ đoạn là $n/(n+1)$. Nhân các tỷ số \emph{có điều kiện} dọc cùng một lịch sử Q được $R_n=\prod_{j=1}^n(1+\varepsilon_j)$. Không giả sử các đoạn độc lập. Ba khung đã chọn là ba phần của một đầu ra. Gửi lại đúng khung theo lịch công khai không tạo thêm lần rút.
+
+Sau bốn đoạn ở giây 180, $R_4=1{,}990625$. Sau 11 đoạn của chuyến 600 giây, $R_{11}\simeq2{,}234257$. Với $j>11$, $1+1/[j(j+1)]<j^2/(j^2-1)$, nên tích phần đuôi không vượt $12/11$. Do đó $R_\infty<2{,}437372$.
+
+Ở phía GPS, đặt $D_\infty=\max_t d(x_t,x'_t)$ cho hai quỹ đạo cùng lịch. Nhân cận từng bước của lịch sử GPS đã bảo vệ rồi hậu xử lý qua bộ lập kế hoạch. Ở phía Q, cộng các lịch sử chi tiết sinh cùng sự kiện quan sát được. Nếu hai nhóm giả thiết đều đúng, với mọi sự kiện $B$ của bản ghi $O$,
+\[
+ \Pr_X(O\in B)\le
+ \min\big\{e^{0{,}23D_\infty},\,R_n\big\}\Pr_{X'}(O\in B).
+\]
+Không nhân hai cận này với nhau. Hai vế cùng giới hạn lượng thông tin về quỹ đạo trong cùng một quan sát.
+
+\fig{proof}
+\note{Trái là phép thử giả định với hai GPS thật của chuyến mô phỏng. Phải là ví dụ Bayes với prior giả định, không phải xác suất thực nghiệm của tuyến này.}
+
+\sub{Từ tỷ số sang cách diễn giải cho hội đồng}
+Nếu chỉ có hai giả thuyết và xác suất ban đầu của tuyến A là $\pi$, tỷ lệ cược sau quan sát bằng tỷ lệ cược ban đầu nhân tỷ số hợp lý. Cận hai chiều cho
+\[
+ \frac{\pi}{\pi+(1-\pi)R_n}\le P(A\mid O)\le
+ \frac{\pi R_n}{1-\pi+\pi R_n}.
+\]
+Khi $\pi=50\%$, cận trên riêng cho 11 đoạn là khoảng 69,08\%. Dùng cận chung cho mọi độ dài trong một phiên thì được 70,91\%. Khi $\pi=80\%$, cận chung có thể lên tới 90,70\%. Mô hình giới hạn phần thông tin tăng thêm, không xóa tri thức trước đó và không đặt trần 70,91\% cho Hit100.
+\src{\id{core/query_budget.py} · \id{allowance}, \id{PersistentQueryBudget.frame}. Chương 3, Mệnh đề 3.5 và Định lý 3.1. Các cận xét một phiên, lịch công khai và cùng quy luật phản hồi, không tự mở rộng sang nhiều phiên liên kết.}
+
+\page{Chứng minh · Chất lượng dịch vụ}{utility}{Khi nào có thêm POI thì tốt hơn?}{Chất lượng của một lựa chọn, chất lượng của bộ nhớ và Recall tại GPS thật trả lời ba câu hỏi khác nhau.}
+\sub{Điểm tăng ở đâu?}
+Giữ cùng lịch sử và tập đoạn, thay nền $w$ bằng $p$. Nhân công thức $p$ với $z$ rồi cộng theo đoạn cho
+\[
+ \mathbb E_p[z]-\mathbb E_w[z]=
+ \alpha\big(\mathbb E_w[z^2]-\mu^2\big)=\alpha\,{\rm Var}_w(z)\ge 0.
+\]
+Lần đầu, điểm chuẩn hóa kỳ vọng tăng từ 0,916516 lên 0,931789. Nếu thay $z$ bằng Recall thực $r$ trong phép lấy kỳ vọng, phần chênh là $\alpha\,{\rm Cov}_w(z,r)$. Dấu của hiệp phương sai chưa biết. Trong ví dụ trang 2, ưu tiên B làm Recall kỳ vọng giảm từ 90\% xuống 89\% tại xe ở 100 m.
+
+\fig{utility}
+\note{Cùng chuyến mô phỏng. Giữa giây 120 và 140, cache tăng từ 402 lên 404 POI trong khi Recall nhà hàng giảm từ 80\% xuống 60\%. Xe đã đổi vị trí nên tập chuẩn thay đổi.}
+
+\sub{Bộ nhớ giúp gì khi giữ nguyên câu hỏi?}
+Gọi $T$ là tối đa năm kết quả chuẩn, $U$ là ID hợp lệ đã nhận và $A$ là tối đa năm kết quả đầu sau khi lọc $U$. Cố định GPS, nhu cầu, dữ liệu và cả quy tắc phá hòa. Một mục trong $T\cap U$ có nhiều nhất bốn mục tốt hơn trong toàn danh mục, nên vẫn có mặt trong $A$. Với $T\ne\varnothing$,
+\[
+ {\rm Recall@5}=\frac{|T\cap A|}{|T|}=\frac{|T\cap U|}{|T|}.
+\]
+Nếu chỉ thêm POI hợp lệ, tỷ lệ này không giảm. Giây 180, không có POI đúng bán kính nên phép đo bán kính là N/A. Điều kiện này cũng giải thích vì sao không thể suy từ tỷ lệ cache đầy sang cận Recall chung.
+
+\sub{So sánh cả phiên}
+Với cùng đầu vào, luật dịch vụ và chính sách nền phụ thuộc lịch sử, $\chi^2(p_j\Vert w_j)=\alpha_j^2{\rm Var}_{w_j}(z_j)\le\alpha_j^2/4$. Lặp kỳ vọng có điều kiện cho bình phương tỷ số hợp lý, rồi dùng Cauchy--Schwarz. Với cùng thước đo $0\le h\le1$ trên đường đi, kể cả cùng quy tắc xử lý N/A,
+\[
+ |\mathbb E_{P_n}h-\mathbb E_{W_n}h|
+ \le\tfrac12\sqrt{\prod_{j=1}^n(1+\alpha_j^2/4)-1}<0{,}0553\quad(\Gamma_Q=1).
+\]
+Đây là cận chênh lệch kỳ vọng so với nền tương ứng. Muốn có cận dưới tuyệt đối cần biết chất lượng nền hoặc sai số chuyển từ proxy sang GPS thật. Một chuyến không chứng minh được hai điều đó.
+\src{\id{benchmark/finite_query_kernel.py} · \id{utility_certificate}. \id{experiments/main_depth_study_20261014.py} · \id{Utility.refs}, \id{Utility.score}. Chương 3, Định lý 3.4, Mệnh đề 3.7 và Định lý 3.5.}
+
+\page{Kiểm chứng · Giới hạn của bằng chứng}{sources}{Điều gì đã kiểm tra được trong mã?}{Đọc bảng này trước khi trả lời câu hỏi về mức độ trùng khớp giữa thuật toán, chứng minh và thực nghiệm.}
+
+\sub{Có thể tái lập từ bản lưu}
+\textbf{Nguồn.} Đã đối chiếu bản đồ, danh mục đường, bảng tham chiếu 5, bảng phản hồi 60 và bộ lọc với mã kiểm tra của lần chạy gốc. Lấy chuyến thứ nhất trong nhóm kiểm thử cache-029, ngày 7, lượt 1. Cùng GPS, cùng mốc đã lưu và cùng bản tin Q. Nhánh của GeoI-BQ là \id{cache_target_g1} trong nghiên cứu gốc và \id{geoi_bq} trong phép so sánh.
+
+\textbf{Phát lại.} Dựng prior, dự đoán và cập nhật từ $Z$ đã lưu tại đủ 10 nhịp, không lấy mẫu lại. Đối chiếu bốn thư viện theo kích thước, điểm từng đoạn, điểm nguyên, tổng số vé và đoạn đã phát. So mặt nạ POI của cả ba chế độ bộ nhớ, đáp án và Recall của từng mục đích ở từng nhịp. Ở giây 100 chỉ thử khôi phục cache. Lần chạy này không kiểm chứng việc khôi phục toàn bộ trạng thái GPS, belief và ngân sách khi thiết bị khởi động lại.
+
+\textbf{Sai khác về nhãn.} Chương trình sinh dữ liệu ban đầu ghi 30 trong trường độ sâu của yêu cầu, nhưng hàm dịch vụ dùng bảng 60. Lần so sánh chuẩn hóa trường này thành 60 cho mọi phương pháp. Kết quả ID và Recall khớp cả hai bản. Vì vậy các bảng trong tài liệu dùng độ sâu 60.
+
+\sub{Những giả thiết cần nói rõ}
+\textbf{Định lý và số học máy.} REM lý tưởng có xác suất dương trên toàn miền. Gumbel của NumPy có độ chính xác hữu hạn, nên không thể dựa vào việc duyệt hết trạng thái để chứng nhận riêng tư thuần túy cho mã. Kernel Q dùng vé nguyên chính xác với giả thiết bit đều độc lập. Bộ sinh giả ngẫu nhiên trong mô phỏng không tự chứng nhận giả thiết đó.
+
+\textbf{Không có đường tắt từ GPS đến bản tin.} Chứng minh cần giữ lịch đọc và gửi công khai, dùng cùng quy luật phản hồi, điều kiện hóa cả làn Q trước đó và cache rồi mới bỏ thông tin nội bộ. GPS và yêu cầu thật chỉ đi vào bảo vệ đầu vào hoặc xử lý cục bộ. Nếu tự gửi thêm truy vấn khi thiếu kết quả, phải phân tích lại. Tài khoản, IP, thời gian chạy vật lý và suy luận từ hành vi ngoài phiên không nằm trong cận.
+
+\textbf{Dữ liệu thiếu.} Không có khóa riêng, nhiễu Laplace, các mẫu Gumbel hay số vé thực rút. Không gán một trạng thái REM cụ thể khi nhiều mã trùng tọa độ. Belief và xác suất được tính lại từ dữ liệu đã lưu. Không gán ý định tìm nhà hàng cho người lái xe, đây là một câu hỏi đánh giá có sẵn trên cùng GPS.
+
+\sub{Tra cứu nhanh theo câu hỏi}
+\begin{tbl}{lp{11.0cm}}
+Cần kiểm tra&Điểm vào trong mã nguồn\\\midrule
+Cấu hình và nhịp&\id{experiments/main_depth_study_20261014.py} · \id{CONFIG}, \id{generate}\\
+Độ sâu 60&\id{experiments/public_depth_resources_20261014.py} · \id{resources}\\
+Phản hồi thực tế&\id{experiments/paper_comparison_20261028.py} · \id{replay}\\
+Tái lập ví dụ&\id{experiments/review_geoi_bq_trace.py} · \id{resources}, \id{choices}, \id{replay}\\
+Đồ thị và bản đồ&\id{experiments/plot_geoi_bq_trace.py} · \id{rem}, \id{heat}, \id{segments}, \id{kernel}\\
+\end{tbl}
+\src{Các đường dẫn chi tiết đặt ở cuối từng trang. Tệp \id{trace.json.gz} chứa cả phân phối 890 ô, khung truy vấn, danh sách địa điểm và đáp án. Xem \id{actions.csv} cho 141 ứng viên và \id{timeline.csv} cho từng nhịp.}
+
+\end{document}
