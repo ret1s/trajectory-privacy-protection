@@ -124,23 +124,19 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 
 \begin{talkframe}{Bối cảnh và phạm vi bài toán}
 \begin{columns}[c,onlytextwidth]
-\column{.44\linewidth}
-{\small
-\accenttext{Dịch vụ dựa trên vị trí (LBS)}\par
-\textit{Location-Based Services}\par\smallskip
-Tìm đường, dẫn đường và tìm kiếm địa điểm quan tâm (POI, \textit{Point of Interest}).\par
+\column{.47\linewidth}
+{\fontsize{9.5}{11.6}\selectfont\raggedright
+Các \accenttext{dịch vụ dựa trên vị trí} (LBS, \textit{Location-Based Services}) giúp người dùng tìm đường, dẫn đường và tìm kiếm \accenttext{địa điểm quan tâm} (POI, \textit{Point of Interest}).\par
 \smallskip
 Google Maps, Apple Maps, Baidu Maps.\par
 \medskip
-\visible<2->{\textbf{Dẫn đường trên thiết bị}\par
-Với GPS và bản đồ đã tải, thiết bị có thể tự tính đường đi.\par}
+\visible<2->{Để dẫn đường, ta có thể \textbf{tải trước bản đồ} và dùng GPS ngay trên thiết bị.\par}
 \medskip
-\visible<3->{\textbf{Tìm trạm sạc thuận đường}\par
-Khi xe di chuyển, ứng dụng có thể truy vấn máy chủ nhiều lần để cập nhật kết quả.\par}}
-\column{.538\linewidth}
+\visible<3->{Để tìm \textbf{trạm sạc thuận tiện và còn khả dụng} khi xe di chuyển, ứng dụng cần cập nhật thông tin từ máy chủ LBS.\par}}
+\column{.51\linewidth}
 \centering
 % Schematic road network. Each vertical arrow links a query location to the service.
-\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+\begin{tikzpicture}[x=.96cm,y=.96cm,>=Stealth,font=\small,
   road/.style={line width=3pt,linegray!70,line join=round},
   visit/.style={circle,draw=white,line width=1pt,fill=bk,inner sep=2.5pt},
   ask/.style={{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]},bk!75,dashed,line width=.65pt},
@@ -171,21 +167,20 @@ Khi xe di chuyển, ứng dụng có thể truy vấn máy chủ nhiều lần �
 \end{scope}}
 \end{tikzpicture}
 \end{columns}
-\visible<4->{\bridge{Làm thế nào để bảo vệ tính riêng tư về quỹ đạo khi người dùng liên tục tìm kiếm địa điểm?}}
+\visible<4->{\medskip{\color{linegray}\hrule}\smallskip
+{\small Luận văn tập trung \accenttext{bảo vệ tính riêng tư về quỹ đạo} trong quá trình \accenttext{truy vấn liên tục các địa điểm quan tâm}, hay \textit{Continuous POI Queries}.\par}}
 \end{talkframe}
 
 \begin{talkframe}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}
 \begin{columns}[c,onlytextwidth]
-\column{.44\linewidth}
-{\small
-\textbf{Một lần truy vấn}\par
-Ứng dụng thường gửi vị trí GPS hiện tại đến máy chủ LBS để nhận kết quả. Một vị trí riêng lẻ có thể chưa tiết lộ nhiều thông tin.\par
+\column{.47\linewidth}
+{\fontsize{9.5}{11.8}\selectfont\raggedright
+Thông thường, người dùng gửi \textbf{tọa độ GPS hiện tại} đến máy chủ LBS để nhận kết quả truy vấn. Một vị trí riêng lẻ có thể chưa tiết lộ nhiều thông tin về người dùng.\par
 \medskip
-\visible<2->{\accenttext{Cả chuỗi truy vấn}\par
-Từ lịch sử các lần hỏi, người quan sát có thể nhận ra thói quen đi lại và suy đoán nơi ở hoặc nơi làm việc.\par}}
-\column{.538\linewidth}
+\visible<2->{Tuy nhiên, từ \accenttext{toàn bộ lịch sử truy vấn}, bên quan sát có thể dần tái dựng quỹ đạo di chuyển, từ đó suy ra thói quen sinh hoạt, nơi ở, nơi làm việc và những thông tin nhạy cảm khác.\par}}
+\column{.51\linewidth}
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+\begin{tikzpicture}[x=.96cm,y=.96cm,>=Stealth,font=\small,
   road/.style={line width=3pt,linegray!70,line join=round}]
 \introstreets
 \visible<2->{\draw[bk,dashed,line width=1.4pt,line join=round]
@@ -199,15 +194,8 @@ Từ lịch sử các lần hỏi, người quan sát có thể nhận ra thói 
 \begin{visibleenv}<3->
 \medskip
 {\color{linegray}\hrule}
-\vspace{3.5mm}
-\begin{columns}[T,onlytextwidth]
-\column{.25\linewidth}\centering
-{\Large\accenttext{1,5 triệu}\par}{\small người dùng di động}
-\column{.35\linewidth}\centering
-{\Large\accenttext{4}\par}{\small quan sát ngẫu nhiên về vị trí và thời gian}
-\column{.36\linewidth}\centering
-{\Large\accenttext{95\%}\par}{\small dấu vết có thể phân biệt duy nhất trong tập dữ liệu}
-\end{columns}
+\medskip
+{\small Nghiên cứu của de Montjoye và cộng sự (2013) trên dữ liệu của \accenttext{1,5 triệu người dùng} cho thấy chỉ với \accenttext{bốn quan sát ngẫu nhiên về vị trí và thời gian}, nhóm tác giả đã có thể phân biệt duy nhất \accenttext{khoảng 95\% dấu vết di chuyển} trong tập dữ liệu này.\par}
 \medskip
 \def\mobilitysource{[12] de Montjoye et al. (2013). Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports, 3, 1376.}
 \sourcevi{\fontsize{8}{9.6}\selectfont\alt<3->{\href{https://doi.org/10.1038/srep01376}{\mobilitysource}}{\mobilitysource}}
@@ -218,29 +206,30 @@ Từ lịch sử các lần hỏi, người quan sát có thể nhận ra thói 
 % The footer is typeset after Beamer advances the overlay counter.
 \alt<4->{\gdef\introbrand{GeoI-BQ}}{\gdef\introbrand{}}
 \begin{columns}[T,onlytextwidth]
-\column{.46\linewidth}\textbf{Vấn đề nghiên cứu}
-\column{.48\linewidth}\visible<3->{\textbf{Đóng góp của luận văn}}
+\column{.465\linewidth}\textbf{Hai vấn đề nghiên cứu}
+\column{.475\linewidth}\visible<3->{\accenttext{Hai đóng góp của luận văn}}
 \end{columns}
 \smallskip
 {\color{linegray}\hrule}
 \medskip
+{\fontsize{10}{12.4}\selectfont
 \begin{columns}[c,onlytextwidth]
-\column{.46\linewidth}
-\pair{Khó so sánh các phương pháp}{Các công trình khác nhau về mục tiêu bảo vệ, giả thiết về bên quan sát, dạng dữ liệu công bố và thước đo.}
-\column{.06\linewidth}\centering\visible<3->{\large\color{bk}$\longrightarrow$}
-\column{.48\linewidth}
-\visible<3->{\pair{\accenttext{Khung đánh giá chung}}{Hệ thống hóa bài toán và đề xuất cách đánh giá chung cho các phương pháp bảo vệ quỹ đạo.}}
+\column{.465\linewidth}\raggedright
+Các công trình khác nhau về mục tiêu bảo vệ, giả thiết về bên quan sát, dữ liệu công bố và thước đo. Vì vậy, rất khó \textbf{so sánh hiệu quả giữa các phương pháp}.
+\column{.055\linewidth}\centering\visible<3->{\large\color{bk}$\longrightarrow$}
+\column{.475\linewidth}\raggedright
+\visible<3->{Thứ nhất là \accenttext{hệ thống hóa bài toán bảo vệ quỹ đạo} và đề xuất một \accenttext{khung đánh giá chung}.}
 \end{columns}
 \medskip
 {\visible<2->{\color{linegray}\hrule}}
 \medskip
 \begin{columns}[c,onlytextwidth]
-\column{.46\linewidth}
-\visible<2->{\pair{Rủi ro khi ghép các truy vấn}{Dù từng vị trí đã được bảo vệ, tương quan về không gian và thời gian giữa các truy vấn vẫn có thể làm lộ đường đi.}}
-\column{.06\linewidth}\centering\visible<4->{\large\color{bk}$\longrightarrow$}
-\column{.48\linewidth}
-\visible<4->{\pair{\accenttext{Phương pháp GeoI-BQ}}{Đưa ra bảo đảm toán học về tính riêng tư cho toàn bộ phiên tương tác và đánh giá sự đánh đổi giữa tính riêng tư, chất lượng dịch vụ và chi phí truy vấn.}}
-\end{columns}
+\column{.465\linewidth}\raggedright
+\visible<2->{Ngay cả khi từng vị trí đã được bảo vệ, bên quan sát vẫn có thể khai thác \textbf{tương quan về không gian và thời gian} giữa các lần truy vấn để suy ra quỹ đạo.}
+\column{.055\linewidth}\centering\visible<4->{\large\color{bk}$\longrightarrow$}
+\column{.475\linewidth}\raggedright
+\visible<4->{Thứ hai là đề xuất \accenttext{phương pháp GeoI-BQ} với bảo đảm toán học về tính riêng tư cho \accenttext{toàn bộ phiên tương tác}, đồng thời đánh giá sự đánh đổi giữa tính riêng tư, chất lượng dịch vụ và chi phí truy vấn.}
+\end{columns}}
 \end{talkframe}
 
 \phase{1}{Công trình liên quan và khoảng trống nghiên cứu}
