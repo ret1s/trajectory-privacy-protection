@@ -509,38 +509,61 @@ Dung lượng yêu cầu và phản hồi, kể cả các gói chèn thêm.\par}
 \end{talkframe}
 
 \begin{talkframe}{Từ GPS đến phân phối vị trí trên mạng đường}
-\bodyvi\textbf{Trước khi đọc GPS,} máy kiểm tra lịch và ngân sách. Nếu bỏ qua lần đọc, máy chỉ dự đoán.\par\medskip
+\bodyvi
+\textbf{Trước khi đọc GPS,} máy kiểm tra lịch và ngân sách. Khi bỏ qua lần đọc, máy chỉ dự đoán.\par\medskip
 \begin{columns}[T,onlytextwidth]
-\column{.473\linewidth}
-\accenttext{1. Tạo mốc bằng REM}\par
-{\bodyvi Road Exponential Mechanism chọn trạng thái $v$ trên mạng đường công khai $V$.\par}
-\mathvi{R_u(v\mid x)=\frac{\exp(-u\|x-a_v\|_2/2)}
-{\sum_{w\in V}\exp(-u\|x-a_w\|_2/2)}}
-{\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
-\draw[linegray,line width=2pt] (0,.42)--(5.95,.42) (1,.12)--(1,.78) (2.32,.10)--(2.32,.84) (4.95,.11)--(4.95,.79);
-\fill[gps] (1.52,.42) circle (2.1pt);
-\node[text=gps,above] at (1.52,.49) {$x_t$};
-\foreach \x/\s in {.25/2,1.00/3.5,2.32/3,3.36/2,4.95/1.5,5.78/1.2}
-  \fill[zcol] (\x,.42) circle (\s pt);
-\end{tikzpicture}\par
-{\bodyvi Các mốc $\textcolor{zcol}{Z_t}=a_{V_t}$ gần \gpsx{} dễ được chọn hơn.\par}
-}
-\column{.494\linewidth}
+\column{.48\linewidth}
+\accenttext{1. REM chọn một mốc trên đường}\par
+Ví dụ ba vị trí, $u=0{,}01\,\mathrm m^{-1}$. Giả sử lần đầu lấy được mốc ở mét thứ 100.
+\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\draw[linegray,line width=2.5pt] (.1,0)--(6.35,0);
+\foreach \x/\lab in {.55/{0 m},2.33/{100 m},5.89/{300 m}}{
+\fill[gps] (\x,0) circle (2pt);
+\node[below] at (\x,-.035) {\lab};}
+\draw[zcol,thick,fill=white] (2.33,0) circle (4pt);
+\fill[zcol] (2.33,0) circle (2pt);
+\node[above,text=zcol] at (2.33,.07) {$Z$};
+\end{tikzpicture}
+\mathvi{R_u(v\mid x)=\frac{e^{-u\,d(x,a_v)/2}}{\sum_{w\in V}e^{-u\,d(x,a_w)/2}}}
+\column{.48\linewidth}
 \begin{visibleenv}<2->
-\accenttext{2. Giữ hay đổi mốc cũ $h$?}
-\mathvi{D_t=\mathbf1[\|x_t-h\|_2+\xi_t>\theta]}
-{\bodyvi $\xi_t\sim\operatorname{Lap}(0,1/u)$, ngưỡng $\theta=200$ m.\par\smallskip
-$D_t=0$ giữ $h$. Nếu $D_t=1$, lấy mẫu REM mới. Kiểm tra và lấy mẫu đều tốn ngân sách.\par\par}
+\accenttext{2. Lần sau, giữ hay đổi mốc $h$?}
+\mathvi{Y=d(x_t,h)+\xi_t,\quad \xi_t\sim\mathrm{Lap}(0,1/u)}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node (d) at (3.32,1.23) {So khoảng cách đã nhiễu với ngưỡng};
+\node[methodstep] (keep) at (1.56,0) {Giữ $h$ · tốn $u$};
+\node[methodstep] (fresh) at (5.04,0) {Lấy $Z$ mới · tốn $2u$};
+\draw[routeflow] (d.south) -| (keep.north);
+\draw[routeflow] (d.south) -| (fresh.north);
+\node[right,font=\smallmeta] at (1.58,.69) {$\le 200$ m};
+\node[right,font=\smallmeta] at (5.08,.69) {$>200$ m};
+\end{tikzpicture}
 \end{visibleenv}
 \end{columns}
-\medskip
+\smallskip
 \begin{visibleenv}<3->
 {\color{linegray}\hrule}\smallskip
-\accenttext{3. Cập nhật belief bằng bộ lọc Bayes}\par
-\mathvi{b_t^-(s)=\sum_r b_{t-1}(r)T_{\Delta t}(r,s)
-\qquad\visible<4->{b_t(s)\propto b_t^-(s)\,\ell_t(Z_t\mid s,h)}}
-{\bodyvi Mô hình chuyển động dự đoán phân phối mới. \visible<4->{Kết quả kiểm tra giúp cập nhật cả khi giữ mốc cũ.}\par}
+\accenttext{3. Belief · Xe có thể ở đâu?}\qquad Ví dụ ở lần lấy mốc đầu tiên, $Z=100$ m.\par
+\begin{columns}[c,onlytextwidth]
+\column{.46\linewidth}
+\mathvi{b^-_t(s)=\sum_r b_{t-1}(r)T_{\Delta t}(r,s)}
+\visible<4->{\mathvi{b_t(s)\propto b^-_t(s)\,\ell_t(Z_t\mid s,h)}}
+\column{.53\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\smallmeta]
+\foreach \x/\lab in {2.65/{0 m},4.46/{100 m},6.27/{300 m}}
+\node at (\x,1.14) {\lab};
+\node[anchor=west] at (0,.70) {Trước};
+\visible<4->{\node[anchor=west] at (0,.16) {Sau khi có $Z$};}
+\foreach \x/\a/\b/\lab in {1.86/.50/.4554/{45,54},3.67/.30/.4175/{41,75},5.48/.20/.1271/{12,71}}{
+\fill[muted!18] (\x,.5) rectangle ++(3.16*\a,.39);
+\node at (\x+.79,.70) {\pgfmathparse{int(100*\a+.5)}\pgfmathresult\%};
+\visible<4->{\fill[gps!24] (\x,-.04) rectangle ++(3.16*\b,.39);
+\node[text=bk,font=\smallmeta\bfseries] at (\x+.79,.16) {\lab\%};}}
+\end{tikzpicture}
+\end{columns}
 \end{visibleenv}
 \end{talkframe}
 
@@ -556,30 +579,42 @@ $D_t=0$ giữ $h$. Nếu $D_t=1$, lấy mẫu REM mới. Kiểm tra và lấy m�
  \node[text=qcol] at (\x,.10) {5 tọa độ};
 }
 \end{tikzpicture}\par
-\raggedright\smallskip
+\raggedright
 \begin{columns}[T,onlytextwidth]
-\column{.49\linewidth}
+\column{.48\linewidth}
 \begin{visibleenv}<2->
-\pair{\accenttext{Thư viện đoạn khả thi}}{\bodyvi Mạng đường và lịch sử các đoạn đã chọn, kể cả làn đường và phản hồi, xác định tập ứng viên chung. Belief không loại đoạn nào.}
+\accenttext{Hai đoạn khả thi A và B}\par
+{\bodyvi Cùng mạng đường và lịch sử công khai.\par}
 \end{visibleenv}
 \begin{visibleenv}<3->
-\mathvi{v_a=\sum_s b(s)\,g_a(s)}
-{\bodyvi $b(s)$ là xác suất ở trạng thái $s$. Điểm $g_a(s)$ ước lượng khả năng truy hồi của đoạn $a$ tại đó.\par}
-\end{visibleenv}
-\column{.477\linewidth}
-\begin{visibleenv}<3->
-\visible<4->{\accenttext{Lấy mẫu bằng centered kernel}
-\mathvi{p_a=w_a[1+\alpha_j(z_a-\mu)]}}
-{\bodyvi\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
-Ví dụ ở lần chọn đầu & Đoạn A & Đoạn B\\\midrule
-Điểm kỳ vọng $v_a$ &0,686 & 0,543\\
-Điểm chuẩn hóa $z_a$ & 1 & 0\\
-Xác suất nền $w_a$ & 50\% & 50\%\\
-\visible<4->{Xác suất chọn $p_a$} & \visible<4->{\accenttext{55\%}} & \visible<4->{\accenttext{45\%}}\\\bottomrule
+{\bodyvi
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Vị trí giả định & 0 m & 100 m & 300 m\\\midrule
+\accenttext{Belief $b$} & 45,54\% & 41,75\% & 12,71\%\\
+Điểm $g_A$ & 0,9 & 0,6 & 0,2\\
+Điểm $g_B$ & 0,3 & 0,7 & 0,9\\\bottomrule
 \end{tabularx}\par}
+\mathvi{v_a=\sum_s b(s)\,g_a(s)}
+\end{visibleenv}
+\column{.48\linewidth}
+\begin{visibleenv}<3->
+\accenttext{Điểm truy hồi kỳ vọng}\par
+{\bodyvi A đạt $0{,}686$, B đạt $0{,}543$. Sau khi chuẩn hóa, $z_A=1$ và $z_B=0$.\par}
+\end{visibleenv}
+\begin{visibleenv}<4->
+\mathvi{p_a=w_a[1+\alpha_1(z_a-\mu)]}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\labelx/\aa/\bb in {.72/Nền/50/50,0/{Sau điều chỉnh}/55/45}{
+\node[anchor=west,inner xsep=0pt] at (0,\y) {\labelx};
+\fill[qcol] (2.2,\y-.25) rectangle (2.2+.045*\aa,\y+.25);
+\fill[bk] (2.2+.045*\aa,\y-.25) rectangle (6.7,\y+.25);
+\node[white] at (2.2+.0225*\aa,\y) {A \aa\%};
+\node[white] at (6.7-.0225*\bb,\y) {B \bb\%};}
+\end{tikzpicture}\par
+{\bodyvi $\mu=\sum_a w_a z_a=0{,}5$, $\alpha_1=0{,}2$.\par}
 \end{visibleenv}
 \end{columns}
-\visible<4->{\bridge{Với $\mu=\sum_a w_a z_a=0{,}5$ và $\alpha_1=0{,}2$, đoạn A được ưu tiên. Cả hai vẫn có thể được chọn.}}
+\visible<4->{\bridge{Belief gán xác suất cho vị trí của xe. Tỷ lệ 55\% và 45\% áp dụng cho hai đoạn Q.}}
 \end{talkframe}
 
 \begin{talkframe}{Truy hồi và xếp hạng địa điểm trên thiết bị}
@@ -599,18 +634,29 @@ Xác suất nền $w_a$ & 50\% & 50\%\\
 \draw[routeflow,gps] (g)--(e);
 \draw[routeflow] (d)--(e);\draw[routeflow] (e)--(f);}
 \end{tikzpicture}\par\medskip
-\raggedright
-\begin{columns}[T,onlytextwidth]
-\column{.482\linewidth}
-\pair{\accenttext{Cùng yêu cầu tại mỗi tọa độ}}{\small Máy chủ trả tối đa 60 kết quả cho mỗi loại trong 6 loại địa điểm.}
-\mathvi{5\times6\times60=1\,800}
-{\small Đây là số lượt POI tối đa trong một khung trước khi loại trùng.\par}
-\column{.485\linewidth}
-\begin{visibleenv}<2->
-\pair{\accenttext{418 POI khác nhau trong danh mục}}{\small Mô phỏng cho phép dùng toàn bộ danh mục để lập kế hoạch. Bộ nhớ chỉ giữ các POI đã nhận, còn hiệu lực và đã loại trùng.}
-\end{visibleenv}
-\end{columns}
-\visible<3->{\bridge{Trên thiết bị, người dùng có thể tìm nơi gần nhất, đến nhanh nhất, trong bán kính đã chọn hoặc ít phải đi vòng nhất.}}
+\raggedright\bodyvi
+\textbf{Mỗi khung} hỏi 6 loại địa điểm, tối đa 60 kết quả mỗi loại tại mỗi Q. Trần phản hồi là $5\times6\times60=1\,800$ lượt.\par
+\medskip
+\accenttext{Ví dụ rút gọn · Mã trạm càng nhỏ thì càng gần xe}\par
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\lab/\ids/\stepnum in {1.36/{Hai phần phản hồi}/{6,2,3,5,2,7,8,5}/1,.68/{Gộp, chỉ giữ một bản}/{6,2,3,5,7,8}/2,0/{Xếp theo GPS thật}/{2,3,5,6,7,8}/3}{
+\visible<\stepnum->{
+\node[anchor=west] at (0,\y) {\lab};
+\foreach \id [count=\i from 0] in \ids {
+\node[minimum width=.7cm,minimum height=.48cm,draw=linegray] at (4.08+.78*\i,\y) {\id};
+\ifdim\y pt>1pt
+\ifnum\i>3
+\ifnum\id=2 \visible<2->{\node[fill=zcol!15,text=zcol,minimum width=.7cm,minimum height=.48cm] at (4.08+.78*\i,\y) {\bfseries\id};}\fi
+\ifnum\id=5 \visible<2->{\node[fill=zcol!15,text=zcol,minimum width=.7cm,minimum height=.48cm] at (4.08+.78*\i,\y) {\bfseries\id};}\fi
+\fi\fi
+\ifdim\y pt=0pt \node[fill=gps!12,text=bk,minimum width=.7cm,minimum height=.48cm] at (4.08+.78*\i,\y) {\bfseries\id};\fi}}}
+\draw[muted] (6.81,1.08)--(6.81,1.64);
+\visible<2->{\node[anchor=west,text=zcol] at (10.06,1.36) {Trạm 2 và 5 bị lặp.};
+\node[anchor=west] at (10.06,.68) {Còn 6 trạm khác nhau.};}
+\visible<3->{\node[anchor=west,text=bk] at (10.06,0) {Gần nhất đến xa nhất.};}
+\end{tikzpicture}\par\raggedright
+\visible<3->{\textbf{Thiết bị trả danh sách đã lọc và sắp xếp.} Chỉ khi đánh giá Recall@5 mới xét năm kết quả đầu.}
 \end{talkframe}
 
 \phase{2}{Mô phỏng SUMO trên mạng đường Bắc Kinh, © OpenStreetMap contributors}
@@ -637,21 +683,46 @@ POI trong bộ nhớ&381&\visible<2->{381}&\visible<2->{381}&\visible<3->{385}&\
 \phase{3}{Tính riêng tư · Nhánh GPS · Mệnh đề 3.2}
 \begin{talkframe}{REM bảo toàn Geo-I trên mạng đường}
 \bodyvi
-Với cùng bối cảnh, xác suất thấy cùng chuỗi truy vấn dưới $X$ và $X'$ chênh nhau bao nhiêu lần?
-\par\smallskip
-\splitpair{\textcolor{zcol}{Nhánh GPS · Mệnh đề 3.2 và 3.3}}{Từ mốc $Z$ đến lịch sử đã bảo vệ $E$.}{\textcolor{qcol}{Nhánh Q · Mệnh đề 3.4 và 3.5}}{Từ một đoạn Q đến chuỗi quan sát $O_n$.}
+\accenttext{Cùng một đầu ra, hai giả thuyết về GPS}\qquad Ví dụ REM trên ba vị trí đường, $u=0{,}01\,\mathrm m^{-1}$.\par
 \medskip
+\begin{columns}[T,onlytextwidth]
+\column{.49\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\draw[linegray,line width=2.6pt] (.2,2.25)--(6.58,2.25);
+\foreach \x/\lab in {.46/0,2.41/100,6.31/300}{
+\fill[zcol] (\x,2.25) circle(2pt);
+\node[below,text=zcol] at (\x,2.22) {\lab{} m};}
+\draw[gps,->,>=Stealth] (.46,2.69)--(.46,2.36);
+\draw[bk,->,>=Stealth] (1.045,2.69)--(1.045,2.36);
+\node[gps,anchor=west] at (.1,2.89) {$x$};
+\node[bk,anchor=west] at (.86,2.89) {$x'$};
+\node[anchor=west] at (1.79,2.87) {Hai GPS cách nhau 30 m};
+\visible<2->{
+\node[anchor=west,font=\smallmeta] at (0,1.44) {Xác suất chọn cùng mốc $Z=100$ m};
+\foreach \y/\c/\val/\lab/\pct in {.89/gps/.3315/{$x=0$ m}/{33,15},.28/bk/.3862/{$x'=30$ m}/{38,62}}{
+\node[anchor=west] at (0,\y) {\lab};
+\fill[\c] (1.78,\y-.14) rectangle ++(8.2*\val,.28);
+\node[anchor=west,text=\c] at (1.86+8.2*\val,\y) {\pct\%};}}
+\end{tikzpicture}
+\column{.47\linewidth}
+\textbf{Hai cách xét cùng chuỗi truy vấn}\par
+\textcolor{zcol}{GPS $\to$ lịch sử bảo vệ $E$}\quad MĐ 3.2, 3.3\par
+\textcolor{qcol}{Đoạn Q $\to$ lịch sử quan sát $O_n$}\quad MĐ 3.4, 3.5\par
 \begin{visibleenv}<2->
-\accenttext{Điều kiện Geo-I}\quad Với $d=d(x,x')$ và mọi tập đầu ra $B$, $\Pr[M(x)\in B]\le e^{ud}\Pr[M(x')\in B]$.
-\mathvi{w_v(x)=e^{-u\,d(x,a_v)/2},\qquad N(x)=\sum_{v\in V}w_v(x),\qquad R_u(v\mid x)=\frac{w_v(x)}{N(x)}}
+\smallskip
+\accenttext{Với cùng tập ứng viên $V$}
+\mathvi{w_v(x)=e^{-u\,d(x,a_v)/2},\quad N(x)=\sum_{v\in V} w_v(x)}
+\mathvi{R_u(v\mid x)=w_v(x)/N(x)}
 \end{visibleenv}
+\end{columns}
 \begin{visibleenv}<3->
-Bất đẳng thức tam giác cho $|d(x,a_v)-d(x',a_v)|\le d$. Đổi vai $x,x'$ rồi cộng theo $v$ để chặn $N(x')$.
-\mathvi{\boxed{\frac{R_u(v\mid x)}{R_u(v\mid x')}=
-\underbrace{\textcolor{zcol}{\frac{w_v(x)}{w_v(x')}}}_{\le\,e^{ud/2}}\cdot
-\underbrace{\textcolor{qcol}{\frac{N(x')}{N(x)}}}_{\le\,e^{ud/2}}
-\ \le e^{ud}}}
-\textbf{Miền đường $V$ hữu hạn, khác rỗng và chung cho hai GPS.} Cộng theo các trạng thái trong $B$ cho cận Geo-I. Ánh xạ trạng thái $v$ sang tọa độ $Z$ là hậu xử lý.
+\smallskip
+Bất đẳng thức tam giác cho $|d(x,a_v)-d(x',a_v)|\le d(x,x')=d$. Đổi vai hai GPS và cộng theo $v$ để chặn tổng.
+\mathvi{\frac{R_u(v\mid x')}{R_u(v\mid x)}
+=\underbrace{\textcolor{zcol}{\frac{w_v(x')}{w_v(x)}}}_{\le e^{ud/2}}\,
+\underbrace{\textcolor{qcol}{\frac{N(x)}{N(x')}}}_{\le e^{ud/2}}\le e^{ud}
+\qquad\boxed{\frac{38{,}62}{33{,}15}\approx1{,}165<e^{0{,}3}\approx1{,}350}}
+Cận đúng theo cả hai chiều. Cộng trên tập trạng thái sinh ra cùng sự kiện $Z\in B$ cho cận Geo-I.
 \end{visibleenv}
 \end{talkframe}
 
@@ -659,231 +730,319 @@ Bất đẳng thức tam giác cho $|d(x,a_v)-d(x',a_v)|\le d$. Đổi vai $x,x'
 \begin{talkframe}{Từ phép thử giữ mốc đến ngân sách cả phiên}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
-\column{.54\linewidth}
-\accenttext{Giữ cố định mốc cũ $h$}\par
-Đặt $g_h(x)=d(x,h)$. Bất đẳng thức tam giác cho
-\mathvi{|g_h(x)-g_h(x')|\le d(x,x').}
-\visible<2->{Với $Y_x=g_h(x)+\operatorname{Lap}(0,1/u)$, tỷ số mật độ là
-\mathvi{\frac{f_x(y)}{f_{x'}(y)}=e^{u(|y-g_h(x')|-|y-g_h(x)|)}\le e^{u d(x,x')}.}
-Quyết định $\mathbf 1[Y_x>200\,\mathrm m]$ là hậu xử lý.}
-\column{.425\linewidth}
+\column{.505\linewidth}
+\accenttext{Nếu đổi mốc ngay khi vượt 200 m?}\par
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\draw[linegray,line width=2pt] (.1,.4)--(6.88,.4);
+\draw[muted,dashed] (3.51,-.06)--(3.51,1.11);
+\node[above] at (3.51,.99) {Ngưỡng 200 m};
+\fill[gps] (2.27,.4) circle(2.4pt);\fill[bk] (4.75,.4) circle(2.4pt);
+\node[above,gps] at (2.27,.42) {190 m};
+\node[above,bk] at (4.75,.42) {210 m};
+\node[left,fill=white] at (1.73,.4) {Giữ};
+\node[right,fill=white] at (5.29,.4) {Đổi};
+\end{tikzpicture}\par
+Với cùng mốc $h$, đặt $g_h(x)=d(x,h)$.
+\mathvi{|g_h(x)-g_h(x')|\le d(x,x')}
+\column{.465\linewidth}
 \begin{visibleenv}<2->
-\accenttext{Chi phí tại mỗi mốc thời gian}\par
-\begin{tabularx}{\linewidth}{@{}Ycr@{}}\toprule
-Thao tác & $c_i$ & Chi phí\\\midrule
-Tạo mốc đầu & 1 & $u$\\
-Kiểm tra rồi giữ & 1 & $u$\\
-Kiểm tra rồi đổi & 2 & $2u$\\
-Bỏ qua cập nhật & 0 & 0\\\bottomrule
-\end{tabularx}
+\accenttext{Cộng nhiễu trước khi quyết định}\par
+$Y_x=g_h(x)+\mathrm{Lap}(0,1/u)$, $u=0{,}01\,\mathrm m^{-1}$.
+\mathvi{\frac{f_x(y)}{f_{x'}(y)}\le e^{u\,d(x,x')}}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\dist/\keep/\fresh in {.62/190/54.76/45.24,0/210/45.24/54.76}{
+\node[anchor=west] at (0,\y) {\dist{} m};
+\fill[qcol] (1.36,\y-.245) rectangle (1.36+.051*\keep,\y+.245);
+\fill[zcol] (1.36+.051*\keep,\y-.245) rectangle (6.46,\y+.245);
+\node[white,font=\smallmeta] at (1.36+.0255*\keep,\y) {Giữ \pgfmathprintnumber[use comma,precision=1]{\keep}\%};
+\node[white,font=\smallmeta] at (6.46-.0255*\fresh,\y) {Đổi \pgfmathprintnumber[use comma,precision=1]{\fresh}\%};}
+\end{tikzpicture}\par
+So với ngưỡng là hậu xử lý. Kiểm tra tốn $u$, tạo thêm một mốc tốn thêm $u$.
 \end{visibleenv}
 \end{columns}
 \begin{visibleenv}<3->
-\smallskip
-Với cùng lịch sử $e$, nhân các xác suất có điều kiện. Đặt $d_i=d(x_i,x'_i)$ và $D_\infty=\max_i d_i$.
-\mathvi{\log\frac{\Pr_X(E=e)}{\Pr_{X'}(E=e)}
-\le u\sum_i c_i(e)d_i\le uD_\infty\sum_i c_i(e)\le MuD_\infty\le\boxed{C_sD_\infty}}
-\textbf{Trước khi đọc GPS,} thiết bị phải đủ ngân sách cho nhánh tốn nhất. Nếu thiếu, thiết bị bỏ qua cập nhật. Với $M=23$ và $u=0{,}01\,\mathrm m^{-1}$, cấu hình này có $C_s=Mu=0{,}23\,\mathrm m^{-1}$.
+\medskip
+\accenttext{Chuyến ở Bảng 3.1}\quad
+$0$ s · tạo $1u$\quad $\longrightarrow$\quad $60$ s · đổi $+2u$\quad $\longrightarrow$\quad $120$ s · đổi $+2u$\quad $\longrightarrow$\quad $180$ s · giữ $+u$\par
+\begin{tikzpicture}[x=.605cm,y=1cm,font=\smallmeta]
+\foreach \i in {1,...,23}{\fill[linegray!55] (\i-.9,0) rectangle ++(.9,.22);}
+\visible<3->{\foreach \i/\c in {1/zcol,2/gps,3/zcol,4/gps,5/zcol,6/gps}{\fill[\c] (\i-.9,0) rectangle ++(.9,.22);}}
+\end{tikzpicture}\par
+\textbf{6 trên 23 đơn vị.} Màu cam là tạo mốc, màu xanh là kiểm tra. Chỉ đọc GPS nếu đủ cho nhánh tốn nhất.
+\mathvi{\log\frac{\Pr_X(E=e)}{\Pr_{X'}(E=e)}\le u\sum_i c_i(e)d(x_i,x'_i)
+\le uD_\infty\sum_i c_i(e)\le\boxed{C_sD_\infty},\quad C_s=23u=0{,}23\,\mathrm m^{-1}}
 \end{visibleenv}
 \end{talkframe}
 
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.4}
 \begin{talkframe}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}
 \bodyvi
-\accenttext{Cùng lịch sử mở rộng} gồm các đoạn đã chọn, trạng thái làn đường và phản hồi. Hai belief $b,b'$ dùng cùng tập đoạn và cùng trọng số $w_a>0$, $\sum_a w_a=1$.
-\mathvi{z_a\in[0,1],\qquad \mu=\sum_a w_a z_a,\qquad p_a=w_a[1+\alpha(z_a-\mu)],\qquad\alpha=\frac{\varepsilon}{2+\varepsilon}}
+\accenttext{Cùng lịch sử mở rộng}\quad Giữ nguyên các đoạn trước, trạng thái làn đường và phản hồi. Hai belief dùng chung tập đoạn khả thi và phân phối nền $w_a>0$.\par
+\medskip
+\begin{columns}[c,onlytextwidth]
+\column{.50\linewidth}
+\textbf{Ví dụ hai đoạn ở slide 12}\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\labelx/\aa/\bb/\stepnum in {1.6/{Nền}/50/50/1,.85/{$b$ ưu tiên A}/55/45/2,.1/{$b'$ ưu tiên B}/45/55/2}{
+\visible<\stepnum->{
+\node[anchor=west] at (0,\y) {\labelx};
+\fill[qcol] (2.05,\y-.27) rectangle (2.05+.049*\aa,\y+.27);
+\fill[bk] (2.05+.049*\aa,\y-.27) rectangle (6.95,\y+.27);
+\node[white] at (2.05+.0245*\aa,\y) {A \aa\%};
+\node[white] at (6.95-.0245*\bb,\y) {B \bb\%};}}
+\end{tikzpicture}\par
+\visible<2->{Điểm chuẩn hóa đổi từ $(1,0)$ sang $(0,1)$. Ở lần đầu, $\varepsilon=0{,}5$, $\alpha=0{,}2$.}
+\column{.455\linewidth}
 \begin{visibleenv}<2->
-\begin{columns}[T,onlytextwidth]
-\column{.48\linewidth}
-\accenttext{Tổng phần điều chỉnh bằng 0}
-\mathvi{\sum_a p_a=1+\alpha\Big(\sum_a w_a z_a-\mu\sum_a w_a\Big)=1}
-\column{.49\linewidth}
-\accenttext{Mọi đoạn vẫn có xác suất dương}
-\mathvi{0<w_a(1-\alpha)\le p_a\le w_a(1+\alpha)}
-\end{columns}
-Vì $-1\le z_a-\mu\le1$ và $0\le\alpha<1$, không belief nào có thể loại một đoạn khỏi tập ứng viên.
+\accenttext{Chuyển xác suất, giữ tổng bằng 1}
+\mathvi{\mu=\sum_a w_a z_a,\qquad\alpha=\frac{\varepsilon}{2+\varepsilon}}
+\mathvi{p_a=w_a[1+\alpha(z_a-\mu)]}
+Vì $\sum_a w_a(z_a-\mu)=0$, các điều chỉnh bù nhau. Với $0\le z_a\le1$,
+\mathvi{0<w_a(1-\alpha)\le p_a\le w_a(1+\alpha).}
 \end{visibleenv}
+\end{columns}
 \begin{visibleenv}<3->
-\keyeq{\frac{p_a(b)}{p_a(b')}\le\frac{w_a(1+\alpha)}{w_a(1-\alpha)}
-=\boxed{\frac{1+\alpha}{1-\alpha}=1+\varepsilon\le e^\varepsilon}}
-\textbf{Cận này vẫn đúng khi belief chỉ là xấp xỉ.} Sai số belief có thể làm giảm chất lượng truy hồi, nhưng cận dựa vào miền điểm số, phân phối nền chung và phép lấy mẫu đúng.
+\medskip
+\accenttext{Cả hai phân phối vị trí đều có thể dẫn đến lựa chọn A. Xác suất thay đổi tối đa bao nhiêu lần?}
+\mathvi{\frac{p_a(b)}{p_a(b')}\le\frac{w_a(1+\alpha)}{w_a(1-\alpha)}=1+\varepsilon
+\qquad\boxed{\frac{55\%}{45\%}\approx1{,}22<1{,}50}}
+Cận dựa vào miền điểm số và phân phối nền chung, vẫn đúng khi belief là xấp xỉ.
 \end{visibleenv}
 \end{talkframe}
 
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.5}
 \begin{talkframe}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}
 \bodyvi
+\accenttext{Mỗi phút chọn một đoạn gồm ba khung.}\quad Bốn lần chọn trong ví dụ ở Bảng 3.1.\par
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \j/\xx/\t/\eps/\bound in {1/1.7/0/{0,5000}/{1,500},2/5.25/60/{0,1667}/{1,750},3/8.80/120/{0,0833}/{1,896},4/12.35/180/{0,0500}/{1,991}}{
+\node at (\xx,1.34) {$A_{\j}$ · \t{} s};
+\foreach \k in {-1,0,1}{\fill[qcol] (\xx+.56*\k-.18,.86) rectangle ++(.36,.22);}
+\ifnum\j<4\draw[routeflow] (\xx+.92,.97)--(\xx+2.62,.97);\fi
+\visible<2->{\node[text=bk] at (\xx,.52) {$\varepsilon_{Q,\j}=\eps$};}
+\visible<3->{\node[text=qcol] at (\xx,.07) {$R_{\j}\approx\bound$};}}
+\end{tikzpicture}\par\raggedright
 \begin{columns}[T,onlytextwidth]
-\column{.602\linewidth}
-\accenttext{Điều kiện trên cùng lịch sử $H_{j-1}$}
+\column{.485\linewidth}
+\accenttext{So sánh trên cùng lịch sử $H_{j-1}$}
 \mathvi{\frac{\Pr_X(A_j=a_j\mid H_{j-1})}{\Pr_{X'}(A_j=a_j\mid H_{j-1})}\le 1+\varepsilon_{Q,j}}
-Nhân các tỷ số có điều kiện rồi chiếu xuống chuỗi quan sát. Các đoạn có thể phụ thuộc lẫn nhau.
+Nhân các tỷ số có điều kiện. Không cần giả sử các đoạn độc lập.
+\column{.485\linewidth}
 \begin{visibleenv}<2->
-\mathvi{\varepsilon_{Q,j}=\frac{\Gamma_Q}{j(j+1)}=\Gamma_Q\!\left(\frac1j-\frac1{j+1}\right)}
-\mathvi{\sum_{j=1}^n\varepsilon_{Q,j}=\Gamma_Q\frac{n}{n+1}\le\Gamma_Q}
-\end{visibleenv}
-\column{.343\linewidth}
-\begin{visibleenv}<2->
-\accenttext{Phân bổ khi $\Gamma_Q=1$}\par
-\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
-$j$ & $\varepsilon_{Q,j}$ & Tích lũy\\\midrule
-1 & 0,5000 & 0,5000\\
-2 & 0,1667 & 0,6667\\
-3 & 0,0833 & 0,7500\\
-4 & 0,0500 & 0,8000\\
-5 & 0,0333 & 0,8333\\
-$\infty$ & $\to0$ & $\to1$\\\bottomrule
-\end{tabularx}
+\accenttext{Ngân sách giảm dần khi $\Gamma_Q=1$}
+\mathvi{\varepsilon_{Q,j}=\frac1j-\frac1{j+1},\quad \sum_{j=1}^n\varepsilon_{Q,j}=\frac{n}{n+1}}
+\begin{tikzpicture}[x=6.68cm,y=1cm,font=\smallmeta]
+\foreach \a/\b/\c in {0/.5/bk,.5/.66667/gps,.66667/.75/qcol,.75/.8/zcol,.8/1/linegray!55}{
+\fill[\c] (\a,0) rectangle (\b,.24);}
+\node[below,anchor=north west] at (0,0) {Đã phân bổ 80\% sau 4 đoạn};
+\node[below,anchor=north east] at (1,0) {Còn 20\%};
+\end{tikzpicture}
 \end{visibleenv}
 \end{columns}
 \begin{visibleenv}<3->
-\mathvi{R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})\le e^{\sum_j\varepsilon_{Q,j}}\le e^{\Gamma_Q}
-\qquad\quad \Gamma_Q=1:\ \boxed{R_\infty\le R_{11}\cdot12/11<2{,}437372}}
-\textbf{Mức thích nghi giảm dần.} Cùng lịch sử thì phản hồi có cùng quy luật. Gửi lại dùng đoạn cũ. Khởi động lại vẫn giữ bộ đếm.
+\mathvi{R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})\le e^{\Gamma_Q}
+\qquad\boxed{\Gamma_Q=1:\quad R_n\le R_\infty\le R_{11}\cdot12/11<2{,}437372}}
+\textbf{Càng về sau, belief càng ít ảnh hưởng.} Gửi lại dùng đoạn cũ. Khởi động lại vẫn giữ bộ đếm trong phiên.
 \end{visibleenv}
 \end{talkframe}
 
 \phase{3}{Tính riêng tư · Định lý 3.1 · Mục 3.5.5}
 \begin{talkframe}{Hai cận cho cùng một chuỗi quan sát}
 \bodyvi
-\begin{columns}[T,onlytextwidth]
-\column{.49\linewidth}
-\textcolor{zcol}{\textbf{Từ lịch sử đã bảo vệ $E$ · MĐ 3.2 và 3.3}}\par
-Khi biết $e$ và bối cảnh $C$, các bước tiếp theo dùng chung quy luật $K$ cho cả hai quỹ đạo.
-\mathvi{\Pr_X(O_n\in B)=\int K(B\mid e,C)\,dP_X(e)}
+\begin{columns}[c,onlytextwidth]
 \column{.47\linewidth}
+\textcolor{zcol}{\textbf{Cận GPS · Mệnh đề 3.2 và 3.3}}\par
+Cùng lịch sử bảo vệ $e$ và bối cảnh $C$ thì quy luật sinh truy vấn $K$ giống nhau.
+\mathvi{\Pr_X(O_n\in B)=\int K(B\mid e,C)\,dP_X(e)}
+Hậu xử lý giữ cận $C_sD_\infty$.\par\medskip
 \begin{visibleenv}<2->
-\textcolor{qcol}{\textbf{Từ các đoạn Q · MĐ 3.4 và 3.5}}\par
-Sau khi gộp các lịch sử cho cùng quan sát, cận tích vẫn đúng với mọi sự kiện $B$.
+\textcolor{qcol}{\textbf{Cận Q · Mệnh đề 3.4 và 3.5}}\par
+Gộp các lịch sử có cùng đầu ra vẫn giữ cận tích.
 \mathvi{\Pr_X(O_n\in B)\le R_n\Pr_{X'}(O_n\in B)}
 \end{visibleenv}
-\end{columns}
+\column{.49\linewidth}
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\bodyvi]
-\path[use as bounding box] (-7,0) rectangle (7,1.03);
-\node[text=zcol] (l) at (-3.8,.77) {Hậu xử lý giữ cận $C_s D_\infty$};
-\visible<2->{\node[text=qcol] (r) at (3.65,.77) {Cận trực tiếp $\log R_n$};}
-\visible<3->{\node[inner sep=2pt,font=\bodyvi\bfseries] (c) at (0,.19) {Cùng sự kiện $O_n\in B$};
-\draw[->,zcol,thick] (l.south) |- (c.west);
-\draw[->,qcol,thick] (r.south) |- (c.east);}
+\begin{tikzpicture}[x=.72cm,y=1.68cm,font=\smallmeta,>=Stealth]
+\draw[muted,->] (0,0)--(8.63,0) node[below left] {$D_\infty$ (m)};
+\draw[muted,->] (0,0)--(0,1.65) node[above right] {Cận trên của log tỷ số xác suất};
+\draw[zcol,thick] (0,0)--(6.7,1.541);
+\node[zcol,right] at (4.8,1.4) {$0{,}23D_\infty$};
+\foreach \x in {0,2,6}{\draw[muted] (\x,0)--(\x,-.035) node[below] {\x};}
+\visible<2->{
+\draw[qcol,thick] (0,.89092)--(8.28,.89092);
+\node[qcol,anchor=south west,inner sep=2pt] at (0,.92) {$\log(2{,}437372)$};}
+\visible<3->{
+\draw[bk,line width=1.65pt] (0,0)--(3.87357,.89092)--(8.28,.89092);
+\draw[bk,dashed] (3.87357,0)--(3.87357,.89092);
+\node[below,bk] at (3.87357,-.03) {3,874};
+\fill[bk] (3.87357,.89092) circle(2pt);
+\node[bk,anchor=west] at (4.27,.61) {Cận nhỏ hơn};}
 \end{tikzpicture}\par
+{\smallmeta $C_s=0{,}23\,\mathrm m^{-1}$, $\Gamma_Q=1$. Cận Q chung cho mọi $n$.\par}
+\end{columns}
 \begin{visibleenv}<3->
-\keyeq{\boxed{\Pr_X(O_n\in B)\le
- e^{\min\{C_sD_\infty(X,X'),\,\log R_n\}}\Pr_{X'}(O_n\in B)}}
-\raggedright
-Với $C_s=0{,}23\,\mathrm m^{-1}$, hai cận dùng $\log(2{,}437372)$ và $C_sD_\infty$ giao nhau ở khoảng \textbf{3,874 m}. Xa hơn, cận Q chặt hơn.
-\sourcevi{Cơ chế xác suất lý tưởng trong một phiên, với các giả thiết ở Mục 3.1.5 của luận văn.}
+\smallskip
+\accenttext{Cả hai cùng chặn một sự kiện quan sát được. Khi đủ cả hai nhóm giả thiết, lấy cận nhỏ hơn.}
+\mathvi{\boxed{\Pr_X(O_n\in B)\le e^{\min\{C_sD_\infty(X,X'),\,\log R_n\}}\Pr_{X'}(O_n\in B)}}
+\sourcevi{Với $n$ hữu hạn, cận Q có thể chặt hơn đường trên hình. Giả thiết cho một phiên ở Mục 3.1.5.}
 \end{visibleenv}
 \end{talkframe}
 
 \phase{3}{Tính riêng tư · Diễn giải theo Bayes · Mục 3.5.6}
 \begin{talkframe}{Từ xác suất ban đầu đến xác suất sau quan sát}
 \bodyvi
-Với hai tuyến A và B, đặt $\pi=\Pr(A\mid C)$ sau khi đã biết bối cảnh công khai $C$. Gọi $O$ là chuỗi quan sát.
-\mathvi{\underbrace{\frac{\Pr(A\mid O,C)}{1-\Pr(A\mid O,C)}}_{\text{Tỷ lệ cược sau quan sát}}
-=\underbrace{\frac{\pi}{1-\pi}}_{\text{Tỷ lệ cược ban đầu}}
-\cdot\underbrace{\frac{\Pr(O\mid A,C)}{\Pr(O\mid B,C)}}_{\text{Tỷ số xác suất}}\le\frac{\pi}{1-\pi}\,R_n}
-\medskip
-\begin{visibleenv}<2->
-\begin{columns}[T,onlytextwidth]
-\column{.48\linewidth}
-\accenttext{Xác suất hậu nghiệm của tuyến A}
-\mathvi{\boxed{\Pr(A\mid O,C)\le\frac{R_n\pi}{1-\pi+R_n\pi}}}
-\column{.48\linewidth}
-\accenttext{Đúng hai tuyến, ban đầu ngang nhau}
-\mathvi{\pi=\tfrac12,\quad\Gamma_Q=1,\quad
-\frac{R_n}{1+R_n}<70{,}91\%}
-\end{columns}
-\end{visibleenv}
-\begin{visibleenv}<3->
-\centering
-\begin{tikzpicture}[x=.68cm,y=.55cm,font=\bodyvi]
-\draw[linegray,line width=3pt,line join=round] (0,0)--(2,0)--(3,.6)--(4.4,.6);
-\draw[linegray,line width=3pt,line join=round] (2,0)--(3,-.6)--(4.4,-.6);
-\draw[bk,thick] (0,0)--(2,0)--(3,.6)--(4.4,.6);
-\draw[muted,dashed,thick] (2,0)--(3,-.6)--(4.4,-.6);
+\begin{columns}[c,onlytextwidth]
+\column{.32\linewidth}
+\begin{tikzpicture}[x=.66cm,y=.75cm,font=\bodyvi]
+\draw[linegray,line width=3pt,line join=round] (0,0)--(2,0)--(3,.69)--(4.4,.69);
+\draw[linegray,line width=3pt,line join=round] (2,0)--(3,-.69)--(4.4,-.69);
+\draw[bk,thick] (0,0)--(2,0)--(3,.69)--(4.4,.69);
+\draw[muted,dashed,thick] (2,0)--(3,-.69)--(4.4,-.69);
 \fill[bk] (1,0) circle (1.7pt);
-\node[right,bk] at (4.4,.6) {Tuyến A};
-\node[right] at (4.4,-.6) {Tuyến B};
-\end{tikzpicture}\qquad
-\begin{tikzpicture}[x=7.55cm,y=1cm,font=\bodyvi]
-\draw[linegray,thick] (0,0)--(1,0);
-\draw[bk,line width=2.5pt] (.2909,0)--(.7091,0);
-\foreach \x/\t in {0/{0\%},.2909/{29,09\%},.5/{50\%},.7091/{70,91\%},1/{100\%}}{
-\draw[bk] (\x,-.065)--(\x,.065);\node[below] at (\x,-.055) {\t};}
-\node[above,bk] at (.5,.025) {Khoảng hậu nghiệm của mỗi tuyến};
+\node[right,bk] at (4.4,.69) {Tuyến A};
+\node[right] at (4.4,-.69) {Tuyến B};
+\end{tikzpicture}
+\column{.65\linewidth}
+\accenttext{Giả sử chỉ có hai tuyến.} Sau khi biết bối cảnh $C$, xác suất ban đầu của A là $\pi$. Máy chủ thấy chuỗi $O$.
+\mathvi{\underbrace{\frac{\Pr(A\mid O,C)}{\Pr(B\mid O,C)}}_{\text{Tỷ lệ cược sau}}
+=\underbrace{\frac{\pi}{1-\pi}}_{\text{Tỷ lệ cược trước}}
+\cdot\underbrace{\frac{\Pr(O\mid A,C)}{\Pr(O\mid B,C)}}_{\text{Tỷ số xác suất}}\le\frac{\pi}{1-\pi}\,R_n}
+\end{columns}
+\begin{visibleenv}<2->
+\medskip
+\accenttext{Cận dưới và cận trên của xác suất tuyến A sau quan sát}\qquad $\Gamma_Q=1,\quad R_n<2{,}437372$.\par
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\p/\lo/\hi/\pr/\low/\high/\stepnum in {1.15/.5/.2909/.7091/50/{29,09}/{70,91}/2,0/.8/.6214/.9070/80/{62,14}/{90,70}/3}{
+\visible<\stepnum->{
+\node[anchor=west] at (0,\y) {Ban đầu \pr\%};
+\draw[linegray,line width=1.2pt] (3,\y)--(13.94,\y);
+\draw[bk,line width=3pt] (3+10.94*\lo,\y)--(3+10.94*\hi,\y);
+\fill[zcol] (3+10.94*\p,\y) circle(2.7pt);
+\node[above,text=zcol] at (3+10.94*\p,\y+.015) {\pr\%};
+\node[below,bk] at (3+10.94*\lo,\y) {\low\%};
+\node[below,bk] at (3+10.94*\hi,\y) {\high\%};}}
 \end{tikzpicture}\par
-\raggedright\textbf{Cận giới hạn bằng chứng bổ sung từ truy vấn.} Nếu một tuyến đã có xác suất ban đầu cao, hậu nghiệm có thể vượt 70,91\%. Con số này không phải tỷ lệ định vị đúng trong 100 m.
+\mathvi{\frac{\pi}{\pi+(1-\pi)R_n}\le\Pr(A\mid O,C)\le\frac{R_n\pi}{1-\pi+R_n\pi}}
 \end{visibleenv}
+\visible<3->{\textbf{70,91\% chỉ áp dụng khi hai tuyến ban đầu ngang nhau.} Đây là cận xác suất của một giả thuyết sau quan sát, khác với tỷ lệ định vị trúng trong 100 m.}
 \end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.4 · Mục 3.6.1}
 \begin{talkframe}{Điểm lập kế hoạch tăng thì Recall có tăng không?}
 \bodyvi
-Giữ cùng lịch sử và trạng thái thiết bị trước khi chọn đoạn. So sánh xác suất đã điều chỉnh $p$ với phân phối nền $w$. Với mỗi đoạn $a$, ta có $p_a-w_a=\alpha w_a(z_a-\mu)$.
-\mathvi{\mathbb E_p[f]-\mathbb E_w[f]=\sum_a(p_a-w_a)f_a
-=\alpha\sum_a w_a(z_a-\mu)f_a}
-\mathvi{=\alpha\big(\mathbb E_w[zf]-\mathbb E_w[z]\mathbb E_w[f]\big)=\boxed{\alpha\operatorname{Cov}_w(z,f)}}
-\begin{columns}[T,onlytextwidth]
-\column{.465\linewidth}
-\begin{visibleenv}<2->
-\accenttext{Điểm dùng để chọn đoạn ($f=z$)}
-\mathvi{\Delta_z=\alpha\operatorname{Var}_w(z)\ge0}
-Điểm kỳ vọng không giảm. Nếu mọi đoạn có cùng điểm thì phân phối giữ nguyên.
-\end{visibleenv}
+\accenttext{Cùng trạng thái, hai cách chọn đoạn}\quad Trở lại ví dụ A và B. Giữ điểm chuẩn hóa $z_A=1$, $z_B=0$.\par
+\mathvi{\Delta_f=\mathbb E_p[f]-\mathbb E_w[f]=\alpha\sum_a w_a(z_a-\mu)f_a=\alpha\operatorname{Cov}_w(z,f)}
+\begin{columns}[c,onlytextwidth]
 \column{.49\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node[anchor=west,font=\bodyvi\bfseries] at (0,2.97) {Xác suất chọn đoạn};
+\foreach \y/\labelx/\aa/\bb in {2.37/Nền/50/50,1.72/Belief/55/45}{
+\node[anchor=west] at (0,\y) {\labelx};
+\fill[qcol] (1.42,\y-.23) rectangle (1.42+.052*\aa,\y+.23);
+\fill[bk] (1.42+.052*\aa,\y-.23) rectangle (6.62,\y+.23);
+\node[white] at (1.42+.026*\aa,\y) {A \aa\%};
+\node[white] at (6.62-.026*\bb,\y) {B \bb\%};}
+\visible<2->{
+\node[anchor=west] at (0,.94) {Điểm kỳ vọng};
+\node[bk] at (3.23,.94) {0,50};\draw[routeflow] (3.97,.94)--(4.95,.94);
+\node[qcol,font=\bodyvi\bfseries] at (5.78,.94) {0,55};}
+\visible<3->{
+\node[anchor=west] at (0,.25) {Recall kỳ vọng};
+\node[bk] at (3.23,.25) {70\%};\draw[routeflow] (3.97,.25)--(4.95,.25);
+\node[zcol,font=\bodyvi\bfseries] at (5.78,.25) {69\%};}
+\end{tikzpicture}
+\column{.48\linewidth}
+\begin{visibleenv}<2->
+\accenttext{Với chính điểm lập kế hoạch}
+\mathvi{\Delta_z=\alpha\operatorname{Var}_w(z)\ge0}
+Đoạn A có điểm cao hơn nên được ưu tiên.\par
+\end{visibleenv}
 \begin{visibleenv}<3->
-\accenttext{Chất lượng thực tế của đoạn ($f=r$)}
+\medskip
+\accenttext{Với chất lượng tại GPS thật}
 \mathvi{\Delta_r=\alpha\operatorname{Cov}_w(z,r)}
-Khi $\alpha>0$, chất lượng tăng, giữ nguyên hay giảm tùy theo dấu của hiệp phương sai.
+Giả sử A tìm lại 3 trạm trong 5 trạm chuẩn, B tìm lại 4. Ưu tiên A làm giảm Recall kỳ vọng.
 \end{visibleenv}
 \end{columns}
-\visible<3->{\bridge{Kết quả này chỉ xét một lần chọn. Đoạn được chọn còn làm thay đổi bộ nhớ POI và các đoạn khả thi ở lần kế tiếp.}}
+\begin{visibleenv}<3->
+\mathvi{0{,}55\times60\%+0{,}45\times80\%=69\%}
+\textbf{Ví dụ tính tay cho một lần chọn.} Hiệu quả cả phiên còn phụ thuộc vào các đoạn sau và bộ nhớ.
+\end{visibleenv}
 \end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Mệnh đề 3.7 · Mục 3.6.2}
 \begin{talkframe}{Khi nào độ phủ của bộ nhớ bằng Recall@5?}
 \bodyvi
-Cùng GPS, nhu cầu, bộ lọc và thứ tự xếp hạng, kể cả cách xử lý đồng hạng. Dữ liệu địa điểm phải đầy đủ, còn hiệu lực. Tập tham chiếu $T_t$ khác rỗng.
-\par\medskip
+Cùng GPS, nhu cầu và quy tắc xếp hạng, kể cả khi bằng điểm. Giả sử trạm 1 gần nhất, tiếp đến là trạm 2, 3, \ldots\par
+\medskip
 \centering
-\begin{tikzpicture}[x=.84cm,y=.81cm,font=\bodyvi]
-\foreach \row/\lab/\arr in {2/{Năm nhà thuốc tham chiếu $T_t$}/{A,B,C,D,E},1/{Đã về thiết bị $U_t$}/{B,C,E,F,G,H},0/{Năm kết quả đầu trên máy $A_t$}/{B,C,E,F,G}}{
-\node[anchor=west] at (-5.85,\row) {\lab};
+\begin{tikzpicture}[x=.925cm,y=.81cm,font=\bodyvi]
+\foreach \row/\lab/\arr/\showstep in {
+3/{Năm trạm gần nhất $T_t$}/{1,2,3,4,5}/1,
+2/{Bộ nhớ sau đoạn A}/{2,3,5,6,7,8}/1,
+1/{Năm kết quả đầu trên máy}/{2,3,5,6,7}/2,
+0/{Nếu có thêm trạm 4}/{2,3,4,5,6}/3}{
+\visible<\showstep->{
+\node[anchor=west] at (-5.46,\row) {\lab};
 \foreach \v [count=\i from 0] in \arr {
-\node[draw=linegray,minimum size=6.4mm] at (\i,\row) {\v};
-}}
+\node[draw=linegray,minimum width=7.5mm,minimum height=6.3mm] at (\i,\row) {\v};
 \visible<2->{
-\foreach \r/\i/\v in {2/1/B,2/2/C,2/4/E,1/0/B,1/1/C,1/2/E,0/0/B,0/1/C,0/2/E}{
-\node[draw=bk,fill=bk,text=white,minimum size=6.4mm] at (\i,\r) {\v};}
-\node[anchor=west,text=bk,align=left] at (6,1) {$T_t\cap A_t=T_t\cap U_t$\\$=\{B,C,E\}$\\[2pt]\textbf{Recall@5 $=3/5=60\%$}};}
+\ifnum\v<6\ifnum\v>1\ifnum\v=4\else
+\node[fill=bk,text=white,minimum width=7.5mm,minimum height=6.3mm] at (\i,\row) {\v};
+\fi\fi\fi}}}}
+\visible<2->{
+\node[anchor=west,bk] at (6.06,2) {Trùng 2, 3 và 5};
+\node[anchor=west,bk] at (6.06,1) {$3/5=60\%$};}
+\visible<3->{
+\foreach \i/\row in {3/3,2/0}
+\node[fill=qcol,text=white,minimum width=7.5mm,minimum height=6.3mm] at (\i,\row) {4};
+\node[anchor=west,qcol] at (6.06,0) {$4/5=80\%$};}
 \end{tikzpicture}\par\raggedright
 \begin{visibleenv}<3->
-Một nhà thuốc thuộc $T_t$ đã về máy luôn đứng trước mọi nhà thuốc ngoài $T_t$.
+Trạm chuẩn trong bộ nhớ $U_t$ luôn thuộc nhóm năm kết quả đầu $A_t$ khi dùng cùng quy tắc xếp hạng.
 \mathvi{\boxed{\frac{|T_t\cap A_t|}{|T_t|}=\frac{|T_t\cap U_t|}{|T_t|}}
 \quad U_t^{(1)}\subseteq U_t^{(2)}\Rightarrow
 \operatorname{Recall}(U_t^{(1)})\le\operatorname{Recall}(U_t^{(2)})}
-\textbf{Thêm POI hợp lệ không làm giảm Recall tại cùng thời điểm.} Thiết bị trả cả danh sách đã sắp xếp.
+\textbf{Thêm POI hợp lệ không làm giảm Recall} tại cùng thời điểm, với dữ liệu đầy đủ, còn hiệu lực và $T_t\ne\varnothing$.
 \end{visibleenv}
 \end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.5 · Mục 3.6.3}
 \begin{talkframe}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}
 \bodyvi
-\splitpair{\accenttext{GeoI-BQ thích nghi · $P_n$}}{Với $\Gamma_Q=1$, điểm $z$ điều chỉnh xác suất chọn đoạn.}{\accenttext{Phương án nền tương ứng · $W_n$}}{Với $\Gamma_Q=0$, mọi lần chọn đều theo trọng số nền.}
-\smallskip
-Cùng phân phối đầu vào, lịch, máy chủ và quy tắc công khai. Với cùng lịch sử, chỉ phép chọn đoạn khác nhau.
+\accenttext{Từ một lựa chọn đến cả phiên}\quad Cùng đầu vào, lịch gửi và quy tắc công khai. Các đoạn trước ảnh hưởng đến bộ nhớ và các lựa chọn sau.\par
+\medskip
+\begin{columns}[c,onlytextwidth]
+\column{.49\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node[anchor=west,text=bk] at (.03,2.66) {Lần đầu trong ví dụ};
+\foreach \y/\lab/\pa/\pb/\col in {1.92/{$P_n$ · Belief}/55/45/qcol,.69/{$W_n$ · Nền}/50/50/bk}{
+\node[anchor=west] at (0,\y) {\lab};
+\draw[\col,line width=.85pt] (2.1,\y)--(2.74,\y+.33)--(3.02,\y+.33)
+(2.1,\y)--(2.74,\y-.33)--(3.02,\y-.33);
+\foreach \dy/\lbl in {.33/{A \pa\%},-.33/{B \pb\%}}{
+\node[anchor=west,text=\col] at (3.02,\y+\dy) {\lbl};
+\foreach \off in {-.18,.18}{\draw[\col] (4.4,\y+\dy)--(5.28,\y+\dy+\off)--(5.61,\y+\dy+\off);}}}
+\node[anchor=west,font=\smallmeta] at (4.60,2.78) {Đoạn tiếp theo};
+\node at (6.08,1.92) {$\cdots$};
+\node at (6.08,.69) {$\cdots$};
+\end{tikzpicture}
+\column{.49\linewidth}
 \begin{visibleenv}<2->
-\mathvi{0\le z_j\le 1\ \Longrightarrow\
-\chi^2(p_j\Vert w_j)=\alpha_j^2\operatorname{Var}_{w_j}(z_j)\le\alpha_j^2/4}
-Lấy kỳ vọng có điều kiện qua từng lần chọn, rồi áp dụng bất đẳng thức Cauchy--Schwarz.
+\accenttext{Mỗi bước, so trên cùng lịch sử}
+\mathvi{\chi^2(p_j\Vert w_j)=\alpha_j^2\operatorname{Var}_{w_j}(z_j)\le\alpha_j^2/4}
+Lấy kỳ vọng có điều kiện rồi áp dụng bất đẳng thức Cauchy--Schwarz.
 \mathvi{\operatorname{TV}(P_n,W_n)\le\delta_n=
 \frac12\sqrt{\prod_{j=1}^n(1+\alpha_j^2/4)-1}}
 \end{visibleenv}
+\end{columns}
 \begin{visibleenv}<3->
+\accenttext{Cận $\delta_n$ (điểm phần trăm) với $\Gamma_Q=1$}\quad 1 đoạn · 5,00\quad $\to$\quad 4 đoạn · 5,49\quad $\to$\quad 11 đoạn · 5,52.
 \mathvi{0\le h\le1\quad\Longrightarrow\quad
 \boxed{|\mathbb E_{P_n}[h]-\mathbb E_{W_n}[h]|\le\delta_n\le\delta_\infty<0{,}0553}}
-\textbf{Chênh lệch theo cả hai chiều dưới 5,53 điểm phần trăm.} Muốn có cận dưới tại GPS thật còn phải đo sai lệch phân phối và sai số của điểm đại diện.
+\textbf{5,53 điểm phần trăm giới hạn độ chênh kỳ vọng giữa hai cách chọn.} Muốn bảo đảm mức Recall tại GPS thật cần thêm cận sai số của belief và điểm đại diện.
 \end{visibleenv}
 \end{talkframe}
 \phase{5}{Thực nghiệm · Thiết kế đối chiếu · Mục 4.2--4.3}
