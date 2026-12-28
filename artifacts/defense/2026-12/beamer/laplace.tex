@@ -1,0 +1,26 @@
+% Density of d + Laplace(0,100 m). Plot units: 100 m horizontally, 1/1000 m vertically.
+\begin{tikzpicture}[x=1.14cm,y=.54cm,>=stealth,font=\sffamily\fontsize{8.6}{10}\selectfont]
+\definecolor{lapblue}{HTML}{0069BA}
+\definecolor{laporange}{HTML}{B84800}
+\definecolor{lapink}{HTML}{173754}
+\fill[lapblue!5] (-1,0) rectangle (2,5.25);
+\fill[laporange!8] (2,0) rectangle (5,5.25);
+\draw[lapink,->] (-1,0)--(5.2,0);
+\draw[lapink,->] (-1,0)--(-1,5.7);
+\node[above right,lapink,inner sep=1pt,font=\sffamily\fontsize{10}{11}\selectfont] at (-1,5.82) {Mật độ (10\textsuperscript{−3} m\textsuperscript{−1})};
+\foreach \x in {-1,0,1,2,3,4,5}{
+ \draw[lapink] (\x,0)--(\x,-.12);
+ \node[below,inner sep=2pt,lapink] at (\x,-.1) {\pgfmathparse{int(100*\x)}\pgfmathresult};}
+\foreach \y in {1,3,5}{\node[left,lapink] at (-1,\y) {\y};}
+\node[lapink] at (2,-1.04) {Khoảng cách sau khi thêm nhiễu \textit{Y} (m)};
+\draw[lapink,densely dashed,thick] (2,0)--(2,5.47);
+\node[above,lapink,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (2,5.39) {200 m};
+\draw[lapblue,line width=1.15pt] plot[domain=-1:5,samples=121] (\x,{5*exp(-abs(\x-1.9))});
+\draw[laporange,line width=1.1pt,dash pattern=on 3pt off 1.5pt] plot[domain=-1:5,samples=121] (\x,{5*exp(-abs(\x-2.1))});
+\node[lapink] at (.05,4.72) {\textbf{Giữ mốc}};
+\node[lapink] at (3.98,4.72) {\textbf{Lấy mẫu mới}};
+\draw[lapblue,line width=1.2pt] (-.87,3.75)--(-.53,3.75);
+\node[right,lapblue,inner sep=1pt] at (-.48,3.75) {\textit{d} = 190 m};
+\draw[laporange,densely dashed,line width=1.2pt] (3.08,3.75)--(3.42,3.75);
+\node[right,laporange,inner sep=1pt] at (3.47,3.75) {\textit{d} = 210 m};
+\end{tikzpicture}

@@ -1,6 +1,6 @@
-% Compile with XeLaTeX or Tectonic. This file is self-contained.
+% Compile with XeLaTeX or Tectonic. Uses architecture_review/figures and beamer/laplace.tex.
 \documentclass[11pt,a4paper]{article}
-\usepackage{graphicx,fontspec,geometry,fancyhdr,xcolor,booktabs,tabularx,lmodern,amsmath,amssymb}
+\usepackage{graphicx,tikz,fontspec,geometry,fancyhdr,xcolor,booktabs,tabularx,lmodern,amsmath,amssymb}
 \usepackage[unicode,hidelinks,bookmarksopen,bookmarksnumbered]{hyperref}
 \geometry{left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm}
 \setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
@@ -42,65 +42,44 @@
   \par\addvspace{10pt}\pdfbookmark[2]{#1. #2}{qa#1}%
   {\sffamily\fontsize{12.7}{15}\selectfont\bfseries\raggedright
   \textcolor{blue}{#1}\enspace #2\par}\nobreak}
-\newcommand{\visualspeech}[8]{%
-\par\hypertarget{slide#1}{}\pdfbookmark[1]{#1. #2}{talk#1}%
-{\sffamily\bfseries\color{blue}\fontsize{11}{13}\selectfont Hình #1\quad\textcolor{muted}{\mdseries Tùy thời gian}\hfill\hyperlink{slide#8}{Tiếp #8 $\rightarrow$}\par}
-{\fontsize{14}{17}\selectfont\bfseries\raggedright #2\par}
-{\centering\includegraphics[width=.98\linewidth,height=51mm,keepaspectratio]{architecture_review/figures/#3.pdf}\par}
-{\fontsize{11}{14}\selectfont\raggedright\setlength{\parskip}{4pt}
-\textcolor{muted}{\sffamily\itshape #4}\par
-\textcolor{blue}{\sffamily\bfseries Nói nhanh}\quad #5\par
-\textcolor{blue}{\sffamily\bfseries Nói kỹ}\quad #6\par
-{\meta\color{muted}\textbf{Ghi nhớ}\quad #7\par}}}
 \begin{document}
 \color{ink}\fontsize{12}{17.6}\selectfont
 \hypertarget{schedule}{}\pdfbookmark[1]{Mốc thời gian}{intro}
 \heading{Lời trình bày bảo vệ luận văn}
 {\sffamily\color{muted}\large Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí\par}
-{\sffamily\fontsize{11}{14}\selectfont Bài chính gồm 31 trang, dự kiến kết thúc ở 19:30. Trang 2--31 mở bằng tiêu đề. Bấm tiếp để hiện từng ý. Mười hình có chữ cái hiện trọn hình trong một lần bấm. Chọn một trong hai lời dẫn cho mỗi hình hoặc bấm “Tiếp” ở chân trang để sang trang chính kế tiếp. Khi chỉ có 20 phút, ưu tiên 11b, 12b và 22a. Giữ phần nói kỹ để trả lời câu hỏi.\par}
-\smalltitle{Các hình theo thứ tự trình bày}
-{\sffamily\bfseries\color{blue}\hyperlink{slide11a}{11a}\quad \hyperlink{slide11b}{11b}\quad \hyperlink{slide12a}{12a}\quad \hyperlink{slide12b}{12b}\quad \hyperlink{slide14a}{14a}\quad \hyperlink{slide15a}{15a}\quad \hyperlink{slide17a}{17a}\quad \hyperlink{slide18a}{18a}\quad \hyperlink{slide20a}{20a}\quad \hyperlink{slide22a}{22a}\par}
-{\sffamily\fontsize{11}{14}\selectfont Giọng máy đọc bài chính mất 15 phút 47 giây. Nếu thêm cả 10 hình, tổng thời gian đọc là 17 phút 09 giây khi nói nhanh hoặc 19 phút 40 giây khi nói kỹ. Chưa tính thao tác, chỉ hình và ngắt nhịp.\par}
+{\sffamily\fontsize{11}{14}\selectfont Trang 2--31 mở bằng tiêu đề. Bấm theo số trong lời nói. Ở trang 11, lần bấm thứ hai mở bản đồ REM, lần thứ ba trở về sơ đồ. Các hình có chữ cái hiện trọn hình. Dùng “Tiếp 13” ở 12a và “Tiếp 23” ở 22 để bỏ qua hai ví dụ tùy chọn. Dừng ở trang 31 để nhận câu hỏi.\par}
 \smalltitle{Mốc thời gian}
-{\sffamily\renewcommand{\arraystretch}{1.00}
+{\sffamily\renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\linewidth}{@{}rlXr@{}}\toprule
 \textbf{Thời gian} & \textbf{Trang chiếu} & \textbf{Nội dung} & \textbf{Thời lượng}\\\midrule
 \hyperlink{slide1}{0:00--1:30} & \hyperlink{slide1}{1--4} & \hyperlink{slide1}{Giới thiệu} & \hyperlink{slide1}{1:30}\\
-\hyperlink{slide5}{1:30--2:30} & \hyperlink{slide5}{5--6} & \hyperlink{slide5}{Công trình liên quan} & \hyperlink{slide5}{1:00}\\
-\hyperlink{slide7}{2:30--4:00} & \hyperlink{slide7}{7--9} & \hyperlink{slide7}{Bài toán và khung đánh giá} & \hyperlink{slide7}{1:30}\\
-\hyperlink{slide10}{4:00--7:00} & \hyperlink{slide10}{10--14} & \hyperlink{slide10}{Kiến trúc và thuật toán GeoI-BQ} & \hyperlink{slide10}{3:00}\\
-\hyperlink{slide15}{7:00--12:00} & \hyperlink{slide15}{15--20} & \hyperlink{slide15}{Bảo đảm riêng tư} & \hyperlink{slide15}{5:00}\\
-\hyperlink{slide21}{12:00--14:00} & \hyperlink{slide21}{21--23} & \hyperlink{slide21}{Chất lượng dịch vụ} & \hyperlink{slide21}{2:00}\\
-\hyperlink{slide24}{14:00--14:45} & \hyperlink{slide24}{24} & \hyperlink{slide24}{Thiết lập thực nghiệm} & \hyperlink{slide24}{0:45}\\
-\hyperlink{slide25}{14:45--15:45} & \hyperlink{slide25}{25} & \hyperlink{slide25}{Định vị từ một gói và cả chuyến} & \hyperlink{slide25}{1:00}\\
-\hyperlink{slide26}{15:45--16:55} & \hyperlink{slide26}{26--27} & \hyperlink{slide26}{Liên kết, dự đoán và kênh quan sát} & \hyperlink{slide26}{1:10}\\
-\hyperlink{slide28}{16:55--17:30} & \hyperlink{slide28}{28} & \hyperlink{slide28}{Chất lượng và chi phí} & \hyperlink{slide28}{0:35}\\
-\hyperlink{slide29}{17:30--18:30} & \hyperlink{slide29}{29} & \hyperlink{slide29}{Đóng góp của từng thành phần} & \hyperlink{slide29}{1:00}\\
-\hyperlink{slide30}{18:30--19:05} & \hyperlink{slide30}{30} & \hyperlink{slide30}{Giới hạn và hướng phát triển} & \hyperlink{slide30}{0:35}\\
-\hyperlink{slide31}{19:05--19:30} & \hyperlink{slide31}{31} & \hyperlink{slide31}{Kết luận} & \hyperlink{slide31}{0:25}\\
-\hyperlink{slide31}{19:30--20:00} & \hyperlink{slide31}{--} & \hyperlink{slide31}{Thời gian dự phòng} & \hyperlink{slide31}{0:30}\\
-\bottomrule\end{tabularx}\par}
-\smalltitle{Khi tập có nguy cơ quá giờ}
-{\sffamily\fontsize{11}{14}\selectfont
-Nếu đến trang 23 sau 13:15, nêu cận 5,53 điểm phần trăm rồi chuyển sang thực nghiệm ở 14:00.\par
-Giữ so sánh trước và sau khi rẽ ở trang 26. Trang 29 ưu tiên kết quả của belief và độ phủ danh mục.\par
-Bắt đầu kết luận ở 19:05. Giữ trang 31 khi nhận câu hỏi. Trang 32--56 chỉ dùng cho phản biện.\par
-}
+\hyperlink{slide5}{1:30--2:45} & \hyperlink{slide5}{5--6} & \hyperlink{slide5}{Công trình liên quan và Geo-I} & \hyperlink{slide5}{1:15}\\
+\hyperlink{slide7}{2:45--4:00} & \hyperlink{slide7}{7--9} & \hyperlink{slide7}{Bài toán và khung đánh giá} & \hyperlink{slide7}{1:15}\\
+\hyperlink{slide10}{4:00--7:30} & \hyperlink{slide10}{10--14a} & \hyperlink{slide10}{Kiến trúc và chuyến đi minh họa} & \hyperlink{slide10}{3:30}\\
+\hyperlink{slide15}{7:30--12:30} & \hyperlink{slide15}{15--20} & \hyperlink{slide15}{Chứng minh tính riêng tư} & \hyperlink{slide15}{5:00}\\
+\hyperlink{slide21}{12:30--14:15} & \hyperlink{slide21}{21--23} & \hyperlink{slide21}{Chất lượng dịch vụ} & \hyperlink{slide21}{1:45}\\
+\hyperlink{slide24}{14:15--15:00} & \hyperlink{slide24}{24} & \hyperlink{slide24}{Thiết lập thực nghiệm} & \hyperlink{slide24}{0:45}\\
+\hyperlink{slide25}{15:00--18:30} & \hyperlink{slide25}{25--29} & \hyperlink{slide25}{Kết quả và vai trò từng thành phần} & \hyperlink{slide25}{3:30}\\
+\hyperlink{slide30}{18:30--19:30} & \hyperlink{slide30}{30--31} & \hyperlink{slide30}{Giới hạn và kết luận} & \hyperlink{slide30}{1:00}\\
+19:30--20:00 & -- & Dự phòng & 0:30\\\bottomrule
+\end{tabularx}\par}
+\smalltitle{Hai câu hỏi xuyên suốt bài nói}
+Ở phần kiến trúc, theo chuyến đi trong Bảng 3.1 từ mốc Z đến các gói Q. Sang phần chứng minh, giữ cùng đầu ra và đổi giả thuyết đầu vào. Ba mốc đường và hai đoạn A, B là ví dụ tính tay để giải thích quy tắc.
+
+{\sffamily\color{blue}\hyperlink{slide11b}{11b · Ô 505}\quad \hyperlink{slide12a}{12a · Đoạn 48}\quad \hyperlink{slide16}{16 · Laplace}\quad \hyperlink{slide18a}{18a · Tích lũy}\quad \hyperlink{slide19}{19 · Giao điểm}\par}
+\speechrule
 \speech{1}{Mở đầu}{0:00--0:10}
 Dạ, em xin trình bày đề tài Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí.
-
 \newtopic{Giới thiệu}
 \speech{2}{Bối cảnh và phạm vi bài toán}{0:10--0:28}
 \cue{Chỉ tuyến đường, các trạm sạc rồi ba lần hỏi.}
 \reveal{1}Khi có sẵn bản đồ, xe có thể tự tìm đường. \reveal{2}Nhưng trạm sạc nào thuận đường và còn chỗ? \reveal{3}Để cập nhật câu trả lời khi xe di chuyển, ứng dụng có thể phải hỏi máy chủ nhiều lần.
-
 \speechrule
 \speech{3}{Tại sao cần bảo vệ tính riêng tư về quỹ đạo?}{0:28--0:53}
 \cue{Để hình ngã rẽ hiện trước khi nói đến thói quen đi lại.}
 \reveal{1}Một lần xuất hiện gần bệnh viện chưa nói lên điều gì. \reveal{2}Nhưng ghép nhiều lần hỏi, nhà cung cấp có thể dựng lại đường đi và nhận ra những nơi người dùng thường ghé.
 
 \reveal{3}Trong nghiên cứu của nhóm de Montjoye, chỉ bốn quan sát không gian và thời gian đã phân biệt được khoảng 95\% dấu vết trong tập dữ liệu.
-
 \speechrule
 \speech{4}{Vấn đề nghiên cứu và đóng góp của luận văn}{0:53--1:30}
 \cue{Nêu hai vấn đề rồi nối mỗi vấn đề với một đóng góp.}
@@ -109,223 +88,199 @@ Dạ, em xin trình bày đề tài Bảo vệ tính riêng tư về quỹ đạ
 \reveal{2}Mặt khác, dù từng vị trí đã được làm nhiễu, cả chuỗi vẫn có thể tiết lộ đường đi.
 
 \reveal{3}Vì vậy, em xây dựng một khung đánh giá chung với bốn mục tiêu và mười kịch bản. \reveal{4}Em cũng đề xuất GeoI-BQ dựa trên Geo-Indistinguishability để giới hạn mức tiết lộ cả phiên và đánh giá chất lượng dịch vụ cùng chi phí truy vấn.
-
-\newtopic{Công trình liên quan và khoảng trống nghiên cứu}
-\speech{5}{Ba cách bảo vệ truy vấn vị trí liên tục}{1:30--2:00}
+\newtopic{Công trình liên quan và Geo-I}
+\speech{5}{Ba cách bảo vệ truy vấn vị trí liên tục}{1:30--2:02}
 \cue{Đi theo các gói gửi từ trái sang phải. Máy chủ không nhận nhãn thật hay giả.}
 Cùng một chuyến đi, máy chủ thấy những gì? \reveal{1}TransProtect gửi một tọa độ thay thế, có xét lịch sử và mạng đường.
 
 \reveal{2}Semantic Correlation gửi vị trí thật cùng các điểm giả, có xét thời gian và ý nghĩa của địa điểm.
 
 \reveal{3}Fake-query Insertion còn chèn gói hoàn toàn giả giữa những lần hỏi thật. Người quan sát phải tìm cả gói thật lẫn điểm thật trong gói.
-
 \speechrule
-\speech{6}{Khoảng trống nghiên cứu}{2:00--2:30}
+\speech{6}{Khoảng trống nghiên cứu}{2:02--2:45}
 \cue{Đối chiếu hai hình trước khi chuyển sang Geo-I.}
 \reveal{1}Ở hình A, ta có thể đo tỷ lệ chọn đúng điểm thật. \reveal{2}Ở hình B, GPS có thể nằm ngoài cả năm điểm. Dù vậy, cả hai đều đo được sai số định vị.
 
 \reveal{3}Sai số ấy lại chưa cho biết người dùng có tìm được địa điểm cần tìm không.
 
-\reveal{4}Còn về riêng tư, làm sao mở rộng bảo đảm của Geo-I từ một vị trí sang cả chuỗi?
+\reveal{4}Về riêng tư, em chọn Geo-I làm nền tảng. Nếu hai vị trí thật ở gần nhau, xác suất tạo ra cùng một đầu ra phải gần nhau theo một giới hạn xác định. Vậy khi máy chủ ghép cả chuỗi đầu ra, ta còn giữ được giới hạn nào?
+\newtopic{Bài toán và khung đánh giá}
+\speech{7}{Mô hình bài toán và bên quan sát}{2:45--3:08}
+\cue{Chỉ X, M, O rồi mới đưa ngữ cảnh C vào bộ suy luận.}
+\reveal{1}Xe đi theo quỹ đạo X và cần tìm trạm sạc. \reveal{2}Cơ chế M tạo truy vấn đã bảo vệ. \reveal{3}Máy chủ thấy lịch sử trao đổi O.
 
-\newtopic{Mô hình bài toán và khung đánh giá}
-\speech{7}{Mô hình bài toán và bên quan sát}{2:30--2:56}
-\cue{Đi theo X, M và O. Chỉ C ở dưới sơ đồ trước khi nối O và C vào bộ suy luận A.}
-\reveal{1}X là quỹ đạo thật. Người dùng có nhu cầu riêng, chẳng hạn tìm trạm sạc.
-
-\reveal{2}Cơ chế M tạo truy vấn đã bảo vệ. \reveal{3}Máy chủ thấy lịch sử O gồm tọa độ, thời điểm và nội dung trao đổi.
-
-\reveal{4}Máy chủ còn biết ngữ cảnh C như bản đồ, lịch gửi. \reveal{5}Từ O và C, bộ suy luận A có thể đoán được gì?
-
+\reveal{4}Nếu biết thêm bản đồ và lịch gửi, \reveal{5}máy chủ có thể suy ra điều gì?
 \speechrule
-\speech{8}{Bốn mục tiêu bảo vệ và mười kịch bản suy luận}{2:56--3:30}
-\cue{Giới thiệu bốn nhóm trước, rồi đối chiếu từng cặp. Đến lần bấm cuối mới chỉ năm mã màu xanh.}
-\reveal{1}Với từng mục tiêu, em xét người quan sát muốn biết gì, được xem gì và suy luận lúc nào.
+\speech{8}{Bốn mục tiêu bảo vệ và mười kịch bản suy luận}{3:08--3:38}
+\cue{Đối chiếu từng cặp trước khi chỉ năm mã màu xanh.}
+\reveal{1}Từ bốn mục tiêu bảo vệ, em phân biệt mười tình huống theo thông tin đã có và điều cần suy ra.
 
-\reveal{2}Cùng định vị xe, S1 chỉ xem một gói còn S3 xem cả chuyến.
+\reveal{2}S1 định vị từ một gói, S3 từ cả chuyến. \reveal{3}S6 dự đoán đích khi xe đang chạy, S10 xác định điểm cuối sau chuyến đi.
 
-\reveal{3}S6 dự đoán đích khi xe đang chạy. S10 xác định điểm cuối sau chuyến đi.
-
-\reveal{4}Năm kịch bản màu xanh là trọng tâm vì có thể đối chiếu với quỹ đạo thật. Riêng S2 dùng vị trí trung bình trong phút cuối để đại diện cho nơi dừng.
-
+\reveal{4}Em tập trung vào năm tình huống có thể đối chiếu trực tiếp với quỹ đạo, kể cả vị trí trung bình trong phút cuối ở S2.
 \speechrule
-\speech{9}{Khung đánh giá chung}{3:30--4:00}
-\cue{Đặt câu hỏi cuối rồi chuyển sang GeoI-BQ.}
-\reveal{1}Em đo sai số trung bình và tỷ lệ định vị trúng trong một trăm mét.
+\speech{9}{Khung đánh giá chung}{3:38--4:00}
+\cue{Lần lượt chỉ ba thước đo rồi nêu điều kiện so sánh.}
+\reveal{1}Em đo sai số định vị và tỷ lệ đoán trúng trong một trăm mét. \reveal{2}Recall đo số nơi tìm lại được trong năm kết quả chuẩn. \reveal{3}Chi phí tính theo gói, tọa độ và dung lượng.
 
-\reveal{2}Recall cho biết tìm lại được bao nhiêu trong năm địa điểm tốt nhất. \reveal{3}Chi phí tính theo số gói, tọa độ và dung lượng.
+\reveal{4}Em cố định chuyến đi, nhu cầu và cửa sổ quan sát. \reveal{5}Liệu bản thân dữ liệu đã đủ để suy luận chưa?
+\newtopic{Kiến trúc · Từ GPS đến mốc Z}
+\speech{10}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}{4:00--4:42}
+\cue{Đi theo nhánh trên từ trái sang phải. Khi có phản hồi, chỉ nhánh dưới.}
+\reveal{1}Trở lại chiếc xe cần tìm trạm sạc. Nếu hỏi từ một điểm đã làm nhiễu, trạm gần điểm ấy có thể lại xa xe. Hỏi từ nhiều nơi giúp mở rộng danh sách ứng viên.
 
-\reveal{4}Em cố định hành trình, nhu cầu và thời gian quan sát. \reveal{5}Nếu dự đoán sai, làm sao biết do bảo vệ tốt hay do thiếu thông tin?
+\reveal{2}Khi có danh sách, máy mới dùng vị trí thật để xếp lại.
 
-\newtopic{Kiến trúc GeoI-BQ và quan sát đã bảo vệ}
-\speech{10}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}{4:00--4:52}
-\cue{Hai lần bấm đầu minh họa trạm sạc. Từ lần thứ ba, đi theo nhánh trên từ trái sang phải, rồi theo phản hồi trở về thiết bị.}
-\reveal{1}Trở lại ví dụ trạm sạc. Nếu chỉ hỏi từ một điểm đã làm nhiễu, trạm gần điểm ấy chưa chắc đã gần xe. Em cho thiết bị hỏi từ nhiều nơi để thu được một danh sách rộng hơn.
+\reveal{3}Cụ thể, máy tạo mốc Z từ GPS. \reveal{4}Lịch sử các mốc giúp máy ước lượng xe ở đâu để chọn các điểm Q.
 
-\reveal{2}Khi đã có danh sách, máy dùng vị trí thật để xếp lại. Như vậy, nơi gửi truy vấn và nơi dùng để chọn kết quả có thể khác nhau.
-
-\reveal{3}Ở nhánh trên, GPS qua cơ chế bảo vệ tạo ra mốc Z màu cam. \reveal{4}Từ lịch sử các mốc, máy ước lượng vị trí rồi chọn các điểm Q màu xanh lá.
-
-\reveal{5}Máy chủ chỉ nhận Q và trả về danh sách địa điểm. \reveal{6}Ở nhánh dưới, GPS và nhu cầu thật được dùng để xếp hạng ngay trên thiết bị.
-
+\reveal{5}Máy chủ nhận Q và trả danh sách địa điểm. \reveal{6}GPS và nhu cầu thật ở lại thiết bị để xếp hạng.
 \speechrule
-\speech{11}{Từ GPS đến phân phối vị trí trên mạng đường}{4:52--5:38}
-\cue{Chỉ ba vị trí trên đường rồi so hai hàng xác suất. Đây là ví dụ tính tay ở mục 3.4.7. Xác suất sinh mốc 100 m lần lượt là 33,15\%, 50,65\% và 23,12\%.}
-\reveal{1}Nếu đúng lịch và đủ ngân sách, thiết bị đọc GPS. Giả sử trên đường chỉ có ba mốc. Lần đầu, REM chọn được Z ở mét thứ một trăm.
+\speech{11}{Từ GPS đến phân phối vị trí trên mạng đường}{4:42--5:30}
+\cue{Phân biệt ví dụ ba mốc với bản đồ chuyến mô phỏng ở lần bấm thứ hai. Bấm lần ba để quay lại sơ đồ.}
+\reveal{1}Đến lịch và đủ ngân sách, máy đọc GPS. REM ưu tiên mốc gần. Giả sử trong ba mốc, máy chọn Z ở mét thứ một trăm.
 
-\reveal{2}Lần sau, máy cộng nhiễu vào khoảng cách tới mốc cũ. Nếu kết quả vượt hai trăm mét, máy tạo mốc mới.
+{\centering\includegraphics[width=.97\linewidth,height=40mm,keepaspectratio]{architecture_review/figures/rem.pdf}\par}
+\reveal{2}Trong thí nghiệm, REM xét hơn sáu mươi sáu nghìn trạng thái đường. Chấm đậm hơn có xác suất cao hơn. Mốc đầu cách xe khoảng 123 mét.
 
-\reveal{3}Vậy xe có ở ngay mốc Z không? Trước khi thấy Z, máy dự đoán ba khả năng như hàng trên.
+\reveal{3}Lần sau, nếu khoảng cách đến mốc cũ sau khi thêm nhiễu vượt hai trăm mét, máy lấy mốc mới.
 
-\reveal{4}Nhân từng số với xác suất sinh ra Z rồi chuẩn hóa, ta được belief ở hàng dưới. Khả năng xe ở mét thứ một trăm tăng từ 30\% lên gần 42\%, vẫn thấp hơn ở mét số không. Khi giữ mốc, máy cũng cập nhật belief.
-
-\newtopic{Từ trạng thái đường đến phân phối vị trí}
-\visualspeech{11a}{Từ 890 ô vị trí đến 36 điểm chấm đoạn Q}{grid}{Chỉ hai ô 435, 505 ở hình trái rồi sang nhóm chấm cam ở hình phải.}{Trên bản đồ này, em dùng 890 ô để ước lượng vị trí, rồi gộp xác suất về 36 điểm để chấm các đoạn truy vấn.}{REM có thể chọn trong 66.189 trạng thái đường. Để ước lượng xe ở đâu, em chia bản đồ thành các ô cạnh 200 mét và lấy điểm đường gần tâm mỗi ô có đường. Sang hình bên phải, ba mươi đại diện màu cam cùng góp xác suất về điểm 18. Nhờ vậy máy chỉ cần chấm đoạn tại 36 điểm trên bản đồ.}{Ô 120 m dùng để tính prior, ô 200 m dùng để lọc, 36 điểm dùng để lập kế hoạch.}{12}
-
+\reveal{4}Vậy xe có ở ngay Z không? Máy dự đoán xác suất từng vị trí, \reveal{5}rồi nhân với khả năng sinh ra quan sát và chuẩn hóa. Xác suất ở mét thứ một trăm tăng từ 30\% lên gần 42\%.
+\newtopic{Kiến trúc · Ước lượng vị trí}
+\speech{11a}{Từ 890 ô vị trí đến 36 điểm chấm đoạn Q}{5:30--5:39}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/grid.pdf}\par}
+\cue{Chỉ hai độ phân giải. Ba mươi ô trên hình cùng góp xác suất vào điểm 18.}
+Máy ước lượng trên 890 ô cạnh hai trăm mét, rồi gộp xác suất về 36 điểm để chấm các đoạn truy vấn.
 \speechrule
-\visualspeech{11b}{Một mốc mới làm thay đổi ước lượng ra sao?}{heat}{Theo ô viền cam từ trái sang phải. Hình thoi là Z mới. Cả ba hình dùng cùng thang màu.}{Ở giây 60, chỉ sau khi thấy mốc mới, xác suất của ô 505 mới tăng từ khoảng 5\% lên hơn 28\%.}{Từ giây 40 đến giây 60, mô hình chuyển động phân tán một phần xác suất sang các ô lân cận. Riêng ô 505 giảm nhẹ từ 4,85\% xuống 4,63\%. Sau đó, máy nhận được mốc mới. Nếu xe ở ô này thì khả năng sinh ra mốc vừa thấy tương đối cao. Khi cập nhật theo Bayes, xác suất của ô tăng lên 28,49\%.}{Đây là ước lượng của bộ lọc. Vị trí thật của xe không được đưa thẳng vào phép cập nhật.}{12}
+\speech{11b}{Một mốc mới làm thay đổi ước lượng ra sao?}{5:39--5:57}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/heat.pdf}\par}
+\cue{Theo ô 505 từ trái sang phải. Dừng ở bản đồ bên phải để phân biệt dự đoán với cập nhật.}
+Nhìn ô 505. Từ giây bốn mươi sang giây sáu mươi, dự đoán giảm từ 4,85\% còn 4,63\%. Mốc mới phù hợp với ô này nên xác suất tăng lên 28,49\%.
+\newtopic{Kiến trúc · Chọn đoạn Q}
+\speech{12}{Chọn một đoạn Q cho ba lần gửi}{5:57--6:26}
+\cue{Trở về ví dụ tính tay. Theo cột A đến thanh xác suất bên dưới.}
+\reveal{1}Từ phân phối vừa có, máy chọn một đoạn gồm ba khung, mỗi khung năm điểm Q, gửi cách nhau hai mươi giây.
 
-\newtopic{Lựa chọn đoạn truy vấn}
-\speech{12}{Chọn một đoạn Q cho ba lần gửi}{5:38--6:16}
-\cue{Đọc bảng theo cột. Chỉ vào hai thanh ngang khi chuyển từ điểm sang xác suất chọn đoạn.}
-\reveal{1}Từ belief này, máy chọn một lần cho ba khung, mỗi khung năm tọa độ, gửi cách nhau hai mươi giây.
+\reveal{2}Giả sử có hai đoạn khả thi A và B. \reveal{3}Lấy trung bình điểm phục vụ theo xác suất từng vị trí, A nhỉnh hơn.
 
-\reveal{2}Giả sử bản đồ và lịch sử công khai cho phép hai đoạn A và B.
-
-\reveal{3}Ở vị trí có xác suất cao nhất, A tìm lại địa điểm tốt hơn. Tính trung bình theo cả ba vị trí, A vẫn nhỉnh hơn.
-
-\reveal{4}Máy tăng cơ hội chọn A từ 50\% lên 55\%. B vẫn có 45\% cơ hội được chọn.
-
+\reveal{4}Máy tăng xác suất chọn A từ 50\% lên 55\%, nên B vẫn còn 45\%.
 \speechrule
-\visualspeech{12a}{Ba cách bố trí năm điểm truy vấn}{segments}{Vòng tròn là điểm đầu, chấm xanh là điểm cuối. Dấu × màu cam chỉ POI bổ sung trong cả đoạn.}{Đoạn 48 được chọn có thể bổ sung 17 địa điểm trong ba lần gửi tiếp theo.}{Trên chuyến mô phỏng, ở giây 60 máy có 52 cách đi tiếp. Em lấy ba cách để so sánh. Đoạn 40 có điểm cao nhất vì máy còn xét các vùng mà xe có thể đang ở. Đoạn 48 dự kiến bổ sung 17 địa điểm. Lần này máy rút trúng đoạn 48. Đây là số địa điểm mới của cả ba khung.}{Điểm lập kế hoạch gồm độ phủ có trọng số và độ gần. Số POI mới còn ảnh hưởng đến xác suất nền.}{13}
-
-\newtopic{Di chuyển trên đường và truy hồi địa điểm}
-\visualspeech{12b}{Một điểm Q di chuyển qua ba khung}{track}{Chỉ điểm 40 s ở cả ba hình. Theo dõi cột Q4 ở hình bên phải đến giây 100.}{Cùng một điểm xuất phát, Q4 ở đoạn 40 dừng sau một khung, còn ở đoạn 48 đi tiếp cả ba khung.}{Em phóng to riêng điểm thứ tư của ba đoạn vừa rồi. Hình giữa cho thấy nó di chuyển đến giây 60 rồi đứng yên. Hình bên phải là đoạn đã chọn. Điểm thứ tư tiến thêm ở giây 80 và 100. Máy đã chọn cả ba vị trí từ giây 60, nên hai lần gửi sau không cần chọn lại.}{Nét chấm nối các lần lấy mẫu. Tính khả thi được kiểm tra theo đường có hướng, tối đa 20 giây giữa hai khung.}{13}
-
+\speech{12a}{Ba cách bố trí năm điểm truy vấn}{6:26--6:46}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/segments.pdf}\par}
+\cue{Chỉ hình giữa rồi hình phải. Nếu đúng lịch 20 phút, bấm “Tiếp 13” sau câu hỏi.}
+Ở giây sáu mươi, em lấy ba trong 52 phương án để minh họa. Đoạn 40 có điểm cao nhất, nhưng máy lại chọn đoạn 48. Vì sao phải giữ cơ hội cho cả phương án điểm thấp hơn? Em sẽ quay lại câu hỏi này khi chứng minh tính riêng tư.
+\newtopic{Kiến trúc · Gửi khung và truy hồi}
+\speech{12b}{Một điểm Q di chuyển qua ba khung}{Tùy chọn}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/track.pdf}\par}
+\cue{Chỉ mở khi cần minh họa đường đi của từng Q. Dành khoảng 12 giây.}
+Ở đoạn 40, điểm thứ tư dừng lại. Với đoạn 48, điểm ấy đi tiếp ở giây tám mươi và một trăm. Máy đã chọn cả ba vị trí từ giây sáu mươi.
 \speechrule
-\speech{13}{Truy hồi và xếp hạng địa điểm trên thiết bị}{6:16--6:36}
-\cue{Theo hàng số từ trên xuống. Đây là hai phản hồi rút gọn cho một loại địa điểm.}
-\reveal{1}Mỗi khung hỏi sáu loại địa điểm tại năm tọa độ. Nhìn riêng các trạm sạc, \reveal{2}trạm hai và năm bị lặp. Gộp lại còn sáu trạm.
+\speech{13}{Truy hồi và xếp hạng địa điểm trên thiết bị}{6:46--6:58}
+\cue{Chỉ các mã trạm lặp ở hai hàng đầu.}
+\reveal{1}Máy hỏi sáu loại địa điểm tại năm tọa độ. \reveal{2}Gộp và bỏ trùng, ví dụ này còn sáu trạm. \reveal{3}Máy xếp lại theo GPS thật.
+\newtopic{Kiến trúc · Chuyến đi trong Bảng 3.1}
+\speech{14}{Ba phút đầu của chuyến đi trong Bảng 3.1}{6:58--7:19}
+\cue{Bên trái là các Q gửi đi. Bên phải là GPS và Z trên máy.}
+\reveal{1}Đầu chuyến, máy tạo Z và chọn đoạn đầu. \reveal{2}Hai lần gửi tiếp theo dùng đoạn đã chọn.
 
-\reveal{3}Máy dùng GPS thật để xếp trạm gần nhất lên đầu.
-
-\newtopic{Ba phút đầu của chuyến mô phỏng}
-\speech{14}{Ba phút đầu của chuyến đi trong Bảng 3.1}{6:36--7:00}
-\cue{Bản đồ trái là Q đã gửi. Bên phải là GPS và Z. Mỗi lần bấm, chỉ các cột vừa hiện dưới bản đồ.}
-\reveal{1}Đầu chuyến, máy tạo Z và chọn đoạn đầu. \reveal{2}Ở giây hai mươi và bốn mươi, máy gửi tiếp hai khung đã chọn.
-
-\reveal{3}Ở giây sáu mươi và một trăm hai mươi, máy đổi mốc. \reveal{4}Đến giây một trăm tám mươi, máy giữ Z cũ nhưng chọn đoạn thứ tư. Cập nhật mốc, chọn đoạn và gửi khung là ba thao tác riêng.
-
+\reveal{3}Ở giây sáu mươi và một trăm hai mươi, máy đổi mốc. \reveal{4}Đến giây một trăm tám mươi, máy giữ mốc nhưng chọn đoạn thứ tư.
 \speechrule
-\visualspeech{14a}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{timeline}{Theo cột 180 s từ trên xuống. Đối chiếu với hai cột 20 và 40 s.}{Giây 180 minh họa một điểm quan trọng. Máy giữ mốc cũ nhưng vẫn chọn đoạn mới và gửi khung đầu tiên.}{Mỗi cột là một lần gửi. Ở giây 20 và 40, máy chỉ phát tiếp hai khung đã chọn. Đến giây 180, máy có kiểm tra GPS và quyết định giữ mốc. Dù vậy, máy vẫn chọn đoạn mới. Khung đầu không bổ sung địa điểm nào nên bộ nhớ vẫn có 407 địa điểm.}{Số sau dấu \# là mã trong thư viện của từng lần chọn. Hai khung tiếp của đoạn 19 ở giây 200 và 220 nằm ngoài hình.}{15}
+\speech{14a}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{7:19--7:30}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/timeline.pdf}\par}
+\cue{Quét theo hàng, dừng ở cột cuối. Sang trang 15 để đặt câu hỏi về cả chuỗi.}
+Như vậy, gửi một khung, chọn một đoạn và cập nhật mốc là ba việc khác nhau. Ghép hết các khung, máy chủ biết thêm bao nhiêu?
+\newtopic{Tính riêng tư · Hai giả thuyết GPS}
+\speech{15}{REM bảo toàn Geo-I trên mạng đường}{7:30--8:15}
+\cue{Quay về ba mốc ở trang 11. Đổi GPS nhưng giữ nguyên đầu ra cần so sánh. Z là biến nội bộ.}
+\reveal{1}Em bắt đầu từ một mốc Z. Hai GPS gần nhau có thể sinh ra cùng mốc với xác suất chênh nhau bao nhiêu?
 
-\newtopic{Miền đầu ra và xác suất của REM}
-\speech{15}{REM bảo toàn Geo-I trên mạng đường}{7:00--7:55}
-\cue{Chỉ hai GPS màu xanh, cùng nhìn về mốc cam 100 m. Đọc tỷ số thực tế trước rồi mới chỉ hai thừa số của cận.}
-\reveal{1}Nếu nhìn cùng một chuỗi truy vấn, máy chủ có thể nghiêng về một tuyến hơn tuyến kia bao nhiêu? Em bắt đầu từ mốc Z trên thiết bị.
+\reveal{2}Giả sử GPS ở mét số không hoặc mét thứ ba mươi. Cùng mốc một trăm mét, hai xác suất là 33,15\% và 38,62\%. Tỷ số khoảng 1,165, dưới cận 1,35 của Geo-I.
 
-\reveal{2}Vẫn ba mốc cũ. Giả sử xe ở mét số không hoặc mét thứ ba mươi. Cả hai đều có thể sinh mốc một trăm mét. Xác suất lần lượt khoảng 33\% và 39\%.
-
-\reveal{3}Tỷ số xấp xỉ 1,17. Geo-I cho phép tối đa khoảng 1,35 lần ở khoảng cách này. Vì sao mọi mốc đều thỏa? Theo bất đẳng thức tam giác, khi đổi GPS, khoảng cách đến từng mốc chỉ thay đổi tối đa ba mươi mét. Ta chặn được cả trọng số lẫn hệ số chuẩn hóa. Nhân hai cận lại, ta được đúng cận Geo-I.
-
+\reveal{3}Vì sao đúng với mọi mốc? Theo bất đẳng thức tam giác, khoảng cách đến mỗi ứng viên thay đổi nhiều nhất bằng độ dịch GPS. Ta chặn được cả trọng số lẫn tổng chuẩn hóa. Nhân hai cận lại, ta được cận Geo-I.
 \speechrule
-\visualspeech{15a}{Mốc Z có thể nằm ở đâu trên mạng đường?}{rem}{Chỉ GPS và Z ở bản đồ trái. Sang phải, đọc trục ngang là bán kính và trục đứng là xác suất tích lũy.}{REM xét đủ 66.189 trạng thái. Các điểm ở gần thường được ưu tiên, nhưng máy không cắt bỏ các điểm ở xa.}{Hình bên trái phóng to khu vực quanh xe lúc bắt đầu. Chấm càng lớn và đậm thì xác suất chọn tọa độ đó càng cao. Đồ thị bên phải cộng dồn xác suất theo khoảng cách. Nếu cắt ứng viên quanh từng GPS, một điểm có thể chọn được từ GPS này nhưng biến mất khi đổi sang GPS khác. Vì vậy REM giữ cùng một miền đầu ra.}{Tính xác suất của tọa độ phải cộng cả bảy trạng thái trùng nhau. Đồ thị mô tả phân phối lý tưởng, không phải tần suất của một lần rút.}{16}
+\speech{16}{Từ phép thử giữ mốc đến ngân sách cả phiên}{8:15--9:15}
+\cue{Giữ nguyên mốc cũ. Chỉ hai đỉnh rồi vùng bên phải vạch 200 m. Xác suất là diện tích dưới từng đường cong về phía đó, kể cả phần đuôi ngoài hình.}
+\reveal{1}Mốc đã được bảo vệ, sao còn phải làm nhiễu phép thử? Với ngưỡng hai trăm mét, xe cách mốc 190 mét luôn giữ, còn 210 mét luôn đổi. Chỉ riêng quyết định này đã phân biệt được hai trường hợp.
 
-\newtopic{Ngân sách GPS và phân phối chọn đoạn}
-\speech{16}{Từ phép thử giữ mốc đến ngân sách cả phiên}{7:55--8:43}
-\cue{Chỉ hai phía của ngưỡng. Sau đó đếm các ô màu trong chuyến mô phỏng ở Bảng 3.1. Một ô là một đơn vị u.}
-\reveal{1}Nếu đổi mốc ngay khi vượt hai trăm mét, xe ở một trăm chín mươi mét luôn giữ, còn ở hai trăm mười mét luôn đổi. Chỉ một quyết định đã phân biệt được hai trường hợp.
+{\centering\resizebox{!}{42mm}{\input{beamer/laplace.tex}}\par}
+\reveal{2}Sau khi thêm nhiễu Laplace, nhìn diện tích bên phải ngưỡng. Xác suất lấy mốc mới là khoảng 45\% và 55\%. Cả hai vị trí đều có thể dẫn đến cùng quyết định.
 
-\reveal{2}Thêm nhiễu Laplace, xác suất đổi lần lượt khoảng 45\% và 55\%. Chênh lệch khoảng cách đến cùng một mốc bị chặn bởi khoảng cách giữa hai GPS. Vì vậy phép thử cũng thỏa Geo-I.
+\reveal{3}Với cùng mốc cũ, độ chênh hai khoảng cách không vượt quá độ dịch GPS. Ta chặn được tỷ số mật độ Laplace tại từng giá trị. Tích phân trên cùng một phía của ngưỡng vẫn giữ cận này.
 
-\reveal{3}Kiểm tra tốn một đơn vị, tạo mốc tốn thêm một. Sau bốn lần trong hình, máy dùng sáu trên hai mươi ba đơn vị. Nhân các tỷ số có điều kiện qua từng bước, ta cộng được chi phí và chặn mức tiết lộ của cả phiên.
+\reveal{4}Vì vậy, phép thử tốn một đơn vị. Lấy mốc mới tốn thêm một. Máy chỉ đọc GPS nếu đủ chi cho nhánh tốn nhất. Cộng chi phí có điều kiện dọc phiên, ta được cận phía GPS.
+\newtopic{Tính riêng tư · Từ một đoạn đến cả phiên}
+\speech{17}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}{9:15--10:01}
+\cue{Trở lại câu hỏi về đoạn 48. Dùng đúng hai đoạn tính tay ở trang 12, giữ nguyên lịch sử công khai.}
+\reveal{1}Tại sao vẫn cho phép chọn đoạn điểm thấp? Nếu luôn chọn đoạn tốt nhất, chỉ cần đổi belief là một đoạn có thể mất hẳn cơ hội xuất hiện.
 
+\reveal{2}Trở lại hai đoạn A và B, ban đầu mỗi đoạn một nửa. Khi hai belief ưu tiên ngược nhau, xác suất chọn A là 55\% hoặc 45\%. Cùng thấy A, tỷ số chỉ khoảng 1,22.
+
+\reveal{3}Em trừ điểm trung bình để các điều chỉnh bù nhau, rồi giới hạn mức điều chỉnh. Với cùng phân phối nền, lấy mức cao nhất chia mức thấp nhất, ta được cận 1,5 ở lần đầu. Belief chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai, nên không tốn thêm ngân sách GPS.
 \speechrule
-\speech{17}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}{8:43--9:38}
-\cue{So hai hàng cuối ở cùng cột A. Hai hàng là hai belief giả định với thứ tự ưu tiên đảo ngược.}
-\reveal{1}Bây giờ xét phần máy chủ thực sự thấy. Với cùng lịch sử công khai, hai thiết bị đều có thể chọn A hoặc B, ban đầu mỗi đoạn một nửa.
+\speech{18}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}{10:01--10:37}
+\cue{Chỉ từng nhóm ba khung. R là cận tỷ số, còn epsilon là phần phân bổ ở một lần chọn.}
+\reveal{1}Một đoạn có ba khung, nhưng máy chỉ lấy mẫu một lần. Đến giây một trăm tám mươi, máy đã chọn bốn đoạn.
 
-\reveal{2}Nếu belief ưu tiên A, xác suất của A tăng lên 55\%. Khi thứ tự đảo lại, A vẫn được chọn với xác suất 45\%. Phần cộng cho A được trừ khỏi B nên tổng vẫn bằng một.
+\reveal{2}Đoạn sau phụ thuộc đoạn trước. Vì vậy em so trên cùng lịch sử rồi nhân các tỷ số có điều kiện. Em chia ngân sách giảm dần, bắt đầu từ một nửa rồi một phần sáu.
 
-\reveal{3}Nếu thấy A, quan sát này ủng hộ giả thuyết thứ nhất mạnh hơn khoảng 1,22 lần. Để chặn tỷ số cho mọi belief, em lấy xác suất lớn nhất có thể của A chia cho mức nhỏ nhất. Ở lần chọn đầu, cận là 1,5. Lập luận này vẫn đúng khi belief ước lượng chưa chính xác.
-
-\newtopic{Xác suất chọn đoạn và hợp thành}
-\visualspeech{17a}{Belief thay đổi xác suất chọn đoạn bao nhiêu?}{kernel}{Gạch xám là xác suất nền, chấm xanh là xác suất sau điều chỉnh, chấm cam là đoạn được chọn. Hai trục đứng khác thang.}{Lần đầu nền đều. Đến giây 60, bộ nhớ đã khác nên một số đoạn có lợi thế ngay trước khi xét belief.}{Bên trái là 24 đoạn đầu, mỗi đoạn có cùng xác suất nền. Sau khi xét belief, xác suất của đoạn 10 tăng từ 4,17\% lên 4,24\%. Bên phải là 52 đoạn ở giây 60. Khả năng tìm thêm địa điểm đã làm nền khác nhau. Với đoạn 48, belief còn kéo xác suất xuống một chút. Dù vậy, máy vẫn có thể rút trúng đoạn này.}{Để kiểm tra cận, so hai belief ở cùng lịch sử và cùng nền. Không lấy tỷ số giữa hai thời điểm trên hình.}{18}
-
+\reveal{3}Tổng phân bổ không vượt một dù chưa biết lúc kết thúc. Đổi lại, càng về sau belief càng ít ảnh hưởng đến lựa chọn.
+\newtopic{Tính riêng tư · Hai cận cho cùng chuỗi truy vấn}
+\speech{18a}{Hai giới hạn tích lũy trong một phiên}{10:37--10:57}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/bounds.pdf}\par}
+\cue{Đọc hai trục riêng. Bên trái là chi phí GPS đã dùng. Bên phải là cận lý thuyết của kênh Q.}
+Đến giây một trăm tám mươi, máy dùng sáu đơn vị GPS. Bốn lần chọn đoạn cho cận tỷ số gần hai. Dù số đoạn tăng mãi, đường xanh vẫn tiến tới một giới hạn dưới 2,437372.
 \speechrule
-\speech{18}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}{9:38--10:26}
-\cue{Ba ô xanh biểu diễn ba khung đã lên kế hoạch. Chỉ lần chọn đoạn mới làm tăng bộ đếm. R là cận tỷ số tích lũy.}
-\reveal{1}Quay lại chuyến mô phỏng. Đến giây một trăm tám mươi, máy đã chọn bốn đoạn. Mỗi đoạn gồm ba khung nhưng chỉ lấy mẫu một lần. Ta nhân các cận có điều kiện, vì đoạn sau có thể phụ thuộc đoạn trước.
+\speech{19}{Hai cận cho cùng một chuỗi quan sát}{10:57--12:01}
+\cue{Dành khoảng một phút cho giao điểm. Trục đứng là cận trên của log tỷ số. Di ngón tay theo đường đậm, từ trái qua phải.}
+\reveal{1}Bây giờ xét đúng thứ máy chủ nhìn thấy, tức cả chuỗi truy vấn. Ta so khả năng hai quỹ đạo cùng tạo ra chuỗi ấy. Trục ngang đo khoảng cách lớn nhất giữa hai vị trí ở cùng thời điểm. Đường cam đi từ GPS. Khi đã có lịch sử được bảo vệ, việc tạo truy vấn chỉ xử lý tiếp lịch sử này và dữ liệu công khai, nên cận GPS vẫn đúng.
 
-\reveal{2}Nếu chưa biết chuyến đi dài bao lâu thì chia ngân sách thế nào? Lần đầu dùng một nửa, lần hai một phần sáu. Sau bốn lần, ta đã phân bổ 80\%.
+\reveal{2}Đường xanh đi từ cách chọn Q. Vì cận này đúng với mọi cặp belief, hai tuyến dù xa nhau vẫn dùng được cùng một trần.
 
-\reveal{3}Lúc này cận tỷ số xấp xỉ hai. Dù đi tiếp, cận vẫn dưới 2,438 với ngân sách bằng một. Đổi lại, càng về sau belief càng ít ảnh hưởng đến quyết định.
+\reveal{3}Cả hai cùng chặn một tỷ số, nên em lấy giá trị nhỏ hơn. Nếu hai tuyến lệch nhau nhiều nhất một mét, ta theo đường cam. Nếu lệch năm mét, đường xanh trên hình chặt hơn. Điểm chuyển nằm ở khoảng 3,874 mét. Đó là giao điểm khi dùng cận chung cho mọi độ dài phiên. Nó không cho biết xe cách điểm nhiễu bao xa.
+\newtopic{Từ nhận định về tuyến đến chất lượng tìm kiếm}
+\speech{20}{Từ xác suất ban đầu đến xác suất sau quan sát}{12:01--12:30}
+\cue{A và B bây giờ là hai tuyến giả định. Chỉ mốc 50\% trước khi chỉ hai đầu khoảng. Nếu được hỏi về thông tin ban đầu, mở trang 58.}
+\reveal{1}Giới hạn vừa rồi thay đổi nhận định của người quan sát thế nào? Theo Bayes, tỷ lệ cược ban đầu được nhân với tỷ số vừa chặn.
 
-\newtopic{Hai giới hạn của cả phiên}
-\visualspeech{18a}{Hai giới hạn tích lũy trong một phiên}{bounds}{Đọc đồ thị trái theo giây và đồ thị phải theo số lần chọn. Chấm cam bên phải ứng với lần thứ tư.}{Đến giây 180, máy dùng sáu đơn vị GPS. Với bốn lần chọn đoạn, cận tỷ số tích lũy ở kênh Q xấp xỉ hai.}{Bên trái, lần tạo mốc đầu tốn một đơn vị, hai lần đổi tiếp theo mỗi lần tốn hai. Giây 180 chỉ kiểm tra rồi giữ mốc nên tổng là sáu. Bên phải, mỗi lần lấy mẫu thêm một đoạn làm cận tỷ số tăng lên. Các phần ngân sách nhỏ dần nên đường cong vẫn nằm dưới đường đứt nét.}{Bên trái là chi phí GPS thực chi trên chuyến này. Bên phải là cận toán học của kênh Q. Không cộng hai giá trị.}{19}
+\reveal{2}Nếu chỉ có hai tuyến và ban đầu ngang nhau, xác suất của tuyến A sau quan sát nằm trong khoảng 29,09\% đến 70,91\%.
 
+\reveal{3}Đây là cận cho hai giả thuyết ấy. Tỷ lệ định vị trúng là một phép đo khác.
 \speechrule
-\speech{19}{Hai cận cho cùng một chuỗi quan sát}{10:26--11:18}
-\cue{Trục ngang là khoảng cách lớn nhất giữa hai GPS cùng thời điểm. Trục đứng là cận trên của log tỷ số xác suất. Đường đậm lấy phần thấp hơn.}
-\reveal{1}Ta có hai cách chặn mức tiết lộ của cùng một chuỗi truy vấn. Cách thứ nhất đi từ GPS. Sau khi tạo lịch sử đã bảo vệ, máy chỉ dùng lịch sử ấy và thông tin công khai để phát truy vấn. Vì vậy cận ban đầu vẫn đúng. Hai tuyến càng gần nhau, đường cam càng thấp.
-
-\reveal{2}Cách thứ hai đi từ quyết định chọn đoạn. Đường xanh nằm ngang vì cận này đúng cho mọi cặp belief, kể cả khi hai tuyến cách xa nhau.
-
-\reveal{3}Khi cả hai điều kiện cùng thỏa, ta lấy cận nhỏ hơn, tức đường đậm. Giao điểm chỉ cho biết khi nào đổi cách chặn. Nó không phải bán kính bảo vệ.
-
-\newtopic{Diễn giải theo Bayes}
-\speech{20}{Từ xác suất ban đầu đến xác suất sau quan sát}{11:18--12:00}
-\cue{A và B ở đây là hai tuyến thật giả định. Chấm cam là xác suất ban đầu. Thanh xanh là khoảng có thể sau khi quan sát.}
-\reveal{1}Giả sử chỉ có hai tuyến đường. Theo Bayes, tỷ lệ cược sau quan sát bằng tỷ lệ cược ban đầu nhân với tỷ số xác suất vừa chặn.
-
-\reveal{2}Nếu ban đầu hai tuyến ngang nhau, xác suất của tuyến A sau quan sát nằm trong khoảng 29,09\% đến 70,91\%.
-
-\reveal{3}Nhưng nếu ban đầu đã tin A đến 80\%, cận trên có thể lên tới 90,7\%. Vì vậy 70,91\% phụ thuộc vào thông tin ban đầu. Con số ấy không đo tỷ lệ định vị trúng trong một trăm mét.
-
-\speechrule
-\visualspeech{20a}{Từ xác suất sinh mốc đến mức tin vào một tuyến}{proof}{Trái là phép so sánh giả định dùng hai GPS của chuyến. Phải là ví dụ Bayes riêng, không suy ra từ hai cột bên trái.}{Nếu ban đầu đã nghiêng 80\% về tuyến A, cận trên sau quan sát có thể lên đến 90,70\%.}{Bên trái, em lấy hai vị trí ở giây 0 và 20 làm hai đầu vào giả định cho cùng một lần REM đầu tiên. Cả hai đều có thể sinh ra mốc đã thấy, với xác suất khác nhau. Bên phải, em đổi câu hỏi sang khả năng nhận biết tuyến đường. Nếu ban đầu đã tin tuyến A đến 80\%, cận trên sau quan sát có thể lên đến 90,70\%.}{Ở giây 20 máy thực sự không tạo Z. Khoảng bên phải dùng cận chung cho cả phiên với hai giả thuyết, không phải Hit100.}{21}
-
-\newtopic{Điểm lập kế hoạch và độ phủ của bộ nhớ}
-\speech{21}{Điểm lập kế hoạch tăng thì Recall có tăng không?}{12:00--12:43}
+\speech{21}{Điểm lập kế hoạch tăng thì Recall có tăng không?}{12:30--13:08}
 \cue{Quay lại hai đoạn truy vấn ở trang 12. Đây là phản ví dụ tính tay cho một bước, chưa phải kết quả thực nghiệm.}
 \reveal{1}Ưu tiên A có giúp người dùng tìm được nhiều trạm sạc hơn không? Ta giữ nguyên trạng thái và chỉ thay cách chọn đoạn.
 
 \reveal{2}Với điểm chuẩn hóa của A bằng một và B bằng không, điểm kỳ vọng tăng từ 0,50 lên 0,55. Tổng quát hơn, phần tăng tỷ lệ với phương sai nên luôn không âm.
 
 \reveal{3}Nhưng giả sử tại GPS thật, A tìm lại ba trong năm trạm cần tìm, còn B tìm được bốn. Ưu tiên A lúc này khiến Recall kỳ vọng giảm từ 70\% xuống 69\%. Vì vậy cần xét cả kết quả người dùng nhận được.
+\newtopic{Chất lượng dịch vụ · Độ phủ và Recall}
+\speech{22}{Khi nào độ phủ của bộ nhớ bằng Recall@5?}{13:08--13:33}
+\cue{Theo mã trạm. Giữ nguyên GPS, nhu cầu và cách xếp hạng. Bấm “Tiếp 23” nếu không mở ví dụ bổ sung.}
+\reveal{1}Giả sử năm trạm gần nhất là một đến năm. \reveal{2}Bộ nhớ có trạm hai, ba và năm. Cùng cách xếp hạng thì cả ba vẫn vào năm kết quả đầu. Recall là 60\%.
 
+\reveal{3}Thêm trạm bốn, Recall tăng lên 80\%. Điều này cần giữ nguyên vị trí xe.
 \speechrule
-\speech{22}{Khi nào độ phủ của bộ nhớ bằng Recall@5?}{12:43--13:15}
-\cue{Số trên ô là mã trạm. Giữ cố định GPS, nhu cầu, dữ liệu, cách xếp hạng và xử lý đồng điểm.}
-\reveal{1}Giả sử năm trạm gần nhất là từ một đến năm. Trong sáu trạm đã nhận ở ví dụ trước, có bao nhiêu trạm đúng?
-
-\reveal{2}Ta có trạm hai, ba và năm. Dùng cùng quy tắc xếp hạng, cả ba đều nằm trong năm kết quả đầu. Recall là 60\%.
-
-\reveal{3}Khi có thêm trạm bốn, Recall tăng lên 80\%. Ở cùng thời điểm, thêm ứng viên hợp lệ không làm mất một trạm đúng.
-
-\newtopic{Chất lượng dịch vụ trong cả phiên}
-\visualspeech{22a}{Vì sao có thêm địa điểm mà Recall vẫn giảm?}{utility}{So hai mốc 120 và 140 s. Đọc đường xanh lá bên trái rồi đường cam bên phải. Nhà hàng là một loại trong sáu loại của benchmark.}{Máy có thêm hai địa điểm nhưng xe đã đi tiếp. Năm nhà hàng gần nhất cũng có thể thay đổi.}{Ở ví dụ trạm sạc, em giữ nguyên vị trí xe. Còn ở đây, em xét nhà hàng trên chuyến mô phỏng. Từ giây 120 đến 140, bộ nhớ có thêm hai địa điểm, nhưng máy chỉ tìm lại ba trong năm nhà hàng gần nhất thay vì bốn. Vì xe di chuyển nên danh sách chuẩn đã đổi. Điều kiện giữ nguyên GPS của mệnh đề trước không còn đúng.}{Giây 0, bộ nhớ có 381 địa điểm nhưng chỉ trùng một trong năm nhà hàng gần nhất. Đường xanh bên phải lấy trung bình sáu loại.}{23}
-
-\speechrule
-\speech{23}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}{13:15--14:00}
+\speech{22a}{Vì sao có thêm địa điểm mà Recall vẫn giảm?}{Tùy chọn}
+{\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/utility.pdf}\par}
+\cue{Dành khoảng 12 giây nếu cần lý giải điều kiện giữ nguyên GPS.}
+Trong chuyến mô phỏng, bộ nhớ có thêm hai địa điểm, nhưng xe đã đi tiếp. Danh sách nhà hàng gần nhất thay đổi nên máy chỉ còn tìm lại ba thay vì bốn.
+\newtopic{Từ cận kỳ vọng đến thiết lập thực nghiệm}
+\speech{23}{Mức chênh lệch chất lượng kỳ vọng trong cả phiên}{13:33--14:15}
 \cue{Đọc hai nhánh từ trái sang phải. Cận so với cách chọn nền trên cùng đầu vào, cùng quy tắc công khai. Đơn vị là điểm phần trăm.}
 \reveal{1}Qua nhiều phút, chọn A hay B còn quyết định máy sẽ nhớ những trạm nào và có thể đi tiếp theo đoạn nào. Vì thế phải so cả hai quá trình, một bên dùng belief, bên kia giữ xác suất nền.
 
 \reveal{2}Ở mỗi lịch sử chung, em chặn độ lệch giữa hai phân phối chọn đoạn. Lấy kỳ vọng có điều kiện qua từng bước rồi dùng bất đẳng thức Cauchy--Schwarz, ta có cận cho cả phiên.
 
 \reveal{3}Với ngân sách bằng một, chênh lệch tuyệt đối về chất lượng kỳ vọng giữa hai cách chọn dưới 5,53 điểm phần trăm. Muốn biết Recall thực tế cao đến đâu, ta cần xem kết quả thực nghiệm.
-
-\newtopic{Thiết kế thực nghiệm và khả năng định vị}
-\speech{24}{Sáu phương pháp được so sánh như thế nào?}{14:00--14:45}
+\speechrule
+\speech{24}{Sáu phương pháp được so sánh như thế nào?}{14:15--15:00}
 \cue{Đối chiếu trên cùng chuyến. Phân biệt 384 chuyến trong bộ dữ liệu với 120 lượt kiểm tra của mỗi phương pháp.}
 \reveal{1}Em mô phỏng 384 chuyến bằng SUMO trên mạng đường Bắc Kinh, với 418 địa điểm thuộc sáu loại.
 
 \reveal{2}Để tránh học thuộc tuyến, em chia theo nhóm trước khi huấn luyện. Hai mươi nhóm để học, tám nhóm chọn bộ suy luận và hai mươi nhóm để kiểm tra.
 
 \reveal{3}Em so GeoI-BQ với GPS thật, REM-Z và ba bản điều chỉnh trên cùng sáu trăm giây. Mỗi nhóm kiểm tra có hai chuyến, mỗi chuyến chạy ba lần, tổng cộng một trăm hai mươi lượt. Khi tính khoảng tin cậy, em lấy mẫu lại theo nhóm tuyến.
-
-\speechrule
-\speech{25}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}{14:45--15:45}
+\newtopic{Kết quả · Định vị và dự đoán}
+\speech{25}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}{15:00--15:53}
 \cue{Chỉ S2 trước, rồi mới hiện hai đầu chuyến. Bảng đủ sáu phương pháp ở trang 33. Không quy chênh lệch S1 và S2 riêng cho lịch sử vì điểm cần đoán cũng thay đổi.}
 \reveal{1}S1 xem một gói, S3 xem cả chuyến.
 
@@ -336,50 +291,43 @@ Cùng một chuyến đi, máy chủ thấy những gì? \reveal{1}TransProtect 
 \reveal{4}Nơi dừng có thể là nhà riêng. S2 chỉ xem truy vấn trong phút cuối để đoán vị trí trung bình của bốn mốc GPS. REM-Z đạt 37,5\%.
 
 \reveal{5}S9 và S10 dùng cả chuyến để đoán điểm đầu và cuối. REM-Z đạt 5,83\% và 35\%. Với GeoI-BQ, các bộ suy luận đã thử không trúng lần nào ở cả ba kịch bản.
-
-\newtopic{Suy luận mở rộng và chất lượng dịch vụ}
-\speech{26}{Đoán đúng gần 50\% có đủ để kết luận về tính riêng tư?}{15:45--16:25}
+\speechrule
+\speech{26}{Đoán đúng gần 50\% có đủ để kết luận về tính riêng tư?}{15:53--16:28}
 \cue{Giữ đối chiếu S5 với S6 ngay cả khi thiếu giờ. Chỉ hai cột GPS thật trước khi nhắc tới GeoI-BQ.}
 \reveal{1}Khi liên kết hai chuyến cùng nhóm tuyến, độ chính xác cân bằng với GeoI-BQ là 47,5\%. Dữ liệu chưa cho phép kết luận về danh tính người hay xe.
 
-\reveal{2}Vậy đoán đúng gần một nửa có nghĩa là bảo vệ tốt không? Trước ngã rẽ, ngay cả GPS thật cũng chỉ giúp đoán đúng một nửa số lần. Ta chưa tách được tác dụng của cơ chế.
+\reveal{2}Liệu như vậy đã tốt chưa? Trước ngã rẽ, ngay cả GPS thật cũng chỉ giúp đoán đúng một nửa số lần.
 
 \reveal{3}Sau tín hiệu rẽ, GPS thật cho phép chọn đúng đích trong mọi lượt, còn GeoI-BQ chỉ khoảng 51\%. Lúc này sự khác biệt mới rõ.
+\newtopic{Kết quả · Kênh quan sát, chất lượng và chi phí}
+\speech{27}{Đổi nhu cầu hoặc thêm một kênh quan sát thì sao?}{16:28--16:55}
+\cue{Chỉ cột cuối khi nói đến GPS thật.}
+\reveal{1}Với giao diện chung, đổi nhu cầu trên máy không làm đổi bản tin của cả sáu phương pháp.
 
-\speechrule
-\speech{27}{Đổi nhu cầu hoặc thêm một kênh quan sát thì sao?}{16:25--16:55}
-\cue{Khi nói đến GPS thật, chỉ cột cuối. Trường hợp mô phỏng trùng vị trí là điều kiện quan trọng.}
-\reveal{1}Đổi nhu cầu trên máy không làm đổi bản tin ở cả sáu phương pháp vì cùng dùng một giao diện.
-
-\reveal{2}Nhưng khi ghép thêm chuỗi đã bảo vệ của người đi cùng, tỷ lệ định vị trúng của bản Fake-query tăng từ khoảng 17 lên 68\%.
+\reveal{2}Thêm chuỗi đã bảo vệ của người đi cùng, Fake-query bị định vị trúng từ 17 lên 68\%.
 
 \reveal{3}Khi hai người trùng vị trí, GPS thật của người kia cho biết ngay vị trí cần tìm. Cận cho một chuỗi không bao phủ kênh này.
-
 \speechrule
-\speech{28}{Tìm lại được bao nhiêu địa điểm và với chi phí nào?}{16:55--17:30}
+\speech{28}{Tìm lại được bao nhiêu địa điểm và với chi phí nào?}{16:55--17:31}
 \cue{Bảng chi phí ở trang 55, khoảng tin cậy của chênh lệch ở trang 56.}
-\reveal{1}Với tỷ lệ định vị trúng thấp như vậy, người dùng còn tìm được địa điểm mình cần không? Em xét nơi gần nhất, đến nhanh nhất, trong bán kính và ít vòng đường nhất.
+\reveal{1}Người dùng còn tìm đúng địa điểm không? Em xét bốn nhu cầu trên hình.
 
 \reveal{2}Trung bình cả phiên, GeoI-BQ tìm lại khoảng 99,6\% các địa điểm trong năm kết quả chuẩn, thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm.
 
-\reveal{3}Cái giá nằm ở số tọa độ. Cùng gửi ba mươi mốt gói, GeoI-BQ dùng một trăm năm mươi lăm tọa độ, gấp năm lần REM-Z.
-
-\newtopic{Phân tích từng thành phần và kết luận}
-\speech{29}{Thành phần nào giúp tìm lại đúng địa điểm?}{17:30--18:30}
-\cue{Đừng bỏ so sánh với phương án nền. Chỉ dấu của hiệp phương sai rồi chuyển sang hai thanh độ phủ.}
-Điều gì giúp tìm lại được nhiều địa điểm như vậy?
-
-\reveal{1}Giữ nguyên truy vấn và phản hồi, chỉ chuyển từ gói hiện tại sang tích lũy cả phiên đã giúp Recall tăng gần ba điểm phần trăm.
+\reveal{3}Cùng gửi 31 gói, GeoI-BQ dùng 155 tọa độ, gấp năm lần REM-Z.
+\speechrule
+\speech{29}{Thành phần nào giúp tìm lại đúng địa điểm?}{17:31--18:30}
+\cue{Chỉ dấu của hiệp phương sai rồi hai thanh độ phủ.}
+\reveal{1}Giữ nguyên phản hồi, dùng bộ nhớ cả phiên thay vì gói hiện tại giúp Recall tăng gần ba điểm phần trăm.
 
 \reveal{2}Tăng số địa điểm trả về mỗi loại, mỗi tọa độ từ ba mươi lên sáu mươi giúp tăng hơn năm điểm.
 
 \reveal{3}Nhưng khi tắt điều chỉnh theo belief, phương án nền lại nhỉnh hơn khoảng 0,12 điểm phần trăm.
 
-\reveal{4}Điều này có mâu thuẫn với định lý không? Ở cùng một bước, điểm lập kế hoạch tăng chưa chắc giúp tìm đúng địa điểm. Điều đó còn phụ thuộc hiệp phương sai. Chênh lệch cả phiên không cho biết dấu ở từng bước.
+\reveal{4}Vì sao? Điểm lập kế hoạch tăng chưa chắc làm tăng Recall. Ở từng bước, dấu của hiệp phương sai mới quyết định chiều thay đổi.
 
 \reveal{5}Ngay gói đầu đã lấy được gần 91\% danh mục. Cuối phiên là gần 99,5\%. Trong điều kiện đó, lợi ích riêng của belief vẫn chưa rõ.
-
-\speechrule
+\newtopic{Giới hạn và kết luận}
 \speech{30}{Những điều cần kiểm chứng thêm}{18:30--19:05}
 \cue{Chỉ phép tính 21 trên 23. Đây là mức tối đa có thể dùng trong thí nghiệm.}
 \reveal{1}Trước hết, em muốn thử danh mục lớn hơn, thay đổi theo thời gian và máy chỉ biết trước một phần.
@@ -387,18 +335,18 @@ Cùng một chuyến đi, máy chủ thấy những gì? \reveal{1}TransProtect 
 \reveal{2}Trong sáu trăm giây, dù luôn đổi mốc, máy chỉ dùng tối đa hai mươi mốt trên hai mươi ba đơn vị. Muốn đo chất lượng sau khi hết ngân sách phải thử chuyến dài hơn.
 
 \reveal{3}Cuối cùng, em muốn kiểm tra trên dữ liệu thật ở địa bàn khác, với người quan sát có thêm thông tin, đồng thời đo cả độ trễ và năng lượng trên thiết bị.
-
 \speechrule
 \speech{31}{Bảo vệ quỹ đạo khi tìm địa điểm liên tục}{19:05--19:30}
 \cue{Dừng ở trang 31 khi nhận câu hỏi. Chỉ chuyển sang phần dự phòng khi cần.}
 \reveal{1}Tóm lại, em xây dựng khung đánh giá với bốn mục tiêu và mười kịch bản, đồng thời đề xuất GeoI-BQ với cận riêng tư cho cả phiên.
 
 \reveal{2}Trong mô phỏng, phương pháp hạn chế khả năng định vị và duy trì chất lượng tìm kiếm với chi phí truy vấn cao hơn. Em xin cảm ơn quý thầy cô.
-
+\smalltitle{Nếu chậm giờ}
+Nếu chậm giờ, giữ ô 505, đoạn 48, hai đường Laplace và giao điểm ở trang 19. Đến 14:15 chuyển sang thiết lập thực nghiệm. Ở trang 29, ưu tiên so với phương án nền. Bắt đầu kết luận lúc 19:05. Trang 32--58 dùng khi hội đồng hỏi.
 \newtopic{Phản biện}
 \hypertarget{questions}{}\pdfbookmark[1]{Khi hội đồng hỏi}{responses}
 \heading{Khi hội đồng hỏi}
-{\sffamily\color{muted}\large Trang chiếu dự phòng 32--37. \hyperlink{mathqa}{Toán 38--47}. \hyperlink{resultqa}{Thực nghiệm 48--56}.\par}
+{\sffamily\color{muted}\large Trang chiếu dự phòng 32--37. \hyperlink{mathqa}{Toán 38--47}. \hyperlink{resultqa}{Thực nghiệm 48--56}. \hyperlink{extraexamples}{Ví dụ 57--58}.\par}
 \noindent{\meta\color{blue}\hyperlink{relatedqa}{37. GeoI-BQ có gì mới so với EV Querying? Xem trang tiếp theo.}\par}
 \question{32}{Tại sao lấy giá trị nhỏ hơn của hai cận? 0,23 có bắt buộc không?}
 Hai cận đều giới hạn tỷ số xác suất của cùng chuỗi quan sát dưới cùng hai quỹ đạo. Cận chặt hơn vẫn đúng khi cả hai nhóm giả thiết đều thỏa. 0,23 trên mét là kết quả của 23 đơn vị, mỗi đơn vị 0,01 trên mét, trong cấu hình tham chiếu. Bộ đếm phải theo suốt phiên. Nếu giờ kết thúc tự tiết lộ tuyến hoặc hai phiên được liên kết, cần xét lại bối cảnh và phép~hợp~thành.
@@ -517,6 +465,16 @@ Chênh lệch là $-$0,105 điểm phần trăm. Khoảng tin cậy 95\% từ $-
 
 Khung bốn mục tiêu và mười kịch bản ở Chương 1, đầu ra của từng công trình ở Chương~2. Công thức và điều kiện của các cận ở Chương 3, đặc biệt trang in 22--32. Hình bản đồ ở trang chiếu 14 dùng đúng chuyến ở Bảng 3.1, mục 3.4.8. Kết quả chính ở Chương 4, trang in 39--41. Thí nghiệm so với cách chọn đoạn hoàn toàn công khai ở trang~in~49.
 
+\newtopic{Phản biện · Hai ví dụ xác suất}
+\hypertarget{extraexamples}{}
+\question{57}{Belief thay đổi xác suất chọn đoạn bao nhiêu?}
+{\centering\includegraphics[width=.97\linewidth,height=51mm,keepaspectratio]{architecture_review/figures/kernel.pdf}\par}
+Bên trái là 24 đoạn đầu, mỗi đoạn có cùng xác suất nền. Sau khi xét belief, xác suất của đoạn 10 tăng từ 4,17\% lên 4,24\%. Bên phải là 52 đoạn ở giây 60. Khả năng tìm thêm địa điểm đã làm nền khác nhau. Với đoạn 48, belief còn kéo xác suất xuống một chút. Dù vậy, máy vẫn có thể rút trúng đoạn này.
+\cue{Để kiểm tra cận, so hai belief ở cùng lịch sử và cùng nền. Không lấy tỷ số giữa hai thời điểm trên hình.}
+\question{58}{Từ xác suất sinh mốc đến mức tin vào một tuyến}
+{\centering\includegraphics[width=.97\linewidth,height=51mm,keepaspectratio]{architecture_review/figures/proof.pdf}\par}
+Bên trái, em lấy hai vị trí ở giây 0 và 20 làm hai đầu vào giả định cho cùng một lần REM đầu tiên. Cả hai đều có thể sinh ra mốc đã thấy, với xác suất khác nhau. Bên phải, em đổi câu hỏi sang khả năng nhận biết tuyến đường. Nếu ban đầu đã tin tuyến A đến 80\%, cận trên sau quan sát có thể lên đến 90,70\%.
+\cue{Ở giây 20 máy thực sự không tạo Z. Khoảng bên phải dùng cận chung cho cả phiên với hai giả thuyết, không phải Hit100.}
 \newtopic{Giới thiệu đầy đủ}
 \hypertarget{fullintro}{}\pdfbookmark[1]{Bản đầy đủ của phần giới thiệu}{fullintrobookmark}
 \heading{Bản đầy đủ của phần giới thiệu}
