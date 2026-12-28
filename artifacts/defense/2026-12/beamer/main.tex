@@ -913,7 +913,7 @@ Cùng 31 mốc trong 600 giây. Ước lượng CI 95\% bằng 10.000 lần lấ
 \phase{5}{Thực nghiệm · Tính riêng tư · Bảng 4.1}
 \begin{talkframe}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
 \bodyvi
-\textbf{Hit100} đo tỷ lệ định vị trúng trong 100 m. \textbf{MAE} đo sai số trung bình. Mỗi chỉ số có thể dùng một bộ suy luận riêng.
+\textbf{Hit100} là tỷ lệ trúng trong 100 m. \textbf{MAE} là sai số trung bình. Mỗi chỉ số có thể dùng một bộ suy luận riêng.
 \par\smallskip
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
@@ -953,12 +953,14 @@ Cùng 31 mốc trong 600 giây. Ước lượng CI 95\% bằng 10.000 lần lấ
 \begin{columns}[c,onlytextwidth]
 \column{.51\linewidth}
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
-\textbf{Hit100} & \textbf{S2 · Phút cuối} & \textbf{S9 · Đầu} & \textbf{S10 · Cuối}\\\midrule
-REM-Z & 37,500\% & 5,833\% & 35,000\%\\
-\accenttext{GeoI-BQ} & 0\% & 0\% & 0\%\\\bottomrule
+\textbf{Hit100} & \textbf{S2 · Phút cuối} & \visible<5->{\textbf{S9 · Đầu}} & \visible<5->{\textbf{S10 · Cuối}}\\\midrule
+REM-Z & \textbf{37,500\%} & \visible<5->{5,833\%} & \visible<5->{35,000\%}\\
+\accenttext{GeoI-BQ} & 0\% & \visible<5->{0\%} & \visible<5->{0\%}\\\bottomrule
 \end{tabularx}
 \column{.465\linewidth}
-\accenttext{Không trúng lần nào trong 120 lượt ở mỗi tác vụ.} S2 dùng vị trí trung bình trong phút cuối. S9 và S10 xét hai đầu hành trình.
+\accenttext{S2 · Chỉ xem truy vấn từ giây 540 đến 600}\par
+$Y_{\mathrm{S2}}=(x_{540}+x_{560}+x_{580}+x_{600})/4$\par
+\visible<5->{\textbf{S9 và S10} dùng cả chuyến để suy ra $x_0$ và $x_{600}$. GeoI-BQ có 0 lần trúng trong 120 lượt ở mỗi tác vụ.}
 \end{columns}
 \end{visibleenv}
 \end{talkframe}
@@ -1138,7 +1140,7 @@ Lớp Q & Lần chọn đoạn $j$ nhận $\varepsilon_j=\Gamma_Q/[j(j+1)]$. V�
 
 \phase{0}{Dự phòng · Kết quả thực nghiệm}
 \begin{frame}{Kết quả đầy đủ của năm tác vụ định vị}
-Mỗi ô ghi Hit100 (\%) / MAE (m). Định vị trúng ít hơn và sai số lớn hơn đều có lợi cho riêng tư trong phép thử.
+\bodyvi Mỗi ô ghi Hit100 (\%) / MAE (m). Hai chỉ số có thể dùng hai bộ suy luận khác nhau.
 \medskip
 {\scriptsize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Phương pháp&S1&S2&S3&S9&S10\\\midrule
@@ -1149,8 +1151,9 @@ Semantic*&82,258 / 41,9&100 / 8,2&82,258 / 41,9&100 / 5,3&100 / 7,3\\
 Fake-query*&53,387 / 1.213,0&92,500 / 239,1&98,790 / 13,3&99,167 / 42,2&100 / 6,4\\
 \accenttext{GeoI-BQ}&0,188 / 2.104,6&0 / 2.124,2&0,188 / 2.104,6&0 / 1.986,4&0 / 2.124,2\\\bottomrule
 \end{tabular*}}
-\medskip
-\splitpair{Mẫu số}{\small S1 và S3 chấm 31 mốc cho mỗi lượt, tổng cộng 3.720 mốc. S2, S9 và S10 chấm một vị trí cho mỗi lượt, tổng cộng 120 vị trí.}{Cách gộp}{\small Gộp kết quả trong mỗi lượt rồi trong mỗi nhóm tuyến. Mỗi nhóm có trọng số bằng nhau. Chọn bộ ước lượng riêng theo từng chỉ số.}
+\mathvi{Y_{\mathrm{S2}}=\frac{x_{540}+x_{560}+x_{580}+x_{600}}{4}\qquad Y_{\mathrm{S9}}=x_0\qquad Y_{\mathrm{S10}}=x_{600}}
+\splitpair{\accenttext{S2 · Chỉ xem phút cuối}}{\bodyvi Dùng mọi truy vấn từ giây 540 đến 600 để ước lượng vị trí đại diện cho nơi dừng.}{\accenttext{S9 và S10 · Xem cả chuyến}}{\bodyvi Nếu xe đứng yên suốt phút cuối, S2 và S10 trùng đáp án dù khác cửa sổ quan sát.}
+\sourcevi{S1, S3 chấm 3.720 mốc mỗi tác vụ. S2, S9, S10 chấm 120 lượt mỗi tác vụ. Mỗi nhóm tuyến có trọng số như nhau.}
 \end{frame}
 
 \begin{frame}{Bằng chứng hiện có ở S4--S8}
@@ -1375,18 +1378,19 @@ Trung vị từng trục, kiểm tra độ nhạy & 18 & 0,484\%\\\bottomrule
 
 \phase{0}{Phản biện · Độ bất định · Mục 4.1 và Phụ lục A}
 \begin{frame}{Vì sao lấy mẫu lại theo nhóm tuyến?}
-\small
-Sáu lượt cùng nhóm có cấu trúc đường đi tương tự nên không thể coi là sáu mẫu độc lập.
+\bodyvi
+\textbf{120 lượt = 20 nhóm tuyến × 2 chuyến × 3 lần chạy.} Các lượt cùng nhóm có đường đi tương tự. Lấy mẫu từng lượt như thể độc lập có thể làm khoảng tin cậy quá hẹp.
 \medskip
-\splitpair{\accenttext{Gộp theo nhóm}}{Với Hit100 và MAE, lấy trung bình các mốc trong lượt, rồi sáu lượt trong nhóm. Với Recall, gộp mốc hợp lệ theo mục đích rồi lấy trung bình đều bốn mục đích.}{\accenttext{Bootstrap ghép cặp}}{Lấy lại 20 nhóm có hoàn lại, cùng danh sách nhóm cho mọi phương pháp. Lặp 10.000 lần, lấy phân vị 2,5\% và 97,5\%.}
+\splitpair{\accenttext{Gộp theo nhóm}}{Với Hit100 và MAE, lấy trung bình các mốc trong lượt, rồi sáu lượt trong nhóm. Với Recall, gộp mốc hợp lệ theo mục đích rồi lấy trung bình đều bốn mục đích.}{\accenttext{Bootstrap ghép cặp}}{Mỗi lần lấy 20 nhóm có hoàn lại, dùng cùng danh sách cho hai phương án và tính hiệu. Lặp 10.000 lần, lấy phân vị 2,5\% và 97,5\% của các hiệu.}
 \medskip
 \begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
-GeoI-BQ & Ước lượng & Khoảng tin cậy 95\%\\\midrule
-S3 · Hit100 & 0,188\% & 0,000--0,565\%\\
-S3 · MAE & 2.104,6 m & 1.784,5--2.436,0 m\\
-Recall@5 cả phiên & 99,595\% & 99,224--99,903\%\\\bottomrule
+Chỉ số & Ước lượng & Khoảng tin cậy 95\%\\\midrule
+GeoI-BQ · S3 Hit100 & 0,188\% & 0,000--0,565\%\\
+GeoI-BQ · S3 MAE & 2.104,6 m & 1.784,5--2.436,0 m\\
+GeoI-BQ · Recall@5 cả phiên & 99,595\% & 99,224--99,903\%\\
+\accenttext{Recall · GeoI-BQ trừ nền công khai} & $-0{,}116$ & $[-0{,}253\,;\,-0{,}006]$\\\bottomrule
 \end{tabularx}
-\sourcevi{Khoảng này mô tả biến thiên giữa các nhóm hiện có. Ở S4 và S8, đơn vị lấy mẫu là khối hai nhóm tạo cặp.}
+\sourcevi{Dòng cuối tính bằng điểm phần trăm. Cả khoảng dưới 0 nên phương án nền nhỉnh hơn trên tập này. Với S4 và S8, lấy mẫu lại theo khối gồm hai nhóm tạo cặp.}
 \end{frame}
 
 \phase{0}{Phản biện · Dự đoán hành trình · Mục 4.5.2--4.5.3}

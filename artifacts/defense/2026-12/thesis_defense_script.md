@@ -1,6 +1,6 @@
 # Lời trình bày bảo vệ luận văn của Ngô Minh Hạnh
 
-Bài nói gồm 31 trang chiếu, kết thúc ở 19:30 và còn 30 giây dự phòng. Giọng máy đọc mất khoảng 15 phút 45 giây, chưa tính lúc bấm, chỉ hình và dừng để giải thích. Trên bản presenter, trang 2–31 mở đầu chỉ với tiêu đề. **[Bấm 1]** hiện ý đầu tiên. Theo dõi số ở chân trang. Bản đầy đủ để ôn nằm sau phần hỏi đáp.
+Bài nói gồm 31 trang chiếu, kết thúc ở 19:30 và còn 30 giây dự phòng. Giọng máy đọc mất khoảng 15 phút 41 giây, chưa tính lúc bấm, chỉ hình và dừng để giải thích. Trên bản presenter, trang 2–31 mở đầu chỉ với tiêu đề. **[Bấm 1]** hiện ý đầu tiên. Theo dõi số ở chân trang. Bản đầy đủ để ôn nằm sau phần hỏi đáp.
 
 | Thời gian | Trang chiếu | Nội dung | Thời lượng |
 |---|---|---|---:|
@@ -245,15 +245,17 @@ Vậy điều chỉnh theo belief có giúp tìm đúng địa điểm hơn khô
 
 ## 25. Xem cả chuyến giúp định vị chính xác hơn bao nhiêu? · 14:45–15:45
 
-> Chỉ hai hàng tô màu. Bộ suy luận được chọn riêng theo chỉ số. Khi so REM-Z với GeoI-BQ, cả cách công bố lẫn số tọa độ đều thay đổi.
+> Chỉ S2 trước, rồi mới hiện hai đầu chuyến. Bảng đủ sáu phương pháp ở trang 33. Không quy chênh lệch S1 và S2 riêng cho lịch sử vì điểm cần đoán cũng thay đổi.
 
-**[Bấm 1]** So với chỉ xem một gói, xem cả hành trình giúp định vị xe chính xác hơn bao nhiêu? Em giữ nguyên thời điểm cần định vị, chỉ thay lượng thông tin cho phép quan sát.
+**[Bấm 1]** S1 xem một gói, S3 xem cả chuyến.
 
-**[Bấm 2]** Với bản Fake-query, khi xem một gói, sai số trung bình hơn một cây số nhưng vẫn có hơn nửa số lần đoán trúng trong một trăm mét. Xem cả chuyến, tỷ lệ trúng lên gần 99%, sai số còn mười ba mét. Như vậy, sai số trung bình lớn vẫn có thể đi kèm tỷ lệ trúng cao. Ở đây, lịch sử còn giúp định vị chính xác hơn.
+**[Bấm 2]** Với Fake-query, sai số trung bình hơn một cây số nhưng vẫn trúng 53%. Xem cả chuyến, tỷ lệ trúng lên gần 99%, sai số còn mười ba mét.
 
-**[Bấm 3]** Với GeoI-BQ, cả hai tỷ lệ đều khoảng 0,19%. Điều đó chưa loại trừ khả năng một cách suy luận khác khai thác được lịch sử.
+**[Bấm 3]** Với GeoI-BQ, cả hai tỷ lệ đều khoảng 0,19%, sai số khoảng 2,1 cây số.
 
-**[Bấm 4]** Với vị trí trung bình phút cuối và hai đầu chuyến, không lượt nào trúng trong một trăm mét. Kết quả này chỉ áp dụng cho các phép thử đã chạy.
+**[Bấm 4]** Nơi dừng có thể là nhà riêng. S2 chỉ xem truy vấn trong phút cuối để đoán vị trí trung bình của bốn mốc GPS. REM-Z đạt 37,5%.
+
+**[Bấm 5]** S9 và S10 dùng cả chuyến để đoán điểm đầu và cuối. REM-Z đạt 5,83% và 35%. Với GeoI-BQ, các bộ suy luận đã thử không trúng lần nào ở cả ba kịch bản.
 
 ## 26. Đoán đúng gần 50\% có đủ để kết luận về tính riêng tư? · 15:45–16:25
 
@@ -330,7 +332,7 @@ Vậy điều chỉnh theo belief có giúp tìm đúng địa điểm hơn khô
 | Trang dự phòng | Câu hỏi có thể gặp | Cách trả lời ngắn |
 |---|---|---|
 | 32 | Tại sao lấy giá trị nhỏ hơn của hai cận? 0,23 có bắt buộc không? | Hai cận đều giới hạn tỷ số xác suất của cùng chuỗi quan sát dưới cùng hai quỹ đạo. Cận chặt hơn vẫn đúng khi cả hai nhóm giả thiết đều thỏa. 0,23 trên mét là kết quả của 23 đơn vị, mỗi đơn vị 0,01 trên mét, trong cấu hình tham chiếu. Bộ đếm phải theo suốt phiên. Nếu giờ kết thúc tự tiết lộ tuyến hoặc hai phiên được liên kết, cần xét lại bối cảnh và phép hợp thành. |
-| 33 | Có thể kết luận người quan sát không bao giờ đoán trúng điểm cuối không? | Với cách suy luận chọn trước, ở S10 có 0 lần trúng trong 120 lượt của 20 nhóm tuyến. Con số ấy mô tả mẫu đã chấm. Một bên có thông tin khác hoặc dữ liệu ở địa bàn khác có thể đạt tỷ lệ cao hơn. |
+| 33 | Có thể kết luận người quan sát không bao giờ đoán trúng điểm cuối không? | Với cách suy luận chọn trước, ở S10 có 0 lần trúng trong 120 lượt của 20 nhóm tuyến. Con số ấy mô tả mẫu đã chấm. Một bên có thông tin khác hoặc dữ liệu ở địa bàn khác có thể đạt tỷ lệ cao hơn. **Vì sao tách S2 khỏi S10?** S2 lấy trung bình GPS ở giây 540, 560, 580 và 600, chỉ xem các truy vấn trong phút cuối. S10 dùng toàn bộ chuyến để đoán GPS ở giây 600. Nếu xe đã đứng yên, hai đáp án có thể trùng nhau. Với REM-Z, Hit100 tăng từ 18,522% ở S1 lên 37,5% ở S2, nhưng cả mục tiêu lẫn cửa sổ quan sát đều thay đổi. Muốn tách vai trò của lịch sử, hãy đối chiếu S1 và S3. |
 | 34 | S5 và S6 đều đo tương lai, sao kết luận khác nhau? | Ở S5, ngay cả khi thấy GPS thật, độ chính xác chọn nhánh cũng chỉ ở mức 50% trong phép thử hai nhánh. Ở S6 sau rẽ, GPS thật phân biệt được hai đích với 100%, còn GeoI-BQ đạt 50,83%. Với S8, nếu người đi cùng công bố GPS và đang ở sát người dùng thì có thêm một kênh định vị ngoài dữ liệu Q. |
 | 35 | Nếu chỉ dùng thông tin công khai đã đạt Recall cao hơn, vì sao cần belief? | Belief cho phép điều chỉnh việc truy hồi theo vùng có khả năng chứa người dùng trong ngân sách cho phép. Định lý cho biết mức cải thiện của điểm dùng để chọn đoạn. Trên danh mục tĩnh này, bản công khai đạt 99,711% so với 99,595% của bản có belief. Thí nghiệm chưa chứng tỏ lợi ích tăng thêm về Recall của việc điều chỉnh đó. |
 | 36 | Tại sao vài thước đo của bài gốc ghi N/A? | Mỗi phép đo đòi hỏi đúng đầu ra và đầu vào. Thước đo chênh lệch chi phí đường đi ở công thức 13 cho 47,44 m với TransProtect điều chỉnh và 688,65 m với REM-Z trên các trường hợp đủ điều kiện. GeoI-BQ gửi một tập tọa độ, nên không có một tọa độ báo cáo duy nhất để thay trực tiếp vào cùng công thức. |
@@ -418,7 +420,11 @@ Ví dụ ở S1, đổi từ trọng tâm sang trung vị theo trục trên cùn
 
 ### 51. Khoảng tin cậy có phản ánh 120 mẫu độc lập không?
 
-Không. Mỗi lần bootstrap lấy lại 20 nhóm tuyến có hoàn lại, giữ các lượt trong nhóm và dùng cùng mẫu cho mọi phương pháp. Lặp 10.000 lần rồi lấy hai phân vị 2,5% và 97,5%. Khi so hai cách chọn Q, tính chênh lệch ngay trong từng mẫu ghép. Khoảng này chưa cho biết biến thiên ở một thành phố mới.
+Không. Hai chuyến cùng nhóm có đường đi tương tự và ba lần chạy lại mỗi chuyến dùng chung quỹ đạo. Nếu coi 120 lượt là độc lập, ta có thể đánh giá thấp độ bất định.
+
+Mỗi lần bootstrap, em rút 20 nhóm có hoàn lại. Nếu một nhóm được chọn hai lần, cả sáu lượt của nhóm ấy được tính hai lần cho cả hai phương án. Em tính hiệu Recall của GeoI-BQ trừ nền công khai trên chính mẫu đó. Sau 10.000 lần, hai phân vị 2,5% và 97,5% của các hiệu cho khoảng tin cậy 95%.
+
+Hiệu quan sát là −0,116 điểm phần trăm. Khoảng từ −0,253 đến −0,006 điểm phần trăm nằm hoàn toàn dưới 0, nên dữ liệu ủng hộ lợi thế nhỏ của phương án nền trên tập này. Đây là khoảng cho chênh lệch ghép cặp. Chưa thể suy rộng sang địa bàn khác hay kết luận belief luôn làm giảm Recall.
 
 ### 52. Cùng dự đoán đúng gần một nửa, vì sao S6 có ý nghĩa hơn S5?
 
@@ -999,7 +1005,7 @@ GeoI-BQ được so sánh với năm phương pháp đối chứng, bao gồm GP
 
 Các phương pháp được đánh giá trên cùng hành trình trong khoảng thời gian 600 giây. Khoảng tin cậy 95% được ước lượng bằng bootstrap với 10 nghìn lần lấy mẫu lại theo nhóm tuyến.
 
-### Trang chiếu 25 · Một gói và cả hành trình
+### Trang chiếu 25 · Một gói, phút cuối và cả hành trình
 
 Đầu tiên, em xin trình bày kết quả của năm kịch bản định vị trọng tâm.
 
@@ -1011,11 +1017,15 @@ Khi được phép quan sát toàn bộ hành trình, tỷ lệ này tăng lên 
 
 Kết quả này cho thấy hai vấn đề. Thứ nhất, chỉ sử dụng sai số trung bình có thể khiến chúng ta đánh giá chưa đầy đủ mức độ riêng tư. Thứ hai, thông tin có thể trở nên hữu ích hơn đáng kể khi được kết hợp theo thời gian.
 
-Đối với GeoI-BQ, Hit100 ở cả S1 và S3 đều ở mức khoảng 0,19%, với sai số trung bình khoảng 2,1 kilomet.
+Đối với GeoI-BQ, Hit100 ở cả S1 và S3 đều ở mức khoảng 0,19%, với sai số định vị trung bình khoảng 2,1 kilomet.
 
-Ở các kịch bản còn lại, đặc biệt là S9 và S10 liên quan đến điểm xuất phát và điểm kết thúc, các bộ suy luận được lựa chọn không định vị trúng trong phạm vi 100 mét ở bất kỳ lượt kiểm thử nào.
+Em cũng xét riêng khả năng suy luận nơi dừng và hai đầu hành trình, vì đây là những vị trí có thể gắn với các địa điểm nhạy cảm như nhà riêng hoặc nơi làm việc.
 
-Đây là kết quả thực nghiệm với những bộ suy luận đã khảo sát. Bảo đảm đối với các quy tắc suy luận tổng quát được xác lập riêng trong phần chứng minh toán học.
+Ở S2, khi quan sát các truy vấn trong phút cuối để suy luận vị trí đại diện cho nơi dừng, REM-Z có Hit100 là 37,5%. Ở S9 và S10, khi suy luận điểm xuất phát và kết thúc từ toàn bộ hành trình, tỷ lệ này lần lượt là 5,83% và 35%.
+
+Trong khi đó, với GeoI-BQ, các bộ suy luận được lựa chọn không định vị trúng trong phạm vi 100 mét ở cả ba kịch bản trên tập kiểm thử.
+
+Đây là kết quả thực nghiệm với những bộ suy luận đã khảo sát. Bảo đảm tổng quát được xác lập riêng trong phần chứng minh toán học.
 
 ### Trang chiếu 26 · Liên kết và chuyển động tương lai
 
