@@ -128,11 +128,11 @@ cho người dùng dịch vụ dựa trên vị trí\par}
 {\fontsize{9.5}{11.6}\selectfont\raggedright
 Các \accenttext{dịch vụ dựa trên vị trí} (LBS, \textit{Location-Based Services}) giúp người dùng tìm đường, dẫn đường và tìm kiếm \accenttext{địa điểm quan tâm} (POI, \textit{Point of Interest}).\par
 \smallskip
-Google Maps, Apple Maps, Baidu Maps.\par
+Ví dụ như Google Maps và Apple Maps.\par
 \medskip
 \visible<2->{Để dẫn đường, ta có thể \textbf{tải trước bản đồ} và dùng GPS ngay trên thiết bị.\par}
 \medskip
-\visible<3->{Để tìm \textbf{trạm sạc thuận tiện và còn khả dụng} khi xe di chuyển, ứng dụng cần cập nhật thông tin từ máy chủ LBS.\par}}
+\visible<3->{Trạm sạc nào vừa \textbf{thuận đường}, vừa \textbf{còn khả dụng} ở thời điểm hiện tại?\par\smallskip\visible<4->{Ứng dụng cần thường xuyên hỏi máy chủ LBS để cập nhật tình trạng trạm.}\par}}
 \column{.51\linewidth}
 \centering
 % Schematic road network. Each vertical arrow links a query location to the service.
@@ -151,7 +151,7 @@ Google Maps, Apple Maps, Baidu Maps.\par
   \pic at (2.68,3.86) {station};
   \node[right] at (2.95,3.86) {Trạm sạc};
 }
-\visible<3->{
+\visible<4->{
   \draw[bk!70,line width=.65pt] (.22,-.60)--(7.13,-.60);
   \foreach \x/\y/\i in {1.13/.95/1,3.70/2.03/2,5.96/2.82/3}{
     \draw[ask] (\x,\y-.17)--(\x,-.57);
@@ -175,30 +175,32 @@ Google Maps, Apple Maps, Baidu Maps.\par
 \begin{columns}[c,onlytextwidth]
 \column{.47\linewidth}
 {\fontsize{9.5}{11.8}\selectfont\raggedright
-Thông thường, người dùng gửi \textbf{tọa độ GPS hiện tại} đến máy chủ LBS để nhận kết quả truy vấn. Một vị trí riêng lẻ có thể chưa tiết lộ nhiều thông tin về người dùng.\par
+Thông thường, người dùng gửi \textbf{tọa độ GPS hiện tại} đến máy chủ LBS để nhận kết quả truy vấn.\par\smallskip
+\visible<2->{Một người ở gần bệnh viện có thể đến khám, làm việc hoặc thăm người thân. Một vị trí riêng lẻ chưa cho biết lý do.}\par
 \medskip
-\visible<2->{Tuy nhiên, từ \accenttext{toàn bộ lịch sử truy vấn}, bên quan sát có thể dần tái dựng quỹ đạo di chuyển, từ đó suy ra thói quen sinh hoạt, nơi ở, nơi làm việc và những thông tin nhạy cảm khác.\par}}
+\visible<3->{Từ \accenttext{lịch sử truy vấn}, bên quan sát có thể tái dựng quỹ đạo, từ đó suy ra thói quen sinh hoạt, nơi ở và nơi làm việc.\par}}
 \column{.51\linewidth}
 \centering
 \begin{tikzpicture}[x=.96cm,y=.96cm,>=Stealth,font=\small,
   road/.style={line width=3pt,linegray!70,line join=round}]
 \introstreets
-\visible<2->{\draw[bk,dashed,line width=1.4pt,line join=round]
+\visible<2->{\node[fill=white,draw=bk,text=bk,font=\small,rounded corners=1pt] at (1.7,1.91) {Bệnh viện};}
+\visible<3->{\draw[bk,dashed,line width=1.4pt,line join=round]
   (1.13,.95)--(2.67,.95)--(2.67,2.03)--(5.38,2.03)--(5.38,2.82)--(5.96,2.82);}
-\foreach \x/\y/\i/\step in {1.13/.95/1/1,3.70/2.03/2/2,5.96/2.82/3/2}{
+\foreach \x/\y/\i/\step in {1.13/.95/1/1,3.70/2.03/2/3,5.96/2.82/3/3}{
   \visible<\step->{
     \fill[bk,draw=white,line width=1pt] (\x,\y) circle (3.2pt);
     \node[above=3pt,text=bk,fill=white,inner sep=1pt] at (\x,\y) {$t_{\i}$};}}
 \end{tikzpicture}
 \end{columns}
-\begin{visibleenv}<3->
+\begin{visibleenv}<4->
 \medskip
 {\color{linegray}\hrule}
 \medskip
 {\small Nghiên cứu của de Montjoye và cộng sự (2013) trên dữ liệu của \accenttext{1,5 triệu người dùng} cho thấy chỉ với \accenttext{bốn quan sát ngẫu nhiên về vị trí và thời gian}, nhóm tác giả đã có thể phân biệt duy nhất \accenttext{khoảng 95\% dấu vết di chuyển} trong tập dữ liệu này.\par}
 \medskip
 \def\mobilitysource{[12] de Montjoye et al. (2013). Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports, 3, 1376.}
-\sourcevi{\fontsize{8}{9.6}\selectfont\alt<3->{\href{https://doi.org/10.1038/srep01376}{\mobilitysource}}{\mobilitysource}}
+\sourcevi{\fontsize{8}{9.6}\selectfont\alt<4->{\href{https://doi.org/10.1038/srep01376}{\mobilitysource}}{\mobilitysource}}
 \end{visibleenv}
 \end{talkframe}
 
@@ -218,14 +220,14 @@ Thông thường, người dùng gửi \textbf{tọa độ GPS hiện tại} đ�
 Các công trình khác nhau về mục tiêu bảo vệ, giả thiết về bên quan sát, dữ liệu công bố và thước đo. Vì vậy, rất khó \textbf{so sánh hiệu quả giữa các phương pháp}.
 \column{.055\linewidth}\centering\visible<3->{\large\color{bk}$\longrightarrow$}
 \column{.475\linewidth}\raggedright
-\visible<3->{Thứ nhất là \accenttext{hệ thống hóa bài toán bảo vệ quỹ đạo} và đề xuất một \accenttext{khung đánh giá chung}.}
+\visible<3->{Thứ nhất là \accenttext{hệ thống hóa bài toán bảo vệ quỹ đạo} và đề xuất một \accenttext{khung đánh giá chung} gồm các kịch bản suy luận, mô hình toán học và thước đo tương ứng.}
 \end{columns}
 \medskip
 {\visible<2->{\color{linegray}\hrule}}
 \medskip
 \begin{columns}[c,onlytextwidth]
 \column{.465\linewidth}\raggedright
-\visible<2->{Ngay cả khi từng vị trí đã được bảo vệ, bên quan sát vẫn có thể khai thác \textbf{tương quan về không gian và thời gian} giữa các lần truy vấn để suy ra quỹ đạo.}
+\visible<2->{Dù từng vị trí đã được bảo vệ, \textbf{tương quan không gian và thời gian} vẫn có thể làm lộ quỹ đạo. Tăng mức bảo vệ còn có thể làm giảm chất lượng dịch vụ.}
 \column{.055\linewidth}\centering\visible<4->{\large\color{bk}$\longrightarrow$}
 \column{.475\linewidth}\raggedright
 \visible<4->{Thứ hai là đề xuất \accenttext{phương pháp GeoI-BQ} với bảo đảm toán học về tính riêng tư cho \accenttext{toàn bộ phiên tương tác}, đồng thời đánh giá sự đánh đổi giữa tính riêng tư, chất lượng dịch vụ và chi phí truy vấn.}
@@ -357,7 +359,7 @@ Các công trình khác nhau về mục tiêu bảo vệ, giả thiết về bê
 \medskip
 \visible<2->{\small\textbf{So sánh bằng cách nào?} Cả hai đều cho phép ước lượng vị trí rồi đo sai số so với GPS thật.\par}
 \smallskip
-\visible<3->{\small\textbf{Dịch vụ.} Độ lệch tọa độ chưa cho biết danh sách trả về có đủ địa điểm cần tìm hay không.\par}
+\visible<3->{\small\textbf{Dịch vụ.} Sai số định vị chưa cho biết người dùng tìm lại được bao nhiêu địa điểm và phải trả chi phí nào.\par}
 \column{.397\linewidth}
 \begin{visibleenv}<4->
 \accenttext{P2. Bảo vệ cả phiên truy vấn}\par\medskip
@@ -366,9 +368,9 @@ Các công trình khác nhau về mục tiêu bảo vệ, giả thiết về bê
 {\centering\color{bk}\fontsize{9}{11}\selectfont
 $\displaystyle\Pr[M(x)\in B]\le e^{u\,d(x,x')}\Pr[M(x')\in B]$\par}
 \medskip
-{\small Với cùng mức riêng tư $u$, hai vị trí $x,x'$ càng gần nhau, hai phân phối đầu ra càng khó phân biệt. $B$ là tập kết quả đang xét.\par}
+{\small Với cùng sự kiện đầu ra $B$ có xác suất dương, tỷ số xác suất (LR) thỏa\par\smallskip\centerline{$e^{-u d(x,x')}\leq \mathrm{LR}\leq e^{u d(x,x')}$.}\smallskip Hai vị trí $x,x'$ càng gần nhau, tỷ số càng gần 1.\par}
 \medskip
-{\small\textbf{Khi máy chủ quan sát cả lịch sử truy vấn, lượng thông tin tiết lộ tích lũy được giới hạn thế nào?}\par}
+{\small\textbf{Khi máy chủ xem cả lịch sử truy vấn, ta còn giới hạn được mức tiết lộ không?}\par}
 \end{visibleenv}
 \end{columns}
 \end{talkframe}
@@ -476,7 +478,7 @@ Dung lượng yêu cầu và phản hồi, kể cả các gói chèn thêm.\par}
 {\small\textbf{Điều kiện đối chiếu.} Cùng hành trình, nhu cầu và cửa sổ quan sát. Mỗi phương pháp giữ dạng đầu ra và lịch gửi riêng. Mọi trao đổi đều tính vào chi phí.\par}
 \sourcevi{Mũi tên chỉ chiều tốt hơn. $N$ là số lần định vị. Khi tập tham chiếu rỗng, Recall@5 không áp dụng.}
 \end{visibleenv}
-\visible<5->{\bridge{Nếu bên quan sát đoán sai, cơ chế đã bảo vệ tốt hay bộ suy luận chưa đủ mạnh?}}
+\visible<5->{\bridge{Cùng một bài toán suy luận cho mọi dạng truy vấn.}}
 \end{talkframe}
 
 \phase{2}{GeoI-BQ trên thiết bị người dùng}
@@ -806,10 +808,12 @@ Khoảng cách đến $h$&190 m&210 m\\\midrule
 Không nhiễu&0\%&100\%\\
 \visible<2->{Thêm nhiễu}&\visible<2->{\textbf{45,24\%}}&\visible<2->{\textbf{54,76\%}}\\\bottomrule
 \end{tabular*}\par
-\begin{visibleenv}<3->
+\begin{visibleenv}<2->
 \smallskip
 $Y_x=g_h(x)+\xi$, \ $g_h(x)=d(x,h)$.\par
 $\xi\sim\mathrm{Lap}(0,1/u)$, \ $1/u=100$ m.
+\end{visibleenv}
+\begin{visibleenv}<3->
 \par $|g_h(x)-g_h(x')|\le d(x,x')$ (1-Lipschitz).
 \mathvi{\frac{f_x(y)}{f_{x'}(y)}\le e^{u|g_h(x)-g_h(x')|}\le e^{u\,d(x,x')}}
 
@@ -826,7 +830,7 @@ $\log\frac{\Pr_X(E=e)}{\Pr_{X'}(E=e)}\le u\sum_i c_i(e)d(x_i,x'_i)\le uD_\infty\
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.4}
 \begin{talkframe}{Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q?}
 \bodyvi
-\accenttext{Cùng lịch sử mở rộng}\quad Giữ nguyên các đoạn trước, trạng thái làn đường và phản hồi. Hai belief dùng chung tập đoạn khả thi và phân phối nền $w_a>0$.\par
+\accenttext{Cùng lịch sử mở rộng}\quad Giữ nguyên các đoạn trước, trạng thái làn đường và phản hồi. Hai belief dùng chung tập đoạn và xác suất nền $w_a>0$. Nếu luôn chọn đoạn tốt nhất, đổi belief có thể loại hẳn một đoạn.\par
 \medskip
 \begin{columns}[c,onlytextwidth]
 \column{.50\linewidth}
@@ -862,14 +866,14 @@ Belief chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai, nên 
 \phase{3}{Tính riêng tư · Nhánh Q · Mệnh đề 3.5}
 \begin{talkframe}{Hợp thành qua nhiều đoạn khi chưa biết thời lượng}
 \bodyvi
-\accenttext{Nhiều đoạn có làm mất cận riêng tư?}\quad Bảng 3.1 có bốn lần chọn, mỗi đoạn ba khung.\par
+\accenttext{Nhiều đoạn có làm mất cận riêng tư?}\quad Bốn lần chọn trong ba phút đầu, mỗi đoạn ba khung ($\Gamma_Q=1$).\par
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
 \foreach \j/\xx/\t/\eps/\bound in {1/1.7/0/{0,5000}/{1,500},2/5.25/60/{0,1667}/{1,750},3/8.80/120/{0,0833}/{1,896},4/12.35/180/{0,0500}/{1,991}}{
 \node at (\xx,1.34) {$A_{\j}$ · \t{} s};
 \foreach \k in {-1,0,1}{\fill[qcol] (\xx+.56*\k-.18,.86) rectangle ++(.36,.22);}
 \ifnum\j<4\draw[routeflow] (\xx+.92,.97)--(\xx+2.62,.97);\fi
-\visible<2->{\node[text=bk] at (\xx,.52) {$\varepsilon_{Q,\j}=\eps$};}
+\visible<3->{\node[text=bk] at (\xx,.52) {$\varepsilon_{Q,\j}=\eps$};}
 \visible<3->{\node[text=qcol] at (\xx,.07) {$R_{\j}\approx\bound$};}}
 \end{tikzpicture}\par\raggedright
 \begin{columns}[T,onlytextwidth]
@@ -877,12 +881,13 @@ Belief chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai, nên 
 \begin{visibleenv}<2->
 \accenttext{So sánh trên cùng lịch sử $H_{j-1}$}
 \mathvi{\frac{\Pr_X(A_j=a_j\mid H_{j-1})}{\Pr_{X'}(A_j=a_j\mid H_{j-1})}\le 1+\varepsilon_{Q,j}}
-Nhân các tỷ số có điều kiện. Không cần giả sử các đoạn độc lập.
+Không cần giả sử các đoạn độc lập.\par\smallskip
+$\displaystyle R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})$ là cận cho cả chuỗi.
 \end{visibleenv}
 \column{.485\linewidth}
-\begin{visibleenv}<2->
-\accenttext{Ngân sách giảm dần khi $\Gamma_Q=1$}
-\mathvi{\varepsilon_{Q,j}=\frac1j-\frac1{j+1},\quad \sum_{j=1}^n\varepsilon_{Q,j}=\frac{n}{n+1}}
+\begin{visibleenv}<3->
+\accenttext{Phân bổ giảm dần theo số lần chọn}
+\mathvi{\varepsilon_{Q,j}=\frac{\Gamma_Q}{j(j+1)},\quad \sum_{j=1}^n\varepsilon_{Q,j}=\Gamma_Q\frac{n}{n+1}}
 \begin{tikzpicture}[x=6.68cm,y=1cm,font=\smallmeta]
 \foreach \a/\b/\c in {0/.5/bk,.5/.66667/gps,.66667/.75/qcol,.75/.8/zcol,.8/1/linegray!55}{
 \fill[\c] (\a,0) rectangle (\b,.24);}
@@ -892,7 +897,7 @@ Nhân các tỷ số có điều kiện. Không cần giả sử các đoạn đ
 \end{visibleenv}
 \end{columns}
 \begin{visibleenv}<3->
-\mathvi{R_n=\prod_{j=1}^n(1+\varepsilon_{Q,j})\le e^{\Gamma_Q}
+\mathvi{\frac{1}{j(j+1)}=\frac1j-\frac1{j+1}
 \qquad\boxed{\Gamma_Q=1:\quad R_n\le R_\infty\le R_{11}\cdot12/11<2{,}437372}}
 \textbf{Càng về sau, belief càng ít ảnh hưởng.} Gửi lại dùng đoạn cũ. Khởi động lại vẫn giữ bộ đếm trong phiên.
 \end{visibleenv}
@@ -978,14 +983,14 @@ Gộp các lịch sử có cùng đầu ra vẫn giữ cận tích.
 \end{tikzpicture}\par
 \mathvi{\frac{\pi}{\pi+(1-\pi)R_n}\le\Pr(A\mid O,C)\le\frac{R_n\pi}{1-\pi+R_n\pi}}
 \end{visibleenv}
-\visible<3->{\mathvi{\pi=0{,}5\quad\Longrightarrow\quad\Pr(A\mid O,C)\le\frac{R_n}{1+R_n}<0{,}7091}\textbf{70,91\% chỉ áp dụng khi hai tuyến ban đầu ngang nhau.} Đây là cận xác suất của một giả thuyết sau quan sát, khác với tỷ lệ định vị trúng trong 100 m.}
+\visible<3->{\mathvi{\pi=0{,}5\quad\Longrightarrow\quad\Pr(A\mid O,C)\le\frac{R_n}{1+R_n}<0{,}7091}\textbf{70,91\% chỉ áp dụng khi hai tuyến ban đầu ngang nhau.} Nếu ban đầu một tuyến đã có xác suất cao hơn, cận trên của tuyến đó có thể vượt 70,91\%.}
 \end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Định lý 3.4 · Mục 3.6.1}
 \begin{talkframe}{Điểm lập kế hoạch tăng thì Recall có tăng không?}
 \bodyvi
 \accenttext{Cùng trạng thái, hai cách chọn đoạn}\quad Trở lại ví dụ A và B. Giữ điểm chuẩn hóa $z_A=1$, $z_B=0$.\par
-\mathvi{\Delta_f=\mathbb E_p[f]-\mathbb E_w[f]=\alpha\sum_a w_a(z_a-\mu)f_a=\alpha\operatorname{Cov}_w(z,f)}
+\visible<2->{\mathvi{\Delta_f=\mathbb E_p[f]-\mathbb E_w[f]=\alpha\sum_a w_a(z_a-\mu)f_a=\alpha\operatorname{Cov}_w(z,f)}}
 \begin{columns}[c,onlytextwidth]
 \column{.49\linewidth}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
@@ -996,7 +1001,7 @@ Gộp các lịch sử có cùng đầu ra vẫn giữ cận tích.
 \fill[bk] (1.42+.052*\aa,\y-.23) rectangle (6.62,\y+.23);
 \node[white] at (1.42+.026*\aa,\y) {A \aa\%};
 \node[white] at (6.62-.026*\bb,\y) {B \bb\%};}
-\visible<2->{
+{
 \node[anchor=west] at (0,.94) {Điểm kỳ vọng};
 \node[bk] at (3.23,.94) {0,50};\draw[routeflow] (3.97,.94)--(4.95,.94);
 \node[qcol,font=\bodyvi\bfseries] at (5.78,.94) {0,55};}
@@ -1150,7 +1155,7 @@ Cùng 31 mốc trong 600 giây. Ước lượng CI 95\% bằng 10.000 lần lấ
 \phase{5}{Thực nghiệm · Tính riêng tư · Bảng 4.1}
 \begin{talkframe}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
 \bodyvi
-\textbf{Hit100} là tỷ lệ trúng trong 100 m. \textbf{MAE} là sai số trung bình. Mỗi chỉ số có thể dùng một bộ suy luận riêng.
+\textbf{Hit100} ($\downarrow$) là tỷ lệ trúng trong 100 m. \textbf{MAE} ($\uparrow$) là sai số trung bình. Mỗi chỉ số có thể dùng một bộ suy luận riêng.
 \par\smallskip
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
@@ -1197,7 +1202,7 @@ REM-Z & \textbf{37,500\%} & \visible<5->{5,833\%} & \visible<5->{35,000\%}\\
 \column{.465\linewidth}
 \accenttext{S2 · Chỉ xem truy vấn từ giây 540 đến 600}\par
 $Y_{\mathrm{S2}}=(x_{540}+x_{560}+x_{580}+x_{600})/4$\par
-\visible<5->{\textbf{S9 và S10} dùng cả chuyến để suy ra $x_0$ và $x_{600}$. GeoI-BQ có 0 lần trúng trong 120 lượt ở mỗi tác vụ.}
+\visible<5->{\textbf{S9 và S10} dùng cả chuyến để suy ra $x_0$ và $x_{600}$. GeoI-BQ có 0/120 lần trúng ở mỗi tác vụ. Đây là kết quả trên tập kiểm tra.}
 \end{columns}
 \end{visibleenv}
 \end{talkframe}
@@ -1342,14 +1347,14 @@ Mức giảm cả phiên chưa cho biết dấu của hiệp phương sai ở t�
 \end{visibleenv}
 \begin{visibleenv}<3->
 \par\vspace{3.3mm}
-\splitpair{Một địa bàn mô phỏng}{Ba bản đối chứng đã điều chỉnh, số bộ suy luận hữu hạn và chi phí đo trên bản tin mô phỏng.}{Khi dùng dịch vụ thực tế}{Thử GPS thực ở nhiều địa bàn và người quan sát có thông tin phụ. Đo độ trễ, lưu lượng và năng lượng trên thiết bị.}
+\splitpair{Một địa bàn mô phỏng}{Ba bản đối chứng đã điều chỉnh, số bộ suy luận hữu hạn và chi phí đo trên bản tin mô phỏng.}{Khi dùng dịch vụ thực tế}{Thử GPS thực ở nhiều địa bàn với thông tin phụ. Kiểm tra sai số lấy mẫu, khôi phục sau gián đoạn, độ trễ, băng thông và năng lượng.}
 \end{visibleenv}
 \end{talkframe}
 
 \phase{6}{Kết luận · Hai đóng góp của luận văn}
 \begin{talkframe}{Bảo vệ quỹ đạo khi tìm địa điểm liên tục}
 \bodyvi
-\splitpair{\accenttext{1. Khung đánh giá chung}}{Bốn mục tiêu và mười kịch bản xác định điều cần bảo vệ. Cùng dữ liệu và thước đo giúp đối chiếu các dạng truy vấn khác nhau.}{\accenttext{2. Phương pháp GeoI-BQ}}{Chọn đoạn Q theo belief trong giới hạn tiết lộ của cả phiên. Phân tích khi nào điểm lập kế hoạch có thể cải thiện chất lượng thật.}
+\splitpair{\accenttext{1. Khung đánh giá chung}}{Bốn mục tiêu và mười kịch bản xác định điều cần bảo vệ. Cùng dữ liệu và thước đo giúp đối chiếu các dạng truy vấn khác nhau.}{\accenttext{2. Phương pháp GeoI-BQ}}{Hai cận bổ sung cho nhau cùng giới hạn mức tiết lộ của toàn bộ phiên, từ phía GPS và từ quyết định chọn đoạn Q.}
 \medskip
 \textbf{Bảo đảm có điều kiện cho toàn bộ chuỗi quan sát trong một phiên}
 \mathvi{\boxed{\Pr_X(O_n\in B)\le e^{\min\{C_sD_\infty(X,X'),\,\log R_n\}}\Pr_{X'}(O_n\in B)}}
@@ -1357,8 +1362,8 @@ Mức giảm cả phiên chưa cho biết dấu của hiệp phương sai ở t�
 \vspace{3.6mm}\par\def\thirdresult{\accenttext{\Large 155}\par\bodyvi Tọa độ trong 600 giây}
 \resultrow{2}{0--0,188\%}{Hit100 ở năm tác vụ định vị}{2}{99,595\%}{Recall@5 trung bình cả phiên}
 \medskip
-Trên các chuyến mô phỏng, thiết bị tìm lại phần lớn địa điểm tham chiếu. Các bộ suy luận đã thử ít khi định vị đúng người dùng trong phạm vi 100 m.
-\medskip\par\centering\accenttext{Em xin cảm ơn và mong nhận được góp ý của quý thầy cô.}
+Trong mô phỏng, GeoI-BQ giữ Recall cao nhưng gửi số tọa độ gấp năm lần REM-Z. Lợi ích riêng của việc điều chỉnh theo belief cần được kiểm chứng thêm.
+\medskip\par\centering\accenttext{Em xin cảm ơn thầy và mong nhận được ý kiến đóng góp của thầy.}
 \end{visibleenv}
 \end{talkframe}
 
