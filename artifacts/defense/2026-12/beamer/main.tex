@@ -44,7 +44,7 @@
       \ifnum\value{framenumber}=4 \introbrand\fi
       \ifnum\value{framenumber}>4 GeoI-BQ\fi
     \fi
-    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,29\fi\hspace{8mm}}\vskip1.9mm}
+    \quad\color{bk}\bfseries\insertframenumber\ifnum\phaseindex>0\,/\,31\fi\hspace{8mm}}\vskip1.9mm}
 \newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
 \newcommand{\figcap}[2]{\par\vspace{.8mm}{\small\textbf{#1.}\enspace #2\par}}
 \newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
@@ -862,7 +862,7 @@ Lấy kỳ vọng có điều kiện qua từng lần chọn, rồi áp dụng b
 \end{visibleenv}
 \end{talkframe}
 \phase{5}{Thực nghiệm · Thiết kế đối chiếu · Mục 4.2--4.3}
-\begin{talkframe}{Sáu phương pháp trên cùng hành trình và nhu cầu}
+\begin{talkframe}{Sáu phương pháp được so sánh như thế nào?}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
 \column{.46\linewidth}
@@ -906,50 +906,113 @@ Fake-query insertion* & Gói có GPS và gói giả\\
 \end{columns}
 \begin{visibleenv}<3->
 \mathvi{20\ \text{nhóm kiểm tra}\times2\ \text{chuyến}\times3\ \text{lần chạy}=120\ \text{lượt mỗi phương pháp}}
-Chọn bộ suy luận trước khi kiểm tra. Trong 600 giây có 31 mốc cách nhau 20 giây. Khoảng tin cậy 95\% dùng 10.000 lần lấy mẫu lại theo nhóm tuyến. Dấu * chỉ bản điều chỉnh từ bài gốc.
+Cùng 31 mốc trong 600 giây. Ước lượng CI 95\% bằng 10.000 lần lấy mẫu lại từ 20 nhóm kiểm tra. Dấu * chỉ bản điều chỉnh từ bài gốc.
 \end{visibleenv}
 \end{talkframe}
 
 \phase{5}{Thực nghiệm · Tính riêng tư · Bảng 4.1}
 \begin{talkframe}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
 \bodyvi
-\textbf{Hit100} là tỷ lệ định vị trúng trong phạm vi 100 m. Chỉ số này càng thấp thì mức riêng tư đo được càng cao.
+\textbf{Hit100} đo tỷ lệ định vị trúng trong 100 m. \textbf{MAE} đo sai số trung bình. Mỗi chỉ số có thể dùng một bộ suy luận riêng.
 \par\smallskip
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\path[use as bounding box] (0,-.82) rectangle (14.2,3.72);
-\foreach \tick in {0,25,50,75,100}{
- \draw[linegray!60] (3.3+.059*\tick,-.17)--(3.3+.059*\tick,2.89);
- \node[muted,below] at (3.3+.059*\tick,-.16) {\tick\%};}
-\node[anchor=west] at (0,3.36) {\textbf{Phương pháp}};
-\fill[gps!65] (3.3,3.28) rectangle (3.68,3.43);
-\node[right] at (3.72,3.36) {S1 · Một gói};
-\fill[bk] (6.38,3.28) rectangle (6.76,3.43);
-\node[right] at (6.8,3.36) {S3 · Cả chuyến};
-\node[anchor=east] at (10.88,3.36) {\textbf{S1 (\%)}};
-\node[anchor=east] at (12.35,3.36) {\textbf{S3 (\%)}};
-\node[anchor=east,align=right] at (14.2,3.36) {\textbf{MAE S3}\\[-2pt](m)};
-\draw[linegray] (0,3)--(14.2,3);
-\foreach \i/\method/\a/\b/\uval/\vval/\err in {
-0/GPS thật/100/100/{100,000}/{100,000}/{0,0},
-1/REM-Z/18.522/18.522/{18,522}/{18,522}/{338,5},
-2/TransProtect*/82.984/82.984/{82,984}/{82,984}/{54,4},
-3/Semantic correlation*/82.258/82.258/{82,258}/{82,258}/{41,9},
-4/Fake-query insertion*/53.387/98.790/{53,387}/{98,790}/{13,3},
-5/GeoI-BQ/0.188/0.188/{0,188}/{0,188}/{2.104,6}}{
-\begin{scope}[shift={(0,2.68-.516*\i)}]
-\ifnum\i=4\visible<2->{\fill[zcol!9] (0,-.24) rectangle (14.2,.24);}\fi
-\ifnum\i=5\visible<3->{\fill[bk!9] (0,-.24) rectangle (14.2,.24);}\fi
-\fill[gps!65] (3.3,.025) rectangle (3.3+.059*\a,.174);
-\fill[bk] (3.3,-.174) rectangle (3.3+.059*\b,-.025);
+\foreach \tick in {0,50,100}{
+ \draw[linegray!60] (2.6+.045*\tick,-.17)--(2.6+.045*\tick,2.58);}
+\node[anchor=west] at (0,2.89) {\textbf{Phương pháp}};
+\fill[gps!65] (2.6,2.81) rectangle (2.92,2.97);
+\node[right] at (2.93,2.89) {S1 · Một gói};
+\fill[bk] (4.81,2.81) rectangle (5.13,2.97);
+\node[right] at (5.14,2.89) {S3 · Cả chuyến};
+\foreach \xx/\lab in {8.84/{S1 (\%)},10.54/{MAE (m)},12.35/{S3 (\%)},14.2/{MAE (m)}}{
+\node[anchor=east] at (\xx,2.89) {\textbf{\lab}};}
+\draw[linegray] (0,2.63)--(14.2,2.63);
+\foreach \i/\method/\a/\b/\uval/\vval/\ea/\eb/\revealstep in {
+0/GPS thật/100/100/{100,000}/{100,000}/{0,0}/{0,0}/1,
+1/REM-Z/18.522/18.522/{18,522}/{18,522}/{338,5}/{338,5}/1,
+2/TransProtect*/82.984/82.984/{82,984}/{82,984}/{54,4}/{54,4}/1,
+3/Semantic*/82.258/82.258/{82,258}/{82,258}/{41,9}/{41,9}/1,
+4/Fake-query*/53.387/98.790/{53,387}/{98,790}/{1.213,0}/{13,3}/2,
+5/GeoI-BQ/0.188/0.188/{0,188}/{0,188}/{2.104,6}/{2.104,6}/3}{
+\begin{scope}[shift={(0,2.36-.46*\i)}]
+\visible<\revealstep->{%
+\ifnum\i=4\fill[zcol!10] (0,-.22) rectangle (14.2,.22);\fi
+\ifnum\i=5\fill[bk!9] (0,-.22) rectangle (14.2,.22);\fi
+\fill[gps!65] (2.6,.018) rectangle (2.6+.045*\a,.157);
+\fill[bk] (2.6,-.157) rectangle (2.6+.045*\b,-.018);
 \ifnum\i>3\tikzset{every node/.style={font=\bodyvi\bfseries}}\fi
 \node[anchor=west] at (0,0) {\method};
-\node[anchor=east] at (10.88,0) {\uval};
+\node[anchor=east] at (8.84,0) {\uval};
+\node[anchor=east] at (10.54,0) {\ea};
 \node[anchor=east] at (12.35,0) {\vval};
-\node[anchor=east] at (14.2,0) {\err};
+\node[anchor=east] at (14.2,0) {\eb};}
 \end{scope}}
 \end{tikzpicture}\par\raggedright
-\visible<3->{\accenttext{GeoI-BQ đạt Hit100 từ 0 đến 0,188\% trên S1--S3, S9 và S10.} Đây là kết quả của các bộ suy luận đã chọn. Hai giá trị bằng nhau ở S1 và S3 chưa loại trừ khả năng khai thác thêm lịch sử.}
+\begin{visibleenv}<4->
+\smallskip
+\begin{columns}[c,onlytextwidth]
+\column{.51\linewidth}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Hit100} & \textbf{S2 · Phút cuối} & \textbf{S9 · Đầu} & \textbf{S10 · Cuối}\\\midrule
+REM-Z & 37,500\% & 5,833\% & 35,000\%\\
+\accenttext{GeoI-BQ} & 0\% & 0\% & 0\%\\\bottomrule
+\end{tabularx}
+\column{.465\linewidth}
+\accenttext{Không trúng lần nào trong 120 lượt ở mỗi tác vụ.} S2 dùng vị trí trung bình trong phút cuối. S9 và S10 xét hai đầu hành trình.
+\end{columns}
+\end{visibleenv}
+\end{talkframe}
+
+\newcommand{\turnchart}[4]{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,-.48) rectangle (6.76,2.4);
+\draw[muted] (.1,0)--(6.65,0);
+\foreach \x/\pct/\num/\col/\lab in {1.15/#1/{#2}/muted/GPS thật,3.37/.50/{50,00}/gps!60/REM-Z,5.59/#3/{#4}/bk/GeoI-BQ}{
+\fill[\col] (\x-.58,0) rectangle (\x+.58,1.88*\pct);
+\node[above,inner sep=3pt,font=\bodyvi\bfseries] at (\x,1.88*\pct) {\num\%};
+\node[below] at (\x,0) {\lab};}
+\draw[zcol,thick,densely dashed] (.1,.94)--(6.65,.94);
+\end{tikzpicture}}
+\phase{5}{Thực nghiệm · Liên kết và dự đoán chuyển động · Bảng 4.6--4.8}
+\begin{talkframe}{Đoán đúng gần 50\% có đủ để kết luận về tính riêng tư?}
+\bodyvi
+\accenttext{S4 · Hai chuyến có cùng nhóm tuyến?}\quad Với GeoI-BQ, độ chính xác cân bằng là \textbf{47,50\%} (CI 95\% từ 40,00 đến 54,17\%). Nhãn nhóm tuyến chưa cho biết danh tính người hay xe.
+\par\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\begin{visibleenv}<2->
+\accenttext{S5 · Dự đoán nhánh đường trước khi rẽ}\par
+\turnchart{.5}{50,00}{.525}{52,50}\par
+{\smallmeta CI 95\% của GeoI-BQ từ 48,33 đến 57,50\%.}\par\smallskip
+Ngay cả với GPS thật, bộ suy luận chỉ đạt mức đoán ngẫu nhiên giữa hai nhánh.
+\end{visibleenv}
+\column{.48\linewidth}
+\begin{visibleenv}<3->
+\accenttext{S6 · Chọn đích sau khi có tín hiệu rẽ}\par
+\turnchart{1}{100,00}{.5083}{50,83}\par
+{\smallmeta CI 95\% của GeoI-BQ từ 44,17 đến 57,50\%.}\par\smallskip
+GPS thật phân biệt được hai đích ở mọi lượt thử. Với GeoI-BQ, độ chính xác còn gần 50\%.
+\end{visibleenv}
+\end{columns}
+\visible<2->{\par\smallskip\textcolor{zcol}{\textbf{Đường đứt nét}} biểu thị mức đoán ngẫu nhiên 50\%.}
+\end{talkframe}
+
+\phase{5}{Thực nghiệm · Nội dung truy vấn và thông tin tương quan · Bảng 4.9--4.11}
+\begin{talkframe}{Đổi nhu cầu hoặc thêm một kênh quan sát thì sao?}
+\bodyvi
+\accenttext{S7 · Giữ đường đi, lịch gửi và Q, chỉ đổi nhu cầu trên thiết bị}\par
+Với mỗi chuỗi, bốn mục đích và sáu loại địa điểm cho cùng nội dung gửi đi. \textbf{Cả sáu phương pháp} dùng chung giao diện truy vấn nên đều cho kết quả này.
+\mathvi{1.056\ \text{chuỗi}\times24\ \text{kết hợp}=25.344\ \text{trường hợp}\qquad\text{Bản tin trùng khớp }100\%}
+\begin{visibleenv}<2->
+\accenttext{S8 · Giữ nguyên hành trình cần định vị, thêm chuỗi của người đi cùng hoặc một người độc lập}\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\textbf{Hit100} & Chỉ một chuỗi & + Chuỗi đã bảo vệ & + Chuỗi độc lập & \visible<3->{+ GPS thật đi cùng}\\\midrule
+Semantic* & 45,00\% & \textbf{75,00\%} & 45,00\% & \visible<3->{100\%}\\
+Fake-query* & 16,67\% & \textbf{68,33\%} & 16,67\% & \visible<3->{100\%}\\
+\accenttext{GeoI-BQ} & 0\% & 0\% & 0\% & \visible<3->{\textbf{100\%}}\\\bottomrule
+\end{tabularx}
+\end{visibleenv}
+\visible<3->{\bridge{Hai người trùng vị trí tại mốc đánh giá. GPS thật của người đi cùng cho biết trực tiếp vị trí cần tìm. Bảo đảm cho chuỗi Q của một người không bao phủ kênh bổ sung này.}}
 \end{talkframe}
 
 \newcommand{\resultrow}[6]{%
@@ -959,7 +1022,7 @@ Chọn bộ suy luận trước khi kiểm tra. Trong 600 giây có 31 mốc cá
 \column{.32\linewidth}\centering\thirdresult
 \end{columns}}
 \phase{5}{Thực nghiệm · Chất lượng dịch vụ và chi phí · Bảng 4.2--4.4}
-\begin{talkframe}{Chất lượng tìm địa điểm và chi phí truy vấn}
+\begin{talkframe}{Tìm lại được bao nhiêu địa điểm và với chi phí nào?}
 \bodyvi
 \def\thirdresult{\visible<3->{\accenttext{\Large 5×}\par\bodyvi Số tọa độ so với REM-Z}}
 \resultrow{1}{0,188\%}{Hit100 khi xem cả chuyến}{2}{99,595\%}{Recall@5 trung bình của GeoI-BQ}
@@ -993,19 +1056,24 @@ Fake-query insertion* & 98,790 & 99,999 & \visible<3->{190,21}\\
 \phase{5}{Thực nghiệm · Phân tích từng thành phần · Mục 4.6 và Phụ lục C}
 \begin{talkframe}{Thành phần nào giúp tìm lại đúng địa điểm?}
 \bodyvi
-Chênh lệch tính bằng điểm phần trăm, lấy Recall@5 của GeoI-BQ trừ kết quả đối chiếu.
-\par\smallskip
+
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-\textbf{Yếu tố và cấu hình đối chiếu} & \textbf{Đối chiếu} & \textbf{GeoI-BQ} & \textbf{Chênh lệch}\\\midrule
+\textbf{Recall@5 theo cấu hình} & \textbf{Đối chiếu} & \textbf{GeoI-BQ} & \textbf{Chênh lệch (điểm \%)}\\\midrule
 Bộ nhớ · Gói hiện tại so với cả phiên & 96,780\% & 99,595\% & \textcolor{qcol}{\textbf{+2,815}}\\
 \visible<2->{Phản hồi · 30 so với 60 POI mỗi loại tại mỗi tọa độ} & \visible<2->{94,170\%} & \visible<2->{99,595\%} & \visible<2->{\textcolor{qcol}{\textbf{+5,425}}}\\
 \visible<3->{Chọn Q · Nền công khai so với dùng belief} & \visible<3->{99,711\%} & \visible<3->{99,595\%} & \visible<3->{\textcolor{zcol}{\textbf{$-0{,}116$}}}\\\bottomrule
 \end{tabular*}\par
 \smallskip
-Bộ nhớ theo đoạn 60 giây đạt 97,123\%. \visible<2->{CI 95\% cho L60 trừ L30 là $[3{,}486\,;\,7{,}527]$.}\par
-\visible<3->{\textbf{Khi dùng belief}, khoảng tin cậy 95\% $[-0{,}253\,;\,-0{,}006]$ nghiêng nhẹ về phương án nền.}\par
+\visible<3->{\textbf{Khi tăng $\Gamma_Q$ từ 0 lên 1}, Recall giảm 0,116 điểm phần trăm. CI 95\% là $[-0{,}253\,;\,-0{,}006]$.}\par
 \begin{visibleenv}<4->
-\medskip
+\smallskip
+\accenttext{Định lý 3.4 · Cùng một lịch sử}\quad
+$\Delta_z=\alpha\operatorname{Var}_w(z)\ge 0$\qquad
+$\Delta_r=\alpha\textcolor{zcol}{\operatorname{Cov}_w(z,r)}$\par
+Mức giảm cả phiên chưa cho biết dấu của hiệp phương sai ở từng bước.
+\end{visibleenv}
+\begin{visibleenv}<5->
+\smallskip\par
 \accenttext{Độ phủ danh mục}\quad Số POI khác nhau trên tổng số 418.\par
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
 \foreach \y/\labelx/\pct/\num in {.56/{Gói đầu}/.9096/{380,2 POI · 90,96\%},0/{Cuối phiên}/.9949/{415,875 POI · 99,49\%}}{
@@ -1014,7 +1082,7 @@ Bộ nhớ theo đoạn 60 giây đạt 97,123\%. \visible<2->{CI 95\% cho L60 t
 \fill[bk] (2.05,\y-.095) rectangle (2.05+8.4*\pct,\y+.095);
 \node[anchor=east] at (14.18,\y) {\num};}
 \end{tikzpicture}\par
-\textbf{Khi máy đã có gần hết danh mục, việc chọn Q theo vị trí ước lượng còn ít cơ hội cải thiện Recall.}
+\textbf{Khi máy đã nhận gần hết danh mục, lợi ích riêng của belief vẫn chưa rõ.}
 \end{visibleenv}
 \end{talkframe}
 
@@ -1361,7 +1429,7 @@ Hướng đi và thời điểm truy vấn vẫn có thể gợi ý ý định c
 So sánh hai nhóm bộ suy luận khi có thêm chuỗi đã bảo vệ của người đi cùng. Nhóm mở rộng còn ghép các cặp tọa độ gần nhau giữa hai chuỗi và kết hợp chuyển động với nhiều trọng số.
 \par\medskip
 \begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
-Hit100 & Nhóm cơ sở & Có thêm cách ghép hai chuỗi\\\midrule
+Hit100 & V1 · Nhóm cơ sở & V2 · Có thêm cách ghép hai chuỗi\\\midrule
 REM-Z & 10,83\% & 6,67\%\\
 Semantic correlation* & 45,00\% & 75,00\%\\
 Fake-query insertion* & 16,67\% & 68,33\%\\
@@ -1385,5 +1453,21 @@ Fake-query insertion* & 38,04 & 190,21 & 39,418 & 104,033\\
 \accenttext{GeoI-BQ} & \textbf{31} & \textbf{155} & \textbf{31,756} & \textbf{82,557}\\\bottomrule
 \end{tabularx}
 \bridge{Phép đo chỉ tính JSON của yêu cầu và chỉ mục phản hồi, với 1 KB bằng 1.000 byte. Chưa tính đủ dữ liệu POI, HTTP/TLS, độ trễ mạng và năng lượng thiết bị.}
+\end{frame}
+\phase{0}{Phản biện · So sánh ghép theo nhóm tuyến · Bảng 4.3}
+\begin{frame}{Recall@5 của GeoI-BQ chênh lệch bao nhiêu?}
+\bodyvi
+GeoI-BQ đạt trung bình \accenttext{99,595\%} trên bốn mục đích. Chênh lệch tính bằng điểm phần trăm, lấy Recall@5 của GeoI-BQ trừ kết quả đối chứng trên cùng các nhóm tuyến.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Đối chứng} & \textbf{Recall@5 (\%)} & \textbf{Chênh lệch} & \textbf{CI 95\% của chênh lệch}\\\midrule
+GPS thật & 99,999 & $-0{,}404$ & $[-0{,}775\,;\,-0{,}095]$\\
+\accenttext{REM-Z} & 99,700 & $-0{,}105$ & \accenttext{$[-0{,}542\,;\,0{,}275]$}\\
+TransProtect* & 99,996 & $-0{,}401$ & $[-0{,}773\,;\,-0{,}093]$\\
+Semantic correlation* & 99,999 & $-0{,}404$ & $[-0{,}775\,;\,-0{,}096]$\\
+Fake-query insertion* & 99,999 & $-0{,}404$ & $[-0{,}775\,;\,-0{,}096]$\\\bottomrule
+\end{tabularx}
+\par\medskip
+\splitpair{So với REM-Z}{Khoảng tin cậy chứa 0. Chưa thấy khác biệt rõ về Recall và cũng chưa đủ căn cứ để khẳng định tương đương.}{So với ba bản điều chỉnh}{Cả ba khoảng đều nằm dưới 0. Trên tập kiểm tra, GeoI-BQ tìm lại ít hơn khoảng 0,4 điểm phần trăm.}
 \end{frame}
 \end{document}
