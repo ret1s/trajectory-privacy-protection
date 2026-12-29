@@ -120,15 +120,11 @@ Nếu máy chủ xem cả lịch sử, mức tiết lộ sẽ tích lũy thế n
 
 ## 9. Khung đánh giá chung · 5:18–5:45
 
-> Đọc ba cột rồi nêu hai điều kiện đối chiếu.
+> Theo ba cột. Nêu hai tham số ngay sau chi phí.
 
-**[Bấm 1]** Với riêng tư, em đo sai số trung bình và tỷ lệ định vị trúng trong một trăm mét.
+**[Bấm 1]** Em đo sai số định vị và tỷ lệ đoán trúng trong 100 mét. **[Bấm 2]** Recall cho biết ta tìm lại được bao nhiêu trong năm địa điểm chuẩn. **[Bấm 3]** Em cũng đo chi phí trao đổi. Tùy ứng dụng, ta có thể đổi cả bán kính 100 mét lẫn số địa điểm dùng để tính Recall.
 
-**[Bấm 2]** Recall cho biết tìm lại được bao nhiêu trong năm địa điểm chuẩn. **[Bấm 3]** Chi phí gồm số gói, tọa độ và dung lượng.
-
-**[Bấm 4]** Em giữ cùng chuyến, nhu cầu và cửa sổ quan sát. **[Bấm 5]** Mỗi phương pháp giữ dạng đầu ra và lịch gửi riêng nhưng cùng giải một bài toán suy luận.
-
-Em xin chuyển sang GeoI-BQ.
+**[Bấm 4]** Em giữ cùng chuyến, nhu cầu và cửa sổ quan sát. **[Bấm 5]** Mỗi phương pháp giữ cách gửi riêng.
 
 ## 10. Ý tưởng và kiến trúc tổng thể của GeoI-BQ · 5:45–6:25
 
@@ -144,51 +140,53 @@ Em xin chuyển sang GeoI-BQ.
 
 ## 11. Từ GPS đến phân phối vị trí trên mạng đường · 6:25–7:20
 
-> Phân biệt ví dụ ba mốc với bản đồ chuyến mô phỏng ở lần bấm thứ hai. Bấm lần ba để quay lại sơ đồ.
+> Chỉ mốc 100 m trong ví dụ tính tay. Lần bấm thứ hai chuyển sang bản đồ, lần thứ ba trở lại ví dụ.
 
-**[Bấm 1]** Đến lịch và đủ ngân sách, máy đọc GPS. Ngân sách giới hạn tổng chi phí của những lần đọc này trong một phiên. REM lấy mẫu trên mạng đường, ưu tiên mốc gần. Giả sử trong ba mốc, máy chọn Z ở mét thứ một trăm.
+**[Bấm 1]** Mỗi lần dùng GPS có thể làm lộ thêm thông tin. Thiết bị kiểm tra lịch và ngân sách phiên trước khi đọc. REM lấy mẫu mốc Z trên đường, ưu tiên vị trí gần để mốc còn hữu ích.
 
 ![11R · REM trên mạng đường](architecture_review/figures/rem.pdf)
 
-**[Bấm 2]** Trong thí nghiệm, REM xét hơn sáu mươi sáu nghìn trạng thái đường. Chấm đậm hơn có xác suất cao hơn. Mốc đầu cách xe khoảng 123 mét.
+**[Bấm 2]** Chấm đậm thể hiện tổng xác suất tại cùng tọa độ. Ở đây, xác suất mốc nằm trong 500 mét là 66%, trong một kilômét là 94%.
 
-**[Bấm 3]** Lần sau, nếu khoảng cách đến mốc cũ sau khi thêm nhiễu vượt hai trăm mét, máy lấy mốc mới.
+**[Bấm 3]** Xe đứng yên mà lấy mẫu lại, mốc vẫn có thể nhảy xa. Để giữ mốc phù hợp mà vẫn bảo vệ quyết định, máy chỉ đổi khi khoảng cách cộng nhiễu Laplace vượt 200 mét.
 
-**[Bấm 4]** Vậy xe có ở ngay Z không? Máy dự đoán xác suất từng vị trí, **[Bấm 5]** rồi nhân với khả năng sinh ra quan sát và chuẩn hóa theo Bayes. Phân phối ước lượng này là belief. Xác suất ở mét thứ một trăm tăng từ 30% lên gần 42%.
+**[Bấm 4]** Vậy xe có ở ngay Z không? **[Bấm 5]** Từ ước lượng trước và khả năng tạo ra Z, máy dùng Bayes để ước lượng lại vị trí mà không đọc thêm GPS. Đó là belief.
 
 ## 11a. Từ 890 ô vị trí đến 36 điểm chấm đoạn Q · 7:20–7:33
 
 ![Từ 890 ô vị trí đến 36 điểm chấm đoạn Q](architecture_review/figures/grid.pdf)
 
-> Chỉ hai độ phân giải. Ba mươi ô trên hình cùng góp xác suất vào điểm 18.
+> Chỉ hai độ phân giải. Các ô màu cam cùng góp xác suất vào điểm 18.
 
-Máy ước lượng trên 890 ô cạnh hai trăm mét, rồi gộp xác suất về 36 điểm để chấm các đoạn truy vấn.
+Để giảm chi phí tính toán, máy ước lượng trên 890 ô cạnh 200 mét rồi gộp về 36 điểm để chấm các đoạn truy vấn.
 
 ## 11b. Một mốc mới làm thay đổi ước lượng ra sao? · 7:33–7:57
 
 ![Một mốc mới làm thay đổi ước lượng ra sao?](architecture_review/figures/heat.pdf)
 
-> Theo ô 505 từ trái sang phải. Dừng ở bản đồ bên phải để phân biệt dự đoán với cập nhật.
+> Chỉ ô 505 trên ba hình, từ giây 40 đến giây 60.
 
-Nhìn ô 505. Từ giây bốn mươi sang giây sáu mươi, dự đoán giảm từ 4,85% còn 4,63%. Mốc mới phù hợp với ô này nên xác suất tăng lên 28,49%.
+Xe di chuyển nên ước lượng cũ có thể đã lệch. Máy dùng mô hình chuyển động để dự đoán rồi dùng Bayes cập nhật khi có quan sát mới. Ở ô 505, xác suất từ 4,85% giảm còn 4,63% sau dự đoán, rồi tăng lên 28,49% khi nhận mốc mới.
 
 ## 12. Chọn một đoạn Q cho ba lần gửi · 7:57–8:33
 
-> Trở về ví dụ tính tay. Theo cột A đến thanh xác suất bên dưới.
+> Chỉ ba khung, hai đoạn A và B, bảng điểm rồi hai thanh xác suất.
 
-**[Bấm 1]** Từ phân phối vừa có, máy chọn một đoạn gồm ba khung, mỗi khung năm điểm Q, gửi cách nhau hai mươi giây.
+**[Bấm 1]** Máy chọn cả ba khung một lần để bảo đảm đường đi hợp lệ. Mỗi khung có năm điểm, gửi cách nhau 20 giây.
 
-**[Bấm 2]** Giả sử có hai đoạn khả thi A và B. Khi giữ nguyên lịch sử mở rộng, cả tập đoạn lẫn phân phối nền đều được xác định trước khi xét belief. **[Bấm 3]** Lấy trung bình điểm phục vụ theo xác suất từng vị trí, A nhỉnh hơn.
+**[Bấm 2]** Từ các đoạn khả thi, máy lập phân phối nền có thể ưu tiên tìm địa điểm mới. Với cùng lịch sử, nền này không phụ thuộc belief.
 
-**[Bấm 4]** Máy tăng xác suất chọn A từ 50% lên 55%, nên B vẫn còn 45%.
+**[Bấm 3]** Tính trung bình theo xác suất từng vị trí, A nhỉnh hơn B.
+
+**[Bấm 4]** Luôn chọn đoạn tốt nhất dễ làm lộ belief. Máy chỉ nâng xác suất của A từ 50 lên 55% rồi lấy mẫu.
 
 ## 12a. Ba cách bố trí năm điểm truy vấn · 8:33–8:55
 
 ![Ba cách bố trí năm điểm truy vấn](architecture_review/figures/segments.pdf)
 
-> Chỉ hình giữa rồi hình phải. Nếu không cần phóng to Q4, bấm “Tiếp 13” sau câu hỏi.
+> Chỉ đoạn 40 rồi đoạn 48. Dùng “Tiếp 13” nếu bỏ qua phần phóng to.
 
-Ở giây sáu mươi, em lấy ba trong 52 phương án để minh họa. Đoạn 40 có điểm cao nhất, nhưng máy lại chọn đoạn 48. Vì sao phải giữ cơ hội cho cả phương án điểm thấp hơn? Em sẽ quay lại câu hỏi này khi chứng minh tính riêng tư.
+Đây là ba trong 52 phương án ở giây 60. Đoạn 40 có điểm cao nhất, nhưng máy chọn đoạn 48. Như vậy, ta lấy mẫu cả khi tạo mốc Z lẫn khi chọn đoạn Q. Vì sao cần cả hai? Em sẽ giải thích ở phần chứng minh.
 
 ## 12b. Một điểm Q di chuyển qua ba khung · Tùy chọn
 
@@ -200,9 +198,9 @@ Nhìn ô 505. Từ giây bốn mươi sang giây sáu mươi, dự đoán giảm
 
 ## 13. Truy hồi và xếp hạng địa điểm trên thiết bị · 8:55–9:10
 
-> Chỉ các mã trạm lặp ở hai hàng đầu.
+> Chỉ trạm 2 và 5, sau đó chỉ thứ tự trên hàng cuối.
 
-**[Bấm 1]** Máy hỏi sáu loại địa điểm tại năm tọa độ. **[Bấm 2]** Gộp và bỏ trùng, ví dụ này còn sáu trạm. **[Bấm 3]** Máy xếp lại theo GPS thật.
+**[Bấm 1]** Máy hỏi cả sáu loại địa điểm. **[Bấm 2]** Gộp và bỏ trùng, còn sáu trạm. **[Bấm 3]** Nếu đã có trạm cần tìm, máy dùng GPS thật và nhu cầu riêng để xếp hạng ngay trên thiết bị.
 
 ## 14. Ba phút đầu của chuyến đi trong Bảng 3.1 · 9:10–9:29
 
@@ -216,23 +214,23 @@ Nhìn ô 505. Từ giây bốn mươi sang giây sáu mươi, dự đoán giảm
 
 ![Khi nào máy đổi mốc, chọn đoạn và gửi khung?](architecture_review/figures/timeline.pdf)
 
-> Đối chiếu thông tin trên thiết bị với thông tin máy chủ nhìn thấy.
+> Chỉ các bước chạy trên thiết bị rồi chuyển sang những gì máy chủ thấy.
 
-Cập nhật Z, chọn đoạn Q và gửi khung là ba việc khác nhau. GPS thật, mốc, belief và nhu cầu đều ở lại thiết bị. Từ truy vấn và phản hồi, máy chủ phân biệt hai tuyến đến mức nào?
+GPS, mốc Z, belief và nhu cầu riêng đều ở lại thiết bị. Nhưng các truy vấn Q vẫn bắt nguồn từ GPS. Vậy làm sao giới hạn thông tin về quỹ đạo mà cả chuỗi truy vấn có thể tiết lộ?
 
 ## 14b. Thông tin từ GPS đi đến máy chủ như thế nào? · 9:45–10:45
 
 [Đường đi của thông tin](thesis_defense_script.pdf#nameddest=slide14b) · [Hình gốc](beamer/proof_strategy.tex)
 
-> Khi mở trang, chỉ từ GPS đến máy chủ. Lần lượt chỉ hai nhánh màu cam và xanh lá. Đến lần bấm cuối mới đọc câu hỏi dưới hình.
+> Từ sơ đồ, đi theo nhánh cam rồi nhánh xanh lá. Lần bấm cuối mới chỉ vào tỷ số.
 
-Máy chủ không nhận GPS thật. Nhưng nếu người dùng đổi tuyến thì những truy vấn máy chủ nhận được cũng có thể thay đổi. Vậy ta kiểm soát thông tin về vị trí ở đâu?
+Geo-I giới hạn khả năng phân biệt hai vị trí thật khi thấy cùng một đầu ra. Em mở rộng câu hỏi đó cho hai quỹ đạo và cùng một chuỗi tương tác. Em xét từ hai phía.
 
-**[Bấm 1]** Ở đầu vào, REM dùng GPS để tạo mốc Z. Noisy reuse dùng GPS để quyết định giữ hay đổi mốc. Em giới hạn mức tiết lộ qua các lần dùng GPS. Nhờ tính chất hậu xử lý, các bước tạo truy vấn tiếp theo kế thừa bảo đảm này.
+**[Bấm 1]** Ở đầu vào, chỉ REM và noisy reuse trực tiếp dùng GPS để tạo truy vấn. Em giới hạn mức tiết lộ của từng bước và cả phiên. Các bước sau chỉ dùng lịch sử đã bảo vệ và thông tin công khai nên kế thừa bảo đảm này.
 
-**[Bấm 2]** Ở đầu ra, belief giúp chọn đoạn Q phù hợp hơn, nhưng lựa chọn ấy cũng có thể tiết lộ vị trí. Em giới hạn ảnh hưởng của belief lên xác suất chọn từng đoạn rồi xét cả phiên.
+**[Bấm 2]** Ở đầu ra, belief giúp chọn đoạn hữu ích. Nếu giữ nguyên lịch sử, liệu hai belief rất khác nhau vẫn có thể chọn cùng một đoạn với xác suất gần nhau? Nếu được, ta có thêm một cận độc lập với khoảng cách.
 
-**[Bấm 3]** Cả hai hướng cùng trả lời một câu hỏi. Nếu xe đi theo tuyến X hoặc X phẩy, xác suất máy chủ thấy cùng chuỗi O có thể chênh nhau tối đa bao nhiêu lần? Em bắt đầu với REM.
+**[Bấm 3]** Cả hai cùng trả lời một câu hỏi. Với tuyến X hoặc X phẩy, xác suất máy chủ thấy cùng chuỗi O chênh nhau tối đa bao nhiêu lần? Em bắt đầu với REM.
 
 ### Ôn phản biện · Không tính giờ
 
@@ -246,11 +244,11 @@ Dạ, riêng Geo-I đã cho em một cận cho cả phiên nếu các bước t�
 
 > Quay về ba mốc ở trang 11. Đổi GPS nhưng giữ nguyên đầu ra cần so sánh. Z là biến nội bộ.
 
-**[Bấm 1]** Em bắt đầu từ một mốc Z. Hai GPS gần nhau có thể sinh ra cùng mốc với xác suất chênh nhau bao nhiêu?
+**[Bấm 1]** REM ưu tiên mốc gần. Nếu quá thiên về vị trí thật, một thay đổi nhỏ của GPS có thể làm xác suất tạo ra cùng một mốc thay đổi rất mạnh.
 
 **[Bấm 2]** Giả sử GPS ở mét số không hoặc mét thứ ba mươi. Cùng mốc một trăm mét, hai xác suất là 33,15% và 38,62%. Tỷ số khoảng 1,165, dưới cận 1,35 của Geo-I.
 
-**[Bấm 3]** Vì sao đúng với mọi mốc? Theo bất đẳng thức tam giác, khoảng cách đến mỗi ứng viên thay đổi nhiều nhất bằng độ dịch GPS. Ta chặn được cả trọng số lẫn tổng chuẩn hóa. Mỗi tỷ số đóng góp một nửa số mũ. Đó là lý do dùng u chia hai. Nhân hai cận rồi cộng trên các mốc thuộc cùng một sự kiện, ta được cận Geo-I.
+**[Bấm 3]** Vì sao đúng với mọi mốc? Theo bất đẳng thức tam giác, khoảng cách đến mỗi ứng viên thay đổi nhiều nhất bằng độ dịch GPS. Ta chặn được cả trọng số lẫn tổng chuẩn hóa. Mỗi tỷ số đóng góp một nửa số mũ. Đó là lý do dùng u chia hai. Nhân hai cận rồi cộng trên các mốc thuộc cùng một sự kiện, ta được cận Geo-I. Mỗi mốc mới tính một đơn vị ngân sách.
 
 ## 16. Từ phép thử giữ mốc đến ngân sách cả phiên · 11:41–12:51
 
@@ -262,29 +260,29 @@ Dạ, riêng Geo-I đã cho em một cận cho cả phiên nếu các bước t�
 
 **[Bấm 2]** Sau khi thêm nhiễu Laplace, nhìn diện tích bên phải ngưỡng. Xác suất lấy mốc mới là khoảng 45% và 55%. Cả hai vị trí đều có thể dẫn đến cùng quyết định.
 
-**[Bấm 3]** Với cùng mốc cũ, độ chênh hai khoảng cách không vượt quá độ dịch GPS. Ta chặn được tỷ số mật độ Laplace tại từng giá trị. Tích phân trên cùng một phía của ngưỡng vẫn giữ cận này.
+**[Bấm 3]** Với cùng mốc cũ, độ chênh hai khoảng cách không vượt quá độ dịch GPS. Đó là tính chất Lipschitz hệ số một. Từ dạng hàm mũ của Laplace, em chặn được tỷ số mật độ. Tích phân trên cùng một phía của ngưỡng vẫn giữ cận này.
 
-**[Bấm 4]** Vì vậy, phép thử tốn một đơn vị. Lấy mốc mới tốn thêm một. Máy chỉ đọc GPS nếu đủ chi cho nhánh tốn nhất. Lấy log của tích các tỷ số có điều kiện biến phép nhân thành phép cộng. Thay mỗi khoảng cách bằng độ lệch lớn nhất giữa hai tuyến, rồi dùng giới hạn hai mươi ba đơn vị, ta được cận phía GPS.
+**[Bấm 4]** Phép thử tốn một đơn vị, đổi mốc tốn thêm một. Máy chỉ đọc GPS nếu đủ chi cho nhánh tốn nhất. Lấy log của tích các tỷ số có điều kiện biến phép nhân thành phép cộng. Thay mỗi khoảng cách bằng độ lệch lớn nhất giữa hai tuyến, rồi dùng giới hạn hai mươi ba đơn vị, ta được cận phía GPS.
 
 ## 17. Belief ảnh hưởng thế nào đến xác suất chọn đoạn Q? · 12:51–13:49
 
-> Trở lại câu hỏi về đoạn 48. Dùng đúng hai đoạn tính tay ở trang 12, giữ nguyên lịch sử công khai.
+> Đoạn 48 thuộc chuyến mô phỏng. Để tính tay, trở lại hai đoạn A và B ở trang 12.
 
-**[Bấm 1]** Vì sao vẫn có thể chọn đoạn 48? Nếu luôn chọn đoạn tốt nhất, chỉ cần đổi belief là một đoạn có thể mất hẳn cơ hội xuất hiện.
+**[Bấm 1]** Vì sao vẫn giữ cơ hội cho đoạn 48? Nếu đổi belief mà một đoạn từ có thể chọn thành không thể chọn, ta không còn chặn được tỷ số xác suất. Vì vậy, với cùng lịch sử mở rộng, ta giữ chung tập đoạn và phân phối nền.
 
-**[Bấm 2]** Ban đầu A và B ngang nhau. Khi hai belief ưu tiên ngược nhau, xác suất chọn A là 55% hoặc 45%. Cùng thấy A, tỷ số chỉ khoảng 1,22.
+**[Bấm 2]** Hai belief ưu tiên ngược nhau cho xác suất chọn A là 55% và 45%. Tỷ số khoảng 1,22.
 
-**[Bấm 3]** Em trừ điểm trung bình để các điều chỉnh bù nhau, rồi giới hạn mức điều chỉnh. Điểm chuẩn hóa và trung bình đều từ không đến một. Do đó mỗi xác suất vẫn dương và nằm giữa hai mức trên hình. Cùng phân phối nền, lấy mức cao nhất chia mức thấp nhất thì trọng số nền triệt tiêu. Chọn alpha như trên hình cho cận một cộng epsilon, tức 1,5 ở lần đầu. Belief chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai, nên không tốn thêm ngân sách GPS.
+**[Bấm 3]** Em trừ điểm trung bình để các điều chỉnh bù nhau. Vì điểm và trung bình đều từ không đến một, xác suất nằm giữa hai mức trên hình và luôn dương. Chia cận trên cho cận dưới, trọng số nền triệt tiêu. Muốn tỷ số không vượt một cộng epsilon, em giải ngược ra alpha. Lần đầu, cận là 1,5. Em dùng cận từng lần này để xét cả phiên.
 
 ## 18. Hợp thành qua nhiều đoạn khi chưa biết thời lượng · 13:49–14:32
 
-> Chỉ từng nhóm ba khung. R là cận tỷ số, còn epsilon là phần phân bổ ở một lần chọn.
+> Theo bốn nhóm khung rồi chỉ phần 80% trên thanh ngân sách.
 
-**[Bấm 1]** Một đoạn có ba khung, nhưng máy chỉ lấy mẫu một lần. Đến giây một trăm tám mươi, máy đã chọn bốn đoạn.
+**[Bấm 1]** Nhiều lần chọn có thể làm lộ thêm thông tin. Mỗi đoạn ba khung chỉ lấy mẫu một lần. Đến giây 180, bốn lần chọn cho cận gần hai.
 
-**[Bấm 2]** Đoạn sau phụ thuộc đoạn trước. Vì vậy em so trên cùng lịch sử rồi nhân các tỷ số có điều kiện. Tích các cận cho ta R chỉ số n mà không cần giả sử độc lập.
+**[Bấm 2]** Đoạn trước ảnh hưởng đến đoạn sau. Em dùng quy tắc nhân, so trên cùng lịch sử rồi nhân các tỷ số có điều kiện, không cần giả sử độc lập.
 
-**[Bấm 3]** Em chia ngân sách giảm dần. Tách thành hiệu hai phân số liên tiếp rồi cộng lại, các số hạng ở giữa triệt tiêu. Với ngân sách bằng một, tổng phân bổ không vượt một dù chưa biết lúc kết thúc. Đổi lại, càng về sau belief càng ít ảnh hưởng đến lựa chọn.
+**[Bấm 3]** Vì chưa biết lúc kết thúc, em phân bổ giảm dần. Viết mỗi phần thành hiệu hai phân số rồi cộng, các số hạng giữa triệt tiêu. Bốn lần đầu dùng 80% ngân sách Q. Tổng không vượt ngân sách, nên cận cho cả phiên vẫn hữu hạn.
 
 ## 18a. Hai giới hạn tích lũy trong một phiên · 14:32–14:56
 
@@ -304,7 +302,7 @@ Dạ, riêng Geo-I đã cho em một cận cho cả phiên nếu các bước t�
 
 **[Bấm 3]** Theo Định lý 3.1, cả hai cùng giới hạn một tỷ số nên em lấy cận nhỏ hơn. Với cấu hình trên hình và cận Q chung, hai đường giao nhau ở khoảng 3,874 mét.
 
-Quay lại kiến trúc, lấy mẫu mốc Z và kiểm tra có nhiễu giúp bảo vệ các tuyến gần nhau. Lấy mẫu đoạn Q với xác suất được kiểm soát giúp duy trì một giới hạn ngay cả khi hai tuyến cách xa nhau.
+Quay lại kiến trúc, cận từ REM và noisy reuse chặt hơn khi hai tuyến gần nhau. Nhưng cận GPS tăng theo hàm mũ của khoảng cách. Vì vậy em còn lấy mẫu đoạn Q với xác suất được kiểm soát. Cận thứ hai vẫn hữu ích dù hai tuyến cách xa nhau. Ta dùng cận chặt hơn cho cùng một quan sát.
 
 ## 20. Từ xác suất ban đầu đến xác suất sau quan sát · 16:09–16:45
 
@@ -652,6 +650,8 @@ Thứ hai là chất lượng dịch vụ, được đánh giá thông qua Recal
 
 Thứ ba là chi phí, bao gồm số lượng gói truy vấn, tổng số tọa độ được gửi đi và dung lượng trao đổi dữ liệu.
 
+Em chọn ngưỡng 100 mét trong Hit100 và năm địa điểm đầu trong Recall@5 cho thực nghiệm của luận văn. Khi áp dụng vào một dịch vụ khác, ta có thể điều chỉnh cả hai tham số theo yêu cầu của ứng dụng, miễn là dùng chung quy ước cho các phương pháp được so sánh.
+
 **[Bấm 4–5]**
 
 Để đảm bảo khả năng đối chiếu, em giữ nguyên hành trình, nhu cầu người dùng và cửa sổ quan sát tương ứng với từng kịch bản, đồng thời cho phép mỗi phương pháp duy trì hình thức đầu ra và lịch gửi riêng của mình.
@@ -690,103 +690,101 @@ Sau đây, em xin đi vào từng thành phần cụ thể.
 
 #### Trang chiếu 11 · Từ GPS đến phân phối vị trí trên mạng đường · 6:25–7:20
 
-**[Bấm 1 — Budget Check & REM]**
+**[Bấm 1 — Ngân sách và cách tạo mốc bằng REM]**
 
-Như đã đề cập ở phần Geo-I, việc sử dụng thông tin vị trí nhiều lần có thể khiến mức độ tiết lộ thông tin tích lũy theo thời gian.
+Như em đã đề cập ở phần Geo-I, mỗi lần dùng vị trí thật để tạo truy vấn đều có thể làm lộ thêm thông tin. Nếu chỉ xét riêng từng lần, chúng ta sẽ bỏ qua phần tích lũy trong cả chuyến đi.
 
-Do đó, em thiết lập một ngân sách riêng tư cho toàn bộ phiên. Trước mỗi lần cập nhật mốc, thiết bị sẽ kiểm tra lịch cập nhật và ngân sách còn lại.
+Vì vậy, em đặt một ngân sách riêng tư cho toàn phiên. Trước khi dùng GPS thật để cập nhật mốc, thiết bị kiểm tra xem đã đến lịch chưa và ngân sách còn đủ cho cả trường hợp phải đổi mốc hay không. Nếu bỏ qua lần đọc, thiết bị vẫn có thể dự đoán vị trí từ thông tin đã có.
 
-Khi cần tạo mốc mới, em sử dụng cơ chế REM để xây dựng một phân phối xác suất trên các trạng thái đường, trong đó những trạng thái càng gần GPS thật sẽ có xác suất được lựa chọn càng cao.
+Khi cần tạo mốc, em muốn che giấu vị trí thật mà vẫn giữ được thông tin hữu ích để tìm địa điểm. REM gán trọng số cao hơn cho các trạng thái đường gần GPS, nhưng những trạng thái ở xa vẫn có cơ hội được chọn.
 
-Sau đó, thiết bị lấy mẫu ngẫu nhiên một mốc Z theo phân phối này.
+Thiết bị lấy mẫu một mốc \(Z\) theo phân phối này. Trong ví dụ ba vị trí trên hình, giả sử lần đầu ta lấy được mốc ở mét thứ 100.
 
-**[Bấm 2 — Minh họa REM trên bản đồ]**
+**[Bấm 2 — Bản đồ REM và xác suất tích lũy]**
 
-Trong thực nghiệm, miền lấy mẫu bao gồm hơn 66 nghìn trạng thái đường.
+Bây giờ em chuyển sang thời điểm bắt đầu chuyến đi mô phỏng. REM lấy mẫu trên 66.189 trạng thái đường. Trên bản đồ bên trái, một tọa độ có thể ứng với nhiều trạng thái. Chấm càng đậm và lớn thì tổng xác suất tại tọa độ đó càng cao.
 
-Trên hình, những điểm có màu đậm hơn tương ứng với xác suất được lựa chọn cao hơn. Chẳng hạn, mốc Z đầu tiên trong chuyến đi này được tạo ra cách GPS thật khoảng 123 mét.
+Chẳng hạn, mốc đầu tiên cách GPS khoảng 123 mét. Có bảy trạng thái cùng tọa độ này, với tổng xác suất khoảng 1,21%.
 
-**[Bấm 3 — Noisy Reuse]**
+Đường cong bên phải trả lời một câu hỏi khác. Nếu lấy mẫu nhiều lần từ cùng phân phối này, xác suất mốc nằm trong bán kính 500 mét quanh GPS là bao nhiêu? Ta đọc được khoảng 66,1%. Mở rộng đến một kilômét thì con số này là 94,2%. Như vậy, dù ưu tiên vị trí gần, REM vẫn có thể tạo ra một mốc khá xa người dùng.
 
-Ở những lần cập nhật tiếp theo, câu hỏi đặt ra là liệu chúng ta có cần tạo một mốc Z mới hay vẫn có thể tiếp tục sử dụng mốc cũ.
+**[Bấm 3 — Vì sao cần noisy reuse?]**
 
-Về trực giác, nếu người dùng vẫn ở gần mốc cũ, ta có thể ưu tiên giữ lại mốc này.
+Quay lại sơ đồ, giả sử xe gần như đứng yên. Nếu lần nào cũng lấy mẫu độc lập bằng REM, hai mốc liên tiếp vẫn có thể cách nhau khá xa. Em muốn giữ mốc cũ cho ổn định khi nó vẫn còn phù hợp.
 
-Tuy nhiên, bản thân quyết định giữ hay thay đổi mốc cũng có thể tiết lộ thông tin về vị trí thật.
+Điều khó ở đây là ngay cả quyết định giữ hay đổi mốc cũng phụ thuộc vào GPS thật. Qua các truy vấn về sau, quyết định ấy có thể tiết lộ thông tin về chuyển động của xe.
 
-Do đó, em cộng thêm nhiễu Laplace vào khoảng cách giữa GPS hiện tại và mốc Z cũ trước khi so sánh với ngưỡng 200 mét để đưa ra quyết định.
+Vì vậy, thiết bị cộng nhiễu Laplace vào khoảng cách từ GPS hiện tại đến mốc cũ rồi mới so với ngưỡng 200 mét. Nếu khoảng cách sau khi thêm nhiễu vượt ngưỡng, thiết bị dùng REM để tạo mốc mới. Nếu không, thiết bị giữ mốc cũ.
 
-Nếu vượt ngưỡng, thiết bị sử dụng REM để tạo mốc mới. Ngược lại, thiết bị tiếp tục sử dụng mốc cũ.
+**[Bấm 4 — Từ một mốc đến nhiều vị trí có thể xảy ra]**
 
-**[Bấm 4–5 — Belief Update]**
+Vậy xe có ở ngay mốc \(Z\) hay không? Như trên bản đồ vừa rồi, mốc có thể nằm khá xa GPS. Nếu chỉ tìm địa điểm quanh mốc, ta có thể bỏ sót những nơi thực sự thuận tiện cho người dùng.
 
-Đến đây, chúng ta đã có một mốc vị trí được bảo vệ. Tuy nhiên, vì Z đã được làm nhiễu nên việc chỉ dựa vào Z để lập kế hoạch truy vấn có thể ảnh hưởng đến chất lượng dịch vụ.
+Trở lại ví dụ ba vị trí. Trước khi quan sát mốc đầu tiên, em giả sử xác suất xe ở mét thứ 100 là 30%. Ở các bước sau, ta dùng mô hình chuyển động để dự đoán phân phối này từ lần trước.
 
-Vậy từ những thông tin đã được bảo vệ, liệu chúng ta có thể ước lượng người dùng thực sự đang ở đâu hay không?
+**[Bấm 5 — Cập nhật belief]**
 
-Do đã biết quy luật xác suất sinh ra Z, em có thể áp dụng định lý Bayes để suy luận ngược lại phân phối xác suất của vị trí thật mà không cần truy cập trực tiếp GPS thật ở bước này.
+REM cho ta biết nếu xe ở từng vị trí thì khả năng tạo ra mốc vừa thấy là bao nhiêu. Theo Bayes, em nhân khả năng đó với xác suất ban đầu của từng vị trí rồi chuẩn hóa. Như vậy, từ mốc đã có, em ước lượng ngược lại xe có thể ở đâu.
 
-Phân phối ước lượng này được gọi là belief.
+Phân phối ước lượng này gọi là belief. Khi quan sát mốc ở mét thứ 100, xác suất xe ở đó tăng từ 30% lên 41,75%. Thiết bị chỉ cần lịch sử đã bảo vệ và mô hình công khai để cập nhật belief, nên không cần đọc lại GPS.
 
 #### Trang chiếu 11a · Từ 890 ô vị trí đến 36 điểm chấm đoạn Q · 7:20–7:33
 
-Trong thực nghiệm, em chia không gian thành các ô có cạnh 200 mét, thu được 890 ô có đường đi qua.
+Về nguyên tắc, ta có thể theo dõi xác suất ở từng trạng thái đường. Nhưng với hơn 66 nghìn trạng thái, mỗi lần xe di chuyển, chi phí dự đoán và cập nhật trên toàn mạng đường có thể rất lớn.
 
-Thiết bị duy trì xác suất người dùng nằm trong từng ô, sau đó tổng hợp về 36 điểm đại diện để phục vụ việc đánh giá các phương án truy vấn.
+Vì vậy, em chia bản đồ thành các ô vuông cạnh 200 mét. Trên mạng đường này có 890 ô chứa trạng thái đường. Thiết bị duy trì một xác suất cho mỗi ô.
+
+Đến bước chấm điểm các đoạn truy vấn, em lại cần lặp phép tính cho nhiều phương án. Để giảm chi phí, em cộng xác suất của các ô về 36 điểm đại diện. Chẳng hạn, các ô màu cam bên phải cùng góp xác suất vào điểm 18. Thiết bị vẫn giữ phân phối trên 890 ô để dự đoán ở lần tiếp theo.
 
 #### Trang chiếu 11b · Một mốc mới làm thay đổi ước lượng ra sao? · 7:33–7:57
 
-Quá trình cập nhật belief được thực hiện thông qua hai bước là prediction và update.
+Nếu chỉ giữ nguyên belief cũ, sau một thời gian ta vẫn ưu tiên những nơi xe có thể đã đi qua. Vì vậy, trước khi xét mốc mới, thiết bị cần ước lượng xem trong khoảng thời gian vừa rồi xe có thể đi đến đâu.
 
-Chẳng hạn, nếu quan sát ô 505 trên hình, tại giây thứ 40, xác suất người dùng nằm trong ô này là 4,85%.
+Đó là bước dự đoán, hay prediction. Thiết bị dùng mô hình chuyển động để phân bổ lại xác suất từ các ô trước đó sang những ô mà xe có thể tới. Nếu chưa có quan sát mới, ta tạm dùng phân phối dự đoán này.
 
-Dựa trên mô hình chuyển động, thiết bị dự đoán xác suất tại giây thứ 60 là 4,63%.
+Khi có thêm thông tin từ cơ chế bảo vệ, thiết bị thực hiện bước update. Ta dùng Bayes để tăng trọng số cho những ô giải thích tốt hơn quan sát vừa nhận, rồi chuẩn hóa lại.
 
-Khi nhận được một mốc Z mới phù hợp với khu vực này, xác suất được cập nhật lên 28,49%.
-
-Như vậy, chúng ta có thể tận dụng cả lịch sử di chuyển đã được bảo vệ và thông tin từ quan sát mới để hỗ trợ quá trình lập kế hoạch truy vấn.
+Em xin lấy ô 505 trên cả ba hình. Ở giây thứ 40, xác suất xe nằm trong ô này là 4,85%. Dự đoán đến giây 60, xác suất giảm nhẹ còn 4,63%. Khi nhận được mốc mới phù hợp với khu vực này, xác suất tăng lên 28,49%. Chính phân phối sau cập nhật sẽ giúp thiết bị đánh giá các đoạn truy vấn.
 
 #### Trang chiếu 12 · Chọn một đoạn Q cho ba lần gửi · 7:57–8:33
 
-**[Bấm 1 — Cấu trúc đoạn truy vấn]**
+**[Bấm 1 — Vì sao chọn cả đoạn?]**
 
-Sau khi đã có belief, câu hỏi tiếp theo là chúng ta nên truy vấn ở đâu để có khả năng thu hồi được nhiều địa điểm hữu ích cho người dùng.
+Từ belief, em biết những vùng xe có khả năng đi qua. Vậy nên hỏi máy chủ ở đâu để tìm được các địa điểm hữu ích?
 
-Trong phương pháp đề xuất, mỗi lần thiết bị sẽ lựa chọn một đoạn truy vấn bao gồm ba khung, mỗi khung có năm điểm Q và được gửi cách nhau 20 giây.
+Nếu cứ 20 giây lại chọn độc lập năm điểm mới, một điểm có thể nhảy sang con đường mà xe không kịp đi tới. Chọn cả đoạn gồm ba khung, mỗi khung năm điểm Q, cho phép kiểm tra đường đi giữa các khung và chỉ lấy mẫu một lần cho ba lần gửi.
 
-**[Bấm 2 — Candidate Generation]**
+**[Bấm 2 — Tập phương án và phân phối nền]**
 
-Đầu tiên, thiết bị xây dựng một tập các phương án truy vấn khả thi trên mạng đường, cùng với một phân phối xác suất nền.
+Từ mạng đường có hướng và trạng thái truy vấn trước đó, thiết bị lập danh sách các đoạn có thể đi tiếp một cách hợp lệ. Giả sử ta có hai đoạn A và B.
 
-Một điểm quan trọng ở đây là tập phương án và phân phối nền được xây dựng từ thông tin công khai và lịch sử được phép sử dụng, độc lập với belief hiện tại khi giữ nguyên lịch sử này.
+Chưa dùng belief thì ta có thể chọn đoạn có ích không? Nếu bộ nhớ đã có hầu hết địa điểm quanh một khu vực, ta có thể ưu tiên đi về nơi còn nhiều địa điểm chưa thu hồi.
 
-**[Bấm 3 — Utility Scoring]**
+Đó là ý tưởng của phân phối nền \(w\). Ở lần đầu, các đoạn có xác suất nền bằng nhau. Từ lần sau, thiết bị xét thêm khả năng tìm địa điểm mới trong đoạn này và khi đi tiếp.
 
-Sau đó, thiết bị sử dụng belief để đánh giá mức độ hữu ích kỳ vọng của từng phương án.
+Khi giữ nguyên lịch sử mở rộng, dù đổi belief, tập đoạn và phân phối nền vẫn như cũ. Điểm xuất phát chung này giúp em kiểm soát riêng ảnh hưởng của belief lên xác suất chọn đoạn.
 
-Về cơ bản, tại mỗi vị trí mà người dùng có khả năng xuất hiện, em đánh giá khả năng phục vụ của từng phương án, sau đó lấy trung bình có trọng số theo xác suất của các vị trí này.
+**[Bấm 3 — Điểm phục vụ kỳ vọng]**
 
-Chẳng hạn, trong ví dụ trên hình, phương án A có điểm đánh giá cao hơn phương án B.
+Tìm thêm nhiều địa điểm chưa chắc đã hữu ích nếu chúng ở xa người dùng. Đây là lúc cần belief.
 
-**[Bấm 4 — Query Kernel]**
+Nhìn vào bảng, ở mét thứ 0 thì A tốt hơn, còn ở mét thứ 300 thì B tốt hơn. Vì chưa biết chắc xe ở đâu, em lấy trung bình điểm phục vụ theo xác suất xe ở từng vị trí.
 
-Nếu chỉ quan tâm đến việc tối ưu điểm phục vụ, ta có thể luôn lựa chọn phương án A.
+Trong ví dụ này, A đạt 0,686 và B đạt 0,543. Đây là điểm kỳ vọng dùng để lập kế hoạch.
 
-Tuy nhiên, việc lựa chọn như vậy có thể tiết lộ thông tin về belief, qua đó gián tiếp tiết lộ thông tin về vị trí thật.
+**[Bấm 4 — Điều chỉnh xác suất rồi lấy mẫu]**
 
-Do đó, em chỉ cho phép belief điều chỉnh xác suất lựa chọn các phương án trong một phạm vi có kiểm soát.
+Nếu luôn chọn đoạn tốt nhất, chỉ cần belief thay đổi làm B vượt A, quyết định sẽ chuyển hẳn từ A sang B. Quan sát lựa chọn này có thể giúp máy chủ suy ra vị trí.
 
-Cụ thể, xác suất lựa chọn A tăng từ 50% lên 55%, trong khi B vẫn có 45% cơ hội được lựa chọn.
+Vì vậy, em chỉ cho phép belief điều chỉnh xác suất nền trong một giới hạn. Từ mức 50% cho mỗi đoạn, xác suất chọn A tăng lên 55%, trong khi B vẫn còn 45% cơ hội.
 
-Cuối cùng, thiết bị lấy mẫu một đoạn truy vấn theo phân phối vừa được điều chỉnh.
+Thiết bị lấy mẫu theo phân phối vừa điều chỉnh rồi lần lượt gửi ba khung của đoạn đã chọn.
 
 #### Trang chiếu 12a · Ba cách bố trí năm điểm truy vấn · 8:33–8:55
 
-Đây là ba trong số 52 phương án truy vấn khả thi tại giây thứ 60 của chuyến đi mô phỏng.
+Đây là ba trong 52 đoạn khả thi ở giây 60. Dù đoạn 40 có điểm cao nhất, thiết bị lại chọn đoạn 48.
 
-Có thể thấy, mặc dù phương án số 40 có điểm đánh giá cao nhất, phương án thực sự được lựa chọn lại là phương án số 48.
-
-Việc duy trì tính ngẫu nhiên và kiểm soát mức độ điều chỉnh xác suất này đóng vai trò quan trọng trong việc xây dựng bảo đảm riêng tư mà em sẽ trình bày ở phần tiếp theo.
+Ta đã lấy mẫu hai lần, lần đầu để tạo mốc Z và lần sau để chọn đoạn Q. Vì sao vẫn giữ cơ hội cho đoạn có điểm thấp hơn? Em sẽ trở lại câu hỏi này ở phần chứng minh.
 
 #### Trang chiếu 12b · Một điểm Q di chuyển qua ba khung · Tùy chọn
 
@@ -802,11 +800,13 @@ Sau khi lựa chọn được các điểm Q, thiết bị thực hiện truy v�
 
 **[Bấm 2]**
 
-Các kết quả trả về được tổng hợp, loại trùng và lưu vào bộ nhớ đệm.
+Thiết bị gộp kết quả vừa nhận với những địa điểm đã lưu và loại các mã trùng nhau. Trong ví dụ này, trạm 2 và trạm 5 xuất hiện nhiều lần. Sau khi gộp, ta còn sáu trạm khác nhau.
 
 **[Bấm 3]**
 
-Cuối cùng, thiết bị sử dụng GPS thật cùng nhu cầu riêng của người dùng để lọc và xếp hạng lại kết quả ngay trên thiết bị.
+Các truy vấn vừa rồi xuất phát từ các điểm Q, nhưng người dùng lại muốn biết trạm nào thuận tiện cho chính mình. Thiết bị vẫn có GPS thật và biết người dùng đang tìm gì, nên có thể lọc và xếp hạng lại ngay trên máy. Trong ví dụ này, ta sắp xếp sáu trạm theo khoảng cách đến GPS thật.
+
+Điều kiện là những trạm người dùng cần đã có trong tập thu hồi. Xếp hạng lại không thể tìm thêm một trạm bị bỏ sót. Toàn bộ bước này diễn ra trên thiết bị, không gửi GPS hay nhu cầu riêng lên máy chủ. Ứng dụng trả danh sách đã sắp xếp. Chỉ khi tính Recall@5 em mới xét năm kết quả đầu.
 
 #### Trang chiếu 14 · Ba phút đầu của chuyến đi trong Bảng 3.1 · 9:10–9:29
 
@@ -828,13 +828,11 @@ Tại giây thứ 60 và 120, thiết bị thực hiện cập nhật và tạo 
 
 Như vậy, trong kiến trúc GeoI-BQ, việc cập nhật mốc Z, lựa chọn đoạn truy vấn và gửi từng khung truy vấn là ba hoạt động khác nhau.
 
-Về phía người dùng, GPS thật, lịch sử các mốc Z, belief và nhu cầu riêng đều được giữ trên thiết bị.
+Nhìn lại cả hành trình, REM và noisy reuse giới hạn việc sử dụng GPS thật. Belief giúp tận dụng những gì còn hữu ích trong lịch sử đã bảo vệ. Khi chọn đoạn Q, em giới hạn ảnh hưởng của belief lên truy vấn. Đến lúc trả kết quả, thiết bị lại có thể dùng GPS thật để xếp hạng các địa điểm đã thu hồi.
 
-Về phía máy chủ, những gì có thể quan sát được là toàn bộ lịch sử tương tác thông qua các truy vấn Q và phản hồi tương ứng.
+Như vậy, GPS thật, lịch sử các mốc Z, belief và nhu cầu riêng đều ở lại thiết bị. Tuy nhiên, các truy vấn Q mà máy chủ nhìn thấy vẫn bắt nguồn từ GPS thật.
 
-Câu hỏi đặt ra lúc này là khi máy chủ khai thác toàn bộ lịch sử tương tác đó, chúng ta có thể đảm bảo tính riêng tư cho quỹ đạo thật của người dùng đến mức nào?
-
-Sau đây, em xin đi vào phần phân tích và chứng minh toán học của phương pháp.
+Vậy làm thế nào để kiểm soát mức độ thông tin về quỹ đạo thật có thể bị tiết lộ qua cả chuỗi tương tác? Đây là câu hỏi em sẽ giải quyết trong phần phân tích toán học tiếp theo.
 
 ## 5 · Phân tích và chứng minh toán học
 
@@ -842,31 +840,33 @@ Sau đây, em xin đi vào phần phân tích và chứng minh toán học của
 
 #### Trang chiếu 14b · Thông tin từ GPS đi đến máy chủ như thế nào? · 9:45–10:45
 
-Trước khi đi vào các chứng minh toán học cụ thể, em xin trình bày ý tưởng mà em sử dụng để xây dựng bảo đảm riêng tư cho phương pháp này.
+Trước khi đi vào từng chứng minh cụ thể, em xin trình bày ý tưởng mà em sử dụng để xây dựng bảo đảm riêng tư cho phương pháp.
 
-Nếu nhìn lại toàn bộ kiến trúc, chúng ta có thể đặt ra một câu hỏi khá tự nhiên. Mặc dù thiết bị không gửi GPS thật đến máy chủ, những truy vấn \(Q\) mà máy chủ nhận được vẫn bắt nguồn từ GPS thật.
+Như đã giới thiệu ở phần Geo-I, mục tiêu của chúng ta là giới hạn khả năng phân biệt hai vị trí thật thông qua cùng một đầu ra.
 
-Vậy làm thế nào để kiểm soát mức độ thông tin về GPS thật có thể bị tiết lộ qua các truy vấn này?
+Ở đây, em mở rộng bài toán này lên hai quỹ đạo thật \(X\) và \(X'\), với cùng một chuỗi tương tác \(O\) mà máy chủ quan sát được.
 
-Ở đây, em tiếp cận vấn đề từ hai phía.
+Để giải quyết bài toán này, em tiếp cận từ hai phía.
 
 **[Bấm 1 — Nhánh GPS, màu cam]**
 
-Thứ nhất, em kiểm soát ngay từ nguồn thông tin riêng tư. GPS thật ảnh hưởng đến lịch sử nội bộ \(E\) như thế nào?
+Thứ nhất, em kiểm soát ngay từ nguồn thông tin riêng tư.
 
-Trong quá trình tạo truy vấn, chỉ hai thành phần trực tiếp sử dụng GPS thật. REM dùng GPS để tạo mốc \(Z\), còn noisy reuse dùng GPS để quyết định giữ hay đổi mốc.
+Trong toàn bộ quá trình tạo truy vấn, có hai thành phần trực tiếp sử dụng GPS thật, đó là REM và noisy reuse.
 
-Nếu giới hạn được mức tiết lộ của từng thành phần và kiểm soát sự tích lũy qua nhiều lần sử dụng, em có thể xác lập một bảo đảm cho cả lịch sử \(E\). Các bước tạo truy vấn tiếp theo chỉ dựa vào lịch sử đã bảo vệ và thông tin công khai nên kế thừa bảo đảm này theo tính chất hậu xử lý.
+Nếu giới hạn được mức tiết lộ của hai thành phần này và kiểm soát sự tích lũy qua nhiều lần sử dụng, em có thể bảo vệ cả lịch sử nội bộ. Các bước tạo truy vấn tiếp theo chỉ dùng lịch sử đã bảo vệ và thông tin công khai nên kế thừa bảo đảm đó theo tính chất hậu xử lý.
 
-Đó là mục tiêu của Mệnh đề 3.2 và 3.3.
+Đây là mục tiêu của Mệnh đề 3.2 và 3.3.
 
 **[Bấm 2 — Nhánh Q, màu xanh lá]**
 
-Thứ hai, em nhìn từ phía máy chủ. Belief ảnh hưởng như thế nào đến những truy vấn \(Q\) mà máy chủ thực sự quan sát được?
+Thứ hai, em tiếp cận từ phía đầu ra mà máy chủ thực sự quan sát được.
 
-Belief giúp thiết bị ưu tiên những đoạn truy vấn có khả năng phục vụ người dùng tốt hơn. Tuy nhiên, nếu quyết định chọn \(Q\) phụ thuộc quá nhiều vào belief, các truy vấn này cũng có thể phản ánh rõ hơn vị trí của người dùng.
+Chúng ta đã biết rằng belief được sử dụng để ưu tiên những phương án truy vấn có khả năng phục vụ người dùng tốt hơn.
 
-Do đó, em giới hạn mức độ ảnh hưởng của belief lên xác suất lựa chọn từng phương án, sau đó mở rộng giới hạn này cho toàn bộ phiên.
+Bây giờ, giả sử ta giữ nguyên lịch sử các đoạn đã chọn và phản hồi trước đó. Dù hai belief rất khác nhau, liệu ta có thể giữ cho xác suất chọn cùng một đoạn truy vấn không chênh lệch quá nhiều hay không?
+
+Nếu thực hiện được điều này, chúng ta có thể xây dựng thêm một bảo đảm riêng tư độc lập với khoảng cách giữa hai quỹ đạo.
 
 Đây là mục tiêu của Mệnh đề 3.4 và 3.5.
 
@@ -876,7 +876,7 @@ Cuối cùng, cả hai hướng tiếp cận đều nhằm trả lời cùng m�
 
 Với hai quỹ đạo thật \(X\) và \(X'\), xác suất để máy chủ quan sát được cùng một chuỗi tương tác \(O\) có thể chênh lệch nhau tối đa bao nhiêu lần?
 
-Đó chính là tỷ số xác suất, hay likelihood ratio, mà em cần giới hạn trong định lý bảo đảm riêng tư của toàn bộ phương pháp.
+Đây chính là likelihood ratio mà em cần giới hạn trong định lý bảo đảm riêng tư cho toàn bộ phương pháp.
 
 Sau đây, em xin bắt đầu với cơ chế REM.
 
@@ -886,9 +886,9 @@ Sau đây, em xin bắt đầu với cơ chế REM.
 
 **[Bấm 1 — Đặt vấn đề]**
 
-Mệnh đề đầu tiên em cần chứng minh là cơ chế REM mà em sử dụng để tạo mốc nhiễu Z thỏa mãn định nghĩa Geo-I.
+Ở phần kiến trúc, em dùng REM để ưu tiên các mốc gần người dùng. Tuy nhiên, nếu chỉ cần dịch GPS đi một đoạn ngắn mà xác suất tạo ra cùng một mốc đã thay đổi rất mạnh, mốc ấy có thể giúp phân biệt hai vị trí gần nhau.
 
-Cụ thể, khi thay đổi vị trí GPS thật từ \(x\) sang \(x'\), em cần giới hạn mức độ thay đổi xác suất sinh ra cùng một mốc Z.
+Vì thế, câu hỏi đầu tiên là khi đổi GPS từ \(x\) sang \(x'\), xác suất REM sinh ra cùng một mốc thay đổi tối đa bao nhiêu lần?
 
 **[Bấm 2 — Ví dụ minh họa]**
 
@@ -898,7 +898,7 @@ Giả sử GPS thật của người dùng có thể nằm ở mét thứ 0 ho�
 
 Khi đó, xác suất để REM sinh ra cùng một mốc Z tại mét thứ 100 lần lượt là 33,15% và 38,62%.
 
-Tỷ số giữa hai xác suất này xấp xỉ 1,165.
+Lấy xác suất lớn hơn chia cho xác suất nhỏ hơn, em được tỷ số xấp xỉ 1,165.
 
 Trong khi đó, với tham số u bằng 0,01 và khoảng cách giữa hai GPS là 30 mét, cận Geo-I cho phép là \(e^{0{,}3}\), tương đương khoảng 1,35.
 
@@ -920,7 +920,7 @@ Nếu nhìn vào công thức xác suất của REM, chúng ta có hai thành ph
 
 Dựa trên bất đẳng thức tam giác, em có thể giới hạn tỷ số giữa hai trọng số bởi \(e^{ud/2}\).
 
-Tương tự, do hai vị trí GPS sử dụng cùng một tập ứng viên, em có thể giới hạn tỷ số giữa hai tổng chuẩn hóa bởi cùng đại lượng này.
+Vì cả hai vị trí dùng chung tập trạng thái đường, em cộng bất đẳng thức cho từng trọng số theo chiều ngược lại. Nhờ vậy, tỷ số giữa hai tổng chuẩn hóa theo thứ tự đảo cũng không vượt quá \(e^{ud/2}\).
 
 Nhân hai cận lại, ta được đúng cận Geo-I cần chứng minh.
 
@@ -932,7 +932,7 @@ Nhân hai cận lại, ta được đúng cận Geo-I cần chứng minh.
 
 Cộng bất đẳng thức này trên các trạng thái thuộc cùng một sự kiện đầu ra, ta có được bảo đảm Geo-I cho cơ chế REM.
 
-Đây cũng là lý do trong công thức REM, em sử dụng hệ số \(u/2\).
+Đó là lý do em dùng \(u/2\). Cả trọng số và tổng chuẩn hóa đều thay đổi, mỗi phần đóng góp tối đa một nửa số mũ. Như vậy, mỗi lần tạo mốc bằng REM, em có thể tính một đơn vị \(u\) vào ngân sách phiên.
 
 ### 5.3 · Mệnh đề 3.3 · Giữ mốc và ngân sách
 
@@ -940,7 +940,7 @@ Cộng bất đẳng thức này trên các trạng thái thuộc cùng một s�
 
 **[Bấm 1 — Motivation]**
 
-Sau khi đã chứng minh được tính riêng tư của REM, câu hỏi tiếp theo là tại sao chúng ta vẫn cần thêm nhiễu vào quyết định giữ hay thay đổi mốc Z.
+Ở phần kiến trúc, em giữ mốc còn phù hợp để tránh việc xe gần như đứng yên mà mốc lại thay đổi nhiều. Nhưng khi chính mốc ấy đã được REM bảo vệ, vì sao còn phải làm nhiễu quyết định giữ hay đổi?
 
 Giả sử em sử dụng trực tiếp ngưỡng 200 mét.
 
@@ -948,7 +948,7 @@ Nếu người dùng cách mốc cũ 190 mét, thuật toán chắc chắn sẽ 
 
 Như vậy, mặc dù hai vị trí có thể chỉ cách nhau 20 mét, quyết định của thuật toán đã hoàn toàn khác nhau.
 
-Bản thân quyết định này cũng có khả năng tiết lộ thông tin về vị trí thật.
+Nếu biết kết quả phép thử, ta phân biệt được ngay hai trường hợp. Máy chủ không thấy trực tiếp quyết định này, nhưng quyết định có thể ảnh hưởng đến các truy vấn sau đó.
 
 **[Bấm 2 — Minh họa phân phối Laplace]**
 
@@ -965,7 +965,7 @@ Trên hình, hai đường cong tương ứng với hai trường hợp khoảng
 
 Sau khi thêm nhiễu, xác suất tạo mốc mới trong hai trường hợp này lần lượt là khoảng 45% và 55%.
 
-Như vậy, cả hai vị trí đều có khả năng dẫn đến cùng một quyết định.
+Hai quyết định đều có thể xảy ra ở cả hai vị trí. Để chứng minh bảo đảm riêng tư, ta còn cần kiểm soát tỷ số xác suất của từng quyết định.
 
 **[Bấm 3 — Chứng minh Laplace mechanism]**
 
@@ -975,7 +975,7 @@ Với cùng một mốc cũ h, độ chênh lệch giữa hai khoảng cách kh�
 
 Đây chính là tính chất 1-Lipschitz.
 
-Áp dụng công thức mật độ Laplace cho cùng một giá trị \(y\), ta thấy tỷ số mật độ cũng chịu cận Geo-I.
+Vì sao em chọn Laplace? Mật độ của nó giảm theo hàm mũ của khoảng cách tới tâm. Với cùng một giá trị \(y\), khi chia hai mật độ, hệ số chung triệt tiêu. Hiệu hai khoảng cách đến \(y\) không vượt quá độ lệch giữa hai tâm, mà độ lệch ấy lại không vượt quá độ dịch GPS.
 
 \[
 \frac{f_x(y)}{f_{x'}(y)}
@@ -988,11 +988,11 @@ Khi tích phân trên cùng một miền quyết định, cận này vẫn đư�
 
 Như vậy, mỗi lần thực hiện phép thử sẽ tiêu tốn một đơn vị ngân sách u. Nếu cần tạo mốc mới bằng REM, thuật toán tiêu tốn thêm một đơn vị.
 
-Đây là lý do tại sao ngay từ đầu, thiết bị phải kiểm tra xem ngân sách còn lại có đủ cho nhánh tốn kém nhất hay không trước khi sử dụng GPS thật.
+Vì vậy, trước khi dùng GPS, thiết bị kiểm tra xem có đủ ngân sách cho nhánh tốn kém nhất hay không. Giữ mốc giúp ổn định tham chiếu. Riêng phép thử giữ mốc đã tốn một đơn vị, bằng chi phí của một lần tạo mốc bằng REM.
 
-Để mở rộng bảo đảm này cho toàn bộ phiên, em thực hiện hợp thành các cơ chế theo thời gian.
+Để xét cả phiên, em cố định cùng một lịch sử đã bảo vệ trước mỗi bước. Theo quy tắc nhân, tỷ số xác suất của lịch sử đầy đủ bằng tích các tỷ số có điều kiện ứng với từng bước.
 
-Khi lấy logarit của likelihood ratio, phép nhân các tỷ số có điều kiện trở thành phép cộng các chi phí riêng tư.
+Lấy logarit của tích này, em chuyển phép nhân thành phép cộng. Vì thế em có thể cộng chi phí của từng lần kiểm tra và từng lần lấy mốc mới.
 
 Sau đó, em sử dụng khoảng cách lớn nhất giữa hai quỹ đạo tại các thời điểm tương ứng, ký hiệu là \(D_\infty\), để chặn trên từng khoảng cách riêng lẻ.
 
@@ -1016,17 +1016,17 @@ C_s=23u=0{,}23\,\mathrm{m}^{-1}
 
 **[Bấm 1 — Motivation]**
 
-Tiếp theo, em xin đi vào nhánh bảo đảm thứ hai, liên quan đến quá trình lựa chọn các đoạn truy vấn Q.
+Ở giây 60, thiết bị đã chọn đoạn 48 dù đoạn 40 có điểm cao nhất. Vì sao em lại cố ý giữ cơ hội cho những đoạn có điểm thấp hơn?
 
-Quay lại câu hỏi ở phần kiến trúc, tại sao thuật toán vẫn duy trì khả năng lựa chọn những phương án có điểm đánh giá thấp hơn?
+Em muốn kiểm soát phần thông tin mà quyết định chọn đoạn có thể tiết lộ về belief.
 
 Nếu chúng ta luôn lựa chọn phương án có điểm cao nhất, một sự thay đổi trong belief có thể khiến một phương án đang chắc chắn được lựa chọn trở thành một phương án không bao giờ được lựa chọn.
 
-Khi đó, mẫu số của likelihood ratio có thể bằng 0 trong khi tử số dương, khiến chúng ta không thể thiết lập một cận hữu hạn cho mọi cặp belief.
+Khi đó, cùng một lựa chọn có xác suất dương với belief này nhưng bằng 0 với belief kia. Tỷ số không còn cận hữu hạn. Vì thế, khi giữ nguyên lịch sử mở rộng, hai belief phải cho phép chọn cùng một tập đoạn. Đó là điều kiện chung miền hỗ trợ, hay common support.
 
 **[Bấm 2 — Ví dụ minh họa]**
 
-Do đó, em bắt đầu bằng một phân phối xác suất nền chung, được xây dựng từ thông tin công khai và lịch sử được phép sử dụng.
+Em dùng cùng một phân phối nền cho hai belief. Mỗi đoạn trong thư viện đều có xác suất nền dương. Câu hỏi còn lại là có thể điều chỉnh các xác suất này đến đâu.
 
 Quay lại ví dụ hai phương án A và B với xác suất nền đều bằng 50%.
 
@@ -1036,7 +1036,7 @@ Như vậy, khi xét cùng một quyết định lựa chọn A, likelihood rati
 
 **[Bấm 3 — Chứng minh Centered Query Kernel]**
 
-Để tổng quát hóa ý tưởng này, em sử dụng công thức điều chỉnh xác suất như trên slide.
+Để giữ tổng xác suất bằng một, mỗi phần tăng thêm cho đoạn này phải được bù lại bằng phần giảm ở các đoạn khác. Đây là ý tưởng của phép điều chỉnh quanh điểm trung bình trên hình.
 
 \[
 p_a=w_a[1+\alpha(z_a-\mu)]
@@ -1046,7 +1046,7 @@ Trong đó, \(w_a\) là xác suất nền, \(z_a\) là điểm phục vụ đã 
 
 Công thức này được thiết kế để đảm bảo ba tính chất.
 
-Thứ nhất, việc trừ đi giá trị trung bình giúp phần xác suất tăng thêm và giảm đi giữa các phương án bù trừ cho nhau. Do đó, tổng xác suất luôn bằng 1.
+Thứ nhất, nếu chỉ cộng thêm theo điểm phục vụ, tổng xác suất có thể vượt quá một. Khi trừ \(\mu\), trung bình của các độ lệch theo \(w\) bằng không. Nhờ đó, phần tăng và phần giảm bù nhau đúng bằng lượng cần thiết.
 
 Thứ hai, vì cả \(z_a\) và \(\mu\) đều nằm trong khoảng từ 0 đến 1, hiệu của chúng luôn nằm trong khoảng từ âm 1 đến 1.
 
@@ -1056,18 +1056,18 @@ Từ đó, em có thể thiết lập cận trên và cận dưới cho xác su�
 w_a(1-\alpha)\leq p_a\leq w_a(1+\alpha)
 \]
 
-Với \(w_a\) dương và \(\alpha\) nhỏ hơn 1, mọi phương án khả thi đều có xác suất được lựa chọn lớn hơn 0.
+Với \(w_a\) dương và \(\alpha\) nhỏ hơn 1, mọi phương án trong thư viện đều có xác suất được lựa chọn lớn hơn 0.
 
 Thứ ba, khi xét cùng một phương án dưới hai belief khác nhau, với cùng lịch sử mở rộng, tập phương án và phân phối nền, em lấy cận trên chia cho cận dưới.
 
-Khi đó, thành phần \(w_a\) được triệt tiêu và ta thu được cận sau.
+Vì cùng một đoạn có cùng xác suất nền ở cả hai trường hợp, thừa số \(w_a\) triệt tiêu.
 
 \[
 \frac{p_a(b)}{p_a(b')}
 \leq\frac{1+\alpha}{1-\alpha}
 \]
 
-Em chọn hệ số điều chỉnh theo ngân sách của lần chọn thứ j.
+Đến đây em chọn \(\alpha\) bằng cách giải ngược. Em muốn tỷ số ở vế phải không vượt quá \(1+\varepsilon_{Q,j}\). Cho hai vế bằng nhau rồi giải theo \(\alpha\), em được mức điều chỉnh lớn nhất mà bất đẳng thức này cho phép.
 
 \[
 \alpha=\frac{\varepsilon_{Q,j}}{2+\varepsilon_{Q,j}}
@@ -1081,7 +1081,7 @@ Ta thu được cận trên cho tỷ số xác suất.
 
 Ở lần chọn đầu, với \(\Gamma_Q=1\), ta có \(\varepsilon_{Q,1}=0{,}5\), nên tỷ số khoảng 1,22 trong ví dụ nằm dưới cận 1,5.
 
-Điểm quan trọng của kết quả này là dù hai belief khác nhau đến mức nào, mức độ ảnh hưởng của chúng lên quyết định lựa chọn cùng một đoạn truy vấn vẫn được kiểm soát.
+Như vậy, ta đã giới hạn ảnh hưởng của hai belief bất kỳ lên một lần chọn đoạn với cùng lịch sử mở rộng. Đây là cận có điều kiện mà em sẽ dùng cho từng thừa số khi xét toàn phiên.
 
 ### 5.5 · Mệnh đề 3.5 · Hợp thành
 
@@ -1089,17 +1089,17 @@ Ta thu được cận trên cho tỷ số xác suất.
 
 **[Bấm 1 — Đặt vấn đề]**
 
-Đến đây, em mới chỉ chứng minh được bảo đảm riêng tư cho một lần lựa chọn đoạn Q.
+Ở phần kiến trúc, em chọn cả đoạn để ba khung nối tiếp nhau hợp lệ. Ở đây, cách thiết kế ấy còn cho biết ta cần tính mức tiết lộ cho bao nhiêu lần lựa chọn.
 
-Tuy nhiên, trong thực tế, máy chủ có thể quan sát toàn bộ lịch sử tương tác của người dùng.
+Máy chủ có thể ghép các quan sát. Một thay đổi nhỏ trong xác suất chọn từng đoạn vẫn có thể tích lũy thành chênh lệch lớn sau nhiều lần chọn.
 
-Một điểm cần lưu ý là mặc dù mỗi đoạn gồm ba khung truy vấn, thuật toán chỉ thực hiện lấy mẫu một lần tại thời điểm lựa chọn đoạn.
+Vì mỗi đoạn chỉ được lấy mẫu một lần, hai lần gửi tiếp theo chỉ phát các khung đã chọn. Ta không tính chúng như hai lần lấy mẫu mới.
 
-Chẳng hạn, trong ba phút đầu tiên của chuyến đi minh họa, thiết bị đã thực hiện bốn lần lựa chọn đoạn tại giây thứ 0, 60, 120 và 180.
+Chẳng hạn, đến hết giây 180, thiết bị đã chọn bốn đoạn ở các giây 0, 60, 120 và 180. Trên hình, cận tăng từ 1,5 sau lần đầu lên gần 1,991 sau bốn lần.
 
 **[Bấm 2 — Conditional Composition]**
 
-Để mở rộng kết quả cho toàn bộ phiên, em sử dụng quy tắc nhân xác suất có điều kiện.
+Đoạn trước quyết định ta có thể đi tiếp đến đâu và đã thu hồi được những địa điểm nào. Vì thế, em dùng quy tắc nhân xác suất có điều kiện để tính đến sự phụ thuộc này.
 
 Tại mỗi lần lựa chọn, em so sánh xác suất sinh ra cùng một đoạn Q dưới hai giả thuyết quỹ đạo, với điều kiện giữ nguyên lịch sử mở rộng trước đó.
 
@@ -1115,27 +1115,27 @@ Cách chứng minh này cho phép các lần lựa chọn phụ thuộc vào nha
 
 Một vấn đề khác là chúng ta không nhất thiết biết trước người dùng sẽ sử dụng dịch vụ trong bao lâu.
 
-Nếu mỗi lần lựa chọn đều tiêu tốn một mức ngân sách cố định, tổng chi phí riêng tư có thể tiếp tục tăng theo thời gian.
+Nếu cứ dành một khoản cố định cho mỗi lần chọn, tổng chi phí sẽ tăng mãi.
 
-Do đó, em phân bổ ngân sách giảm dần theo công thức.
+Em muốn phân bổ nhiều hơn ở những lần đầu nhưng vẫn để lại một phần cho mọi lần chọn tiếp theo. Em dùng lịch giảm dần theo số thứ tự lần chọn.
 
 \[
 \varepsilon_{Q,j}=\frac{\Gamma_Q}{j(j+1)}
 \]
 
-Điểm thuận lợi của công thức này là em có thể phân tích nó thành hiệu của hai phân số liên tiếp.
+Ta có thể viết mỗi phần thành hiệu của hai phân số liên tiếp.
 
 \[
 \frac{1}{j(j+1)}=\frac1j-\frac1{j+1}
 \]
 
-Khi cộng lại, các thành phần trung gian sẽ triệt tiêu lẫn nhau.
+Khi cộng từ lần đầu đến lần thứ \(n\), các số hạng ở giữa triệt tiêu. Tổng chỉ còn \(\Gamma_Q\) nhân với \(1-1/(n+1)\). Chẳng hạn, sau bốn lần chọn, em đã phân bổ 80% ngân sách.
 
-Nhờ vậy, tổng phần ngân sách đã phân bổ luôn bị chặn bởi \(\Gamma_Q\), ngay cả khi số lần lựa chọn tăng đến vô hạn.
+Như vậy, tổng phân bổ không vượt quá \(\Gamma_Q\) dù ta chưa biết khi nào chuyến đi kết thúc. Nhờ đó, tích các cận cho cả phiên cũng có một giới hạn hữu hạn.
 
-Khi gửi lại, thiết bị dùng đúng khung đã chọn. Nếu khởi động lại trong cùng phiên, thiết bị phải giữ bộ đếm để tiếp tục lịch phân bổ này.
+Khi gửi lại, máy dùng khung cũ. Khi khởi động lại trong cùng phiên, máy phải giữ bộ đếm.
 
-Đổi lại, càng về sau, mức độ ảnh hưởng của belief lên quyết định lựa chọn Q càng giảm.
+Đổi lại, càng về sau, belief càng ít ảnh hưởng đến lựa chọn. Đây là cận của nhánh Q mà em sẽ ghép với cận từ GPS.
 
 ### 5.5 · Tích lũy qua bốn đoạn
 
@@ -1161,13 +1161,13 @@ Nghĩa là dù phiên tương tác kéo dài, cận likelihood ratio của nhán
 
 #### Trang chiếu 19 · Hai cận cho cùng một chuỗi quan sát · 14:56–16:09
 
-Đến đây, em đã có hai cận. Để kết hợp được chúng, em cần chỉ ra rằng cả hai đều áp dụng cho cùng một sự kiện mà máy chủ quan sát được.
+Để ghép hai cận, em cần chỉ ra rằng cả hai áp dụng cho cùng một sự kiện mà máy chủ quan sát được.
 
 **[Bấm 1 — Cận GPS]**
 
-Sau khi REM và noisy reuse tạo ra lịch sử đã bảo vệ \(E\), các bước cập nhật belief, chấm điểm và chọn đoạn truy vấn chỉ dùng lịch sử này và thông tin công khai. Với cùng lịch sử và bối cảnh, quy luật sinh truy vấn giống nhau dưới hai giả thuyết quỹ đạo.
+Khi cố định lịch sử đã bảo vệ \(E\) và bối cảnh công khai, các bước cập nhật belief, chấm điểm và chọn đoạn đều tuân theo cùng một quy luật dưới hai giả thuyết quỹ đạo.
 
-Trong bước xếp hạng kết quả, thiết bị có thể dùng GPS thật và nhu cầu riêng, nhưng kết quả xếp hạng phải ở lại thiết bị và không làm thay đổi lịch gửi hay gửi lại.
+Thiết bị dùng GPS thật và nhu cầu riêng để xếp hạng tại chỗ. Việc xếp hạng không làm thay đổi lịch gửi hay gửi lại.
 
 Nhờ tính chất hậu xử lý, cận GPS vẫn đúng cho chuỗi tương tác mà máy chủ thấy. Đây là đường màu cam trên hình.
 
@@ -1177,7 +1177,7 @@ LR\leq e^{C_sD_\infty}
 
 **[Bấm 2 — Cận Q]**
 
-Ở nhánh thứ hai, em đã giới hạn được tỷ số xác suất cho cả chuỗi lựa chọn đoạn truy vấn. Với cùng lịch sử truy vấn, em giả định máy chủ có cùng quy luật phản hồi. Nếu cần gửi lại, thiết bị vẫn dùng đoạn đã chọn.
+Ở nhánh Q, em đã có cận cho cả chuỗi lựa chọn. Với cùng lịch sử truy vấn, máy chủ có cùng quy luật phản hồi. Khi gửi lại, thiết bị dùng đoạn cũ.
 
 Khi gộp các lịch sử có thể dẫn đến cùng một quan sát, ta vẫn giữ được cận này. Trên hình, đó là đường màu xanh lá.
 
@@ -1201,13 +1201,17 @@ Chẳng hạn, nếu độ lệch lớn nhất là một mét thì cận GPS tr�
 
 **[Sau định lý — Quay lại hai câu hỏi ở trang 14b]**
 
-Quay lại đầu vào, GPS thật ảnh hưởng đến lịch sử nội bộ như thế nào? Qua REM, noisy reuse và ngân sách của cả phiên, em kiểm soát mức tiết lộ từ GPS. Bảo đảm này đặc biệt có ý nghĩa khi hai quỹ đạo ở gần nhau.
+Đến đây, chúng ta có thể quay lại hai hướng tiếp cận mà em đã đặt ra ở đầu phần chứng minh.
 
-Ở đầu ra, belief ảnh hưởng đến những truy vấn máy chủ thấy như thế nào? Bằng cách giới hạn mức thay đổi xác suất chọn đoạn \(Q\), em vẫn giới hạn được khả năng phân biệt ngay cả khi hai quỹ đạo cách xa nhau.
+Ở nhánh thứ nhất, thông qua REM, noisy reuse và cơ chế kiểm soát ngân sách, em giới hạn được mức độ thông tin được khai thác từ GPS thật. Bảo đảm này đặc biệt có ý nghĩa khi hai quỹ đạo nằm gần nhau.
 
-Đó là lý do GeoI-BQ dùng tính ngẫu nhiên ở cả hai giai đoạn. Khi tạo mốc \(Z\) và kiểm tra xem có cần đổi mốc, em bảo vệ nguồn thông tin. Khi chọn đoạn \(Q\), em kiểm soát cách thông tin ấy thể hiện qua truy vấn.
+Tuy nhiên, do cận Geo-I tăng theo hàm mũ của khoảng cách, bảo đảm này có thể trở nên rất lỏng khi hai quỹ đạo cách xa nhau.
 
-Vì cả hai cận cùng giới hạn một likelihood ratio, em có thể lấy cận chặt hơn làm bảo đảm riêng tư cuối cùng.
+Đây chính là lý do em xây dựng thêm nhánh thứ hai. Thông qua việc kiểm soát phân phối xác suất lựa chọn đoạn truy vấn Q, em thiết lập thêm một giới hạn toàn cục, độc lập với khoảng cách giữa hai quỹ đạo.
+
+Như vậy, chúng ta có thể thấy được vai trò của việc duy trì tính ngẫu nhiên ở cả hai giai đoạn, từ quá trình tạo mốc Z cho đến quá trình lựa chọn đoạn truy vấn Q.
+
+Và vì cả hai cận đều giới hạn cùng một likelihood ratio của cùng một sự kiện quan sát được, em có thể sử dụng cận chặt hơn làm kết quả bảo đảm riêng tư cuối cùng.
 
 ### 5.7 · Diễn giải theo Bayes
 
