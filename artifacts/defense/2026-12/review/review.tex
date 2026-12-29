@@ -347,51 +347,28 @@ Bộ lọc Bayes dùng lịch sử đã bảo vệ và quy luật tạo mốc m�
 \end{tikzpicture}
 \end{talkframe}
 
-\begin{talkframe}{Vì sao có thể chọn cận nhỏ hơn?}
-\begin{columns}[T,onlytextwidth]
-\column{.493\linewidth}
-\centering
-\begin{tikzpicture}[x=.73cm,y=1.51cm,font=\smallmeta,>=Stealth]
-\draw[muted,->] (0,0)--(8.63,0) node[below left] {$D_\infty$ (m)};
-\draw[muted,->] (0,0)--(0,1.68) node[above right] {Cận trên của $\log(\mathrm{LR})$};
-\foreach \x in {0,2,6}{\draw[muted] (\x,0)--(\x,-.035) node[below] {\x};}
-\draw[zcol,line width=1.1pt] (0,0)--(6.7,1.541);
-\node[zcol,anchor=east] at (5.70,1.45) {GPS $\cdot$ $0{,}23D_\infty$};
-\visible<2->{
-\draw[qcol,line width=1.1pt] (0,.89092)--(8.28,.89092);
-\node[qcol,anchor=south west,inner sep=2pt] at (0,.92) {Q $\cdot$ $\log(2{,}437372)$};}
-\visible<3->{
-\draw[bk,line width=1.9pt] (0,0)--(3.87357,.89092)--(8.28,.89092);
-\draw[bk,dashed] (3.87357,0)--(3.87357,.89092);
-\node[below,bk] at (3.87357,-.03) {3,874};
-\fill[bk] (3.87357,.89092) circle(2pt);
-\node[bk,anchor=west] at (4.27,.61) {\textbf{Cận nhỏ hơn}};}
-\end{tikzpicture}\par
-{\smallmeta\color{muted}$D_\infty$ đo khoảng cách lớn nhất ở cùng thời điểm.\par}
-\column{.47\linewidth}
+\begin{talkframe}{Hai cận cho biết gì về khả năng phân biệt quỹ đạo?}
 \small
-\orange{Cận GPS} chặt khi hai quỹ đạo gần nhau và tăng theo khoảng cách.\par\medskip
-\visible<2->{\greenq{Cận Q} giữ nguyên ngay cả khi hai quỹ đạo cách xa nhau.\par\medskip}
-\visible<3->{\accenttext{Cả hai cùng giới hạn một tỷ số.} Lấy cận nhỏ hơn ở mỗi khoảng cách, ta có \accenttext{LR $<2{,}437372$} cho cả phiên.\par}
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\pair{\orange{Cận GPS}}{Khi hai quỹ đạo gần nhau, xác suất tạo ra cùng một lịch sử truy vấn cũng phải gần nhau.}
+\column{.48\linewidth}
+\visible<2->{\pair{\greenq{Cận Q}}{Ngay cả khi hai quỹ đạo ở xa nhau, mức chênh lệch giữa hai xác suất vẫn có giới hạn.}}
 \end{columns}
-\smallskip
-\begin{visibleenv}<4->
-{\color{linegray}\hrule}\smallskip
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\foreach \x/\p/\leftval/\rightval/\labelx in {
-  .12/.5/{50}/{50}/{Ban đầu chỉ xét hai quỹ đạo A và B},
-  8.02/.7091/{70,91}/{29,09}/{Cận trên theo Bayes khi nghiêng về A}}{
-  \node[anchor=west,inner sep=0pt] at (\x,.85) {\labelx};
-  \fill[bk] (\x,0) rectangle ++(6.07*\p,.55);
-  \fill[gps!14] (\x+6.07*\p,0) rectangle (\x+6.07,.55);
-  \node[text=white] at (\x+3.035*\p,.275) {\bfseries A \leftval\%};
-  \node[text=bk] at (\x+3.035+3.035*\p,.275) {\bfseries B \rightval\%};}
-\draw[routeflow] (6.46,.275)--(7.76,.275);
-\node[text=muted,font=\smallmeta] at (7.11,.61) {Thấy $O$};
-\end{tikzpicture}\par
-{\bodyvi\accenttext{70,91\%} là cận xấp xỉ cho xác suất hậu nghiệm. Tỷ lệ định vị trúng được đo riêng.\par}
+\medskip
+\begin{visibleenv}<3->
+\textbf{Cả hai cận cùng đúng cho một tỷ số xác suất, nên ta lấy cận nhỏ hơn.}\par
+Với cấu hình đang xét, tỷ số này \accenttext{nhỏ hơn 2,437372} cho cả phiên.\par
 \end{visibleenv}
+\medskip
+\begin{visibleenv}<4->
+{\color{linegray}\hrule}\medskip
+\accenttext{Ví dụ theo Bayes}\quad Ban đầu, máy chủ chỉ xét hai quỹ đạo A và B, mỗi bên 50\%.\par
+\smallskip
+Sau khi xem cả phiên, xác suất máy chủ gán cho một trong hai quỹ đạo tối đa khoảng \accenttext{70,91\%}.\par
+{\bodyvi\color{muted}Đây là giới hạn cho mức tin tưởng của máy chủ. Tỷ lệ định vị trúng được đo riêng trong thực nghiệm.\par}
+\end{visibleenv}
+\medskip
 {\smallmeta\color{muted}Định lý 3.1 · Mô hình lý tưởng, cùng bối cảnh công khai, lịch gửi và quy luật phản hồi. $C_s=0{,}23\,\mathrm m^{-1}$, $\Gamma_Q=1$.\par}
 \end{talkframe}
 

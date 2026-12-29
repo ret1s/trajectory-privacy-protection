@@ -98,13 +98,13 @@ Nhưng hai quỹ đạo càng xa nhau thì cận GPS càng lỏng. Vì vậy, �
 
 ### 11. Kết hợp hai cận và diễn giải theo Bayes (6:20 – 7:40)
 
-*Hai trục và đường cam → đường xanh lá → đường xanh dương → ví dụ Bayes 50/50.*
+*Cận GPS → cận Q → chọn cận nhỏ hơn → hai quỹ đạo ban đầu 50/50.*
 
-Trục ngang đo khoảng cách lớn nhất giữa hai vị trí cùng thời điểm trên hai quỹ đạo. Trục đứng là cận trên của log likelihood ratio. Đường cam cho thấy cận GPS chặt khi hai tuyến gần nhau và tăng theo khoảng cách. Đường xanh lá là cận Q, giữ nguyên cả khi hai tuyến cách xa nhau.
+Khi hai quỹ đạo ở gần nhau, cận GPS cho biết xác suất tạo ra cùng một lịch sử truy vấn phải gần nhau. Còn khi hai quỹ đạo cách xa nhau, cận Q vẫn giới hạn được mức chênh lệch đó.
 
-Cả hai cùng giới hạn một tỷ số nên ở mỗi khoảng cách em chọn cận nhỏ hơn, tức đường xanh dương. Điểm đổi cận trên hình nằm ở khoảng 3,874 mét. Với cấu hình và giả thiết của mô hình, likelihood ratio của cả phiên nhỏ hơn 2,437372.
+Vì cả hai cận đều đúng cho cùng một tỷ số xác suất nên em lấy cận nhỏ hơn. Với cấu hình và giả thiết đang xét, tỷ số này nhỏ hơn 2,437372 cho cả phiên.
 
-Giả sử ban đầu máy chủ chỉ cân nhắc hai quỹ đạo A và B với xác suất 50/50. Theo Bayes, sau khi xem cả phiên, mức tin tưởng vào một bên tối đa khoảng 70,91%, bên kia còn ít nhất khoảng 29,09%. Đây là giới hạn cho sự thay đổi nhận định ban đầu. Tỷ lệ định vị trúng em sẽ đo riêng trong thực nghiệm.
+Giả sử ban đầu máy chủ chỉ cân nhắc hai quỹ đạo A và B, mỗi bên 50%. Nếu sau khi xem cả phiên, máy chủ nghiêng về A thì theo Bayes, xác suất gán cho A cũng chỉ tối đa khoảng 70,91%. Con số này cho biết lịch sử truy vấn có thể làm thay đổi nhận định ban đầu đến mức nào. Tỷ lệ định vị trúng em sẽ đánh giá riêng trong thực nghiệm.
 
 80 giây  ·  Presenter trang 37–41
 
@@ -330,45 +330,35 @@ Như em đã trình bày ở bước Query Kernel, belief chỉ được phép �
 
 Em tiếp tục phân bổ ngân sách cho các lần lựa chọn Q theo một dãy giảm dần có tổng hữu hạn, từ đó xây dựng được một cận cho toàn bộ phiên, độc lập với khoảng cách giữa hai quỹ đạo.
 
-*Lời tham khảo để giải thích biểu đồ. Khi tập trong 1 phút 20 giây, dùng bản ngắn ở trang 3.*
+*Lời tham khảo để giải thích hai cận và ví dụ 50/50. Khi tập trong 1 phút 20 giây, dùng bản ngắn ở trang 3.*
 
 ### 11. Kết hợp hai cận và diễn giải theo Bayes
 
-Như vậy, sau hai hướng chứng minh vừa rồi, em thu được hai cận bảo đảm riêng tư cho cùng một likelihood ratio.
+**[Cận GPS]**
 
-Nếu quan sát biểu đồ bên trái, trục hoành thể hiện khoảng cách lớn nhất giữa hai vị trí tại cùng một thời điểm trên hai quỹ đạo. Trục tung thể hiện cận trên của log likelihood ratio.
+Ở phần trước, em đã xét cùng một lịch sử truy vấn mà máy chủ nhận được. Nếu người dùng đi theo quỹ đạo A thay vì B, khả năng tạo ra lịch sử đó thay đổi bao nhiêu?
 
-**[Đường màu cam — Cận GPS]**
+Khi hai quỹ đạo luôn ở gần nhau, cận GPS yêu cầu hai xác suất này phải gần nhau. Tuy nhiên, khi hai quỹ đạo cách xa nhau, cận GPS cho phép mức chênh lệch lớn hơn.
 
-Đường màu cam thể hiện cận thu được từ Geo-I.
+**[Cận Q]**
 
-Có thể thấy, khi hai quỹ đạo ở gần nhau, cận này rất chặt. Tuy nhiên, khi khoảng cách tăng lên, mức chênh lệch xác suất được cho phép cũng tăng theo.
+Đây là lúc cận thứ hai phát huy tác dụng. Dù hai quỹ đạo ở xa nhau và tạo ra hai belief rất khác nhau, Query Kernel vẫn giới hạn mức chênh lệch xác suất chọn cùng một đoạn Q. Cận thu được cho cả phiên vì thế độc lập với khoảng cách giữa hai quỹ đạo.
 
-**[Đường màu xanh lá — Cận Query]**
+**[Kết hợp hai cận]**
 
-Trong khi đó, đường màu xanh lá thể hiện cận thu được từ Query Kernel.
+Cả hai cách chứng minh đều giới hạn cùng một tỷ số xác suất. Tỷ số này phải thỏa cả hai giới hạn cùng lúc nên em có thể dùng giới hạn nhỏ hơn.
 
-Do cận này độc lập với khoảng cách giữa hai quỹ đạo nên nó duy trì một giới hạn cố định, kể cả khi hai quỹ đạo cách nhau rất xa.
+Với cấu hình hiện tại và dưới các giả thiết của mô hình, likelihood ratio của cả phiên nhỏ hơn 2,437372.
 
-**[Đường màu xanh dương — Kết hợp hai cận]**
+**[Ví dụ theo Bayes]**
 
-Vì cả hai cận đều đồng thời đúng cho cùng một likelihood ratio, em có thể chọn cận chặt hơn tại mỗi khoảng cách. Đường màu xanh dương đi theo cận GPS đến giao điểm khoảng 3,874 mét, rồi theo cận Q.
+Giả sử máy chủ chỉ cân nhắc hai quỹ đạo A và B. Trước khi nhận truy vấn, máy chủ cho rằng hai khả năng ngang nhau.
 
-Với cấu hình hiện tại và dưới các giả thiết của mô hình, em chứng minh được likelihood ratio của toàn bộ phiên luôn nhỏ hơn 2,437372.
+Sau khi xem cả phiên, nếu lịch sử quan sát được ủng hộ A hơn B, máy chủ sẽ điều chỉnh nhận định về phía A. Theo Bayes, vì hai bên ban đầu ngang nhau nên tỷ số giữa hai xác suất sau khi cập nhật cũng chính là likelihood ratio.
 
-**[Ý nghĩa thực tế — 70,91%]**
+Như vậy, xác suất máy chủ gán cho A tối đa khoảng 70,91%, còn B vẫn có ít nhất khoảng 29,09%. Mức này phụ thuộc vào giả thiết ban đầu 50/50. Nếu máy chủ đã có thông tin khác khiến A có nhiều khả năng hơn ngay từ đầu, ta phải tính lại cận theo xác suất ban đầu đó.
 
-Vậy con số này có ý nghĩa gì?
-
-Giả sử ban đầu máy chủ đang cân nhắc hai khả năng, người dùng di chuyển theo quỹ đạo A hoặc quỹ đạo B, với xác suất mỗi bên đều bằng 50%.
-
-Sau khi quan sát toàn bộ lịch sử tương tác, máy chủ có thể cập nhật lại nhận định của mình.
-
-Tuy nhiên, theo định lý Bayes và cận likelihood ratio vừa chứng minh, mức độ tin tưởng của máy chủ vào một trong hai quỹ đạo vẫn không thể vượt quá khoảng 70,91%. Khi đó, xác suất của quỹ đạo còn lại vẫn ít nhất khoảng 29,09%.
-
-Đây là một bảo đảm toán học về mức độ mà thông tin quan sát được có thể làm thay đổi nhận định ban đầu của máy chủ.
-
-Còn khả năng suy luận chính xác vị trí của người dùng trong thực tế sẽ được em đánh giá riêng ở phần thực nghiệm.
+Còn máy chủ định vị trúng người dùng bao nhiêu lần trong thực tế là câu hỏi em sẽ kiểm tra ở phần thực nghiệm.
 
 ### Sáu câu hỏi để nhớ mạch chứng minh ở slide 10–11
 
@@ -390,7 +380,7 @@ Cận GPS lỏng dần khi hai tuyến xa nhau. Với cùng lịch sử công kh
 
 **5. Vì sao chọn cận nhỏ hơn?**
 
-Cả hai cận cùng đúng cho một tỷ số xác suất. Trên hình, đường xanh dương theo cận GPS tới 3,874 m rồi chuyển sang cận Q chung cho mọi độ dài phiên.
+Cả hai cận đều giới hạn cùng một tỷ số xác suất. Tỷ số đó phải thỏa đồng thời cả hai giới hạn, nên ta có thể dùng giới hạn nhỏ hơn.
 
 **6. 70,91% có ý nghĩa gì?**
 
