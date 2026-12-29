@@ -1,0 +1,559 @@
+% Compile review.tex for the complete slides, or review_presenter.tex for timed reveals.
+% Both entry points support XeLaTeX and Tectonic.
+\ifdefined\PresenterMode\else
+  \PassOptionsToClass{handout}{beamer}
+\fi
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec,booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-RegularIt,BoldItalicFont=*-SemiboldIt,Scale=.99]
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{18222A}
+\definecolor{bk}{HTML}{073D81}
+\definecolor{muted}{HTML}{495760}
+\definecolor{linegray}{HTML}{B9C1C6}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\newcommand{\accenttext}[1]{\textcolor{bk}{\textbf{#1}}}
+\newcommand{\partnamevi}{1\enspace Giới thiệu}
+\newcommand{\phaseindex}{0}
+\newcommand{\phase}[2]{\renewcommand{\phaseindex}{#1}\renewcommand{\partnamevi}{#2}}
+% Sections: problem, method, privacy, service quality, evidence, conclusion.
+\newcommand{\phaserule}{\ifnum\phaseindex>0
+  \hbox to\linewidth{\foreach \i in {1,...,6}{\ifnum\i=\phaseindex\color{bk}\else\color{linegray!60}\fi
+  \rule{.156\linewidth}{1.05pt}\ifnum\i<6\hfil\fi}}\else{\color{linegray}\hrule height .4pt}\fi}
+\DeclareMathSizes{7.7}{7.7}{5.4}{5}
+\newcommand{\smallmeta}{\sffamily\fontsize{7.7}{9.5}\selectfont}
+\newcommand{\logoBK}[1]{\includegraphics[height=#1]{../beamer/hcmut.png}}
+\setbeamertemplate{frametitle}{%
+  \vspace{1.7mm}
+  \hbox to\linewidth{\smallmeta\color{muted}\partnamevi\hfill
+    \raisebox{-.9mm}{\logoBK{6.7mm}}}\par
+  \vspace{-.7mm}{\rmfamily\fontsize{16.5}{20}\selectfont\mdseries\insertframetitle\par}
+  \vspace{1mm}\nointerlineskip\phaserule}
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
+    Ngô Minh Hạnh\enspace$\cdot$\enspace Trường Đại học Bách khoa, ĐHQG-HCM\hfill
+    GeoI-BQ\enspace$\cdot$\enspace Review\quad\color{bk}\bfseries\insertframenumber\,/\,18\hspace{8mm}}\vskip1.9mm}
+\definecolor{gps}{HTML}{006BBC}
+\definecolor{zcol}{HTML}{BB5100}
+\definecolor{qcol}{HTML}{00766B}
+\newcommand{\bodyvi}{\fontsize{9}{11}\selectfont}
+\tikzset{routeflow/.style={->,>=Stealth,draw=muted,line width=.8pt},
+  methodstep/.style={draw=muted!60,align=center,minimum height=.74cm,inner xsep=4pt,font=\bodyvi}}
+\newcommand{\archflow}[1]{%
+\par\noindent\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.25,.93);
+\foreach \idx/\xx/\col/\name/\io in {
+  1/.34/zcol/{Bảo vệ vị trí}/{GPS thật $\rightarrow$ mốc $Z$},
+  2/5.10/qcol/{Lập kế hoạch truy vấn}/{Mốc $Z$ $\rightarrow$ belief $\rightarrow$ đoạn $Q$},
+  3/10.08/bk/{Truy hồi và xếp hạng}/{Khung $Q$ $\rightarrow$ POI $\rightarrow$ danh sách}}{
+  \colorlet{now}{muted!77}
+  \ifnum#1=0\colorlet{now}{\col}\fi
+  \ifnum#1=\idx\colorlet{now}{\col}\fi
+  \fill[now] (\xx,.49) circle (.26);
+  \node[white,font=\bodyvi\bfseries] at (\xx,.49) {\idx};
+  \node[anchor=west,inner sep=0pt,text=now,font=\bodyvi\bfseries] at (\xx+.43,.70) {\name};
+  \node[anchor=west,inner sep=0pt,text=now,font=\smallmeta] at (\xx+.43,.29) {\io};
+  \draw[now,line width=.7pt] (\xx-.31,.01)--(\xx+3.72,.01);
+}
+\foreach \xx in {4.16,9.03} \draw[routeflow,draw=muted!65] (\xx,.49)--++(.47,0);
+\end{tikzpicture}\par}
+\tikzset{operation/.style={draw=#1!75,fill=#1!5,text=#1,align=center,minimum height=.76cm,
+  inner xsep=4pt,inner ysep=2pt,font=\bodyvi},lane/.style={line width=2pt,draw=linegray!67}}
+\newcommand{\orange}[1]{\textcolor{zcol}{\textbf{#1}}}
+\newcommand{\greenq}[1]{\textcolor{qcol}{\textbf{#1}}}
+\newcommand{\sourcevi}[1]{\par\vspace{1.3mm}{\footnotesize\itshape\color{muted}#1\par}}
+\newcommand{\bridge}[1]{\par\vspace{2.1mm}{\small\sffamily\color{ink}\bfseries #1\par}}
+\newcommand{\pair}[2]{\par{\bfseries #1}\par\vspace{.5mm}#2\par}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.16}
+\title{Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí}
+\author{Ngô Minh Hạnh}
+\hypersetup{pdfauthor={Ngô Minh Hạnh},pdftitle={Review – Bảo vệ tính riêng tư về quỹ đạo cho người dùng dịch vụ dựa trên vị trí}}
+% In presenter mode the title page counts the slide. The content reuses
+% that number and keeps its normal overlay sequence.
+\ifdefined\PresenterMode
+  \newenvironment{talkframe}[1]{%
+    \frame{\frametitle{#1}\hypertarget{main-\theframenumber}{}\null}%
+    \begin{frame}[environment=talkframe,noframenumbering]{#1}%
+  }{\end{frame}}
+\else
+  \newenvironment{talkframe}[1]{%
+    \begin{frame}[environment=talkframe]{#1}\hypertarget{main-\theframenumber}{}%
+  }{\end{frame}}
+\fi
+\newcommand{\mathvi}[1]{\par\vspace{1mm}{\centering\color{bk}\bodyvi$\displaystyle #1$\par}\vspace{1mm}}
+\begin{document}
+
+\begin{frame}[plain]
+\centering
+\begin{tabular}{@{}c@{\hspace{3mm}}l@{}}
+\raisebox{-.47\height}{\logoBK{13mm}}&
+\shortstack[l]{\sffamily\small Trường Đại học Bách khoa, ĐHQG-HCM\\[-1pt]
+\sffamily\footnotesize Khoa Khoa học và Kỹ thuật Máy tính}
+\end{tabular}
+\vfill
+{\smallmeta\color{bk} PHẢN BIỆN LUẬN VĂN THẠC SĨ\par}\vspace{2.5mm}
+{\rmfamily\fontsize{20}{24}\selectfont\mdseries Bảo vệ tính riêng tư về quỹ đạo\\
+cho người dùng dịch vụ dựa trên vị trí\par}
+\vspace{3mm}
+{\large\bfseries Ngô Minh Hạnh}\quad{\small (2470010)}\par
+{\small Giảng viên hướng dẫn: TS. Phan Trọng Nhân\par}
+\vfill
+{\smallmeta\color{muted} Thành phố Hồ Chí Minh, tháng 12 năm 2026\par}
+\end{frame}
+
+\phase{1}{Bài toán nghiên cứu}
+\begin{talkframe}{Lịch sử truy vấn có thể tiết lộ điều gì?}
+\large
+Một tài xế tìm trạm sạc còn trống khi xe đang di chuyển.\par
+\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\draw[linegray,line width=3pt] (.2,.24)--(2.8,.24)--(4.2,1.08)--(9,1.08)--(10.4,.24)--(14,.24);
+\foreach \x/\y/\t in {.4/.24/0,3.5/.66/20,6.6/1.08/40,9.7/.66/60,13.7/.24/80}{
+\fill[gps] (\x,\y) circle(2.9pt);
+\node[above,text=bk] at (\x,\y+.04) {\t\,s};}
+\end{tikzpicture}\par
+\small
+\begin{tabularx}{\linewidth}{@{}Y@{\qquad}c@{\qquad}Y@{}}
+\textbf{Hai vấn đề} &&\accenttext{Hai đóng góp}\\\midrule
+Các nghiên cứu dùng mục tiêu, dữ liệu đầu ra và thước đo khác nhau.
+&\raisebox{-2mm}{$\rightarrow$}&\accenttext{Khung đánh giá chung} để so sánh trên cùng tình huống suy luận.\\[2mm]
+\visible<2->{Dù từng vị trí đã có nhiễu, cả chuỗi vẫn có thể để lộ đường đi.}
+&\visible<2->{\raisebox{-2mm}{$\rightarrow$}}&\visible<2->{\accenttext{GeoI-BQ} giới hạn mức tiết lộ của cả phiên truy vấn.}
+\end{tabularx}
+\end{talkframe}
+
+\begin{talkframe}{Geo-I giới hạn khả năng phân biệt hai vị trí}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.42\linewidth}
+\accenttext{Ba cách tạo truy vấn}\par\medskip
+\pair{TransProtect (2024)}{Thay GPS bằng một vị trí khác trên mạng đường.}
+\medskip
+\pair{Semantic Correlation (2026)}{Gửi vị trí thật cùng các vị trí giả.}
+\medskip
+\pair{Fake-query Insertion (2026)}{Chèn thêm các gói truy vấn giả vào giữa các lần gửi.}
+\column{.543\linewidth}
+\begin{visibleenv}<2->
+\accenttext{Geo-Indistinguishability (Geo-I)}\par
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\path[use as bounding box] (0,0) rectangle (7.5,2.97);
+\foreach \y/\l/\val in {2.32/A/{33,15},.6/B/{38,62}}{
+\node[circle,fill=gps,text=white] (g\l) at (.51,\y) {\bfseries\l};
+\draw[routeflow] (.95,\y)--(3.52,\y)--(5.4,1.46);
+\node[above] at (2.28,\y) {\val\%};}
+\draw[<->,muted] (.51,1.91)--(.51,1.01) node[midway,right] {30 m};
+\node[circle,fill=zcol,text=white] at (5.85,1.46) {$Z$};
+\node[right,align=left,font=\bodyvi] at (6.23,1.46) {Cùng\\đầu ra};
+\end{tikzpicture}\par
+{\smallmeta\color{muted}Ví dụ REM với $u=0{,}01$ m$^{-1}$, ba mốc 0, 100 và 300 m. GPS ở 0 hoặc 30 m. Xét mốc $Z$ tại 100 m.\par}
+\medskip
+\visible<3->{A và B càng gần nhau, giới hạn chênh lệch giữa hai xác suất sinh cùng một mốc càng chặt.}
+\end{visibleenv}
+\end{columns}
+\visible<2->{\sourcevi{Nguyên lý Geo-I do Andrés và cộng sự đề xuất năm 2013. Các công trình đối chứng được trình bày ở Chương 2.}}
+\end{talkframe}
+
+\begin{talkframe}{Bốn mục tiêu dẫn đến mười tình huống suy luận}
+\small
+\begin{tabularx}{\linewidth}{@{}l@{\quad}Y@{}}
+\accenttext{Mục tiêu bảo vệ}&\accenttext{Mười tình huống suy luận}\\\midrule
+\textbf{Vị trí và quỹ đạo}&\textbf{S1} Vị trí từ một gói \quad\textbf{S2} Vị trí trung bình phút cuối\\
+&\textbf{S3} Đường đã đi \quad\textbf{S9} Điểm xuất phát \quad\textbf{S10} Điểm kết thúc\\
+&S8 Vị trí khi biết thêm truy vấn của người đi cùng\\[1.2mm]
+Danh tính & S4 Liên kết hai chuyến của cùng người hoặc xe\\[1.2mm]
+Di chuyển sắp tới & S5 Nhánh đường tiếp theo \quad S6 Đích đến dự kiến\\[1.2mm]
+Nội dung truy vấn & S7 Nhu cầu tìm kiếm của người dùng\\\bottomrule
+\end{tabularx}\par\medskip
+\begin{visibleenv}<2->
+\textbf{Với mỗi tình huống, các phương pháp được so trên cùng cửa sổ quan sát.}\par\smallskip
+\begin{columns}[T,onlytextwidth]
+\column{.33\linewidth}\accenttext{Riêng tư khi định vị}\\Hit100 $\downarrow$ và sai số MAE $\uparrow$
+\column{.32\linewidth}\accenttext{Chất lượng dịch vụ}\\Recall@5 $\uparrow$
+\column{.31\linewidth}\accenttext{Chi phí truy vấn}\\Số tọa độ gửi đi $\downarrow$
+\end{columns}
+\end{visibleenv}
+\end{talkframe}
+
+\phase{2}{Phương pháp đề xuất · GeoI-BQ}
+\begin{talkframe}{Vì sao cần thêm hai bước sau khi tạo mốc vị trí?}
+\begin{columns}[T,onlytextwidth]
+\column{.475\linewidth}
+\orange{Nếu liên tục tạo mốc mới}\par
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\draw[muted!45,line width=2.6pt] (.2,.31)--(2.1,.31)--(3.5,1.03)--(6.5,1.03);
+\foreach \x/\y in {.38/.71,1.19/.14,2.36/.99,3.53/.61,4.55/1.31,5.43/.89,6.15/1.44}
+\fill[zcol] (\x,\y) circle(3pt);
+\end{tikzpicture}\par
+\small Người quan sát có thể nối các mốc để đoán hướng di chuyển. Mức tiết lộ tích lũy dần.
+\column{.475\linewidth}
+\begin{visibleenv}<2->
+\greenq{Nếu chỉ tìm trạm gần mốc $Z$}\par
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\draw[muted!45,line width=2.6pt] (.1,.72)--(6.5,.72);
+\foreach \x/\l/\col in {.53/Xe/gps,4.61/{$Z$}/zcol}{
+\fill[\col] (\x,.72) circle(3pt);\node[above,text=\col] at (\x,.85) {\l};}
+\foreach \x/\s in {1.41/A,5.68/B}{
+\fill[qcol] (\x-.1,.62) rectangle (\x+.1,.82);\node[below,text=qcol] at (\x,.58) {Trạm \s};}
+\end{tikzpicture}\par
+\small Trạm B gần mốc $Z$, nhưng trạm A gần xe hơn. Tìm từ một mốc có thể bỏ sót A.
+\end{visibleenv}
+\end{columns}
+\bigskip
+\begin{visibleenv}<3->
+\accenttext{GeoI-BQ tách việc bảo vệ GPS khỏi việc tìm địa điểm.}\par\smallskip
+\archflow{0}
+\end{visibleenv}
+\end{talkframe}
+
+\begin{talkframe}{Khi nào thiết bị cần thay mốc vị trí?}
+\archflow{1}\vspace{2mm}
+\centering\includegraphics[width=.94\linewidth,height=31mm,keepaspectratio]{../architecture_review/figures/rem.pdf}\par
+\begin{columns}[T,onlytextwidth]
+\column{.456\linewidth}\bodyvi
+\orange{REM chọn một trong 66.189 trạng thái đường.}\\
+Điểm gần GPS có trọng số cao hơn. Ở giây 0 của chuyến ví dụ, xác suất chọn mốc trong phạm vi 500 m là 66,1\%.
+\column{.51\linewidth}\bodyvi
+\visible<2->{\orange{Noisy reuse kiểm tra sau mỗi 60 giây.}\\
+Thiết bị cộng nhiễu Laplace vào khoảng cách đến mốc cũ. Nếu kết quả vượt 200 m, thiết bị lấy mẫu mốc mới.}
+\end{columns}
+\visible<3->{\smallskip\par{\bodyvi\accenttext{Cả kiểm tra lẫn tạo mốc đều dùng ngân sách GPS của phiên. Khi hết ngân sách, thiết bị giữ mốc cũ.}}}
+\end{talkframe}
+
+\begin{talkframe}{Biết mốc Z, xe có thể đang ở đâu?}
+\archflow{2}\vspace{1.5mm}
+\centering
+{\small Belief là phân phối xác suất vị trí xe trên 890 ô vuông, mỗi ô có cạnh 200 m.\par}
+\smallskip
+\visible<2->{\includegraphics[width=.99\linewidth,height=36mm,keepaspectratio]{../architecture_review/figures/heat.pdf}}\par
+\visible<3->{{\bodyvi\greenq{Ô 505 ở giây 60.} Mô hình chuyển động dự đoán 4,63\%. Sau khi nhận mốc mới, ước lượng tăng lên 28,49\%.\\
+Bộ lọc Bayes dùng lịch sử đã bảo vệ và quy luật tạo mốc mà không cần đọc lại GPS.\par}}
+{\smallmeta\color{muted}Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors\par}
+\end{talkframe}
+
+\begin{talkframe}{Belief điều chỉnh xác suất chọn đoạn Q}
+\centering\archflow{2}\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.23,4.46);
+\node[anchor=west,inner sep=0pt,align=left] at (.03,3.90)
+ {\greenq{Mạng đường và lịch sử truy vấn}\\Chỉ xét các đoạn có thể đi tiếp trên mạng đường.};
+\draw[routeflow] (6.19,3.88)--(14.05,3.88);
+\foreach \xx/\t in {7.22/0,10.06/20,12.89/40}{
+ \node[font=\smallmeta] at (\xx,4.28) {\t{} giây};
+ \fill[white] (\xx-.94,3.75) rectangle (\xx+.94,4.01);
+ \foreach \k in {-2,...,2} \fill[qcol] (\xx+.34*\k,3.88) circle(2.4pt);}
+\node[font=\smallmeta,text=muted] at (10.06,3.50) {Một lần chọn đoạn, ba lần gửi, năm tọa độ mỗi lần};
+\draw[linegray!85] (.03,3.20)--(14.10,3.20);
+\visible<2->{
+\node[anchor=north west,inner sep=0pt,align=left] at (.03,3.00)
+{\greenq{Ví dụ với hai đoạn khả thi A và B}\\Belief cho thấy xe có nhiều khả năng\\ở gần các trạm mà đoạn A tìm được.};
+\foreach \y/\l/\v/\c in {1.34/A/.686/qcol,.81/B/.543/bk}{
+\node at (.21,\y) {\l};
+\fill[\c] (.56,\y-.14) rectangle ++(5.85*\v,.28);}
+\node[anchor=west,inner sep=0pt] at (.03,.24) {Điểm kỳ vọng\quad \greenq{A 0,686}\qquad B 0,543};}
+\visible<3->{
+\draw[linegray!85] (6.68,.13)--(6.68,2.98);
+\node[anchor=north west,inner sep=0pt,align=left] at (7.06,3.00)
+ {\greenq{Nếu luôn chọn đoạn tốt nhất,}\\một thay đổi nhỏ của belief có thể làm\\quyết định chuyển hẳn từ A sang B.};}
+\visible<4->{
+\foreach \yy/\lab/\aa/\bb in {1.49/Nền/50/50,.88/Điều chỉnh/55/45}{
+\node[anchor=west,inner sep=0pt] at (7.06,\yy) {\lab};
+\fill[qcol] (9.07,\yy-.235) rectangle (9.07+.05*\aa,\yy+.235);
+\fill[bk] (9.07+.05*\aa,\yy-.235) rectangle (14.07,\yy+.235);
+\node[white] at (9.07+.025*\aa,\yy) {A \aa\%};
+\node[white] at (14.07-.025*\bb,\yy) {B \bb\%};}
+\node[anchor=west,inner sep=0pt] at (7.06,.24) {\greenq{Query Kernel} lấy mẫu theo phân phối mới.};}
+\end{tikzpicture}
+\end{talkframe}
+\begin{talkframe}{Máy chủ trả địa điểm, thiết bị xếp hạng theo GPS thật}
+\centering\archflow{3}\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.25,4.47);
+\node[operation=qcol] (q) at (.93,3.38) {Khung $Q$\\5 tọa độ};
+\node[operation=muted] (lbs) at (3.90,3.38) {Máy chủ LBS\\trả POI};
+\draw[routeflow] (q)--(lbs);
+\node[anchor=west,inner sep=0pt] at (.05,4.23) {\greenq{Hỏi 6 loại POI tại mỗi tọa độ}};
+\visible<2->{
+\node[operation=bk] (cache) at (7.05,3.38) {Gộp, loại trùng\\và lưu vào bộ nhớ};
+\draw[routeflow] (lbs)--(cache);}
+\visible<3->{
+\node[operation=bk] (rank) at (10.56,3.38) {Lọc và\\xếp hạng};
+\node[operation=bk] (out) at (13.23,3.38) {Danh sách\\cho người dùng};
+\draw[routeflow] (cache)--(rank);\draw[routeflow] (rank)--(out);
+\node[anchor=west,inner sep=0pt,text=bk] at (7.62,4.31) {\textbf{Trên thiết bị}\quad GPS thật và nhu cầu riêng};
+\draw[routeflow,draw=bk] (10.56,4.13)--(rank);}
+\draw[linegray] (.05,2.72)--(14.08,2.72);
+\node[anchor=west,inner sep=0pt] at (.04,2.38) {Ví dụ rút gọn với các trạm sạc. Mã càng nhỏ thì trạm càng gần xe.};
+\foreach \yy/\lab/\ids/\seq in {1.76/{Hai phần phản hồi}/{6,2,3,5,2,7,8,5}/1,1.08/{Gộp các mã trạm}/{6,2,3,5,7,8}/2,.40/{Xếp theo GPS thật}/{2,3,5,6,7,8}/3}{
+\visible<\seq->{
+\node[anchor=west,inner sep=0pt] at (.04,\yy) {\lab};
+\foreach \id [count=\k from 0] in \ids{
+\colorlet{tone}{white}
+\ifnum\seq=3\colorlet{tone}{gps!12}\fi
+\node[minimum width=.71cm,minimum height=.51cm,draw=linegray,fill=tone] at (3.73+.78*\k,\yy) {\id};
+\ifnum\seq=1\ifnum\k>3
+\ifnum\id<6\visible<2->{\node[minimum width=.71cm,minimum height=.51cm,fill=zcol!15,text=zcol] at (3.73+.78*\k,\yy) {\bfseries\id};}\fi
+\fi\fi}}}
+\draw[muted] (6.46,1.48)--(6.46,2.04);
+\visible<2->{\node[anchor=west,text=zcol] at (9.92,1.76) {Trạm 2 và 5 bị lặp.};
+\node[anchor=west] at (9.92,1.08) {Còn 6 trạm khác nhau.};}
+\visible<3->{\node[anchor=west,text=bk] at (9.92,.40) {\textbf{Trạm 2 gần xe nhất.}};}
+\end{tikzpicture}
+\end{talkframe}
+
+\phase{3}{Bảo đảm riêng tư · Hai hướng chứng minh}
+\newcommand{\proofstage}[2]{\ifnum#1=4 #2\else\visible<#1->{#2}\fi}
+\begin{talkframe}{Hai quỹ đạo có thể tạo ra cùng một lịch sử truy vấn}
+\centering
+\input{../beamer/proof_strategy.tex}
+\end{talkframe}
+
+\begin{talkframe}{Hai cận cùng giới hạn một tỷ số xác suất}
+\begin{columns}[T,onlytextwidth]
+\column{.483\linewidth}
+\centering
+\begin{tikzpicture}[x=.72cm,y=1.56cm,font=\smallmeta,>=Stealth]
+\draw[muted,->] (0,0)--(8.63,0) node[below left] {$D_\infty$ (m)};
+\draw[muted,->] (0,0)--(0,1.65) node[above right] {Cận trên của log tỷ số xác suất};
+\draw[zcol,thick] (0,0)--(6.7,1.541);
+\node[zcol,right] at (3.97,1.46) {$0{,}23D_\infty$};
+\foreach \x in {0,2,6}{\draw[muted] (\x,0)--(\x,-.035) node[below] {\x};}
+\visible<2->{
+\draw[qcol,thick] (0,.89092)--(8.28,.89092);
+\node[qcol,anchor=south west,inner sep=2pt] at (0,.92) {$\log(2{,}437372)$};}
+\visible<2->{
+\draw[bk,line width=1.65pt] (0,0)--(3.87357,.89092)--(8.28,.89092);
+\draw[bk,dashed] (3.87357,0)--(3.87357,.89092);
+\node[below,bk] at (3.87357,-.03) {3,874};
+\fill[bk] (3.87357,.89092) circle(2pt);
+\node[bk,anchor=west] at (4.27,.61) {Cận nhỏ hơn};}
+\end{tikzpicture}\par
+{\smallmeta\color{muted} $D_\infty$ là khoảng cách lớn nhất giữa hai vị trí cùng thời điểm trên hai quỹ đạo. $C_s=0{,}23\,\mathrm m^{-1}$, $\Gamma_Q=1$.\par}
+\column{.48\linewidth}
+\small
+\orange{Khi hai quỹ đạo gần nhau,} cận GPS giới hạn chặt mức chênh lệch xác suất.\par\smallskip
+\visible<2->{\greenq{Khi hai quỹ đạo cách xa nhau,} cận Q vẫn có hiệu lực. Hai cận gặp nhau ở 3,874 m.\par}
+\visible<3->{\medskip
+\accenttext{Chọn cận nhỏ hơn cho cả phiên.}\par
+Xác suất thấy cùng một lịch sử chênh nhau dưới \accenttext{2,437372 lần}.}
+\end{columns}
+\smallskip
+\begin{visibleenv}<4->
+{\color{linegray}\hrule}\smallskip
+\textbf{Hai quỹ đạo giả định}\hfill
+\textcolor{muted}{50\% mỗi bên}\quad$\longrightarrow$\quad \accenttext{Tối đa khoảng 70,91\% cho một bên}\par
+{\bodyvi Đây là cận xác suất hậu nghiệm theo Bayes. Độ chính xác định vị cần được đo riêng.\par}
+\end{visibleenv}
+{\smallmeta\color{muted}Định lý 3.1 · Mô hình lý tưởng, cùng bối cảnh, lịch gửi và quy luật phản hồi. Cận Q chung cho mọi độ dài phiên.\par}
+\end{talkframe}
+
+\phase{4}{Chất lượng dịch vụ · Phạm vi bảo đảm}
+\begin{talkframe}{Điểm lập kế hoạch tăng thì Recall có tăng theo?}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}Y@{}}
+\greenq{1\quad Chọn đoạn Q}&Với cùng lịch sử, điều chỉnh theo belief giữ nguyên hoặc tăng \textbf{điểm lập kế hoạch kỳ vọng}. Điểm này dựa vào vị trí ước lượng.\\[3mm]\midrule
+\visible<2->{\accenttext{2\quad Tích lũy POI}}&\visible<2->{Thêm địa điểm hợp lệ vào bộ nhớ đệm không làm giảm \textbf{Recall@5} nếu giữ nguyên GPS, nhu cầu và quy tắc xếp hạng.}\\[3mm]\midrule
+\visible<3->{\accenttext{3\quad Xét cả phiên}}&\visible<3->{So với cách chọn theo phân phối nền công khai tương ứng, chênh lệch tuyệt đối về chất lượng kỳ vọng dưới \accenttext{5,53 điểm phần trăm} với $\Gamma_Q=1$ và thước đo trong $[0,1]$.}\\
+\end{tabularx}\par\bigskip
+\visible<3->{\accenttext{Cần đo tại GPS thật để biết người dùng có tìm được nhiều địa điểm phù hợp hơn hay không.}}
+\end{talkframe}
+
+\phase{5}{Thực nghiệm · Thiết kế đối chiếu}
+\begin{talkframe}{Sáu phương pháp được so sánh như thế nào?}
+\bodyvi
+\begin{columns}[T,onlytextwidth]
+\column{.46\linewidth}
+\begin{minipage}[c]{.318\linewidth}
+\includegraphics[width=\linewidth]{../beamer/beijing_network.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.66\linewidth}
+\accenttext{SUMO · Bắc Kinh}\par
+66.189 trạng thái đường\par
+418 POI thuộc sáu loại\par
+384 chuyến trong tám ngày\par
+249.984 quan sát GPS\par
+{\smallmeta\color{muted}\href{https://www.openstreetmap.org/copyright}{© OpenStreetMap contributors}}
+\end{minipage}\par
+\begin{visibleenv}<3->
+\smallskip\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node (base) at (2.9,2.11) {\textbf{48 nhóm tuyến}};
+\draw[muted] (base.south)--(2.9,1.67);
+\draw[muted] (.92,1.48)--(.92,1.67)--(4.86,1.67)--(4.86,1.48);
+\draw[muted] (2.9,1.67)--(2.9,1.48);
+\foreach \x/\v/\lab in {.92/20/{Huấn luyện},2.9/8/{Lựa chọn},4.86/20/{Kiểm tra}}{
+\node[anchor=north,align=center,inner sep=1pt] at (\x,1.43) {\textcolor{bk}{\large\bfseries \v}\\\lab};}
+\draw[linegray] (0,.52)--(5.8,.52);
+\node at (2.9,.25) {Không có nhóm chung giữa ba tập.};
+\end{tikzpicture}\par
+\end{visibleenv}
+\column{.518\linewidth}
+\begin{visibleenv}<2->
+\accenttext{Dạng truy vấn của từng phương pháp}\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l@{\enspace}Y@{}}\toprule
+\textbf{Phương pháp} & \textbf{Dữ liệu máy chủ nhận}\\\midrule
+GPS thật & Một tọa độ thật\\
+REM-Z & Một mốc đã bảo vệ\\
+TransProtect* & Một tọa độ thay thế\\
+Semantic correlation* & GPS thật và bốn điểm giả\\
+Fake-query insertion* & Gói có GPS và gói giả\\
+\accenttext{GeoI-BQ} & \accenttext{Năm tọa độ Q mỗi khung}\\\bottomrule
+\end{tabularx}
+\end{visibleenv}
+\end{columns}
+\begin{visibleenv}<4->
+\mathvi{20\ \text{nhóm kiểm tra}\times2\ \text{chuyến}\times3\ \text{lần chạy}=120\ \text{lượt mỗi phương pháp}}
+Cùng 31 mốc trong 600 giây. Khoảng tin cậy 95\% dùng bootstrap ghép cặp, lấy mẫu lại 20 nhóm kiểm tra 10.000 lần. Dấu * chỉ bản điều chỉnh từ bài gốc.
+\end{visibleenv}
+\end{talkframe}
+
+
+\phase{5}{Thực nghiệm · Năm tình huống định vị chính · Bảng 4.1}
+\begin{talkframe}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
+\small Cùng định vị xe tại một thời điểm. S1 chỉ thấy một gói, S3 thấy cả phiên.\par
+\medskip
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.15,2.96);
+\node[anchor=west] at (0,2.73) {\textbf{Hit100 · Tỷ lệ đoán trúng trong 100 m}};
+\node[anchor=east] at (13.92,2.73) {\textbf{Sai số trung bình}};
+\foreach \x/\l in {3.95/{S1 · Một gói},8.01/{S3 · Cả phiên},11.93/{S1},13.44/{S3}}{
+\node at (\x,2.22) {\l};}
+\foreach \i/\lab/\va/\vb/\a/\b/\ma/\mb/\col/\step in {
+1/{Fake-query*}/.53387/.98790/{53,387}/{98,790}/{1.213,0}/{13,3}/zcol/2,
+2/{REM-Z}/.18522/.18522/{18,522}/{18,522}/{338,5}/{338,5}/muted/3,
+3/{GeoI-BQ}/.00188/.00188/{0,188}/{0,188}/{2.104,6}/{2.104,6}/bk/3}{
+\visible<\step->{
+\begin{scope}[shift={(0,2.19-.63*\i)}]
+\node[anchor=west,text=\col] at (0,0) {\bfseries\lab};
+\foreach \x/\v/\s in {2.27/\va/{\a},6.40/\vb/{\b}}{
+\fill[linegray!38] (\x,-.126) rectangle ++(2.18,.252);
+\fill[\col] (\x,-.126) rectangle ++(2.18*\v,.252);
+\node[anchor=east,text=\col] at (\x+3.69,0) {\textbf{\s\%}};}
+\node[anchor=east] at (12.38,0) {\ma{} m};
+\node[anchor=east] at (14.08,0) {\mb{} m};
+\end{scope}}}
+\end{tikzpicture}\par
+\begin{visibleenv}<4->
+\smallskip
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Hit100}&\textbf{S2 · Trung bình phút cuối}&\textbf{S9 · Điểm đầu}&\textbf{S10 · Điểm cuối}\\\midrule
+REM-Z&37,500\%&5,833\%&35,000\%\\
+\accenttext{GeoI-BQ}&0\%&0\%&0\%\\\bottomrule
+\end{tabularx}\par
+{\smallmeta\color{muted}S2 chỉ dùng phút cuối. S9 và S10 dùng cả phiên. Với GeoI-BQ, bộ suy luận được chọn trúng 0/120 lượt ở từng tình huống này.\par}
+\end{visibleenv}
+\end{talkframe}
+\newcommand{\turnchart}[4]{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,-.48) rectangle (6.76,2.4);
+\draw[muted] (.1,0)--(6.65,0);
+\foreach \x/\pct/\num/\col/\lab in {1.15/#1/{#2}/muted/GPS thật,3.37/.50/{50,00}/gps!60/REM-Z,5.59/#3/{#4}/bk/GeoI-BQ}{
+\fill[\col] (\x-.58,0) rectangle (\x+.58,1.88*\pct);
+\node[above,inner sep=3pt,font=\bodyvi\bfseries] at (\x,1.88*\pct) {\num\%};
+\node[below] at (\x,0) {\lab};}
+\draw[zcol,thick,densely dashed] (.1,.94)--(6.65,.94);
+\end{tikzpicture}}
+
+\phase{5}{Thực nghiệm · Các tình huống mở rộng · Bảng 4.6 đến 4.11}
+\begin{talkframe}{Đoán đúng gần 50\% có đủ để kết luận về tính riêng tư?}
+\bodyvi
+\accenttext{S4 · Liên kết nhóm tuyến}\quad Độ chính xác cân bằng là 47,5\% với GeoI-BQ. Chưa có nhãn người hay xe.
+\par\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\begin{visibleenv}<2->
+\accenttext{S5 · Dự đoán nhánh đường trước khi rẽ}\par
+\turnchart{.5}{50,00}{.525}{52,50}\par
+Ngay cả với GPS thật, độ chính xác chỉ bằng mức đoán ngẫu nhiên giữa hai nhánh.
+\end{visibleenv}
+\column{.48\linewidth}
+\begin{visibleenv}<3->
+\accenttext{S6 · Chọn đích sau khi có tín hiệu rẽ}\par
+\turnchart{1}{100,00}{.5083}{50,83}\par
+Khi đã có tín hiệu rẽ, GPS thật phân biệt được hai đích trong mọi lượt thử.
+\end{visibleenv}
+\end{columns}
+\smallskip
+\visible<4->{{\color{linegray}\hrule}\smallskip
+\accenttext{S7 · Nội dung}\quad Đổi nhu cầu tìm kiếm vẫn cho cùng gói gửi đi khi cố định hành trình, lịch gửi và ngẫu nhiên.\par
+\orange{S8 · Người đi cùng}\quad Khi hai người trùng vị trí, GPS thật của người đi cùng có thể đẩy Hit100 lên 100\%.}
+\end{talkframe}
+
+\phase{5}{Thực nghiệm · Chất lượng và chi phí}
+\begin{talkframe}{Để giữ Recall cao, thiết bị gửi bao nhiêu tọa độ?}
+\begin{columns}[T,onlytextwidth]
+\column{.37\linewidth}
+{\rmfamily\fontsize{25}{27}\selectfont\color{bk}99,595\%\par}
+\small
+\accenttext{Recall@5 của GeoI-BQ}\par
+Trung bình trên bốn nhu cầu tìm kiếm. Thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm.\par\medskip
+\visible<2->{\textbf{Trong 600 giây}\\
+31 gói, mỗi gói 5 tọa độ.\\
+REM-Z cũng gửi 31 gói, mỗi gói chỉ có một tọa độ.}
+\column{.60\linewidth}
+\begin{visibleenv}<2->
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\node[anchor=west] at (0,4.14) {\textbf{Số tọa độ trung bình mỗi phiên}};
+\foreach \i/\l/\p/\n/\col in {1/{GPS thật}/31/31/muted,2/{REM-Z}/31/31/muted,3/{TransProtect*}/31/31/muted,4/{Semantic*}/155/155/muted,5/{GeoI-BQ}/155/155/bk,6/{Fake-query*}/190.21/{190,21}/muted}{
+\node[anchor=west,text=\col] at (0,4.10-.61*\i) {\bfseries\l};
+\fill[\col] (2.28,3.96-.61*\i) rectangle ++(.025*\p,.28);
+\node[anchor=west,text=\col] at (2.32+.025*\p,4.10-.61*\i) {\bfseries\n};}
+\end{tikzpicture}
+\end{visibleenv}
+\end{columns}
+\visible<3->{\bridge{So với REM-Z, GeoI-BQ gửi gấp năm lần số tọa độ. Recall@5 chênh 0,105 điểm phần trăm.}}
+\end{talkframe}
+
+\phase{5}{Thực nghiệm · Phân tích từng thành phần · Mục 4.6 và Phụ lục C}
+\begin{talkframe}{Thành phần nào giúp tìm lại đúng địa điểm?}
+\bodyvi
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Recall@5 theo cấu hình} & \textbf{Đối chiếu} & \textbf{GeoI-BQ} & \textbf{Chênh lệch (điểm phần trăm)}\\\midrule
+Bộ nhớ · Gói hiện tại so với cả phiên & 96,780\% & 99,595\% & \textcolor{qcol}{\textbf{+2,815}}\\
+\visible<2->{Phản hồi · 30 so với 60 POI mỗi loại tại mỗi tọa độ} & \visible<2->{94,170\%} & \visible<2->{99,595\%} & \visible<2->{\textcolor{qcol}{\textbf{+5,425}}}\\
+\visible<3->{Chọn Q · Phân phối nền so với dùng belief} & \visible<3->{99,711\%} & \visible<3->{99,595\%} & \visible<3->{\textcolor{zcol}{\textbf{$-0{,}116$}}}\\\bottomrule
+\end{tabular*}\par
+\smallskip
+\visible<3->{\textbf{Khi dùng belief để chọn Q}, Recall giảm 0,116 điểm phần trăm. Khoảng tin cậy 95\% từ $-0{,}253$ đến $-0{,}006$.}\par
+\begin{visibleenv}<4->
+\smallskip
+\accenttext{Điểm lập kế hoạch tăng chưa đảm bảo Recall tại GPS thật sẽ tăng.}\par
+\smallskip\par
+\accenttext{Độ phủ danh mục}\quad Số POI khác nhau trên tổng số 418.\par
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \y/\labelx/\pct/\num in {.56/{Gói đầu}/.9096/{90,96\%},0/{Cuối phiên}/.9949/{99,49\%}}{
+\node[anchor=west] at (0,\y) {\labelx};
+\fill[linegray!50] (2.05,\y-.095) rectangle (12.1,\y+.095);
+\fill[bk] (2.05,\y-.095) rectangle (2.05+10.05*\pct,\y+.095);
+\node[anchor=east] at (14.18,\y) {\num};}
+\end{tikzpicture}\par
+\textbf{Khi đã nhận gần hết danh mục, thiết bị còn ít cơ hội tìm thêm POI nhờ belief.}
+\end{visibleenv}
+\end{talkframe}
+\phase{6}{Kết luận và hướng phát triển}
+\begin{talkframe}{Bảo vệ quỹ đạo cần xét cả phiên truy vấn}
+\small
+\pair{\accenttext{Giới hạn của thực nghiệm}}{Mạng đường mô phỏng, danh mục tĩnh với 418 địa điểm và phiên dài 600 giây. Cần kiểm tra trên hành trình thực, danh mục biến động và chuyến dài sau khi hết ngân sách GPS.}
+\medskip
+\begin{visibleenv}<2->
+{\color{linegray}\hrule}\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.46\linewidth}
+\pair{\accenttext{Khung đánh giá chung}}{Mười tình huống cho biết người quan sát có dữ liệu gì và muốn suy ra điều gì. Kết quả có thể đổi mạnh khi chuyển từ một gói sang cả phiên.}
+\column{.49\linewidth}
+\pair{\greenq{Phương pháp GeoI-BQ}}{Hai cơ chế ngẫu nhiên cùng giới hạn khả năng phân biệt quỹ đạo. Trên tập kiểm tra, Hit100 thấp ở năm tác vụ chính và Recall cao với chi phí truy vấn tăng so với REM-Z.}
+\end{columns}
+\end{visibleenv}
+\bigskip
+\visible<3->{\centering{\rmfamily\large\color{bk}Em xin cảm ơn thầy và mong nhận được góp ý.\par}}
+\end{talkframe}
+\end{document}
