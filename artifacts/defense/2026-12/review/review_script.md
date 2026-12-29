@@ -66,9 +66,9 @@ REM trả lời câu hỏi biết xe ở đâu thì mốc nào dễ xuất hiệ
 
 ### 8. Từ belief đến đoạn truy vấn (3:30 – 4:10)
 
-*Ba lần gửi → so sánh A và B → rủi ro khi luôn chọn A → 55/45.*
+*Ba lần gửi → so sánh A và B → vì sao vẫn có thể chọn B → 55/45.*
 
-Mỗi đoạn có ba khung cách nhau 20 giây, mỗi khung gồm năm tọa độ. Thiết bị dùng belief để so sánh những đoạn đi tiếp được trên mạng đường và có thể tìm được nhiều địa điểm phù hợp. Nếu luôn chọn đoạn tốt nhất, nhìn lựa chọn cũng có thể đoán được thay đổi của belief. Trong ví dụ này, A tốt hơn nên xác suất chọn A tăng từ 50% lên 55%, nhưng B vẫn có 45% cơ hội được chọn.
+Mỗi đoạn Q gồm ba lần gửi, cách nhau 20 giây, mỗi lần gửi năm tọa độ. Giả sử theo belief, đoạn A có thể tìm được nhiều trạm sạc gần xe hơn đoạn B. Nếu lúc nào cũng chọn đoạn tốt nhất, máy chủ có thể đoán được xe đang ở khu vực nào. Vì vậy, thiết bị vẫn chọn ngẫu nhiên, chỉ ưu tiên A một chút. Ví dụ, ban đầu hai bên ngang nhau, sau đó A có 55% cơ hội được chọn, còn B có 45%. Đó là cách Query Kernel hoạt động.
 
 40 giây  ·  Presenter trang 24–28
 
@@ -250,23 +250,13 @@ Do đã biết quy luật xác suất sinh ra Z, kết hợp với lịch sử c
 
 ### 8. Từ belief đến đoạn truy vấn
 
-Sau khi có belief, em sử dụng phân phối này để đánh giá các đoạn truy vấn Q khả thi đã được xây dựng dựa trên thông tin công khai.
+Thiết bị chọn một đoạn Q cho ba lần gửi liên tiếp, cách nhau 20 giây. Mỗi lần, thiết bị gửi năm tọa độ.
 
-Mỗi đoạn Q bao gồm ba khung truy vấn liên tiếp, mỗi khung có năm tọa độ. Những đoạn có khả năng thu hồi được nhiều POI phù hợp với vị trí ước lượng của người dùng sẽ được ưu tiên hơn.
+Giả sử có hai đoạn A và B. Dựa vào belief, thiết bị ước tính đoạn A có thể giúp tìm được nhiều trạm sạc gần xe hơn.
 
-Tuy nhiên, một vấn đề khác lại phát sinh.
+Vậy tại sao không chọn luôn A? Vì nếu lần nào cũng chọn đoạn tốt nhất, máy chủ có thể nhìn vào các truy vấn để đoán xe đang ở khu vực nào.
 
-Nếu chúng ta luôn lựa chọn đoạn Q có điểm đánh giá cao nhất, một phần thông tin về belief có thể bị tiết lộ thông qua chính quyết định lựa chọn này.
-
-Do đó, em tiếp tục áp dụng nguyên lý ngẫu nhiên hóa có kiểm soát.
-
-Cụ thể, em xây dựng một phân phối xác suất nền trên tập các đoạn Q khả thi, sau đó cho phép belief điều chỉnh phân phối này trong một giới hạn xác định.
-
-Chẳng hạn, nếu ban đầu hai phương án A và B đều có xác suất được lựa chọn là 50%, sau khi xét đến belief, mặc dù A được đánh giá tốt hơn, em chỉ tăng xác suất lựa chọn A lên 55%, trong khi B vẫn có 45% cơ hội được lựa chọn.
-
-Cuối cùng, thiết bị lấy mẫu một phương án theo phân phối vừa được điều chỉnh.
-
-Cơ chế này được gọi là Query Kernel.
+Do đó, thiết bị vẫn chọn ngẫu nhiên, chỉ ưu tiên A một chút. Ví dụ, ban đầu A và B có cơ hội ngang nhau. Sau khi xét belief, A có 55% cơ hội được chọn, còn B vẫn có 45%. Em gọi cách chọn này là Query Kernel.
 
 ### 9. Xử lý trên thiết bị
 

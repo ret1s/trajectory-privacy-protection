@@ -238,7 +238,7 @@ Bộ lọc Bayes dùng lịch sử đã bảo vệ và quy luật tạo mốc m�
 {\smallmeta\color{muted}Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors\par}
 \end{talkframe}
 
-\begin{talkframe}{Belief điều chỉnh xác suất chọn đoạn Q}
+\begin{talkframe}{Vì sao không luôn chọn đoạn Q tốt nhất?}
 \centering\archflow{2}\vspace{1mm}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
 \path[use as bounding box] (0,0) rectangle (14.23,4.46);
@@ -252,24 +252,21 @@ Bộ lọc Bayes dùng lịch sử đã bảo vệ và quy luật tạo mốc m�
 \node[font=\smallmeta,text=muted] at (10.06,3.50) {Một lần chọn đoạn, ba lần gửi, năm tọa độ mỗi lần};
 \draw[linegray!85] (.03,3.20)--(14.10,3.20);
 \visible<2->{
-\node[anchor=north west,inner sep=0pt,align=left] at (.03,3.00)
-{\greenq{Ví dụ với hai đoạn khả thi A và B}\\Belief cho thấy xe có nhiều khả năng\\ở gần các trạm mà đoạn A tìm được.};
-\foreach \y/\l/\v/\c in {1.34/A/.686/qcol,.81/B/.543/bk}{
-\node at (.21,\y) {\l};
-\fill[\c] (.56,\y-.14) rectangle ++(5.85*\v,.28);}
-\node[anchor=west,inner sep=0pt] at (.03,.24) {Điểm kỳ vọng\quad \greenq{A 0,686}\qquad B 0,543};}
+\node[anchor=north west,inner sep=0pt,align=left] at (.03,2.92)
+ {\greenq{Ví dụ với hai đoạn truy vấn A và B}\\Theo belief, đoạn A có thể giúp tìm được\\nhiều trạm sạc gần xe hơn đoạn B.};}
 \visible<3->{
-\draw[linegray!85] (6.68,.13)--(6.68,2.98);
-\node[anchor=north west,inner sep=0pt,align=left] at (7.06,3.00)
- {\greenq{Nếu luôn chọn đoạn tốt nhất,}\\một thay đổi nhỏ của belief có thể làm\\quyết định chuyển hẳn từ A sang B.};}
+\node[anchor=north west,inner sep=0pt,align=left] at (.03,1.43)
+ {\textbf{Nếu luôn chọn đoạn tốt nhất,}\\máy chủ có thể dựa vào các truy vấn\\để đoán xe đang ở khu vực nào.};}
 \visible<4->{
-\foreach \yy/\lab/\aa/\bb in {1.49/Nền/50/50,.88/Điều chỉnh/55/45}{
+\draw[linegray!85] (6.68,.13)--(6.68,2.98);
+\node[anchor=west,inner sep=0pt] at (7.06,2.72) {\greenq{Query Kernel} ưu tiên A nhưng vẫn có thể chọn B.};
+\foreach \yy/\lab/\aa/\bb in {1.97/{Ban đầu}/50/50,1.20/{Sau đó}/55/45}{
 \node[anchor=west,inner sep=0pt] at (7.06,\yy) {\lab};
-\fill[qcol] (9.07,\yy-.235) rectangle (9.07+.05*\aa,\yy+.235);
-\fill[bk] (9.07+.05*\aa,\yy-.235) rectangle (14.07,\yy+.235);
+\fill[qcol] (9.07,\yy-.25) rectangle (9.07+.05*\aa,\yy+.25);
+\fill[bk] (9.07+.05*\aa,\yy-.25) rectangle (14.07,\yy+.25);
 \node[white] at (9.07+.025*\aa,\yy) {A \aa\%};
 \node[white] at (14.07-.025*\bb,\yy) {B \bb\%};}
-\node[anchor=west,inner sep=0pt] at (7.06,.24) {\greenq{Query Kernel} lấy mẫu theo phân phối mới.};}
+\node[anchor=west,inner sep=0pt] at (7.06,.46) {Thiết bị chọn ngẫu nhiên một đoạn theo tỷ lệ này.};}
 \end{tikzpicture}
 \end{talkframe}
 \begin{talkframe}{Máy chủ trả địa điểm, thiết bị xếp hạng theo GPS thật}
