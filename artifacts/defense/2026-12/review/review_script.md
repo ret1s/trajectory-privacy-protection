@@ -160,11 +160,11 @@ Dùng bộ nhớ cả phiên giúp Recall tăng khoảng 2,8 điểm phần tră
 
 ### 18. Kết luận (11:30 – 12:00)
 
-*Giới hạn → hai đóng góp → cảm ơn thầy.*
+*Giới hạn → hai đóng góp → kết quả chính.*
 
-Em muốn kiểm tra thêm trên dữ liệu thực, danh mục thay đổi và chuyến đi dài sau khi hết ngân sách GPS. Hai đóng góp chính là khung đánh giá chung và cách giới hạn mức tiết lộ cho cả phiên. Trong mô phỏng, GeoI-BQ giữ Recall cao với chi phí truy vấn tăng so với REM-Z. Em xin cảm ơn thầy và mong nhận được góp ý.
+Em muốn kiểm tra thêm trên dữ liệu thực, danh mục thay đổi và chuyến đi dài sau khi hết ngân sách GPS. Hai đóng góp chính là khung đánh giá chung và cách giới hạn mức tiết lộ cho cả phiên. Trong mô phỏng, GeoI-BQ giữ Recall cao với chi phí truy vấn tăng so với REM-Z.
 
-30 giây  ·  Presenter trang 70–73
+30 giây  ·  Presenter trang 70–72
 
 ## Bản đầy đủ để diễn giải thêm
 
@@ -505,5 +505,3 @@ Tóm lại, luận văn có hai đóng góp chính, bao gồm khung đánh giá 
 Kết quả thực nghiệm cho thấy phương pháp có khả năng hạn chế đáng kể việc suy luận vị trí trong các kịch bản đã đánh giá, đồng thời duy trì chất lượng truy hồi cao với chi phí truy vấn bổ sung.
 
 Dạ, trên đây là những nội dung chính trong luận văn của em.
-
-Em xin cảm ơn thầy và rất mong nhận được những nhận xét, góp ý của thầy để em có thể tiếp tục hoàn thiện luận văn của mình ạ.

@@ -2,7 +2,7 @@
 
 Bản phản biện riêng tháng 12/2026. Bộ bảo vệ chính thức ở thư mục `../beamer/` giữ nguyên.
 
-- [Trình chiếu](review_presenter.pdf) gồm 18 slide trên 73 trang PDF. Sau trang bìa, mỗi slide bắt đầu bằng tiêu đề. Dùng phím sang phải để mở từng ý.
+- [Trình chiếu](review_presenter.pdf) gồm 18 slide trên 72 trang PDF. Sau trang bìa, mỗi slide bắt đầu bằng tiêu đề. Dùng phím sang phải để mở từng ý.
 - [Bản đọc](review.pdf) có 18 trang, mỗi trang hiện toàn bộ một slide.
 - [Lời nói](review_script.pdf) có 4 trang đầu để tập trong 12 phút, chưa tính lời chào và trao đổi. Từ trang 5 là bản đầy đủ có hình. Riêng phần chứng minh, dùng trang 3 để tập theo giờ, trang 10–11 để đọc lời đầy đủ và trang 12 để ôn sáu câu hỏi. [Bản Markdown](review_script.md) dùng để đọc và ghi chú.
 - [Phụ lục](review_appendix.pdf) trích nguyên văn chương 3, chương 4, tài liệu tham khảo và phụ lục A–D của luận văn. Mở dấu trang PDF để tra từng mục.
@@ -20,7 +20,7 @@ Bản phản biện riêng tháng 12/2026. Bộ bảo vệ chính thức ở th�
 | 7:40–8:15 | 12 | 42–45 | Phạm vi bảo đảm chất lượng |
 | 8:15–8:50 | 13 | 46–50 | Thiết kế đối chiếu |
 | 8:50–11:30 | 14–17 | 51–69 | Kết quả và vai trò của từng thành phần |
-| 11:30–12:00 | 18 | 70–73 | Giới hạn và kết luận |
+| 11:30–12:00 | 18 | 70–72 | Giới hạn và kết luận |
 
 ## Tra cứu khi trao đổi
 
