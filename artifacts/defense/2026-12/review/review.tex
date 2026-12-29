@@ -308,50 +308,91 @@ Bộ lọc Bayes dùng lịch sử đã bảo vệ và quy luật tạo mốc m�
 \end{tikzpicture}
 \end{talkframe}
 
-\phase{3}{Bảo đảm riêng tư · Hai hướng chứng minh}
-\newcommand{\proofstage}[2]{\ifnum#1=4 #2\else\visible<#1->{#2}\fi}
-\begin{talkframe}{Hai quỹ đạo có thể tạo ra cùng một lịch sử truy vấn}
+\phase{3}{Bảo đảm riêng tư · Chiến lược chứng minh}
+\begin{talkframe}{Từ hai vị trí đến hai quỹ đạo}
 \centering
-\input{../beamer/proof_strategy.tex}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi,>=Stealth]
+\path[use as bounding box] (0,0) rectangle (14.24,5.52);
+\node[anchor=west,inner sep=0pt,font=\small\bfseries] at (.02,5.23)
+  {Xác suất máy chủ thấy cùng lịch sử $O$ có thể chênh nhau bao nhiêu lần giữa hai quỹ đạo?};
+\foreach \y/\name/\col/\sign in {4.45/X/gps/1,3.70/{X'}/bk/-1}{
+  \node[anchor=west,inner sep=0pt,text=\col] at (.03,\y) {$\name$};
+  \draw[\col,thick] (.65,\y)--(1.17,\y+.17*\sign)--(1.75,\y-.12*\sign)--(2.44,\y+.08*\sign)--(2.97,\y+.08*\sign);
+  \foreach \x/\h in {.65/0,1.17/.17,1.75/-.12,2.44/.08,2.97/.08}
+    \fill[\col] (\x,\y+\h*\sign) circle(1.45pt);
+  \draw[routeflow] (3.12,\y+.08*\sign)--(4.00,4.10);}
+\node[anchor=west,align=left,inner sep=0pt] at (4.19,4.10)
+  {\textbf{Máy chủ thấy $O$}\\Truy vấn và phản hồi};
+\draw[linegray] (7.09,3.43)--(7.09,4.81);
+\node[anchor=west,inner sep=0pt,text=bk] at (7.52,4.48)
+  {\textbf{Tỷ số xác suất (likelihood ratio)}\qquad $\displaystyle \mathrm{LR}=\frac{\Pr(O\mid X)}{\Pr(O\mid X')}$};
+\node[anchor=west,inner sep=0pt,align=left] at (7.52,3.69)
+  {LR càng gần 1, lịch sử $O$ càng ít giúp máy chủ\\phân biệt hai quỹ đạo.};
+\visible<2->{
+  \draw[zcol,line width=1pt] (.02,3.09)--(6.85,3.09);
+  \node[anchor=north west,inner sep=0pt,align=left,text width=6.82cm] at (.02,2.88)
+  {\raggedright\orange{Đầu vào · Bước nào dùng GPS thật?}\par\smallskip
+   REM tạo mốc. Noisy Reuse quyết định giữ hay đổi mốc. Cả hai cùng thỏa Geo-I.\par\smallskip
+   \textbf{Hợp thành.} Ngân sách phiên giới hạn tổng mức tiết lộ qua các lần dùng GPS.\par\smallskip
+   \textbf{Hậu xử lý.} Belief và Q kế thừa bảo đảm vì chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai.};
+}
+\visible<3->{
+  \draw[qcol,line width=1pt] (7.38,3.09)--(14.20,3.09);
+  \node[anchor=north west,inner sep=0pt,align=left,text width=6.82cm] at (7.38,2.88)
+  {\raggedright\greenq{Đầu ra · Vì sao cần giới hạn cách chọn Q?}\par\smallskip
+   Cận GPS lỏng dần khi hai quỹ đạo cách xa nhau.\par\smallskip
+   \textbf{Mỗi lần chọn.} Với cùng lịch sử công khai và tập ứng viên, Query Kernel giới hạn mức belief có thể thay đổi xác suất chọn từng đoạn Q.\par\smallskip
+   \textbf{Cả phiên.} Ngân sách giảm dần, tổng hữu hạn. Cận Q độc lập với khoảng cách.};
+}
+\end{tikzpicture}
 \end{talkframe}
 
-\begin{talkframe}{Hai cận cùng giới hạn một tỷ số xác suất}
+\begin{talkframe}{Vì sao có thể chọn cận nhỏ hơn?}
 \begin{columns}[T,onlytextwidth]
-\column{.483\linewidth}
+\column{.493\linewidth}
 \centering
-\begin{tikzpicture}[x=.72cm,y=1.56cm,font=\smallmeta,>=Stealth]
+\begin{tikzpicture}[x=.73cm,y=1.51cm,font=\smallmeta,>=Stealth]
 \draw[muted,->] (0,0)--(8.63,0) node[below left] {$D_\infty$ (m)};
-\draw[muted,->] (0,0)--(0,1.65) node[above right] {Cận trên của log tỷ số xác suất};
-\draw[zcol,thick] (0,0)--(6.7,1.541);
-\node[zcol,right] at (3.97,1.46) {$0{,}23D_\infty$};
+\draw[muted,->] (0,0)--(0,1.68) node[above right] {Cận trên của $\log(\mathrm{LR})$};
 \foreach \x in {0,2,6}{\draw[muted] (\x,0)--(\x,-.035) node[below] {\x};}
+\draw[zcol,line width=1.1pt] (0,0)--(6.7,1.541);
+\node[zcol,anchor=east] at (5.70,1.45) {GPS $\cdot$ $0{,}23D_\infty$};
 \visible<2->{
-\draw[qcol,thick] (0,.89092)--(8.28,.89092);
-\node[qcol,anchor=south west,inner sep=2pt] at (0,.92) {$\log(2{,}437372)$};}
-\visible<2->{
-\draw[bk,line width=1.65pt] (0,0)--(3.87357,.89092)--(8.28,.89092);
+\draw[qcol,line width=1.1pt] (0,.89092)--(8.28,.89092);
+\node[qcol,anchor=south west,inner sep=2pt] at (0,.92) {Q $\cdot$ $\log(2{,}437372)$};}
+\visible<3->{
+\draw[bk,line width=1.9pt] (0,0)--(3.87357,.89092)--(8.28,.89092);
 \draw[bk,dashed] (3.87357,0)--(3.87357,.89092);
 \node[below,bk] at (3.87357,-.03) {3,874};
 \fill[bk] (3.87357,.89092) circle(2pt);
-\node[bk,anchor=west] at (4.27,.61) {Cận nhỏ hơn};}
+\node[bk,anchor=west] at (4.27,.61) {\textbf{Cận nhỏ hơn}};}
 \end{tikzpicture}\par
-{\smallmeta\color{muted} $D_\infty$ là khoảng cách lớn nhất giữa hai vị trí cùng thời điểm trên hai quỹ đạo. $C_s=0{,}23\,\mathrm m^{-1}$, $\Gamma_Q=1$.\par}
-\column{.48\linewidth}
+{\smallmeta\color{muted}$D_\infty$ đo khoảng cách lớn nhất ở cùng thời điểm.\par}
+\column{.47\linewidth}
 \small
-\orange{Khi hai quỹ đạo gần nhau,} cận GPS giới hạn chặt mức chênh lệch xác suất.\par\smallskip
-\visible<2->{\greenq{Khi hai quỹ đạo cách xa nhau,} cận Q vẫn có hiệu lực. Hai cận gặp nhau ở 3,874 m.\par}
-\visible<3->{\medskip
-\accenttext{Chọn cận nhỏ hơn cho cả phiên.}\par
-Xác suất thấy cùng một lịch sử chênh nhau dưới \accenttext{2,437372 lần}.}
+\orange{Cận GPS} chặt khi hai quỹ đạo gần nhau và tăng theo khoảng cách.\par\medskip
+\visible<2->{\greenq{Cận Q} giữ nguyên ngay cả khi hai quỹ đạo cách xa nhau.\par\medskip}
+\visible<3->{\accenttext{Cả hai cùng giới hạn một tỷ số.} Lấy cận nhỏ hơn ở mỗi khoảng cách, ta có \accenttext{LR $<2{,}437372$} cho cả phiên.\par}
 \end{columns}
 \smallskip
 \begin{visibleenv}<4->
 {\color{linegray}\hrule}\smallskip
-\textbf{Hai quỹ đạo giả định}\hfill
-\textcolor{muted}{50\% mỗi bên}\quad$\longrightarrow$\quad \accenttext{Tối đa khoảng 70,91\% cho một bên}\par
-{\bodyvi Đây là cận xác suất hậu nghiệm theo Bayes. Độ chính xác định vị cần được đo riêng.\par}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\foreach \x/\p/\leftval/\rightval/\labelx in {
+  .12/.5/{50}/{50}/{Ban đầu chỉ xét hai quỹ đạo A và B},
+  8.02/.7091/{70,91}/{29,09}/{Cận trên theo Bayes khi nghiêng về A}}{
+  \node[anchor=west,inner sep=0pt] at (\x,.85) {\labelx};
+  \fill[bk] (\x,0) rectangle ++(6.07*\p,.55);
+  \fill[gps!14] (\x+6.07*\p,0) rectangle (\x+6.07,.55);
+  \node[text=white] at (\x+3.035*\p,.275) {\bfseries A \leftval\%};
+  \node[text=bk] at (\x+3.035+3.035*\p,.275) {\bfseries B \rightval\%};}
+\draw[routeflow] (6.46,.275)--(7.76,.275);
+\node[text=muted,font=\smallmeta] at (7.11,.61) {Thấy $O$};
+\end{tikzpicture}\par
+{\bodyvi\accenttext{70,91\%} là cận xấp xỉ cho xác suất hậu nghiệm. Tỷ lệ định vị trúng được đo riêng.\par}
 \end{visibleenv}
-{\smallmeta\color{muted}Định lý 3.1 · Mô hình lý tưởng, cùng bối cảnh, lịch gửi và quy luật phản hồi. Cận Q chung cho mọi độ dài phiên.\par}
+{\smallmeta\color{muted}Định lý 3.1 · Mô hình lý tưởng, cùng bối cảnh công khai, lịch gửi và quy luật phản hồi. $C_s=0{,}23\,\mathrm m^{-1}$, $\Gamma_Q=1$.\par}
 \end{talkframe}
 
 \phase{4}{Chất lượng dịch vụ · Phạm vi bảo đảm}

@@ -2,7 +2,7 @@
 
 ## Bài toán và hướng tiếp cận · Slide 1–4
 
-Mục tiêu 11 phút 40 giây, chưa tính lời chào và trao đổi. Mỗi slide sau trang bìa mở bằng tiêu đề. Mỗi lần bấm hiện một ý theo thứ tự dòng màu xanh. Từ trang 5 là lời trình bày đầy đủ.
+Mục tiêu 12 phút, chưa tính lời chào và trao đổi. Mỗi slide sau trang bìa mở bằng tiêu đề. Mỗi lần bấm hiện một ý theo thứ tự dòng màu xanh. Từ trang 5 là lời trình bày đầy đủ.
 
 Dạ, em chào thầy ạ. Do nội dung luận văn của em tương đối dài, nên hôm nay em xin phép trình bày tổng quan trong khoảng 10 đến 12 phút, tập trung vào ý tưởng của phương pháp đề xuất, cơ sở toán học và những kết quả thực nghiệm chính. Một số nội dung chi tiết về công thức và quá trình chứng minh em xin phép lược qua. Trong quá trình trình bày, nếu có phần nào cần làm rõ thì thầy cứ ngắt lời em để mình trao đổi thêm ạ.
 
@@ -22,15 +22,15 @@ Mỗi công trình chọn mục tiêu và thước đo khác nhau nên em xây d
 
 25 giây  ·  Presenter trang 2–4
 
-### 3. Từ các đối chứng đến Geo-I (0:40 – 1:40)
+### 3. Từ các đối chứng đến Geo-I (0:40 – 1:25)
 
 *Ba đối chứng → hai GPS, một mốc Z → ý nghĩa khi A và B ở gần nhau.*
 
 Ba đối chứng lần lượt thay vị trí thật, trộn thêm vị trí giả hoặc chèn thêm gói giả. Nền tảng em chọn là Geo-I của Andrés và cộng sự, vì nó cho mình một câu hỏi có thể trả lời bằng toán học. Nếu xe ở A hoặc B, khả năng sinh ra cùng mốc Z khác nhau bao nhiêu? Trong ví dụ hai vị trí cách nhau 30 mét, hai xác suất là khoảng 33% và 39%, và Geo-I yêu cầu giới hạn chênh lệch càng chặt khi hai điểm càng gần nhau.
 
-60 giây  ·  Presenter trang 5–8
+45 giây  ·  Presenter trang 5–8
 
-### 4. Khung đánh giá (1:40 – 2:05)
+### 4. Khung đánh giá (1:25 – 1:50)
 
 *Bốn nhóm mục tiêu → ba khía cạnh đánh giá.*
 
@@ -40,15 +40,15 @@ Với mỗi tình huống, em xác định người quan sát thấy gì và mu�
 
 ## Ba bước của GeoI-BQ · Slide 5–9
 
-### 5. Vì sao phải tách ba bước? (2:05 – 2:35)
+### 5. Vì sao phải tách ba bước? (1:50 – 2:15)
 
 *Mốc tích lũy → trạm A và B → ba bước thiết kế.*
 
 Nếu cứ tạo mốc mới rồi gửi đi, thông tin có thể tích lũy qua nhiều lần hỏi. Mặt khác, nhìn hình bên phải, trạm B gần mốc nhưng xe lại gần trạm A. Vì vậy em tách việc bảo vệ GPS, chọn nơi truy vấn và xếp hạng lại kết quả trên thiết bị.
 
-30 giây  ·  Presenter trang 12–15
+25 giây  ·  Presenter trang 12–15
 
-### 6. Chọn và giữ mốc (2:35 – 3:15)
+### 6. Chọn và giữ mốc (2:15 – 2:55)
 
 *Chỉ vào mốc 500 m → giữ hay đổi Z → ngân sách GPS.*
 
@@ -56,7 +56,7 @@ REM bốc thăm một mốc trên mạng đường, ưu tiên các điểm gần
 
 40 giây  ·  Presenter trang 16–19
 
-### 7. Từ mốc đến belief (3:15 – 3:50)
+### 7. Từ mốc đến belief (2:55 – 3:30)
 
 *Định nghĩa belief → đọc bản đồ từ trái sang phải → chỉ vào ô 505.*
 
@@ -64,15 +64,15 @@ REM trả lời câu hỏi biết xe ở đâu thì mốc nào dễ xuất hiệ
 
 35 giây  ·  Presenter trang 20–23
 
-### 8. Từ belief đến đoạn truy vấn (3:50 – 4:35)
+### 8. Từ belief đến đoạn truy vấn (3:30 – 4:10)
 
 *Ba lần gửi → so sánh A và B → rủi ro khi luôn chọn A → 55/45.*
 
 Mỗi đoạn có ba khung cách nhau 20 giây, mỗi khung gồm năm tọa độ. Thiết bị dùng belief để so sánh những đoạn đi tiếp được trên mạng đường và có thể tìm được nhiều địa điểm phù hợp. Nếu luôn chọn đoạn tốt nhất, nhìn lựa chọn cũng có thể đoán được thay đổi của belief. Trong ví dụ này, A tốt hơn nên xác suất chọn A tăng từ 50% lên 55%, nhưng B vẫn có 45% cơ hội được chọn.
 
-45 giây  ·  Presenter trang 24–28
+40 giây  ·  Presenter trang 24–28
 
-### 9. Xử lý trên thiết bị (4:35 – 5:05)
+### 9. Xử lý trên thiết bị (4:10 – 4:40)
 
 *Hỏi sáu loại → loại trùng trạm 2 và 5 → xếp hạng theo GPS thật.*
 
@@ -82,31 +82,41 @@ Thiết bị hỏi cùng sáu loại địa điểm ở mỗi tọa độ, rồi
 
 ## Bảo đảm và thiết kế thực nghiệm · Slide 10–13
 
-### 10. Hai cách giới hạn cùng một tỷ số (5:05 – 6:05)
+Tập slide 10 và 11 trong 3 phút theo lời ngắn bên dưới. Khi cần giải thích sâu hơn, xem trang 10–11 và sáu câu hỏi ở trang 12.
 
-*Cùng một lịch sử → nhánh GPS màu cam → nhánh Q màu xanh.*
+### 10. Chiến lược chứng minh tính riêng tư (4:40 – 6:20)
 
-Thay vì hỏi hai vị trí có thể tạo ra cùng một mốc ra sao, em hỏi hai quỹ đạo có thể tạo ra cùng một lịch sử truy vấn với xác suất chênh nhau bao nhiêu lần. Ở đầu vào, em tính cả việc tạo và kiểm tra mốc vào ngân sách GPS, còn các bước tạo truy vấn tiếp theo chỉ dùng dữ liệu đã bảo vệ và thông tin công khai. Ở đầu ra, với cùng lịch sử công khai và cùng tập phương án, em giới hạn mức mà belief có thể làm thay đổi xác suất chọn từng đoạn. Ngân sách cho mỗi lần chọn giảm dần nên tổng vẫn hữu hạn dù chưa biết trước chuyến đi dài bao lâu.
+*Cùng lịch sử O → GPS màu cam, hợp thành và hậu xử lý → Q màu xanh lá, ngân sách hữu hạn.*
 
-60 giây  ·  Presenter trang 33–36
+Geo-I so sánh hai vị trí có thể tạo ra cùng một đầu ra. Ở đây, em mở rộng câu hỏi đó cho hai quỹ đạo X và X′. Xác suất máy chủ thấy cùng một lịch sử O có thể chênh nhau bao nhiêu lần? Tỷ số này gọi là likelihood ratio. Nếu nó bằng 1, riêng lịch sử này không làm máy chủ nghiêng thêm về bên nào.
 
-### 11. Diễn giải cận 70,91% (6:05 – 6:55)
+Ở đầu vào, hai bước dùng trực tiếp GPS để tạo truy vấn là REM và Noisy Reuse. Em chứng minh từng bước thỏa Geo-I, rồi dùng tính hợp thành để cộng chi phí qua các lần đọc GPS và giới hạn tổng bằng ngân sách phiên. Belief và Q chỉ dùng thông tin đã bảo vệ và dữ liệu công khai nên kế thừa bảo đảm qua hậu xử lý.
 
-*Đường cam → đường xanh → chọn cận nhỏ hơn → hai giả thuyết 50/50.*
+Nhưng hai quỹ đạo càng xa nhau thì cận GPS càng lỏng. Vì vậy, ở đầu ra, em xét cùng lịch sử công khai và cùng tập đoạn khả thi. Dù hai belief khác nhau, Query Kernel vẫn giới hạn mức chênh xác suất chọn cùng một đoạn. Em phân bổ ngân sách theo một dãy giảm dần có tổng hữu hạn, từ đó thu được cận cho cả phiên, độc lập với khoảng cách.
 
-Trên hình, cận GPS chặt hơn khi hai quỹ đạo gần nhau, còn cận Q vẫn hữu ích khi hai quỹ đạo ở xa nhau. Vì cùng giới hạn một tỷ số, em lấy cận nhỏ hơn và với cấu hình này mức chênh dưới 2,437372 lần cho cả phiên. Nếu ban đầu chỉ có hai quỹ đạo khả dĩ với xác suất ngang nhau, sau khi xem cả phiên máy chủ có thể nghiêng về một bên tối đa khoảng 70,91%. Đây là mức tin tưởng có điều kiện, còn tỷ lệ đoán trúng phải đo bằng thực nghiệm.
+100 giây  ·  Presenter trang 33–36
 
-50 giây  ·  Presenter trang 37–41
+### 11. Kết hợp hai cận và diễn giải theo Bayes (6:20 – 7:40)
 
-### 12. Giới hạn của bảo đảm chất lượng (6:55 – 7:35)
+*Hai trục và đường cam → đường xanh lá → đường xanh dương → ví dụ Bayes 50/50.*
+
+Trục ngang đo khoảng cách lớn nhất giữa hai vị trí cùng thời điểm trên hai quỹ đạo. Trục đứng là cận trên của log likelihood ratio. Đường cam cho thấy cận GPS chặt khi hai tuyến gần nhau và tăng theo khoảng cách. Đường xanh lá là cận Q, giữ nguyên cả khi hai tuyến cách xa nhau.
+
+Cả hai cùng giới hạn một tỷ số nên ở mỗi khoảng cách em chọn cận nhỏ hơn, tức đường xanh dương. Điểm đổi cận trên hình nằm ở khoảng 3,874 mét. Với cấu hình và giả thiết của mô hình, likelihood ratio của cả phiên nhỏ hơn 2,437372.
+
+Giả sử ban đầu máy chủ chỉ cân nhắc hai quỹ đạo A và B với xác suất 50/50. Theo Bayes, sau khi xem cả phiên, mức tin tưởng vào một bên tối đa khoảng 70,91%, bên kia còn ít nhất khoảng 29,09%. Đây là giới hạn cho sự thay đổi nhận định ban đầu. Tỷ lệ định vị trúng em sẽ đo riêng trong thực nghiệm.
+
+80 giây  ·  Presenter trang 37–41
+
+### 12. Giới hạn của bảo đảm chất lượng (7:40 – 8:15)
 
 *Điểm lập kế hoạch → bộ nhớ → so với cách chọn theo phân phối nền.*
 
 Với cùng lịch sử, dùng belief không làm giảm điểm lập kế hoạch kỳ vọng, nhưng điểm này dựa trên vị trí ước lượng. Khi giữ nguyên vị trí, nhu cầu và quy tắc xếp hạng, bổ sung địa điểm hợp lệ không làm giảm Recall. Trong cấu hình này, chênh lệch chất lượng kỳ vọng cả phiên so với cách chọn theo phân phối nền tương ứng dưới 5,53 điểm phần trăm. Vậy tại GPS thật, kết quả ra sao?
 
-40 giây  ·  Presenter trang 42–45
+35 giây  ·  Presenter trang 42–45
 
-### 13. Thiết kế đối chiếu (7:35 – 8:10)
+### 13. Thiết kế đối chiếu (8:15 – 8:50)
 
 *Mô phỏng → sáu phương pháp → chia nhóm → 120 lượt, 20 nhóm kiểm tra.*
 
@@ -116,15 +126,15 @@ Em mô phỏng 384 chuyến trên mạng đường Bắc Kinh với 418 địa �
 
 ## Kết quả và kết luận · Slide 14–18
 
-### 14. Một gói và cả phiên (8:10 – 9:15)
+### 14. Một gói và cả phiên (8:50 – 9:45)
 
 *Giữ nguyên thời điểm → Fake-query → REM-Z và GeoI-BQ → phút cuối và hai đầu.*
 
 Ở S1 và S3 em giữ nguyên thời điểm cần định vị, chỉ thay đổi lượng thông tin quan sát được. Với Fake-query, xem cả phiên làm tỷ lệ trúng trong 100 mét tăng từ khoảng 53% lên gần 99%, còn sai số giảm từ hơn 1,2 kilômét xuống 13 mét. Với GeoI-BQ, tỷ lệ trúng ở cả hai tình huống là 0,188%, trong khi gửi trực tiếp mốc REM-Z là khoảng 18,5%. Khi suy luận vị trí trung bình phút cuối, điểm đầu và điểm cuối, REM-Z lần lượt cho tỷ lệ trúng 37,5%, gần 6% và 35%, còn các bộ suy luận đã thử trên GeoI-BQ không trúng lượt nào.
 
-65 giây  ·  Presenter trang 51–55
+55 giây  ·  Presenter trang 51–55
 
-### 15. Khi nào dự đoán sai mới có ý nghĩa? (9:15 – 9:50)
+### 15. Khi nào dự đoán sai mới có ý nghĩa? (9:45 – 10:20)
 
 *Lướt S4 → trước khi rẽ → sau khi có tín hiệu → S7 và giới hạn ở S8.*
 
@@ -132,7 +142,7 @@ Trước khi rẽ, ngay cả GPS thật cũng chỉ giúp đoán đúng một n�
 
 35 giây  ·  Presenter trang 56–60
 
-### 16. Chất lượng và chi phí (9:50 – 10:20)
+### 16. Chất lượng và chi phí (10:20 – 10:50)
 
 *Recall → so độ dài các thanh → cùng số gói nhưng khác số tọa độ.*
 
@@ -140,15 +150,15 @@ GeoI-BQ đạt Recall trung bình khoảng 99,6% trên bốn nhu cầu, thấp h
 
 30 giây  ·  Presenter trang 61–64
 
-### 17. Vì sao Recall cao? (10:20 – 11:10)
+### 17. Vì sao Recall cao? (10:50 – 11:30)
 
 *Bộ nhớ → độ sâu phản hồi → belief → độ phủ của danh mục.*
 
 Dùng bộ nhớ cả phiên giúp Recall tăng khoảng 2,8 điểm phần trăm, còn tăng số địa điểm trả về từ 30 lên 60 mỗi loại tại mỗi tọa độ giúp tăng hơn 5 điểm. Điều đáng chú ý là khi bỏ ảnh hưởng của belief, Recall lại cao hơn 0,116 điểm phần trăm. Điều này phù hợp với phân tích trước vì điểm lập kế hoạch chỉ dựa trên vị trí ước lượng. Ngay gói đầu, thiết bị đã nhận gần 91% danh mục, nên có thể không còn nhiều dư địa cho việc chọn truy vấn thích nghi.
 
-50 giây  ·  Presenter trang 65–69
+40 giây  ·  Presenter trang 65–69
 
-### 18. Kết luận (11:10 – 11:40)
+### 18. Kết luận (11:30 – 12:00)
 
 *Giới hạn → hai đóng góp → cảm ơn thầy.*
 
@@ -282,55 +292,109 @@ Như vậy, chúng ta có thể thấy GeoI-BQ thực hiện ngẫu nhiên hóa 
 
 Đây cũng chính là hai thành phần mà em tập trung xây dựng bảo đảm toán học về tính riêng tư.
 
-### 10. Hai cách giới hạn cùng một tỷ số
+*Lời tham khảo khi thầy hỏi sâu. Khi tập trong 1 phút 40 giây, dùng bản ngắn ở trang 3.*
 
-Về phần chứng minh toán học, em xin phép tập trung trình bày ý tưởng chứng minh và những kết quả chính.
+### 10. Chiến lược chứng minh tính riêng tư
 
-Nếu ở bài toán Geo-I ban đầu, chúng ta quan tâm đến xác suất sinh ra cùng một vị trí giả từ hai vị trí thật khác nhau, thì ở đây em mở rộng bài toán lên xác suất sinh ra cùng một chuỗi tương tác từ hai quỹ đạo thật khác nhau.
+Sau khi đã trình bày kiến trúc và cách thức hoạt động của GeoI-BQ, em xin đi vào phần phân tích toán học về tính riêng tư của phương pháp.
 
-Đại lượng mà em muốn giới hạn là tỷ số giữa hai xác suất này, hay likelihood ratio.
+Như em đã giới thiệu ban đầu, nguyên lý của Geo-I là giới hạn khả năng phân biệt hai vị trí thật khác nhau thông qua cùng một đầu ra quan sát được.
 
-Em tiếp cận vấn đề từ hai phía.
+Ở đây, em mở rộng nguyên lý này lên cấp độ quỹ đạo.
 
-**Thứ nhất là kiểm soát thông tin từ phía đầu vào.**
+Cụ thể, giả sử người dùng có thể di chuyển theo hai quỹ đạo X và X′. Em muốn xác định xem xác suất để máy chủ quan sát được cùng một chuỗi tương tác O từ hai quỹ đạo này có thể chênh lệch nhau tối đa bao nhiêu lần.
 
-Trong quá trình tạo truy vấn, chỉ có REM và Noisy Reuse trực tiếp sử dụng GPS thật.
+Tỷ số này được gọi là likelihood ratio. Tỷ số càng gần 1 thì việc quan sát chuỗi tương tác càng ít giúp máy chủ phân biệt hai quỹ đạo.
 
-Do đó, trước tiên em chứng minh cả hai thành phần này đều thỏa mãn Geo-I, sau đó sử dụng ngân sách riêng tư để kiểm soát mức độ tiết lộ thông tin tích lũy qua nhiều lần sử dụng.
+Để giới hạn tỷ số này, em tiếp cận theo hai hướng.
 
-Do các bước tiếp theo chỉ khai thác những thông tin đã được bảo vệ và dữ liệu công khai, nên theo tính chất hậu xử lý, chúng ta vẫn duy trì được bảo đảm riêng tư này.
+**[Nhánh thứ nhất — GPS, màu cam]**
 
-Từ đó, em thu được cận thứ nhất, phụ thuộc vào khoảng cách giữa hai quỹ đạo.
+Ở hướng thứ nhất, nếu nhìn lại kiến trúc, chúng ta có thể thấy trong quá trình tạo truy vấn có hai thành phần trực tiếp sử dụng GPS thật, đó là REM và Noisy Reuse.
 
-**Thứ hai là kiểm soát thông tin từ phía đầu ra.**
+Do đó, em lần lượt chứng minh hai cơ chế này đều thỏa mãn Geo-I.
 
-Một hạn chế của cận Geo-I là khi hai quỹ đạo càng cách xa nhau, cận bảo đảm càng trở nên lỏng.
+Tiếp theo, do mức độ tiết lộ thông tin có thể tích lũy qua nhiều lần sử dụng GPS, em áp dụng tính chất hợp thành của Geo-I, kết hợp với cơ chế kiểm soát ngân sách riêng tư để giới hạn mức tiết lộ của toàn bộ phiên.
 
-Do đó, thông qua Query Kernel, em kiểm soát mức độ ảnh hưởng của belief lên xác suất lựa chọn các đoạn truy vấn.
+Các bước tiếp theo, bao gồm tính toán belief và lựa chọn truy vấn, chỉ sử dụng thông tin đã được bảo vệ cùng với dữ liệu công khai, nên có thể kế thừa bảo đảm này thông qua tính chất hậu xử lý.
 
-Ý tưởng ở đây là ngay cả khi hai belief hoàn toàn khác nhau, xác suất lựa chọn cùng một phương án vẫn không thể chênh lệch quá một giới hạn xác định.
+**[Nhánh thứ hai — Query, màu xanh lá]**
 
-Sau đó, em mở rộng kết quả cho toàn bộ phiên bằng cách phân bổ ngân sách giảm dần theo thời gian, sao cho tổng chi phí riêng tư của kênh truy vấn vẫn hữu hạn dù chưa biết trước thời lượng hành trình.
+Tuy nhiên, cận Geo-I có một đặc điểm là khi khoảng cách giữa hai quỹ đạo càng lớn, cận bảo đảm càng trở nên lỏng.
 
-Từ đó, em thu được một cận thứ hai độc lập với khoảng cách giữa hai quỹ đạo.
+Do đó, em tiếp tục xây dựng một cận thứ hai từ phía đầu ra.
 
-### 11. Diễn giải cận 70,91%
+Như em đã trình bày ở bước Query Kernel, belief chỉ được phép điều chỉnh xác suất lựa chọn các đoạn Q trong một phạm vi giới hạn.
 
-Như vậy, em đã xây dựng được hai cận bảo đảm riêng tư cho cùng một likelihood ratio.
+Điều này có nghĩa là với cùng lịch sử công khai và cùng tập ứng viên, ngay cả khi hai quỹ đạo tạo ra hai phân phối belief rất khác nhau, xác suất lựa chọn cùng một đoạn Q vẫn không thể chênh lệch tùy ý.
 
-Do đó, em có thể kết hợp chúng bằng cách sử dụng cận chặt hơn.
+Em tiếp tục phân bổ ngân sách cho các lần lựa chọn Q theo một dãy giảm dần có tổng hữu hạn, từ đó xây dựng được một cận cho toàn bộ phiên, độc lập với khoảng cách giữa hai quỹ đạo.
 
-Nếu quan sát biểu đồ trên hình, khi hai quỹ đạo ở gần nhau, cận Geo-I sẽ phát huy tác dụng. Khi hai quỹ đạo cách xa nhau, cận Query vẫn duy trì một giới hạn toàn cục.
+*Lời tham khảo để giải thích biểu đồ. Khi tập trong 1 phút 20 giây, dùng bản ngắn ở trang 3.*
 
-Với cấu hình hiện tại và dưới các giả thiết của mô hình, em chứng minh được likelihood ratio của toàn bộ phiên luôn nhỏ hơn **2,437372**.
+### 11. Kết hợp hai cận và diễn giải theo Bayes
+
+Như vậy, sau hai hướng chứng minh vừa rồi, em thu được hai cận bảo đảm riêng tư cho cùng một likelihood ratio.
+
+Nếu quan sát biểu đồ bên trái, trục hoành thể hiện khoảng cách lớn nhất giữa hai vị trí tại cùng một thời điểm trên hai quỹ đạo. Trục tung thể hiện cận trên của log likelihood ratio.
+
+**[Đường màu cam — Cận GPS]**
+
+Đường màu cam thể hiện cận thu được từ Geo-I.
+
+Có thể thấy, khi hai quỹ đạo ở gần nhau, cận này rất chặt. Tuy nhiên, khi khoảng cách tăng lên, mức chênh lệch xác suất được cho phép cũng tăng theo.
+
+**[Đường màu xanh lá — Cận Query]**
+
+Trong khi đó, đường màu xanh lá thể hiện cận thu được từ Query Kernel.
+
+Do cận này độc lập với khoảng cách giữa hai quỹ đạo nên nó duy trì một giới hạn cố định, kể cả khi hai quỹ đạo cách nhau rất xa.
+
+**[Đường màu xanh dương — Kết hợp hai cận]**
+
+Vì cả hai cận đều đồng thời đúng cho cùng một likelihood ratio, em có thể chọn cận chặt hơn tại mỗi khoảng cách. Đường màu xanh dương đi theo cận GPS đến giao điểm khoảng 3,874 mét, rồi theo cận Q.
+
+Với cấu hình hiện tại và dưới các giả thiết của mô hình, em chứng minh được likelihood ratio của toàn bộ phiên luôn nhỏ hơn 2,437372.
+
+**[Ý nghĩa thực tế — 70,91%]**
 
 Vậy con số này có ý nghĩa gì?
 
-Giả sử ban đầu máy chủ đang cân nhắc hai quỹ đạo A và B với xác suất mỗi quỹ đạo đều bằng 50%.
+Giả sử ban đầu máy chủ đang cân nhắc hai khả năng, người dùng di chuyển theo quỹ đạo A hoặc quỹ đạo B, với xác suất mỗi bên đều bằng 50%.
 
-Theo định lý Bayes, sau khi quan sát toàn bộ phiên tương tác, mức độ tin tưởng của máy chủ vào một trong hai quỹ đạo vẫn không thể vượt quá **70,91%**.
+Sau khi quan sát toàn bộ lịch sử tương tác, máy chủ có thể cập nhật lại nhận định của mình.
 
-Đây là cách em diễn giải ý nghĩa của bảo đảm riêng tư ở cấp độ quỹ đạo.
+Tuy nhiên, theo định lý Bayes và cận likelihood ratio vừa chứng minh, mức độ tin tưởng của máy chủ vào một trong hai quỹ đạo vẫn không thể vượt quá khoảng 70,91%. Khi đó, xác suất của quỹ đạo còn lại vẫn ít nhất khoảng 29,09%.
+
+Đây là một bảo đảm toán học về mức độ mà thông tin quan sát được có thể làm thay đổi nhận định ban đầu của máy chủ.
+
+Còn khả năng suy luận chính xác vị trí của người dùng trong thực tế sẽ được em đánh giá riêng ở phần thực nghiệm.
+
+### Sáu câu hỏi để nhớ mạch chứng minh ở slide 10–11
+
+**1. Ta cần chứng minh điều gì?**
+
+Giới hạn tỷ số xác suất sinh cùng một lịch sử từ hai quỹ đạo trong cùng bối cảnh công khai. Khi LR bằng 1, quan sát ấy không làm thay đổi tỷ lệ cược giữa hai giả thuyết.
+
+**2. Vì sao phải chứng minh cả REM và Noisy Reuse?**
+
+Cả hai đều đọc GPS thật khi tạo truy vấn. Quyết định giữ hay đổi mốc cũng có thể tiết lộ xe đã đi xa đến đâu.
+
+**3. Vì sao cần ngân sách GPS?**
+
+Từng lần sử dụng GPS đều có thể tiết lộ thêm thông tin. Phép hợp thành cho biết cách cộng chi phí, còn ngân sách đặt giới hạn cho tổng đó.
+
+**4. Vì sao cần thêm cận từ Query Kernel?**
+
+Cận GPS lỏng dần khi hai tuyến xa nhau. Với cùng lịch sử công khai và tập ứng viên, ta giới hạn ảnh hưởng của belief lên từng lựa chọn rồi cộng dồn với ngân sách hữu hạn.
+
+**5. Vì sao chọn cận nhỏ hơn?**
+
+Cả hai cận cùng đúng cho một tỷ số xác suất. Trên hình, đường xanh dương theo cận GPS tới 3,874 m rồi chuyển sang cận Q chung cho mọi độ dài phiên.
+
+**6. 70,91% có ý nghĩa gì?**
+
+Với đúng hai giả thuyết ban đầu 50/50, tỷ lệ cược hậu nghiệm tối đa xấp xỉ 2,437372 trên 1, tương ứng khoảng 70,91% và 29,09%. Nếu xác suất ban đầu khác, cận hậu nghiệm cũng thay đổi.
 
 ### 12. Giới hạn của bảo đảm chất lượng
 
