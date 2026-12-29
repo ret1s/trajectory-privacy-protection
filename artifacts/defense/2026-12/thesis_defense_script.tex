@@ -161,72 +161,75 @@ Nếu máy chủ xem cả lịch sử, mức tiết lộ sẽ tích lũy thế n
 \reveal{1}Em đo sai số định vị và tỷ lệ đoán trúng trong 100 mét. \reveal{2}Recall cho biết ta tìm lại được bao nhiêu trong năm địa điểm chuẩn. \reveal{3}Em cũng đo chi phí trao đổi. Tùy ứng dụng, ta có thể đổi cả bán kính 100 mét lẫn số địa điểm dùng để tính Recall.
 
 \reveal{4}Em giữ cùng chuyến, nhu cầu và cửa sổ quan sát. \reveal{5}Mỗi phương pháp giữ cách gửi riêng.
-\newtopic{Kiến trúc · Từ GPS đến mốc Z}
-\speech{10}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}{5:45--6:25}
-\cue{Đi theo nhánh trên từ trái sang phải. Khi có phản hồi, chỉ nhánh dưới.}
-\reveal{1}Trạm sạc gần điểm nhiễu có thể lại xa xe. Hỏi từ nhiều nơi giúp mở rộng danh sách ứng viên.
+\newtopic{GeoI-BQ · Ba bước của phương pháp}
+\speech{10}{GeoI-BQ giải quyết hai vấn đề nào?}{5:45--6:11}
+\cue{Chỉ vị trí xe và mốc Z, rồi lần lượt chỉ hai trạm.}
+\reveal{1}Đóng góp thứ hai của em là GeoI-BQ. Nếu hỏi ngay tại điểm nhiễu, máy có thể tìm thấy trạm B gần điểm đó nhưng bỏ sót trạm A gần xe.
 
-\reveal{2}Khi có danh sách, máy mới dùng vị trí thật để xếp lại.
-
-\reveal{3}Cụ thể, máy tạo mốc Z từ GPS. \reveal{4}Lịch sử các mốc giúp máy ước lượng xe ở đâu để chọn các điểm Q.
-
-\reveal{5}Máy chủ nhận Q và trả danh sách địa điểm. \reveal{6}GPS và nhu cầu thật ở lại thiết bị để xếp hạng.
+\reveal{2}Geo-I cho ta bảo đảm toán học ở từng vị trí. Qua nhiều lần dùng GPS, mức tiết lộ vẫn có thể tích lũy.
 \speechrule
-\speech{11}{Từ GPS đến phân phối vị trí trên mạng đường}{6:25--7:20}
-\cue{Chỉ mốc 100 m trong ví dụ tính tay. Lần bấm thứ hai chuyển sang bản đồ, lần thứ ba trở lại ví dụ.}
-\reveal{1}Mỗi lần dùng GPS có thể làm lộ thêm thông tin. Thiết bị kiểm tra lịch và ngân sách phiên trước khi đọc. REM lấy mẫu mốc Z trên đường, ưu tiên vị trí gần để mốc còn hữu ích.
+\speech{10a}{Từ GPS trên thiết bị đến danh sách trạm sạc}{6:11--6:25}
+{\centering\resizebox{.99\linewidth}{!}{\input{beamer/architecture_flow.tex}}\par}
+\cue{Theo hàng trên từ trái sang phải rồi theo phản hồi về thiết bị.}
+Em giải quyết hai vấn đề này qua ba bước. Bảo vệ vị trí, lập kế hoạch truy vấn, rồi truy hồi và xếp hạng trên thiết bị. Chỉ các khung Q được gửi đi.
+\newtopic{Bước 1 · Bảo vệ vị trí}
+\speech{11}{Khi nào thiết bị tạo mốc mới hoặc giữ mốc cũ?}{6:25--7:15}
+\cue{Theo nhánh cam. Bấm lần hai để xem bản đồ mô phỏng, lần ba trở về phép thử giữ hay đổi.}
+\reveal{1}Ở bước đầu, REM tạo một mốc Z trên mạng đường theo nguyên lý Geo-I. Vị trí gần GPS có trọng số cao hơn, nhưng vị trí xa vẫn có thể được chọn. Trong ví dụ này, máy lấy được mốc ở mét thứ 100.
 
 {\centering\includegraphics[width=.97\linewidth,height=40mm,keepaspectratio]{architecture_review/figures/rem.pdf}\par}
-\reveal{2}Chấm đậm thể hiện tổng xác suất tại cùng tọa độ. Ở đây, xác suất mốc nằm trong 500 mét là 66\%, trong một kilômét là 94\%.
+\reveal{2}Trên bản đồ mô phỏng, xác suất mốc nằm trong bán kính 500 mét chỉ khoảng 66\%.
 
-\reveal{3}Xe đứng yên mà lấy mẫu lại, mốc vẫn có thể nhảy xa. Để giữ mốc phù hợp mà vẫn bảo vệ quyết định, máy chỉ đổi khi khoảng cách cộng nhiễu Laplace vượt 200 mét.
+\reveal{3}Nếu mốc cũ còn phù hợp, em muốn giữ nó. Nhưng chính quyết định này cũng dùng GPS. Vì vậy, máy cộng nhiễu Laplace vào khoảng cách đến mốc cũ. Nếu kết quả vượt 200 mét, máy tạo mốc mới. Đó là noisy reuse.
 
-\reveal{4}Vậy xe có ở ngay Z không? \reveal{5}Từ ước lượng trước và khả năng tạo ra Z, máy dùng Bayes để ước lượng lại vị trí mà không đọc thêm GPS. Đó là belief.
-\newtopic{Kiến trúc · Ước lượng vị trí}
-\speech{11a}{Từ 890 ô vị trí đến 36 điểm chấm đoạn Q}{7:20--7:33}
+\reveal{4}Cả phép thử lẫn việc tạo mốc đều dùng chung ngân sách riêng tư của phiên.
+\newtopic{Bước 2 · Ước lượng vị trí}
+\speech{11a}{Biết mốc Z, xe có thể ở đâu?}{7:15--7:30}
 {\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/grid.pdf}\par}
-\cue{Chỉ hai độ phân giải. Các ô màu cam cùng góp xác suất vào điểm 18.}
-Để giảm chi phí tính toán, máy ước lượng trên 890 ô cạnh 200 mét rồi gộp về 36 điểm để chấm các đoạn truy vấn.
+\cue{Chuyển sang màu xanh lá. Chỉ lưới bên trái và các điểm đại diện bên phải.}
+Z có thể xa xe. Vậy biết Z rồi, xe có thể ở đâu? Ở bước hai, em ước lượng xác suất trên 890 ô đường. Phân phối này gọi là belief.
 \speechrule
-\speech{11b}{Một mốc mới làm thay đổi ước lượng ra sao?}{7:33--7:57}
+\speech{11b}{Belief thay đổi thế nào khi xe di chuyển?}{7:30--7:53}
 {\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/heat.pdf}\par}
-\cue{Chỉ ô 505 trên ba hình, từ giây 40 đến giây 60.}
-Xe di chuyển nên ước lượng cũ có thể đã lệch. Máy dùng mô hình chuyển động để dự đoán rồi dùng Bayes cập nhật khi có quan sát mới. Ở ô 505, xác suất từ 4,85\% giảm còn 4,63\% sau dự đoán, rồi tăng lên 28,49\% khi nhận mốc mới.
-\newtopic{Kiến trúc · Chọn đoạn Q}
-\speech{12}{Chọn một đoạn Q cho ba lần gửi}{7:57--8:33}
-\cue{Chỉ ba khung, hai đoạn A và B, bảng điểm rồi hai thanh xác suất.}
-\reveal{1}Máy chọn cả ba khung một lần để bảo đảm đường đi hợp lệ. Mỗi khung có năm điểm, gửi cách nhau 20 giây.
+\cue{Đi từ trái sang phải theo ô 505.}
+REM cho biết nếu xe ở một vị trí thì khả năng sinh ra Z là bao nhiêu. Lọc Bayes giúp em suy ngược lại. Máy dự đoán theo chuyển động rồi cập nhật bằng mốc mới. Ở ô 505, xác suất tăng từ khoảng 5\% lên 28\% mà không cần đọc lại GPS.
+\newtopic{Bước 2 · Chọn đoạn Q}
+\speech{12}{Từ ước lượng vị trí đến quyết định chọn đoạn Q}{7:53--8:34}
+\cue{Theo ba khung phía trên, rồi bảng điểm bên trái và hai thanh bên phải. Đây là ví dụ tính tay.}
+\reveal{1}Từ mạng đường và lịch sử truy vấn, máy lập các đoạn khả thi. Mỗi đoạn có ba khung, mỗi khung năm điểm Q, gửi cách nhau 20 giây.
 
-\reveal{2}Từ các đoạn khả thi, máy lập phân phối nền có thể ưu tiên tìm địa điểm mới. Với cùng lịch sử, nền này không phụ thuộc belief.
+\reveal{2}Máy ưu tiên đoạn có thể tìm được nhiều địa điểm hữu ích ở nơi xe có khả năng xuất hiện. Theo belief trên hình, A có điểm cao hơn B.
 
-\reveal{3}Tính trung bình theo xác suất từng vị trí, A nhỉnh hơn B.
+\reveal{3}Nhưng nếu luôn chọn đoạn tốt nhất, lựa chọn đó có thể làm lộ belief.
 
-\reveal{4}Luôn chọn đoạn tốt nhất dễ làm lộ belief. Máy chỉ nâng xác suất của A từ 50 lên 55\% rồi lấy mẫu.
+\reveal{4}Vì vậy, Query Kernel chỉ cho belief điều chỉnh xác suất nền trong giới hạn. A tăng từ 50 lên 55\%, B vẫn còn 45\%. Máy lấy mẫu theo phân phối này.
 \speechrule
-\speech{12a}{Ba cách bố trí năm điểm truy vấn}{8:33--8:55}
+\speech{12a}{Ở giây 60, máy chọn đoạn nào trong 52 phương án?}{8:34--8:50}
 {\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/segments.pdf}\par}
-\cue{Chỉ đoạn 40 rồi đoạn 48. Dùng “Tiếp 13” nếu bỏ qua phần phóng to.}
-Đây là ba trong 52 phương án ở giây 60. Đoạn 40 có điểm cao nhất, nhưng máy chọn đoạn 48. Như vậy, ta lấy mẫu cả khi tạo mốc Z lẫn khi chọn đoạn Q. Vì sao cần cả hai? Em sẽ giải thích ở phần chứng minh.
-\newtopic{Kiến trúc · Gửi khung và truy hồi}
-\speech{12b}{Một điểm Q di chuyển qua ba khung}{Tùy chọn}
+\cue{Chỉ đoạn 40 rồi đoạn 48. Bấm “Tiếp 13” nếu bỏ qua hình phóng to.}
+Ở giây 60 có 52 đoạn khả thi. Đoạn 40 có điểm cao nhất, nhưng máy lấy mẫu được đoạn 48. Sau ba lần gửi, máy thu thêm 17 địa điểm.
+\newtopic{Từ đoạn Q đến kết quả trên thiết bị}
+\speech{12b}{Một điểm truy vấn đi qua ba khung như thế nào?}{Tùy chọn}
 {\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/track.pdf}\par}
 \cue{Chỉ mở khi cần minh họa đường đi của từng Q. Dành khoảng 12 giây.}
 Ở đoạn 40, điểm thứ tư dừng lại. Với đoạn 48, điểm ấy đi tiếp ở giây tám mươi và một trăm. Máy đã chọn cả ba vị trí từ giây sáu mươi.
 \speechrule
-\speech{13}{Truy hồi và xếp hạng địa điểm trên thiết bị}{8:55--9:10}
-\cue{Chỉ trạm 2 và 5, sau đó chỉ thứ tự trên hàng cuối.}
-\reveal{1}Máy hỏi cả sáu loại địa điểm. \reveal{2}Gộp và bỏ trùng, còn sáu trạm. \reveal{3}Nếu đã có trạm cần tìm, máy dùng GPS thật và nhu cầu riêng để xếp hạng ngay trên thiết bị.
-\newtopic{Kiến trúc · Chuyến đi trong Bảng 3.1}
-\speech{14}{Ba phút đầu của chuyến đi trong Bảng 3.1}{9:10--9:29}
-\cue{Bên trái là các Q gửi đi. Bên phải là GPS và Z trên máy.}
-\reveal{1}Đầu chuyến, máy tạo Z và chọn đoạn đầu. \reveal{2}Hai lần gửi tiếp theo dùng đoạn đã chọn.
+\speech{13}{Máy chủ trả địa điểm, thiết bị xếp hạng theo GPS thật}{8:50--9:13}
+\cue{Chuyển sang màu xanh dương. Theo chiều mũi tên, rồi chỉ ba hàng mã trạm.}
+\reveal{1}Ở bước ba, máy gửi lần lượt từng khung Q và hỏi cả sáu loại địa điểm để không nói trực tiếp người dùng cần gì.
 
-\reveal{3}Ở giây sáu mươi và một trăm hai mươi, máy đổi mốc. \reveal{4}Đến giây một trăm tám mươi, máy giữ mốc nhưng chọn đoạn thứ tư.
+\reveal{2}Máy gộp, bỏ trùng và lưu kết quả.
+
+\reveal{3}GPS thật và nhu cầu riêng giúp lọc, xếp hạng ngay trên thiết bị. Trong sáu trạm này, trạm 2 gần xe nhất.
+\newtopic{Kiến trúc · Chuyến đi trong Bảng 3.1}
+\speech{14}{Giữ mốc Z vẫn có thể chọn một đoạn Q mới}{9:13--9:26}
+\cue{Lướt qua theo hàng màu cam và xanh lá.}
+\reveal{1}Ban đầu, máy tạo mốc. \reveal{2}Hai lần sau chỉ gửi tiếp. \reveal{3}Máy đổi mốc hai lần. \reveal{4}Đến giây 180, máy giữ mốc nhưng chọn đoạn mới.
 \speechrule
-\speech{14a}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{9:29--9:45}
+\speech{14a}{Hai bước lấy mẫu bảo vệ thông tin nào?}{9:26--9:45}
 {\centering\includegraphics[width=.97\linewidth,height=52mm,keepaspectratio]{architecture_review/figures/timeline.pdf}\par}
-\cue{Chỉ các bước chạy trên thiết bị rồi chuyển sang những gì máy chủ thấy.}
-GPS, mốc Z, belief và nhu cầu riêng đều ở lại thiết bị. Nhưng các truy vấn Q vẫn bắt nguồn từ GPS. Vậy làm sao giới hạn thông tin về quỹ đạo mà cả chuỗi truy vấn có thể tiết lộ?
+\cue{Chỉ hàng mốc Z, hàng đoạn Q rồi hàng khung gửi. Dừng ở câu hỏi cuối hình.}
+Nhìn lại, em dùng ngẫu nhiên hóa ở hai nơi, khi tạo và cập nhật mốc Z, rồi khi chọn đoạn Q. Belief nối hai bước ấy. Máy chủ không thấy GPS, nhưng từ cả chuỗi truy vấn, máy chủ có thể suy ra bao nhiêu về quỹ đạo?
 \newtopic{Tính riêng tư · Từ GPS đến máy chủ}
 \speech{14b}{Thông tin từ GPS đi đến máy chủ như thế nào?}{9:45--10:45}
 {\centering\newcommand{\proofstage}[2]{#2}\resizebox{.99\linewidth}{!}{\input{beamer/proof_strategy.tex}}\par}
@@ -532,113 +535,103 @@ Sau khi đã xây dựng khung đánh giá chung, em xin đi vào đóng góp th
 \newtopic{4 · Kiến trúc GeoI-BQ}
 \pdfbookmark[1]{4 · Kiến trúc GeoI-BQ}{part10}
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{10}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}{5:45--6:25}
-Phương pháp GeoI-BQ mà em đề xuất được xây dựng dựa trên nền tảng Geo-Indistinguishability.\par
-\stagecue{Bấm 1--2 --- Ý tưởng đề xuất}
-Trở lại ví dụ tìm kiếm trạm sạc, giả sử chúng ta sử dụng Geo-I để tạo ra một vị trí giả và thực hiện truy vấn tại vị trí này.\par
-Một vấn đề có thể xảy ra là những trạm sạc gần vị trí giả lại nằm khá xa vị trí thật của người dùng.\par
-Do đó, ý tưởng của em là sử dụng nhiều điểm truy vấn để mở rộng phạm vi thu hồi các địa điểm quan tâm, sau đó thực hiện việc lựa chọn kết quả phù hợp ngay trên thiết bị.\par
-\stagecue{Bấm 3--6 --- Tổng quan kiến trúc}
-Cụ thể, kiến trúc của GeoI-BQ có thể được chia thành ba giai đoạn chính.\par
-Thứ nhất, bảo vệ thông tin vị trí thông qua cơ chế tạo mốc nhiễu Z.\par
-Thứ hai, tận dụng thông tin từ lịch sử các mốc Z để lập kế hoạch truy vấn Q.\par
-Cuối cùng, tổng hợp kết quả từ máy chủ và sử dụng GPS thật cùng nhu cầu riêng của người dùng để xếp hạng trên thiết bị.\par
-Sau đây, em xin đi vào từng thành phần cụ thể.\par
+\fulltitle{10}{GeoI-BQ giải quyết hai vấn đề nào?}{5:45--6:11}
+\stagecue{Bấm 1 --- Vì sao chỉ dùng một điểm nhiễu có thể làm giảm chất lượng?}
+Đối với đóng góp thứ hai, em đề xuất phương pháp GeoI-BQ. Ý tưởng xuất phát từ một tình huống khá tự nhiên. Giả sử người lái xe đang cần tìm trạm sạc, nhưng để giữ riêng tư, thay vì gửi GPS thật, thiết bị hỏi máy chủ từ một điểm đã được làm nhiễu theo nguyên lý Geo-I.\par
+Trên hình, trạm B gần mốc Z nhất. Máy chủ có thể trả lời hoàn toàn đúng cho vị trí được hỏi, trong khi người lái xe lại ở gần trạm A hơn. Nếu danh sách trả về không có trạm A, người dùng có thể bỏ lỡ lựa chọn thuận tiện nhất.\par
+\stagecue{Bấm 2 --- Vì sao phải xét cả chuyến đi?}
+Điểm mạnh của Geo-I là cho ta một bảo đảm riêng tư chặt chẽ về mặt toán học đối với từng vị trí. Tuy nhiên, trong bài toán truy vấn liên tục, người dùng cần cập nhật thông tin nhiều lần. Mỗi lần dùng GPS thật có thể làm lộ thêm một phần thông tin, và phần tiết lộ này có thể tích lũy trong cả phiên.\par
+Như vậy, em cần giải quyết đồng thời hai vấn đề. Làm sao giới hạn mức tiết lộ khi xét toàn bộ quỹ đạo? Và khi tọa độ dùng để truy vấn đã khác vị trí thật, làm sao vẫn tìm được những địa điểm phù hợp cho người dùng?\par
+\speechrule
+\fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
+\fulltitle{10a}{Từ GPS trên thiết bị đến danh sách trạm sạc}{6:11--6:25}
+{\centering\resizebox{.99\linewidth}{!}{\input{beamer/architecture_flow.tex}}\par}
+Em kế thừa nguyên lý ngẫu nhiên hóa có kiểm soát của Geo-I và tổ chức phương pháp thành ba bước. Trên hình, khung lớn là thiết bị người dùng, khung bên phải là máy chủ LBS.\par
+Ở bước màu cam, thiết bị dùng GPS thật để tạo hoặc cập nhật một mốc đã bảo vệ. Ở bước màu xanh lá, thiết bị dùng lịch sử các mốc để ước lượng vị trí và lập kế hoạch truy vấn. Những gì đi sang máy chủ là các khung Q trong đoạn đã chọn.\par
+Theo chiều phản hồi về thiết bị, ta có bước thứ ba màu xanh dương. Ở đây, thiết bị có thể dùng GPS thật và nhu cầu riêng để xếp hạng lại kết quả. Hai thông tin đó không cần đi qua ranh giới giữa thiết bị và máy chủ. Sau đây, em xin đi vào từng bước.\par
 \newtopic{4 · Kiến trúc GeoI-BQ}
 \fontsize{11}{14}\selectfont\setlength{\parskip}{3.4pt}
-\fulltitle{11}{Từ GPS đến phân phối vị trí trên mạng đường}{6:25--7:20}
-\stagecue{Bấm 1 --- Ngân sách và cách tạo mốc bằng REM}
-Như em đã đề cập ở phần Geo-I, mỗi lần dùng vị trí thật để tạo truy vấn đều có thể làm lộ thêm thông tin. Nếu chỉ xét riêng từng lần, chúng ta sẽ bỏ qua phần tích lũy trong cả chuyến đi.\par
-Vì vậy, em đặt một ngân sách riêng tư cho toàn phiên. Trước khi dùng GPS thật để cập nhật mốc, thiết bị kiểm tra xem đã đến lịch chưa và ngân sách còn đủ cho cả trường hợp phải đổi mốc hay không. Nếu bỏ qua lần đọc, thiết bị vẫn có thể dự đoán vị trí từ thông tin đã có.\par
-Khi cần tạo mốc, em muốn che giấu vị trí thật mà vẫn giữ được thông tin hữu ích để tìm địa điểm. REM gán trọng số cao hơn cho các trạng thái đường gần GPS, nhưng những trạng thái ở xa vẫn có cơ hội được chọn.\par
-Thiết bị lấy mẫu một mốc \(Z\) theo phân phối này. Trong ví dụ ba vị trí trên hình, giả sử lần đầu ta lấy được mốc ở mét thứ 100.\par
-\stagecue{Bấm 2 --- Bản đồ REM và xác suất tích lũy}
-Bây giờ em chuyển sang thời điểm bắt đầu chuyến đi mô phỏng. REM lấy mẫu trên 66.189 trạng thái đường. Trên bản đồ bên trái, một tọa độ có thể ứng với nhiều trạng thái. Chấm càng đậm và lớn thì tổng xác suất tại tọa độ đó càng cao.\par
-Chẳng hạn, mốc đầu tiên cách GPS khoảng 123 mét. Có bảy trạng thái cùng tọa độ này, với tổng xác suất khoảng 1,21\%.\par
-Đường cong bên phải trả lời một câu hỏi khác. Nếu lấy mẫu nhiều lần từ cùng phân phối này, xác suất mốc nằm trong bán kính 500 mét quanh GPS là bao nhiêu? Ta đọc được khoảng 66,1\%. Mở rộng đến một kilômét thì con số này là 94,2\%. Như vậy, dù ưu tiên vị trí gần, REM vẫn có thể tạo ra một mốc khá xa người dùng.\par
-\stagecue{Bấm 3 --- Vì sao cần noisy reuse?}
-Quay lại sơ đồ, giả sử xe gần như đứng yên. Nếu lần nào cũng lấy mẫu độc lập bằng REM, hai mốc liên tiếp vẫn có thể cách nhau khá xa. Em muốn giữ mốc cũ cho ổn định khi nó vẫn còn phù hợp.\par
-Điều khó ở đây là ngay cả quyết định giữ hay đổi mốc cũng phụ thuộc vào GPS thật. Qua các truy vấn về sau, quyết định ấy có thể tiết lộ thông tin về chuyển động của xe.\par
-Vì vậy, thiết bị cộng nhiễu Laplace vào khoảng cách từ GPS hiện tại đến mốc cũ rồi mới so với ngưỡng 200 mét. Nếu khoảng cách sau khi thêm nhiễu vượt ngưỡng, thiết bị dùng REM để tạo mốc mới. Nếu không, thiết bị giữ mốc cũ.\par
-\stagecue{Bấm 4 --- Từ một mốc đến nhiều vị trí có thể xảy ra}
-Vậy xe có ở ngay mốc \(Z\) hay không? Như trên bản đồ vừa rồi, mốc có thể nằm khá xa GPS. Nếu chỉ tìm địa điểm quanh mốc, ta có thể bỏ sót những nơi thực sự thuận tiện cho người dùng.\par
-Trở lại ví dụ ba vị trí. Trước khi quan sát mốc đầu tiên, em giả sử xác suất xe ở mét thứ 100 là 30\%. Ở các bước sau, ta dùng mô hình chuyển động để dự đoán phân phối này từ lần trước.\par
-\stagecue{Bấm 5 --- Cập nhật belief}
-REM cho ta biết nếu xe ở từng vị trí thì khả năng tạo ra mốc vừa thấy là bao nhiêu. Theo Bayes, em nhân khả năng đó với xác suất ban đầu của từng vị trí rồi chuẩn hóa. Như vậy, từ mốc đã có, em ước lượng ngược lại xe có thể ở đâu.\par
-Phân phối ước lượng này gọi là belief. Khi quan sát mốc ở mét thứ 100, xác suất xe ở đó tăng từ 30\% lên 41,75\%. Thiết bị chỉ cần lịch sử đã bảo vệ và mô hình công khai để cập nhật belief, nên không cần đọc lại GPS.\par
+\fulltitle{11}{Khi nào thiết bị tạo mốc mới hoặc giữ mốc cũ?}{6:25--7:15}
+\stagecue{Bấm 1 --- Từ GPS đến mốc Z}
+Ở bước đầu tiên, em dùng một cơ chế lấy mẫu gọi là REM để tạo ra mốc vị trí Z theo nguyên lý Geo-I. Mốc này nằm trên mạng đường và sẽ là đầu vào cho quá trình lập kế hoạch truy vấn.\par
+Để thấy cách tạo mốc, giả sử chỉ có ba trạng thái đường ở mét thứ 0, 100 và 300, còn GPS thật ở mét thứ 0. REM gán trọng số cao hơn cho trạng thái gần GPS, nhưng các trạng thái xa hơn vẫn có thể được chọn.\par
+Ở đây, ba xác suất tương ứng là 54,65\%, 33,15\% và 12,20\%. Thiết bị lấy mẫu theo phân phối này. Trong ví dụ trên hình, giả sử máy chọn được mốc ở mét thứ 100.\par
+\stagecue{Bấm 2 --- Phân phối REM trên mạng đường mô phỏng}
+Trong chuyến đi ở Bảng 3.1, miền lấy mẫu có 66.189 trạng thái đường. Một tọa độ có thể ứng với nhiều trạng thái. Chấm càng lớn và đậm thì tổng xác suất tại tọa độ đó càng cao.\par
+Hình bên phải cho thấy ở thời điểm đầu chuyến, xác suất lấy được mốc trong bán kính 500 mét quanh GPS là khoảng 66,1\%. Mở rộng đến một kilômét, xác suất này là 94,2\%. Mốc cụ thể mà thiết bị lấy được cách GPS khoảng 123 mét.\par
+\stagecue{Bấm 3 --- Khi nào nên giữ mốc?}
+Sau khi có mốc đầu tiên, nếu mỗi lần cập nhật lại lấy mẫu độc lập, ngay cả khi xe gần như đứng yên, mốc vẫn có thể nhảy sang một vị trí khá xa. Vì vậy, nếu người dùng còn ở gần mốc cũ, em muốn ưu tiên giữ mốc đó. Càng đi xa, khả năng cần một mốc mới càng tăng.\par
+Tuy nhiên, chính quyết định giữ hay đổi mốc cũng sử dụng GPS thật. Để bảo vệ quyết định này, thiết bị cộng một giá trị nhiễu lấy từ phân phối Laplace vào khoảng cách giữa GPS hiện tại và mốc cũ. Khi kết quả vượt 200 mét, thiết bị lấy mốc mới bằng REM. Nếu không, thiết bị giữ mốc cũ. Em gọi cơ chế này là noisy reuse.\par
+\stagecue{Bấm 4 --- Ngân sách của cả phiên}
+Cả việc tạo mốc lẫn phép thử giữ hay đổi mốc đều được thiết kế để thỏa Geo-I và cùng chịu một ngân sách riêng tư cho cả phiên. Trước khi dùng GPS, thiết bị kiểm tra lịch và ngân sách còn lại. Nếu chưa đến lịch hoặc ngân sách không đủ cho cả trường hợp phải đổi mốc, máy chỉ dự đoán từ thông tin đã có.\par
 \newtopic{4 · Kiến trúc GeoI-BQ}
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{11a}{Từ 890 ô vị trí đến 36 điểm chấm đoạn Q}{7:20--7:33}
+\fulltitle{11a}{Biết mốc Z, xe có thể ở đâu?}{7:15--7:30}
 {\centering\includegraphics[width=.97\linewidth,height=36mm,keepaspectratio]{architecture_review/figures/grid.pdf}\par}
-Về nguyên tắc, ta có thể theo dõi xác suất ở từng trạng thái đường. Nhưng với hơn 66 nghìn trạng thái, mỗi lần xe di chuyển, chi phí dự đoán và cập nhật trên toàn mạng đường có thể rất lớn.\par
-Vì vậy, em chia bản đồ thành các ô vuông cạnh 200 mét. Trên mạng đường này có 890 ô chứa trạng thái đường. Thiết bị duy trì một xác suất cho mỗi ô.\par
-Đến bước chấm điểm các đoạn truy vấn, em lại cần lặp phép tính cho nhiều phương án. Để giảm chi phí, em cộng xác suất của các ô về 36 điểm đại diện. Chẳng hạn, các ô màu cam bên phải cùng góp xác suất vào điểm 18. Thiết bị vẫn giữ phân phối trên 890 ô để dự đoán ở lần tiếp theo.\par
+Bây giờ em chuyển sang bước thứ hai, lập kế hoạch truy vấn. Mốc Z có thể cách xe khá xa. Nếu chỉ hỏi quanh Z thì ta lại gặp vấn đề ở ví dụ trạm sạc ban đầu. Vì vậy, thay vì coi Z là vị trí của xe, em đặt câu hỏi ngược lại. Khi đã quan sát mốc Z, xe có thể đang ở những khu vực nào?\par
+Em dùng một phân phối xác suất gọi là belief, ký hiệu là \(b\). Trên bản đồ mô phỏng, em chia không gian thành những ô vuông cạnh 200 mét và theo dõi xác suất xe nằm trong từng ô có đường. Có 890 ô như vậy.\par
+Để giảm chi phí chấm điểm các đoạn truy vấn, thiết bị gộp xác suất từ 890 ô về 36 điểm đại diện. Chẳng hạn, các ô màu cam cùng góp xác suất vào điểm 18. Thiết bị vẫn giữ phân phối trên 890 ô để ước lượng ở lần tiếp theo.\par
 \speechrule
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{11b}{Một mốc mới làm thay đổi ước lượng ra sao?}{7:33--7:57}
+\fulltitle{11b}{Belief thay đổi thế nào khi xe di chuyển?}{7:30--7:53}
 {\centering\includegraphics[width=.97\linewidth,height=36mm,keepaspectratio]{architecture_review/figures/heat.pdf}\par}
-Nếu chỉ giữ nguyên belief cũ, sau một thời gian ta vẫn ưu tiên những nơi xe có thể đã đi qua. Vì vậy, trước khi xét mốc mới, thiết bị cần ước lượng xem trong khoảng thời gian vừa rồi xe có thể đi đến đâu.\par
-Đó là bước dự đoán, hay prediction. Thiết bị dùng mô hình chuyển động để phân bổ lại xác suất từ các ô trước đó sang những ô mà xe có thể tới. Nếu chưa có quan sát mới, ta tạm dùng phân phối dự đoán này.\par
-Khi có thêm thông tin từ cơ chế bảo vệ, thiết bị thực hiện bước update. Ta dùng Bayes để tăng trọng số cho những ô giải thích tốt hơn quan sát vừa nhận, rồi chuẩn hóa lại.\par
-Em xin lấy ô 505 trên cả ba hình. Ở giây thứ 40, xác suất xe nằm trong ô này là 4,85\%. Dự đoán đến giây 60, xác suất giảm nhẹ còn 4,63\%. Khi nhận được mốc mới phù hợp với khu vực này, xác suất tăng lên 28,49\%. Chính phân phối sau cập nhật sẽ giúp thiết bị đánh giá các đoạn truy vấn.\par
+REM cho em biết nếu xe ở một vị trí thì khả năng sinh ra mốc Z vừa thấy là bao nhiêu. Để suy ngược từ mốc về vị trí, em kết hợp quy luật này với lịch sử đã bảo vệ và mô hình chuyển động. Đó là ý tưởng của lọc Bayes, hay Bayesian Filtering.\par
+Vì xe đang di chuyển, em không thể cứ lấy nguyên ước lượng của lần trước. Trước hết, thiết bị dự đoán xem trong khoảng thời gian vừa qua, xe có khả năng đi đến những ô nào. Khi có quan sát mới, máy tăng trọng số cho những ô giải thích tốt hơn quan sát vừa nhận rồi chuẩn hóa lại.\par
+Chẳng hạn, ở giây 40, ô 505 có xác suất 4,85\%. Dự đoán đến giây 60, xác suất giảm nhẹ xuống 4,63\%. Khi nhận được mốc mới, máy cập nhật xác suất lên 28,49\%. Toàn bộ bước ước lượng này không cần đọc lại GPS thật.\par
 \newtopic{4 · Kiến trúc GeoI-BQ}
 \fontsize{11}{14}\selectfont\setlength{\parskip}{3.4pt}
-\fulltitle{12}{Chọn một đoạn Q cho ba lần gửi}{7:57--8:33}
-\stagecue{Bấm 1 --- Vì sao chọn cả đoạn?}
-Từ belief, em biết những vùng xe có khả năng đi qua. Vậy nên hỏi máy chủ ở đâu để tìm được các địa điểm hữu ích?\par
-Nếu cứ 20 giây lại chọn độc lập năm điểm mới, một điểm có thể nhảy sang con đường mà xe không kịp đi tới. Chọn cả đoạn gồm ba khung, mỗi khung năm điểm Q, cho phép kiểm tra đường đi giữa các khung và chỉ lấy mẫu một lần cho ba lần gửi.\par
-\stagecue{Bấm 2 --- Tập phương án và phân phối nền}
-Từ mạng đường có hướng và trạng thái truy vấn trước đó, thiết bị lập danh sách các đoạn có thể đi tiếp một cách hợp lệ. Giả sử ta có hai đoạn A và B.\par
-Chưa dùng belief thì ta có thể chọn đoạn có ích không? Nếu bộ nhớ đã có hầu hết địa điểm quanh một khu vực, ta có thể ưu tiên đi về nơi còn nhiều địa điểm chưa thu hồi.\par
-Đó là ý tưởng của phân phối nền \(w\). Ở lần đầu, các đoạn có xác suất nền bằng nhau. Từ lần sau, thiết bị xét thêm khả năng tìm địa điểm mới trong đoạn này và khi đi tiếp.\par
-Khi giữ nguyên lịch sử mở rộng, dù đổi belief, tập đoạn và phân phối nền vẫn như cũ. Điểm xuất phát chung này giúp em kiểm soát riêng ảnh hưởng của belief lên xác suất chọn đoạn.\par
-\stagecue{Bấm 3 --- Điểm phục vụ kỳ vọng}
-Tìm thêm nhiều địa điểm chưa chắc đã hữu ích nếu chúng ở xa người dùng. Đây là lúc cần belief.\par
-Nhìn vào bảng, ở mét thứ 0 thì A tốt hơn, còn ở mét thứ 300 thì B tốt hơn. Vì chưa biết chắc xe ở đâu, em lấy trung bình điểm phục vụ theo xác suất xe ở từng vị trí.\par
-Trong ví dụ này, A đạt 0,686 và B đạt 0,543. Đây là điểm kỳ vọng dùng để lập kế hoạch.\par
-\stagecue{Bấm 4 --- Điều chỉnh xác suất rồi lấy mẫu}
-Nếu luôn chọn đoạn tốt nhất, chỉ cần belief thay đổi làm B vượt A, quyết định sẽ chuyển hẳn từ A sang B. Quan sát lựa chọn này có thể giúp máy chủ suy ra vị trí.\par
-Vì vậy, em chỉ cho phép belief điều chỉnh xác suất nền trong một giới hạn. Từ mức 50\% cho mỗi đoạn, xác suất chọn A tăng lên 55\%, trong khi B vẫn còn 45\% cơ hội.\par
-Thiết bị lấy mẫu theo phân phối vừa điều chỉnh rồi lần lượt gửi ba khung của đoạn đã chọn.\par
+\fulltitle{12}{Từ ước lượng vị trí đến quyết định chọn đoạn Q}{7:53--8:34}
+\stagecue{Bấm 1 --- Từ những vị trí có thể đến những đoạn truy vấn khả thi}
+Khi đã có belief, câu hỏi tiếp theo là nên hỏi ở đâu để tìm được nhiều địa điểm phù hợp với vị trí ước lượng của người dùng.\par
+Nếu cứ mỗi 20 giây lại chọn năm tọa độ mới độc lập, một điểm có thể nhảy sang một con đường mà từ vị trí trước đó xe không thể đi tới kịp. Vì vậy, dựa trên mạng đường và lịch sử truy vấn được phép sử dụng, thiết bị lập một tập các đoạn khả thi. Mỗi đoạn có ba khung, mỗi khung năm điểm Q. Máy chỉ lấy mẫu một lần cho cả ba khung rồi gửi cách nhau 20 giây.\par
+\stagecue{Bấm 2 --- Belief giúp đánh giá đoạn nào phù hợp hơn?}
+Em quay lại ví dụ tính tay với ba vị trí và giả sử có hai đoạn khả thi A và B. Nếu xe ở mét thứ 0 thì A có điểm phục vụ cao hơn. Nếu xe ở mét thứ 300 thì B lại nhỉnh hơn. Ta chưa biết chính xác xe ở đâu, nên em tính trung bình điểm phục vụ theo xác suất của từng vị trí.\par
+Với belief trên hình, A đạt 0,686, còn B đạt 0,543. Như vậy, thiết bị đã có một căn cứ để ưu tiên những đoạn có khả năng thu hồi nhiều địa điểm hữu ích. Đây là điểm dùng để lập kế hoạch. Chất lượng người dùng thật sự nhận được còn phụ thuộc vào các địa điểm máy chủ trả về.\par
+\stagecue{Bấm 3 --- Vì sao không chọn ngay A?}
+Tuy nhiên, nếu luôn chọn đoạn có điểm cao nhất, khi belief thay đổi làm B vượt lên, quyết định sẽ chuyển hẳn từ A sang B. Chính lựa chọn mà máy chủ quan sát được có thể tiết lộ một phần thông tin về belief, từ đó gián tiếp tiết lộ vị trí thật.\par
+\stagecue{Bấm 4 --- Query Kernel}
+Ở đây em tiếp tục áp dụng nguyên lý ngẫu nhiên hóa có kiểm soát. Trước khi xét belief, thiết bị đã có thể xây dựng một phân phối nền từ những thông tin được phép sử dụng. Chẳng hạn, khi đã có bộ nhớ, máy có thể ưu tiên đoạn giúp tìm thêm địa điểm mới. Nếu giữ nguyên lịch sử mở rộng thì thay đổi belief không làm thay đổi tập đoạn hay phân phối nền.\par
+Sau đó, em chỉ cho phép belief điều chỉnh xác suất nền trong một giới hạn nhất định. Trong ví dụ này, A và B cùng xuất phát ở mức 50\%. Sau điều chỉnh, A tăng lên 55\%, B vẫn còn 45\% cơ hội. Thiết bị lấy mẫu theo phân phối vừa điều chỉnh. Cơ chế này gọi là Query Kernel.\par
 \speechrule
 \fontsize{11}{14}\selectfont\setlength{\parskip}{3.4pt}
-\fulltitle{12a}{Ba cách bố trí năm điểm truy vấn}{8:33--8:55}
-Đây là ba trong 52 đoạn khả thi ở giây 60. Dù đoạn 40 có điểm cao nhất, thiết bị lại chọn đoạn 48.\par
-Ta đã lấy mẫu hai lần, lần đầu để tạo mốc Z và lần sau để chọn đoạn Q. Vì sao vẫn giữ cơ hội cho đoạn có điểm thấp hơn? Em sẽ trở lại câu hỏi này ở phần chứng minh.\par
+\fulltitle{12a}{Ở giây 60, máy chọn đoạn nào trong 52 phương án?}{8:34--8:50}
+Đây là ba trong số 52 đoạn khả thi ở giây 60 của chuyến mô phỏng. Đoạn 40 có điểm cao nhất nhưng máy lấy mẫu được đoạn 48. Sau ba lần gửi ở giây 60, 80 và 100, bộ nhớ tăng từ 381 lên 398 địa điểm, tức thêm 17 địa điểm mới.\par
+Như vậy, belief hỗ trợ việc lựa chọn nhưng không quyết định hoàn toàn đoạn truy vấn. Em sẽ quay lại vai trò của tính ngẫu nhiên này trong phần chứng minh.\par
 \newtopic{4 · Kiến trúc GeoI-BQ}
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{12b}{Một điểm Q di chuyển qua ba khung}{Tùy chọn}
+\fulltitle{12b}{Một điểm truy vấn đi qua ba khung như thế nào?}{Tùy chọn}
 {\centering\includegraphics[width=.97\linewidth,height=47mm,keepaspectratio]{architecture_review/figures/track.pdf}\par}
 Nếu xét riêng điểm truy vấn Q thứ tư, chúng ta có thể thấy từ cùng một vị trí xuất phát, điểm này có thể đứng yên hoặc tiếp tục di chuyển trên mạng đường tùy theo phương án được lựa chọn.\par
 Toàn bộ ba vị trí tương ứng với ba khung này đã được quyết định ngay tại thời điểm lựa chọn đoạn truy vấn.\par
 \speechrule
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{13}{Truy hồi và xếp hạng địa điểm trên thiết bị}{8:55--9:10}
-\stagecue{Bấm 1}
-Sau khi lựa chọn được các điểm Q, thiết bị thực hiện truy vấn đồng thời cả sáu loại địa điểm tại mỗi tọa độ để tránh tiết lộ trực tiếp nhu cầu tìm kiếm thực sự của người dùng.\par
-\stagecue{Bấm 2}
-Thiết bị gộp kết quả vừa nhận với những địa điểm đã lưu và loại các mã trùng nhau. Trong ví dụ này, trạm 2 và trạm 5 xuất hiện nhiều lần. Sau khi gộp, ta còn sáu trạm khác nhau.\par
-\stagecue{Bấm 3}
-Các truy vấn vừa rồi xuất phát từ các điểm Q, nhưng người dùng lại muốn biết trạm nào thuận tiện cho chính mình. Thiết bị vẫn có GPS thật và biết người dùng đang tìm gì, nên có thể lọc và xếp hạng lại ngay trên máy. Trong ví dụ này, ta sắp xếp sáu trạm theo khoảng cách đến GPS thật.\par
-Điều kiện là những trạm người dùng cần đã có trong tập thu hồi. Xếp hạng lại không thể tìm thêm một trạm bị bỏ sót. Toàn bộ bước này diễn ra trên thiết bị, không gửi GPS hay nhu cầu riêng lên máy chủ. Ứng dụng trả danh sách đã sắp xếp. Chỉ khi tính Recall@5 em mới xét năm kết quả đầu.\par
+\fulltitle{13}{Máy chủ trả địa điểm, thiết bị xếp hạng theo GPS thật}{8:50--9:13}
+\stagecue{Bấm 1 --- Máy chủ nhận gì?}
+Ở bước thứ ba, thiết bị lần lượt gửi các khung Q trong đoạn đã chọn. Tại mỗi tọa độ, máy hỏi đồng thời cả sáu loại địa điểm. Chẳng hạn, dù người dùng chỉ cần một trạm sạc, gói gửi đi vẫn có cùng các loại địa điểm như khi họ tìm nhà hàng. Nhờ vậy, máy chủ không đọc được trực tiếp nhu cầu thật từ trường loại địa điểm.\par
+\stagecue{Bấm 2 --- Hợp nhất kết quả}
+Các địa điểm từ nhiều truy vấn có thể trùng nhau. Trong ví dụ này, mã trạm 2 và 5 đều xuất hiện hai lần. Thiết bị gộp kết quả, giữ một bản cho mỗi mã và lưu vào bộ nhớ của phiên. Ta còn sáu trạm khác nhau.\par
+\stagecue{Bấm 3 --- Dùng GPS thật ở đâu?}
+Mặc dù các truy vấn được gửi từ những điểm Q, thiết bị vẫn có GPS và biết người dùng đang muốn tìm gì. Vì vậy, em có thể dùng thông tin riêng này để lọc và xếp hạng danh sách ngay trên thiết bị. Trong ví dụ rút gọn, trạm 2 gần xe nhất nên được đưa lên đầu.\par
+Điều kiện là những địa điểm phù hợp phải có trong tập đã thu hồi. Xếp hạng lại không thể bổ sung một trạm bị bỏ sót. Ứng dụng trả cả danh sách phù hợp đã sắp xếp. Chỉ khi đánh giá Recall@5 em mới xét năm kết quả đầu.\par
 \newtopic{4 · Kiến trúc GeoI-BQ}
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{14}{Ba phút đầu của chuyến đi trong Bảng 3.1}{9:10--9:29}
-Để minh họa cách các thành phần phối hợp với nhau, đây là ba phút đầu tiên của một chuyến đi mô phỏng.\par
-\stagecue{Bấm 1--2}
-Ở thời điểm ban đầu, thiết bị tạo mốc Z và lựa chọn đoạn truy vấn đầu tiên. Hai lần gửi tiếp theo sử dụng các khung đã được lựa chọn trong đoạn này.\par
-\stagecue{Bấm 3}
-Tại giây thứ 60 và 120, thiết bị thực hiện cập nhật và tạo mốc Z mới.\par
-\stagecue{Bấm 4}
-Đến giây thứ 180, mặc dù quyết định giữ lại mốc Z cũ, thiết bị vẫn lựa chọn một đoạn truy vấn mới.\par
+\fulltitle{14}{Giữ mốc Z vẫn có thể chọn một đoạn Q mới}{9:13--9:26}
+\stagecue{Bấm 1 --- Bắt đầu chuyến đi}
+Đây là ba phút đầu của cùng chuyến mô phỏng. Bên trái là các điểm Q gửi đi. Bên phải là GPS và mốc Z trên thiết bị. Ở giây 0, thiết bị tạo mốc đầu tiên và lấy mẫu đoạn 10.\par
+\stagecue{Bấm 2 --- Gửi tiếp khung}
+Ở giây 20 và 40, thiết bị phát hai khung còn lại của đoạn 10. Lớp bảo vệ chưa đến lịch đọc GPS.\par
+\stagecue{Bấm 3 --- Đổi mốc}
+Ở giây 60 và 120, thiết bị đổi mốc và chọn hai đoạn mới, lần lượt là đoạn 48 và đoạn 2.\par
+\stagecue{Bấm 4 --- Giữ mốc nhưng đổi đoạn}
+Đến giây 180, thiết bị giữ mốc cũ nhưng vẫn chọn đoạn 19. Ta thấy rõ việc cập nhật mốc, chọn đoạn và gửi từng khung là ba quyết định khác nhau.\par
 \speechrule
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}
-\fulltitle{14a}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{9:29--9:45}
+\fulltitle{14a}{Hai bước lấy mẫu bảo vệ thông tin nào?}{9:26--9:45}
 {\centering\includegraphics[width=.97\linewidth,height=36mm,keepaspectratio]{architecture_review/figures/timeline.pdf}\par}
-Như vậy, trong kiến trúc GeoI-BQ, việc cập nhật mốc Z, lựa chọn đoạn truy vấn và gửi từng khung truy vấn là ba hoạt động khác nhau.\par
-Nhìn lại cả hành trình, REM và noisy reuse giới hạn việc sử dụng GPS thật. Belief giúp tận dụng những gì còn hữu ích trong lịch sử đã bảo vệ. Khi chọn đoạn Q, em giới hạn ảnh hưởng của belief lên truy vấn. Đến lúc trả kết quả, thiết bị lại có thể dùng GPS thật để xếp hạng các địa điểm đã thu hồi.\par
-Như vậy, GPS thật, lịch sử các mốc Z, belief và nhu cầu riêng đều ở lại thiết bị. Tuy nhiên, các truy vấn Q mà máy chủ nhìn thấy vẫn bắt nguồn từ GPS thật.\par
-Vậy làm thế nào để kiểm soát mức độ thông tin về quỹ đạo thật có thể bị tiết lộ qua cả chuỗi tương tác? Đây là câu hỏi em sẽ giải quyết trong phần phân tích toán học tiếp theo.\par
+Nếu nhìn lại toàn bộ kiến trúc, ta thấy GeoI-BQ kế thừa nguyên lý ngẫu nhiên hóa có kiểm soát của Geo-I ở hai giai đoạn. Giai đoạn thứ nhất là khi tạo và cập nhật mốc vị trí Z từ GPS thật. Giai đoạn thứ hai là khi lựa chọn đoạn truy vấn Q dựa trên belief.\par
+Ở giữa hai giai đoạn này, belief tận dụng thông tin vị trí còn lại sau quá trình bảo vệ để hỗ trợ chất lượng dịch vụ. Khi có phản hồi, thiết bị dùng GPS thật để xếp hạng lại những địa điểm đã thu hồi.\par
+Tuy nhiên, mặc dù thiết bị không gửi GPS thật trực tiếp lên máy chủ, các truy vấn Q vẫn bắt nguồn từ GPS. Vậy làm thế nào để giới hạn mức độ thông tin về quỹ đạo thật mà máy chủ có thể suy ra từ toàn bộ chuỗi tương tác này?\par
+Đây là mục tiêu của phần phân tích và chứng minh toán học mà em sẽ trình bày tiếp theo.\par
 \newtopic{5.1 · Ý tưởng và chiến lược chứng minh}
 \pdfbookmark[1]{5 · Phân tích và chứng minh toán học}{part14b}
 \fontsize{11.5}{15.3}\selectfont\setlength{\parskip}{4pt}

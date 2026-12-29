@@ -479,245 +479,227 @@ Dung lượng yêu cầu và phản hồi, kể cả các gói chèn thêm.\par}
 \visible<5->{\bridge{Cùng một bài toán suy luận cho mọi dạng truy vấn.}}
 \end{talkframe}
 
-\phase{2}{GeoI-BQ trên thiết bị người dùng}
-\begin{talkframe}{Ý tưởng và kiến trúc tổng thể của GeoI-BQ}
-\relax
-{\small \textbf{Ví dụ.} Người lái xe muốn tìm năm trạm sạc gần nhất.\par}
-\medskip
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\path[use as bounding box] (0,0) rectangle (14.25,3.99);
-% Separate the service example from the technical names introduced later.
-\only<1-2|handout:0>{
-\node[anchor=west,font=\small\bfseries,text=bk] at (0,3.55) {Hỏi từ đâu?};
-\node[methodstep] (one) at (1.76,2.72) {Một điểm đã làm nhiễu};
-\node[methodstep] (near) at (7.02,2.72) {Các trạm gần điểm đó};
-\draw[routeflow] (one)--(near);
-\node[font=\bodyvi,anchor=west,text=muted] at (9.2,2.72) {Có thể bỏ sót trạm gần xe.};
-\node[methodstep,draw=qcol,text=qcol] (many) at (1.76,1.30) {Nhiều vị trí truy vấn};
-\node[methodstep] (pool) at (7.02,1.30) {Danh sách trạm rộng hơn};
-\draw[routeflow,qcol] (many)--(pool);
-\visible<2->{
-\node[methodstep,draw=gps,text=gps] (local) at (12.08,1.30) {Xếp lại theo GPS thật};
-\draw[routeflow,gps] (pool)--(local);
-\node[font=\bodyvi\bfseries,text=gps] at (12.08,.47) {Trên thiết bị};}
-}
-\visible<3->{
-\draw[bk,line width=.8pt] (0,0) rectangle (10.33,3.99);
-\node[anchor=west,text=bk,font=\bfseries] at (.12,3.63) {Thiết bị người dùng};
-\node[methodstep,text=gps,draw=gps] (x) at (1.01,2.62) {GPS $x_t$};
-\node[methodstep,text=zcol,draw=zcol] (z) at (3.98,2.62) {Mốc $Z$};
-\draw[routeflow] (x)--node[above,font=\scriptsize]{Geo-I}(z);}
-\visible<4->{
-\node[methodstep] (b) at (6.28,2.62) {Belief $b$};
-\node[methodstep,text=qcol,draw=qcol] (q) at (8.86,2.62) {Đoạn $Q$};
-\draw[routeflow] (z)--(b);\draw[routeflow] (b)--(q);}
-\visible<5->{
-\draw[muted,line width=.65pt] (11.13,0) rectangle (14.25,3.99);
-\node[font=\bfseries] at (12.69,3.63) {Máy chủ LBS};
-\node[methodstep] (srv) at (12.69,1.86) {Tìm POI theo\\yêu cầu chung};
-\node[methodstep] (cache) at (8.86,.67) {Bộ nhớ POI};
-\draw[routeflow,qcol] (q.east)-|(srv.north);
-\node[font=\scriptsize,text=qcol] at (11.71,2.97) {Khung $Q$};
-\draw[routeflow] (srv.south)|-(cache.east);
-\node[font=\scriptsize] at (12.04,.94) {Phản hồi};}
-\visible<6->{
-\node[methodstep] (rank) at (4.77,.67) {Lọc và xếp hạng};
-\node[methodstep] (out) at (1.24,.67) {Danh sách};
-\draw[routeflow] (cache)--(rank);\draw[routeflow] (rank)--(out);
-\draw[routeflow,gps] (x.south)--(1.01,1.58)-|(3.99,1.04);
-\node[font=\bodyvi] (need) at (6.72,1.58) {Nhu cầu thật $\psi_t$};
-\draw[routeflow] (need.west)-|(5.36,1.04);}
-\end{tikzpicture}\par
-\raggedright
-\visible<5->{\bridge{Trong ba loại tọa độ, chỉ \packetq{} được gửi đi. GPS \gpsx{} và mốc \anchorz{} ở lại trên thiết bị.}}
-\end{talkframe}
-
-\begin{talkframe}{Từ GPS đến phân phối vị trí trên mạng đường}
-\only<2|handout:0>{\centering
-\includegraphics[width=.99\linewidth,height=.55\paperheight,keepaspectratio]{../architecture_review/figures/rem.pdf}\par
-\smallskip\bodyvi\accenttext{Bảng 3.1 · Mốc đầu cách GPS 123,49 m. Bảy trạng thái trùng tọa độ này, tổng xác suất 1,214\%.}\par
-{\smallmeta\color{muted}Mạng đường Bắc Kinh, © OpenStreetMap contributors. Phân phối REM lý tưởng.\par}}
-\only<1,3-|handout:1>{%
-\bodyvi
-\textbf{Trước khi đọc GPS,} máy kiểm tra lịch và ngân sách. Khi bỏ qua lần đọc, máy chỉ dự đoán.\par\medskip
-\begin{columns}[T,onlytextwidth]
-\column{.48\linewidth}
-\accenttext{1. REM chọn một mốc trên đường}\par
-Ví dụ ba vị trí, $u=0{,}01\,\mathrm m^{-1}$. Giả sử lần đầu lấy được mốc ở mét thứ 100.
-\par\smallskip
-\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\draw[linegray,line width=2.5pt] (.1,0)--(6.35,0);
-\foreach \x/\lab in {.55/{0 m},2.33/{100 m},5.89/{300 m}}{
-\fill[gps] (\x,0) circle (2pt);
-\node[below] at (\x,-.035) {\lab};}
-\draw[zcol,thick,fill=white] (2.33,0) circle (4pt);
-\fill[zcol] (2.33,0) circle (2pt);
-\node[above,text=zcol] at (2.33,.07) {$Z$};
-\end{tikzpicture}
-\mathvi{R_u(v\mid x)=\frac{e^{-u\,d(x,a_v)/2}}{\sum_{w\in V}e^{-u\,d(x,a_w)/2}}}
-\column{.48\linewidth}
-\begin{visibleenv}<3->
-\accenttext{2. Lần sau, giữ hay đổi mốc $h$?}
-\mathvi{Y=d(x_t,h)+\xi_t,\quad \xi_t\sim\mathrm{Lap}(0,1/u)}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\node (d) at (3.32,1.23) {So khoảng cách đã nhiễu với ngưỡng};
-\node[methodstep] (keep) at (1.56,0) {Giữ $h$ · tốn $u$};
-\node[methodstep] (fresh) at (5.04,0) {Lấy $Z$ mới · tốn $2u$};
-\draw[routeflow] (d.south) -| (keep.north);
-\draw[routeflow] (d.south) -| (fresh.north);
-\node[right,font=\smallmeta] at (1.58,.69) {$\le 200$ m};
-\node[right,font=\smallmeta] at (5.08,.69) {$>200$ m};
-\end{tikzpicture}
-\end{visibleenv}
-\end{columns}
-\smallskip
-\begin{visibleenv}<4->
-{\color{linegray}\hrule}\smallskip
-\accenttext{3. Belief · Xe có thể ở đâu?}\qquad Ví dụ ở lần lấy mốc đầu tiên, $Z=100$ m.\par
-\begin{columns}[c,onlytextwidth]
-\column{.46\linewidth}
-\mathvi{b^-_t(s)=\sum_r b_{t-1}(r)T_{\Delta t}(r,s)}
-\visible<5->{\mathvi{b_t(s)\propto b^-_t(s)\,\ell_t(Z_t\mid s,h)}}
-\column{.53\linewidth}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\smallmeta]
-\foreach \x/\lab in {2.65/{0 m},4.46/{100 m},6.27/{300 m}}
-\node at (\x,1.14) {\lab};
-\node[anchor=west] at (0,.70) {Trước};
-\visible<5->{\node[anchor=west] at (0,.16) {Sau khi có $Z$};}
-\foreach \x/\a/\b/\lab in {1.86/.50/.4554/{45,54},3.67/.30/.4175/{41,75},5.48/.20/.1271/{12,71}}{
-\fill[muted!18] (\x,.5) rectangle ++(3.16*\a,.39);
-\node at (\x+.79,.70) {\pgfmathparse{int(100*\a+.5)}\pgfmathresult\%};
-\visible<5->{\fill[gps!24] (\x,-.04) rectangle ++(3.16*\b,.39);
-\node[text=bk,font=\smallmeta\bfseries] at (\x+.79,.16) {\lab\%};}}
-\end{tikzpicture}
-\end{columns}
-\end{visibleenv}
-}
-\end{talkframe}
-\ifdefined\PresenterMode\else
-\picturestep{R}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Mốc Z có thể nằm ở đâu trên mạng đường?}{rem}{Mốc đầu cách GPS 123,49 m. Bảy trạng thái đường trùng tọa độ này, với tổng xác suất lý tưởng 1,214\%.}
+% Align the algorithm line to the same baseline on every reveal and example.
+\ifdefined\PresenterMode
+  \newenvironment{archframe}[1]{%
+    \frame{\frametitle{#1}\hypertarget{main-\theframenumber}{}\null}%
+    \begin{frame}[t,environment=archframe,noframenumbering]{#1}%
+  }{\end{frame}}
+\else
+  \newenvironment{archframe}[1]{%
+    \begin{frame}[t,environment=archframe]{#1}\hypertarget{main-\theframenumber}{}%
+  }{\end{frame}}
 \fi
-\picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Từ 890 ô vị trí đến 36 điểm chấm đoạn Q}{grid}{Mỗi chấm cam đại diện cho một ô 200 m. Máy cộng xác suất của các ô này vào điểm 18.}
-\picturestep{b}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Một mốc mới làm thay đổi ước lượng ra sao?}{heat}{Ô 505 chỉ còn 4,63\% sau dự đoán. Khi nhận mốc Z mới, xác suất của ô này tăng lên 28,49\%.}
-
-\begin{talkframe}{Chọn một đoạn Q cho ba lần gửi}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\node[anchor=west,align=left] at (0,.57) {\textbf{Một lần chọn đoạn}\\$A_a=(Q_a^{(0)},Q_a^{(1)},Q_a^{(2)})$};
-\draw[routeflow] (5.10,.54)--(14,.54);
-\foreach \x/\t in {6/0,9.2/20,12.4/40}{
- \node at (\x,.99) {\t{} giây};
- \fill[white] (\x-.91,.30) rectangle (\x+.91,.76);
- \foreach \k in {-2,...,2} \fill[qcol] (\x+.34*\k,.54) circle (2.5pt);
- \node[text=qcol] at (\x,.10) {5 tọa độ};
+% One data flow, reused on all architecture frames. 0 highlights all stages.
+\newcommand{\archflow}[1]{%
+\par\noindent\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.25,.93);
+\foreach \idx/\xx/\col/\name/\io in {
+  1/.34/zcol/{Bảo vệ vị trí}/{GPS thật $\rightarrow$ mốc $Z$},
+  2/5.10/qcol/{Lập kế hoạch truy vấn}/{Mốc $Z$ $\rightarrow$ belief $\rightarrow$ đoạn $Q$},
+  3/10.08/bk/{Truy hồi và xếp hạng}/{Khung $Q$ $\rightarrow$ POI $\rightarrow$ danh sách}}{
+  \colorlet{now}{muted!77}
+  \ifnum#1=0\colorlet{now}{\col}\fi
+  \ifnum#1=\idx\colorlet{now}{\col}\fi
+  \fill[now] (\xx,.49) circle (.26);
+  \node[white,font=\bodyvi\bfseries] at (\xx,.49) {\idx};
+  \node[anchor=west,inner sep=0pt,text=now,font=\bodyvi\bfseries] at (\xx+.43,.70) {\name};
+  \node[anchor=west,inner sep=0pt,text=now,font=\smallmeta] at (\xx+.43,.29) {\io};
+  \draw[now,line width=.7pt] (\xx-.31,.01)--(\xx+3.72,.01);
 }
-\end{tikzpicture}\par
-\raggedright
-\begin{columns}[T,onlytextwidth]
-\column{.48\linewidth}
-\begin{visibleenv}<2->
-\accenttext{Hai đoạn khả thi A và B}\par
-{\bodyvi Cùng mạng đường và lịch sử công khai.\par}
-\end{visibleenv}
-\begin{visibleenv}<3->
-{\bodyvi
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
-Vị trí giả định & 0 m & 100 m & 300 m\\\midrule
-\accenttext{Belief $b$} & 45,54\% & 41,75\% & 12,71\%\\
-Điểm $g_A$ & 0,9 & 0,6 & 0,2\\
-Điểm $g_B$ & 0,3 & 0,7 & 0,9\\\bottomrule
-\end{tabularx}\par}
-\mathvi{v_a=\sum_s b(s)\,g_a(s)}
-\end{visibleenv}
-\column{.48\linewidth}
-\begin{visibleenv}<3->
-\accenttext{Điểm truy hồi kỳ vọng}\par
-{\bodyvi A đạt $0{,}686$, B đạt $0{,}543$. Sau khi chuẩn hóa, $z_A=1$ và $z_B=0$.\par}
-\end{visibleenv}
-\begin{visibleenv}<4->
-\mathvi{p_a=w_a[1+\alpha_1(z_a-\mu)]}
+\foreach \xx in {4.16,9.03} \draw[routeflow,draw=muted!65] (\xx,.49)--++(.47,0);
+\end{tikzpicture}\par}
+\newcommand{\archfig}[6]{%
+  \begingroup\def\visualsuffix{#1}%
+  \phase{2}{#2}%
+  \begin{frame}[t,noframenumbering]{#3}
+    \centering\archflow{#4}\vspace{1mm}
+    \includegraphics[width=.99\linewidth,height=40mm,keepaspectratio]{../architecture_review/figures/#5.pdf}\par
+    \vspace{1mm}{\bodyvi #6\par}
+  \end{frame}
+  \endgroup}
+\newcommand{\mapcontext}{Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}
+\tikzset{operation/.style={draw=#1!75,fill=#1!5,text=#1,align=center,minimum height=.76cm,
+  inner xsep=4pt,inner ysep=2pt,font=\bodyvi},lane/.style={line width=2pt,draw=linegray!67}}
+\newcommand{\orange}[1]{\textcolor{zcol}{\textbf{#1}}}
+\newcommand{\greenq}[1]{\textcolor{qcol}{\textbf{#1}}}
+\phase{2}{Phương pháp đề xuất · GeoI-BQ}
+\begin{archframe}{GeoI-BQ giải quyết hai vấn đề nào?}
+\bodyvi
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\foreach \y/\labelx/\aa/\bb in {.72/Nền/50/50,0/{Sau điều chỉnh}/55/45}{
-\node[anchor=west,inner xsep=0pt] at (0,\y) {\labelx};
-\fill[qcol] (2.2,\y-.25) rectangle (2.2+.045*\aa,\y+.25);
-\fill[bk] (2.2+.045*\aa,\y-.25) rectangle (6.7,\y+.25);
-\node[white] at (2.2+.0225*\aa,\y) {A \aa\%};
-\node[white] at (6.7-.0225*\bb,\y) {B \bb\%};}
-\end{tikzpicture}\par
-{\bodyvi $\mu=\sum_a w_a z_a=0{,}5$, $\alpha_1=0{,}2$.\par}
-\end{visibleenv}
-\end{columns}
-\visible<4->{\bridge{Belief gán xác suất cho vị trí của xe. Tỷ lệ 55\% và 45\% áp dụng cho hai đoạn Q.}}
-\end{talkframe}
-\picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Ba cách bố trí năm điểm truy vấn}{segments}{Giây 60 có 52 đoạn khả thi. Đoạn 40 có điểm cao nhất. Vì sao máy vẫn có thể chọn đoạn 48?}
-\picturestep{b}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1 · © OpenStreetMap contributors}{Một điểm Q di chuyển qua ba khung}{track}{Cùng xuất phát ở giây 40, điểm Q4 có thể dừng lại hoặc tiếp tục di chuyển theo mạng đường.}
-
-\begin{talkframe}{Truy hồi và xếp hạng địa điểm trên thiết bị}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\node[methodstep,text=qcol,draw=qcol] (a) at (.93,.5) {5 điểm $Q$};
-\node[methodstep] (b) at (3.43,.5) {Máy chủ\\trả POI};
-\draw[routeflow] (a)--(b);
+\path[use as bounding box] (0,0) rectangle (14.25,3.22);
+% A schematic service example. The closest station changes with the origin.
+\draw[lane] (.12,2.27)--(3.22,2.27)--(4.24,1.24)--(6.58,1.24);
+\draw[lane] (.84,.76)--(.84,2.96) (2.70,.76)--(2.70,2.96) (4.68,.64)--(4.68,2.84)
+  (5.95,.64)--(5.95,2.84) (.12,.97)--(3.18,.97) (4.24,2.52)--(6.58,2.52);
+\draw[gps,line width=1.5pt] (.84,2.27)--(1.88,2.27);
+\draw[zcol,line width=1.5pt] (4.68,1.24)--(5.95,1.24);
+\foreach \x/\y/\cc/\name in {.84/2.27/gps/A,5.95/1.24/zcol/B}{
+ \fill[\cc] (\x-.14,\y-.14) rectangle (\x+.14,\y+.14);
+ \node[above=4pt,fill=white,inner sep=1pt,text=\cc] at (\x,\y) {Trạm \name};}
+\fill[gps] (1.88,2.27) circle(2.6pt);
+\node[below=3pt,text=gps] at (1.88,2.27) {Xe};
+\fill[zcol] (4.68,1.24)--++(.14,.14)--++(-.14,.14)--++(-.14,-.14)--cycle;
+\node[below=3pt,fill=white,inner sep=1pt,text=zcol] at (4.68,1.24) {Mốc $Z$};
+\node[anchor=west,inner sep=0pt] at (.06,.27) {Xe gần \textcolor{gps}{\textbf{trạm A}} hơn. Mốc $Z$ lại gần \orange{trạm B} hơn.};
+\node[anchor=north west,align=left,inner sep=0pt] at (7.22,3.05)
+ {\accenttext{Chất lượng dịch vụ}\\[2pt]
+ Nếu chỉ hỏi quanh điểm đã làm nhiễu,\\máy có thể bỏ sót trạm gần người dùng.};
 \visible<2->{
-\node[methodstep] (c) at (6,.5) {Gộp và\\loại trùng};
-\node[methodstep] (d) at (8.61,.5) {Bộ nhớ\\của phiên};
-\draw[routeflow] (b)--(c);\draw[routeflow] (c)--(d);}
-\visible<3->{
-\node[methodstep] (e) at (11.14,.5) {Lọc và\\xếp hạng};
-\node[methodstep] (f) at (13.55,.5) {Danh sách};
-\node[font=\bodyvi,text=gps] (g) at (11.14,1.65) {GPS thật và nhu cầu $\psi_t$};
-\draw[routeflow,gps] (g)--(e);
-\draw[routeflow] (d)--(e);\draw[routeflow] (e)--(f);}
+\node[anchor=north west,align=left,inner sep=0pt] at (7.22,1.56)
+ {\accenttext{Tính riêng tư của cả chuyến đi}\\[2pt]
+ Geo-I bảo vệ từng vị trí. Qua nhiều lần dùng\\GPS, mức tiết lộ vẫn có thể tích lũy.};}
 \end{tikzpicture}\par\medskip
-\raggedright\bodyvi
-\textbf{Mỗi khung} hỏi 6 loại địa điểm, tối đa 60 kết quả mỗi loại tại mỗi Q. Trần phản hồi là $5\times6\times60=1\,800$ lượt.\par
-\medskip
-\accenttext{Ví dụ rút gọn · Mã trạm càng nhỏ thì càng gần xe}\par
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
-\foreach \y/\lab/\ids/\stepnum in {1.36/{Hai phần phản hồi}/{6,2,3,5,2,7,8,5}/1,.68/{Gộp, chỉ giữ một bản}/{6,2,3,5,7,8}/2,0/{Xếp theo GPS thật}/{2,3,5,6,7,8}/3}{
-\visible<\stepnum->{
-\node[anchor=west] at (0,\y) {\lab};
-\foreach \id [count=\i from 0] in \ids {
-\node[minimum width=.7cm,minimum height=.48cm,draw=linegray] at (4.08+.78*\i,\y) {\id};
-\ifdim\y pt>1pt
-\ifnum\i>3
-\ifnum\id=2 \visible<2->{\node[fill=zcol!15,text=zcol,minimum width=.7cm,minimum height=.48cm] at (4.08+.78*\i,\y) {\bfseries\id};}\fi
-\ifnum\id=5 \visible<2->{\node[fill=zcol!15,text=zcol,minimum width=.7cm,minimum height=.48cm] at (4.08+.78*\i,\y) {\bfseries\id};}\fi
-\fi\fi
-\ifdim\y pt=0pt \node[fill=gps!12,text=bk,minimum width=.7cm,minimum height=.48cm] at (4.08+.78*\i,\y) {\bfseries\id};\fi}}}
-\draw[muted] (6.81,1.08)--(6.81,1.64);
-\visible<2->{\node[anchor=west,text=zcol] at (10.06,1.36) {Trạm 2 và 5 bị lặp.};
-\node[anchor=west] at (10.06,.68) {Còn 6 trạm khác nhau.};}
-\visible<3->{\node[anchor=west,text=bk] at (10.06,0) {Gần nhất đến xa nhất.};}
-\end{tikzpicture}\par\raggedright
-\visible<3->{\textbf{Thiết bị trả danh sách đã lọc và sắp xếp.} Chỉ khi đánh giá Recall@5 mới xét năm kết quả đầu.}
-\end{talkframe}
+\visible<2->{\par\smallskip{\color{linegray}\hrule}\medskip
+\textbf{Làm sao giới hạn mức tiết lộ trong cả phiên mà vẫn tìm được trạm thuận tiện cho xe?}\par}
+\end{archframe}
 
-\phase{2}{Mô phỏng SUMO trên mạng đường Bắc Kinh, © OpenStreetMap contributors}
-\begin{talkframe}{Ba phút đầu của chuyến đi trong Bảng 3.1}
-\centering
-\only<1|handout:0>{\includegraphics[page=1,width=.956\linewidth]{figure_walkthrough.pdf}}%
-\only<2|handout:0>{\includegraphics[page=2,width=.956\linewidth]{figure_walkthrough.pdf}}%
-\only<3|handout:0>{\includegraphics[page=3,width=.956\linewidth]{figure_walkthrough.pdf}}%
-\only<4-|handout:1>{\includegraphics[page=4,width=.956\linewidth]{figure_walkthrough.pdf}}%
-\par
-\vspace{.8mm}
-{\fontsize{8}{9.2}\selectfont\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begingroup
+\def\visualsuffix{a}
+\begin{frame}[t,noframenumbering]{Từ GPS trên thiết bị đến danh sách trạm sạc}
+\centering\archflow{0}\vspace{1.4mm}
+\input{architecture_flow.tex}
+\end{frame}
+\endgroup
+
+\phase{2}{Bước 1 · Mốc tham chiếu trên mạng đường}
+\begin{archframe}{Khi nào thiết bị tạo mốc mới hoặc giữ mốc cũ?}
+\centering\archflow{1}\vspace{1.4mm}
+\only<2|handout:0>{%
+\includegraphics[width=.99\linewidth,height=37mm,keepaspectratio]{../architecture_review/figures/rem.pdf}\par
+{\bodyvi\orange{66.189 trạng thái đường.} Ở giây 0, xác suất mốc nằm trong bán kính 500 m là 66,1\%.\par}
+{\smallmeta\color{muted}Chuyến mô phỏng ở Bảng 3.1 · Màu biểu thị tổng xác suất tại mỗi tọa độ · © OpenStreetMap contributors\par}}
+\only<1,3-|handout:1>{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.25,4.32);
+\node[anchor=west,inner sep=0pt] at (.06,4.06) {\orange{Lần đầu · REM}\quad Mốc gần GPS có trọng số cao hơn. Các mốc xa vẫn có thể được chọn.};
+\node[operation=gps,minimum width=1.95cm] (x) at (1.04,3.14) {GPS thật\\ở 0 m};
+\draw[routeflow] (x.east)--(2.69,3.14);
+\draw[lane] (2.92,3.14)--(9.54,3.14);
+\foreach \xx/\dd/\pct/\rr in {3.40/0/54{,}65/.22,5.33/100/33{,}15/.17,9.19/300/12{,}20/.105}{
+  \fill[zcol] (\xx,3.14) circle (\rr);
+  \node[anchor=south,inner sep=0pt] at (\xx,3.41) {\pct\%};
+  \node[anchor=north,inner sep=0pt] at (\xx,2.86) {\dd{} m};}
+\draw[routeflow] (9.75,3.14)--node[above,font=\smallmeta]{Lấy mẫu}(11.40,3.14);
+\node[operation=zcol,minimum width=2.60cm] at (12.80,3.14) {Ví dụ lấy được\\\textbf{mốc $Z$ ở 100 m}};
+\visible<3->{
+\draw[linegray!80] (.06,2.46)--(14.12,2.46);
+\node[anchor=west,inner sep=0pt] at (.06,2.12) {\orange{Những lần sau · Noisy reuse}\quad Giữ mốc còn phù hợp giúp tránh đổi mốc khi xe gần như đứng yên.};
+\node[operation=muted] (dist) at (1.58,1.19) {Khoảng cách từ\\GPS đến mốc cũ};
+\node[operation=zcol] (noise) at (5.01,1.19) {Cộng nhiễu\\Laplace};
+\node[operation=zcol] (test) at (8.28,1.19) {Có vượt\\200 m?};
+\draw[routeflow] (dist)--(noise);\draw[routeflow] (noise)--(test);
+\draw[routeflow] (test.east)--(9.94,1.19)|-(11.38,1.59);
+\draw[routeflow] (9.94,1.19)|-(11.38,.78);
+\node[font=\smallmeta] at (10.59,1.80) {Có};
+\node[font=\smallmeta] at (10.59,1.00) {Không};
+\node[anchor=west,text=zcol,inner sep=0pt] at (11.53,1.59) {\textbf{REM tạo mốc mới}};
+\node[anchor=west,text=zcol,inner sep=0pt] at (11.53,.78) {\textbf{Giữ mốc cũ}};}
+\visible<4->{\node[anchor=west,inner sep=0pt] at (.06,.17) {\orange{Ngân sách chung cho cả phiên.} Nếu chưa đến lịch hoặc thiếu ngân sách, máy chỉ dự đoán.};}
+\end{tikzpicture}\par}
+\end{archframe}
+\ifdefined\PresenterMode\else
+\archfig{R}{\mapcontext}{Mốc Z có thể cách GPS bao xa?}{1}{rem}{\orange{66.189 trạng thái đường.} Ở giây 0, xác suất mốc nằm trong bán kính 500 m là 66,1\%.}
+\fi
+\archfig{a}{\mapcontext}{Biết mốc Z, xe có thể ở đâu?}{2}{grid}{\greenq{Belief $b$} là phân phối xác suất vị trí xe trên 890 ô cạnh 200 m.\\Khi chấm điểm truy vấn, máy gộp xác suất về 36 điểm đại diện.}
+\archfig{b}{\mapcontext}{Belief thay đổi thế nào khi xe di chuyển?}{2}{heat}{\greenq{Lọc Bayes.} Máy dự đoán từ chuyển động, rồi cập nhật bằng mốc mới.\\Ở ô 505, xác suất tăng từ 4,63\% lên 28,49\% mà không cần đọc lại GPS.}
+
+\phase{2}{Bước 2 · Ví dụ tính tay với hai đoạn A và B}
+\begin{archframe}{Từ ước lượng vị trí đến quyết định chọn đoạn Q}
+\centering\archflow{2}\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.23,4.46);
+\node[anchor=west,inner sep=0pt,align=left] at (.03,3.90)
+ {\greenq{Mạng đường và lịch sử truy vấn}\\Chỉ giữ những đoạn có thể đi tiếp trên đường.};
+\draw[routeflow] (6.19,3.88)--(14.05,3.88);
+\foreach \xx/\t in {7.22/0,10.06/20,12.89/40}{
+ \node[font=\smallmeta] at (\xx,4.28) {\t{} giây};
+ \fill[white] (\xx-.94,3.75) rectangle (\xx+.94,4.01);
+ \foreach \k in {-2,...,2} \fill[qcol] (\xx+.34*\k,3.88) circle(2.4pt);}
+\node[font=\smallmeta,text=muted] at (10.06,3.50) {Một lần chọn đoạn, ba lần gửi, năm tọa độ mỗi lần};
+\draw[linegray!85] (.03,3.20)--(14.10,3.20);
+\visible<2->{
+\node[anchor=west,inner sep=0pt] at (.03,2.88) {\greenq{Belief $b$} cho biết xe có thể ở đâu.};
+\node[anchor=west,inner sep=0pt] at (.03,1.72) {%
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lrrr@{}}
+ Vị trí & 0 m & 100 m & 300 m\\
+ \greenq{Xác suất} & \greenq{45,54\%} & \greenq{41,75\%} & \greenq{12,71\%}\\
+ Điểm A & 0,9 & 0,6 & 0,2\\
+ Điểm B & 0,3 & 0,7 & 0,9
+\end{tabular}};
+\node[anchor=west,inner sep=0pt] at (.03,.33)
+ {Điểm kỳ vọng\quad\greenq{A 0,686}\qquad B 0,543};}
+\visible<3->{
+\draw[linegray!85] (6.68,.13)--(6.68,2.98);
+\node[anchor=north west,inner sep=0pt,align=left] at (7.06,3.00)
+ {\greenq{Nếu luôn chọn đoạn tốt nhất,}\\một thay đổi nhỏ của belief có thể làm\\quyết định chuyển hẳn từ A sang B.};}
+\visible<4->{
+\foreach \yy/\lab/\aa/\bb in {1.49/Nền/50/50,.88/Điều chỉnh/55/45}{
+\node[anchor=west,inner sep=0pt] at (7.06,\yy) {\lab};
+\fill[qcol] (9.07,\yy-.235) rectangle (9.07+.05*\aa,\yy+.235);
+\fill[bk] (9.07+.05*\aa,\yy-.235) rectangle (14.07,\yy+.235);
+\node[white] at (9.07+.025*\aa,\yy) {A \aa\%};
+\node[white] at (14.07-.025*\bb,\yy) {B \bb\%};}
+\node[anchor=west,inner sep=0pt] at (7.06,.24) {\greenq{Query Kernel} lấy mẫu theo xác suất đã điều chỉnh.};}
+\end{tikzpicture}
+\end{archframe}
+\archfig{a}{\mapcontext}{Ở giây 60, máy chọn đoạn nào trong 52 phương án?}{2}{segments}{Đoạn 40 có điểm cao nhất. Máy lấy mẫu được \greenq{đoạn 48}, thu thêm 17 POI sau ba lần gửi.}
+\archfig{b}{\mapcontext}{Một điểm truy vấn đi qua ba khung như thế nào?}{2}{track}{Từ cùng vị trí ở giây 40, điểm $Q_4$ có thể dừng hoặc đi tiếp.\\Với \greenq{đoạn 48}, máy chọn sẵn cả ba vị trí cho giây 60, 80 và 100.}
+\phase{2}{Bước 3 · Ví dụ tìm trạm sạc}
+\begin{archframe}{Máy chủ trả địa điểm, thiết bị xếp hạng theo GPS thật}
+\centering\archflow{3}\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (14.25,4.47);
+\node[operation=qcol] (q) at (.93,3.38) {Khung $Q$\\5 tọa độ};
+\node[operation=muted] (lbs) at (3.90,3.38) {Máy chủ LBS\\trả POI};
+\draw[routeflow] (q)--(lbs);
+\node[anchor=west,inner sep=0pt] at (.05,4.23) {\greenq{Hỏi 6 loại POI tại mỗi tọa độ}};
+\visible<2->{
+\node[operation=bk] (cache) at (7.05,3.38) {Gộp, loại trùng\\và lưu bộ nhớ};
+\draw[routeflow] (lbs)--(cache);}
+\visible<3->{
+\node[operation=bk] (rank) at (10.56,3.38) {Lọc và\\xếp hạng};
+\node[operation=bk] (out) at (13.23,3.38) {Danh sách\\cho người dùng};
+\draw[routeflow] (cache)--(rank);\draw[routeflow] (rank)--(out);
+\node[anchor=west,inner sep=0pt,text=bk] at (7.62,4.31) {\textbf{Trên thiết bị}\quad GPS thật và nhu cầu riêng};
+\draw[routeflow,draw=bk] (10.56,4.13)--(rank);}
+\draw[linegray] (.05,2.72)--(14.08,2.72);
+\node[anchor=west,inner sep=0pt] at (.04,2.38) {Ví dụ rút gọn với các trạm sạc. Mã càng nhỏ thì trạm càng gần xe.};
+\foreach \yy/\lab/\ids/\seq in {1.76/{Hai phần phản hồi}/{6,2,3,5,2,7,8,5}/1,1.08/{Gộp các mã trạm}/{6,2,3,5,7,8}/2,.40/{Xếp theo GPS thật}/{2,3,5,6,7,8}/3}{
+\visible<\seq->{
+\node[anchor=west,inner sep=0pt] at (.04,\yy) {\lab};
+\foreach \id [count=\k from 0] in \ids{
+\colorlet{tone}{white}
+\ifnum\seq=3\colorlet{tone}{gps!12}\fi
+\node[minimum width=.71cm,minimum height=.51cm,draw=linegray,fill=tone] at (3.73+.78*\k,\yy) {\id};
+\ifnum\seq=1\ifnum\k>3
+\ifnum\id<6\visible<2->{\node[minimum width=.71cm,minimum height=.51cm,fill=zcol!15,text=zcol] at (3.73+.78*\k,\yy) {\bfseries\id};}\fi
+\fi\fi}}}
+\draw[muted] (6.46,1.48)--(6.46,2.04);
+\visible<2->{\node[anchor=west,text=zcol] at (9.92,1.76) {Trạm 2 và 5 bị lặp.};
+\node[anchor=west] at (9.92,1.08) {Còn 6 trạm khác nhau.};}
+\visible<3->{\node[anchor=west,text=bk] at (9.92,.40) {\textbf{Trạm 2 gần xe nhất.}};}
+\end{tikzpicture}
+\end{archframe}
+
+\phase{2}{Ba bước trên một chuyến đi · Bảng 3.1 · © OpenStreetMap contributors}
+\begin{archframe}{Giữ mốc Z vẫn có thể chọn một đoạn Q mới}
+\centering\archflow{0}\vspace{1.7mm}
+\only<1|handout:0>{\includegraphics[page=1,width=.90\linewidth]{figure_walkthrough.pdf}}%
+\only<2|handout:0>{\includegraphics[page=2,width=.90\linewidth]{figure_walkthrough.pdf}}%
+\only<3|handout:0>{\includegraphics[page=3,width=.90\linewidth]{figure_walkthrough.pdf}}%
+\only<4-|handout:1>{\includegraphics[page=4,width=.90\linewidth]{figure_walkthrough.pdf}}%
+\par\smallskip
+{\bodyvi\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}\toprule
 Thời điểm (giây)&0&\visible<2->{20}&\visible<2->{40}&\visible<3->{60}&\visible<3->{120}&\visible<4->{180}\\\midrule
-Lớp bảo vệ GPS&Tạo \anchorz&\visible<2->{Không đọc}&\visible<2->{Không đọc}&\visible<3->{Tạo \anchorz}&\visible<3->{Tạo \anchorz}&\visible<4->{\textbf{Giữ \anchorz}}\\
-Belief&Cập nhật&\visible<2->{Dự đoán}&\visible<2->{Dự đoán}&\visible<3->{Cập nhật}&\visible<3->{Cập nhật}&\visible<4->{Cập nhật}\\
-Đoạn truy vấn&$A_1$&\visible<2->{$A_1$}&\visible<2->{$A_1$}&\visible<3->{$A_2$}&\visible<3->{$A_3$}&\visible<4->{\textcolor{qcol}{$A_4$}}\\
-Đơn vị Geo-I tích lũy&1&\visible<2->{1}&\visible<2->{1}&\visible<3->{3}&\visible<3->{5}&\visible<4->{6}\\
-POI trong bộ nhớ&381&\visible<2->{381}&\visible<2->{381}&\visible<3->{385}&\visible<3->{402}&\visible<4->{407}\\\bottomrule
+\orange{Cập nhật mốc}&Tạo&\visible<2->{Không đọc}&\visible<2->{Không đọc}&\visible<3->{Đổi}&\visible<3->{Đổi}&\visible<4->{\orange{Giữ}}\\
+\greenq{Đoạn đã chọn}&10&\visible<2->{10}&\visible<2->{10}&\visible<3->{48}&\visible<3->{2}&\visible<4->{\greenq{19}}\\
+\accenttext{POI trong bộ nhớ}&381&\visible<2->{381}&\visible<2->{381}&\visible<3->{385}&\visible<3->{402}&\visible<4->{407}\\\bottomrule
 \end{tabularx}\par}
-\visible<4->{\par\smallskip{\bodyvi\bfseries Ở giây 180, thiết bị giữ mốc cũ và chọn đoạn mới. Chi phí Geo-I tích lũy là $6u=0{,}06\,\mathrm{m}^{-1}$.\par}}
-\end{talkframe}
-\picturestep{a}{Kiến trúc · Chuyến mô phỏng ở Bảng 3.1}{Khi nào máy đổi mốc, chọn đoạn và gửi khung?}{timeline}{Giây 180, máy giữ Z, chọn đoạn 19 và gửi khung đầu. Bộ nhớ vẫn có 407 địa điểm.}
+\end{archframe}
+\archfig{a}{Từ kiến trúc đến bảo đảm riêng tư · Bảng 3.1}{Hai bước lấy mẫu bảo vệ thông tin nào?}{0}{timeline}{Thiết bị lấy mẫu \orange{mốc $Z$}, rồi dùng belief để lấy mẫu \greenq{đoạn $Q$}.\\\accenttext{Máy chủ có thể suy ra bao nhiêu về quỹ đạo từ cả chuỗi tương tác?}}
 
 \begingroup
 \phase{3}{Tính riêng tư · Hai điểm kiểm soát trong GeoI-BQ}

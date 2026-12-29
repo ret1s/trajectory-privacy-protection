@@ -1,0 +1,33 @@
+% The same flow is printed in the slide deck and the rehearsal notes.
+\begingroup
+\definecolor{inputcol}{HTML}{BB5100}
+\definecolor{plancol}{HTML}{00766B}
+\definecolor{localcol}{HTML}{073D81}
+\definecolor{pathcol}{HTML}{495760}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{11}\selectfont,
+  work/.style={draw=#1!80,fill=#1!5,text=#1,align=center,minimum height=.80cm,inner sep=3pt},
+  way/.style={->,>=stealth,line width=.9pt,draw=#1},
+  labelway/.style={font=\sffamily\fontsize{8}{10}\selectfont,fill=white,inner sep=1.4pt,text=#1}]
+\path[use as bounding box] (0,0) rectangle (14.25,4.48);
+\draw[localcol!65,thick] (.05,.15) rectangle (10.82,4.26);
+\draw[pathcol!70,thick] (11.49,.15) rectangle (14.15,4.26);
+\node[anchor=west,fill=white,text=localcol] at (.25,4.26) {\textbf{Thiết bị người dùng}};
+\node[fill=white,text=pathcol] at (12.82,4.26) {\textbf{Máy chủ LBS}};
+\node[work=inputcol] (gps) at (1.05,3.13) {GPS thật};
+\node[work=inputcol] (rem) at (3.38,3.13) {Tạo hoặc\\giữ mốc};
+\node[work=plancol] (b) at (6.23,3.13) {Ước lượng\\vị trí xe};
+\node[work=plancol] (q) at (9.13,3.13) {Chọn đoạn\\truy vấn};
+\node[work=pathcol] (server) at (12.82,2.12) {Tìm POI theo\\từng tọa độ};
+\draw[way=inputcol] (gps)--(rem);
+\draw[way=inputcol] (rem)--node[labelway=inputcol] {$Z$}(b);
+\draw[way=plancol] (b)--node[labelway=plancol] {$b$}(q);
+\draw[way=plancol] (q.east)--node[labelway=plancol] {Khung $Q$}(12.82,3.13)--(server.north);
+\node[work=localcol] (cache) at (9.13,1.00) {Gộp và lưu\\địa điểm};
+\node[work=localcol] (rank) at (5.62,1.00) {Lọc và xếp hạng};
+\node[work=localcol] (out) at (1.75,1.00) {Danh sách trạm sạc};
+\draw[way=localcol] (server.south)--(12.82,1.00)--node[labelway=localcol] {Phản hồi}(cache.east);
+\draw[way=localcol] (cache)--(rank);
+\draw[way=localcol] (rank)--(out);
+\draw[way=localcol] (gps.south)--(1.05,2.02)--node[labelway=localcol]{GPS thật và nhu cầu riêng}(5.62,2.02)--(rank.north);
+\end{tikzpicture}
+\endgroup
