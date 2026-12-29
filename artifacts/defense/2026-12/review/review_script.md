@@ -2,7 +2,7 @@
 
 ## Bài toán và hướng tiếp cận · Slide 1–4
 
-Mục tiêu 12 phút, chưa tính lời chào và trao đổi. Mỗi slide sau trang bìa mở bằng tiêu đề. Mỗi lần bấm hiện một ý theo thứ tự dòng màu xanh. Từ trang 5 là lời trình bày đầy đủ.
+Mục tiêu 11 phút 25 giây, chưa tính lời chào và trao đổi. Mỗi slide sau trang bìa mở bằng tiêu đề. Mỗi lần bấm hiện một ý theo thứ tự dòng màu xanh. Từ trang 5 là lời trình bày đầy đủ.
 
 Dạ, em chào thầy ạ. Do nội dung luận văn của em tương đối dài, nên hôm nay em xin phép trình bày tổng quan trong khoảng 10 đến 12 phút, tập trung vào ý tưởng của phương pháp đề xuất, cơ sở toán học và những kết quả thực nghiệm chính. Một số nội dung chi tiết về công thức và quá trình chứng minh em xin phép lược qua. Trong quá trình trình bày, nếu có phần nào cần làm rõ thì thầy cứ ngắt lời em để mình trao đổi thêm ạ.
 
@@ -80,7 +80,7 @@ Thiết bị hỏi cùng sáu loại địa điểm ở mỗi tọa độ, rồi
 
 30 giây  ·  Presenter trang 29–32
 
-## Bảo đảm và thiết kế thực nghiệm · Slide 10–13
+## Bảo đảm riêng tư và thiết kế thực nghiệm · Slide 10–12
 
 Tập slide 10 và 11 trong 3 phút theo lời ngắn bên dưới. Khi cần giải thích sâu hơn, xem trang 10–11 và sáu câu hỏi ở trang 12.
 
@@ -108,63 +108,55 @@ Giả sử ban đầu máy chủ chỉ cân nhắc hai đường A và B, mỗi 
 
 80 giây  ·  Presenter trang 37–41
 
-### 12. Giới hạn của bảo đảm chất lượng (7:40 – 8:15)
-
-*Điểm lập kế hoạch → bộ nhớ → so với cách chọn theo phân phối nền.*
-
-Với cùng lịch sử, dùng belief không làm giảm điểm lập kế hoạch kỳ vọng, nhưng điểm này dựa trên vị trí ước lượng. Khi giữ nguyên vị trí, nhu cầu và quy tắc xếp hạng, bổ sung địa điểm hợp lệ không làm giảm Recall. Trong cấu hình này, chênh lệch chất lượng kỳ vọng cả phiên so với cách chọn theo phân phối nền tương ứng dưới 5,53 điểm phần trăm. Vậy tại GPS thật, kết quả ra sao?
-
-35 giây  ·  Presenter trang 42–45
-
-### 13. Thiết kế đối chiếu (8:15 – 8:50)
+### 12. Thiết kế đối chiếu (7:40 – 8:15)
 
 *Mô phỏng → sáu phương pháp → chia nhóm → 120 lượt, 20 nhóm kiểm tra.*
 
 Em mô phỏng 384 chuyến trên mạng đường Bắc Kinh với 418 địa điểm và so GeoI-BQ với GPS thật, REM-Z cùng ba bản điều chỉnh từ nghiên cứu trước. Em tách nhóm tuyến để huấn luyện, chọn bộ suy luận và kiểm tra. Mỗi phương pháp có 120 lượt kiểm tra nhưng chỉ có 20 nhóm tuyến, nên em lấy mẫu lại theo nhóm 10.000 lần để tính khoảng tin cậy.
 
-35 giây  ·  Presenter trang 46–50
+35 giây  ·  Presenter trang 42–46
 
-## Kết quả và kết luận · Slide 14–18
+## Kết quả và kết luận · Slide 13–17
 
-### 14. Một gói và cả phiên (8:50 – 9:45)
+### 13. Một gói và cả phiên (8:15 – 9:10)
 
 *Giữ nguyên thời điểm → Fake-query → REM-Z và GeoI-BQ → phút cuối và hai đầu.*
 
 Ở S1 và S3 em giữ nguyên thời điểm cần định vị, chỉ thay đổi lượng thông tin quan sát được. Với Fake-query, xem cả phiên làm tỷ lệ trúng trong 100 mét tăng từ khoảng 53% lên gần 99%, còn sai số giảm từ hơn 1,2 kilômét xuống 13 mét. Với GeoI-BQ, tỷ lệ trúng ở cả hai tình huống là 0,188%, trong khi gửi trực tiếp mốc REM-Z là khoảng 18,5%. Khi suy luận vị trí trung bình phút cuối, điểm đầu và điểm cuối, REM-Z lần lượt cho tỷ lệ trúng 37,5%, gần 6% và 35%, còn các bộ suy luận đã thử trên GeoI-BQ không trúng lượt nào.
 
-55 giây  ·  Presenter trang 51–55
+55 giây  ·  Presenter trang 47–51
 
-### 15. Khi nào dự đoán sai mới có ý nghĩa? (9:45 – 10:20)
+### 14. Khi nào dự đoán sai mới có ý nghĩa? (9:10 – 9:45)
 
 *Lướt S4 → trước khi rẽ → sau khi có tín hiệu → S7 và giới hạn ở S8.*
 
 Trước khi rẽ, ngay cả GPS thật cũng chỉ giúp đoán đúng một nửa, nên riêng S5 chưa cho thấy tác dụng bảo vệ. Sau khi có tín hiệu rẽ ở S6, GPS thật phân biệt đúng hai đích trong mọi lượt, còn GeoI-BQ cho kết quả gần 51%. Nếu người đi cùng ở đúng vị trí và chia sẻ GPS thật thì kênh đó vẫn có thể làm lộ vị trí.
 
-35 giây  ·  Presenter trang 56–60
+35 giây  ·  Presenter trang 52–56
 
-### 16. Chất lượng và chi phí (10:20 – 10:50)
+### 15. Chất lượng và chi phí (9:45 – 10:15)
 
 *Recall → so độ dài các thanh → cùng số gói nhưng khác số tọa độ.*
 
 GeoI-BQ đạt Recall trung bình khoảng 99,6% trên bốn nhu cầu, thấp hơn ba bản điều chỉnh khoảng 0,4 điểm phần trăm. Chi phí dễ thấy nhất là số tọa độ gửi đi. Trong 600 giây, GeoI-BQ và REM-Z cùng gửi 31 gói nhưng GeoI-BQ gửi tổng cộng 155 tọa độ, gấp năm lần REM-Z.
 
-30 giây  ·  Presenter trang 61–64
+30 giây  ·  Presenter trang 57–60
 
-### 17. Vì sao Recall cao? (10:50 – 11:30)
+### 16. Vì sao Recall cao? (10:15 – 10:55)
 
 *Bộ nhớ → độ sâu phản hồi → belief → độ phủ của danh mục.*
 
-Dùng bộ nhớ cả phiên giúp Recall tăng khoảng 2,8 điểm phần trăm, còn tăng số địa điểm trả về từ 30 lên 60 mỗi loại tại mỗi tọa độ giúp tăng hơn 5 điểm. Điều đáng chú ý là khi bỏ ảnh hưởng của belief, Recall lại cao hơn 0,116 điểm phần trăm. Điều này phù hợp với phân tích trước vì điểm lập kế hoạch chỉ dựa trên vị trí ước lượng. Ngay gói đầu, thiết bị đã nhận gần 91% danh mục, nên có thể không còn nhiều dư địa cho việc chọn truy vấn thích nghi.
+Dùng bộ nhớ cả phiên giúp Recall tăng khoảng 2,8 điểm phần trăm, còn tăng số địa điểm trả về từ 30 lên 60 mỗi loại tại mỗi tọa độ giúp tăng hơn 5 điểm. Điều đáng chú ý là khi bỏ ảnh hưởng của belief, Recall lại cao hơn 0,116 điểm phần trăm. Ngay gói đầu, thiết bị đã nhận gần 91% danh mục, nên có thể không còn nhiều dư địa cho việc chọn truy vấn thích nghi.
 
-40 giây  ·  Presenter trang 65–69
+40 giây  ·  Presenter trang 61–65
 
-### 18. Kết luận (11:30 – 12:00)
+### 17. Kết luận (10:55 – 11:25)
 
 *Giới hạn → hai đóng góp → kết quả chính.*
 
 Em muốn kiểm tra thêm trên dữ liệu thực, danh mục thay đổi và chuyến đi dài sau khi hết ngân sách GPS. Hai đóng góp chính là khung đánh giá chung và cách giới hạn mức tiết lộ cho cả phiên. Trong mô phỏng, GeoI-BQ giữ Recall cao với chi phí truy vấn tăng so với REM-Z.
 
-30 giây  ·  Presenter trang 70–72
+30 giây  ·  Presenter trang 66–68
 
 ## Bản đầy đủ để diễn giải thêm
 
@@ -374,21 +366,7 @@ Cả hai cận đều giới hạn cùng một tỷ số xác suất. Tỷ số 
 
 Với đúng hai giả thuyết ban đầu 50/50, tỷ lệ cược hậu nghiệm tối đa xấp xỉ 2,437372 trên 1, tương ứng khoảng 70,91% và 29,09%. Nếu xác suất ban đầu khác, cận hậu nghiệm cũng thay đổi.
 
-### 12. Giới hạn của bảo đảm chất lượng
-
-Bên cạnh tính riêng tư, em cũng phân tích chất lượng dịch vụ về mặt toán học và thu được ba kết quả chính.
-
-Thứ nhất, việc sử dụng belief để điều chỉnh xác suất truy vấn luôn duy trì hoặc cải thiện kỳ vọng của điểm lập kế hoạch. Tuy nhiên, do điểm này được tính dựa trên vị trí ước lượng, nó chưa chắc đã phản ánh chính xác chất lượng dịch vụ tại GPS thật.
-
-Đây là một kết quả khá quan trọng khi em phân tích thực nghiệm ở phần sau.
-
-Thứ hai, tại cùng vị trí và nhu cầu tìm kiếm, việc mở rộng bộ nhớ địa điểm sẽ duy trì hoặc cải thiện Recall nếu dữ liệu còn hiệu lực và được xếp hạng nhất quán.
-
-Thứ ba, mức chênh lệch tuyệt đối về chất lượng kỳ vọng giữa phương pháp sử dụng belief và phương án chỉ sử dụng phân phối nền công khai được giới hạn dưới **5,53 điểm phần trăm** với cấu hình hiện tại.
-
-Để đánh giá chất lượng thực tế và những chi phí phải đánh đổi, em tiếp tục thực hiện các thí nghiệm đối chiếu.
-
-### 13. Thiết kế đối chiếu
+### 12. Thiết kế đối chiếu
 
 Em sử dụng SUMO mô phỏng 384 chuyến đi trên mạng đường Bắc Kinh, với hơn 66 nghìn trạng thái đường và 418 địa điểm thuộc sáu loại khác nhau.
 
@@ -398,7 +376,7 @@ Dữ liệu được phân chia theo nhóm tuyến để phục vụ huấn luy�
 
 Mỗi phương pháp được đánh giá trên 120 lượt chạy, đồng thời sử dụng Cluster Bootstrap với 10 nghìn lần lấy mẫu lại theo nhóm tuyến để ước lượng khoảng tin cậy 95%.
 
-### 14. Một gói và cả phiên
+### 13. Một gói và cả phiên
 
 Trong phần thực nghiệm, em tập trung vào năm kịch bản liên quan trực tiếp đến khả năng suy luận vị trí và quỹ đạo của người dùng.
 
@@ -420,7 +398,7 @@ Tiếp theo, đối với ba kịch bản S2, S9 và S10, tương ứng với vi
 
 Trong khi đó, với GeoI-BQ, các bộ suy luận được đánh giá không ghi nhận lần định vị thành công nào trên tập kiểm thử ở cả ba kịch bản này.
 
-### 15. Khi nào dự đoán sai mới có ý nghĩa?
+### 14. Khi nào dự đoán sai mới có ý nghĩa?
 
 Ngoài năm kịch bản chính, em cũng thực hiện một số thí nghiệm mở rộng về khả năng liên kết hành trình, dự đoán chuyển động và khai thác thông tin tương quan.
 
@@ -444,7 +422,7 @@ Ngoài ra, kết quả S8 cũng cho thấy thông tin GPS thật từ người �
 
 - **S8:** GPS thật của người đồng hành có thể làm Hit100 đạt 100% khi hai người trùng vị trí.
 
-### 16. Chất lượng và chi phí
+### 15. Chất lượng và chi phí
 
 Sau khi đánh giá tính riêng tư, câu hỏi tiếp theo là người dùng phải đánh đổi điều gì để đạt được mức độ bảo vệ như vậy.
 
@@ -454,7 +432,7 @@ Tuy nhiên, trong một phiên 600 giây, phương pháp sử dụng 155 lượt
 
 Như vậy, trong điều kiện thực nghiệm hiện tại, sự đánh đổi đáng chú ý nhất so với REM-Z nằm ở chi phí truy vấn, trong khi chất lượng dịch vụ vẫn được duy trì ở mức cao.
 
-### 17. Vì sao Recall cao?
+### 16. Vì sao Recall cao?
 
 Một câu hỏi mà em đặc biệt quan tâm là tại sao GeoI-BQ có thể đạt Recall cao như vậy và từng thành phần trong kiến trúc thực sự đóng góp bao nhiêu.
 
@@ -466,15 +444,15 @@ Thứ hai, việc tăng số lượng địa điểm được trả về từ 30
 
 Thứ ba, một kết quả khá thú vị là khi loại bỏ hoàn toàn ảnh hưởng của belief lên quyết định lựa chọn Q, phương án Public-base lại đạt Recall cao hơn GeoI-BQ khoảng 0,116 điểm phần trăm.
 
-Kết quả này có vẻ trái với kỳ vọng ban đầu, nhưng phù hợp với phân tích toán học mà em vừa trình bày. Việc cải thiện điểm lập kế hoạch chưa chắc đã dẫn đến sự cải thiện về chất lượng dịch vụ thực tế.
+Vì sao việc điều chỉnh truy vấn theo vị trí ước lượng lại chưa giúp người dùng tìm được nhiều địa điểm phù hợp hơn? Để tìm hiểu, em xem thiết bị đã nhận được bao nhiêu địa điểm ngay từ đầu chuyến.
 
-Khi kiểm tra sâu hơn, em nhận thấy ngay từ gói truy vấn đầu tiên, thiết bị đã thu hồi được gần 91% toàn bộ danh mục địa điểm. Đến cuối phiên, tỷ lệ này đạt gần 99,5%.
+Ngay từ gói truy vấn đầu tiên, thiết bị đã thu hồi được gần 91% toàn bộ danh mục địa điểm. Đến cuối phiên, tỷ lệ này đạt gần 99,5%.
 
 Do đó, dư địa để cải thiện chất lượng dịch vụ thông qua việc thích nghi theo vị trí có thể đã trở nên khá nhỏ.
 
 Đây cũng là lý do em muốn tiếp tục kiểm chứng phương pháp trên những danh mục địa điểm lớn hơn và có tính động cao hơn trong tương lai.
 
-### 18. Kết luận
+### 17. Kết luận
 
 Từ những kết quả trên, em nhận thấy phương pháp vẫn cần được kiểm chứng thêm trên dữ liệu thực tế, những danh mục địa điểm có tính động và những hành trình dài hơn, đặc biệt là sau thời điểm ngân sách GPS đã cạn.
 

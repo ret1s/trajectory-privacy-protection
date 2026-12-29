@@ -23,10 +23,10 @@
 \newcommand{\partnamevi}{1\enspace Giới thiệu}
 \newcommand{\phaseindex}{0}
 \newcommand{\phase}[2]{\renewcommand{\phaseindex}{#1}\renewcommand{\partnamevi}{#2}}
-% Sections: problem, method, privacy, service quality, evidence, conclusion.
+% Sections: problem, method, privacy, evidence, conclusion.
 \newcommand{\phaserule}{\ifnum\phaseindex>0
-  \hbox to\linewidth{\foreach \i in {1,...,6}{\ifnum\i=\phaseindex\color{bk}\else\color{linegray!60}\fi
-  \rule{.156\linewidth}{1.05pt}\ifnum\i<6\hfil\fi}}\else{\color{linegray}\hrule height .4pt}\fi}
+  \hbox to\linewidth{\foreach \i in {1,...,5}{\ifnum\i=\phaseindex\color{bk}\else\color{linegray!60}\fi
+  \rule{.19\linewidth}{1.05pt}\ifnum\i<5\hfil\fi}}\else{\color{linegray}\hrule height .4pt}\fi}
 \DeclareMathSizes{7.7}{7.7}{5.4}{5}
 \newcommand{\smallmeta}{\sffamily\fontsize{7.7}{9.5}\selectfont}
 \newcommand{\logoBK}[1]{\includegraphics[height=#1]{../beamer/hcmut.png}}
@@ -39,7 +39,7 @@
 \setbeamertemplate{footline}{%
   \hbox to\paperwidth{\hspace{8mm}\smallmeta\color{muted}
     Ngô Minh Hạnh\enspace$\cdot$\enspace Trường Đại học Bách khoa, ĐHQG-HCM\hfill
-    GeoI-BQ\enspace$\cdot$\enspace Review\quad\color{bk}\bfseries\insertframenumber\,/\,18\hspace{8mm}}\vskip1.9mm}
+    GeoI-BQ\enspace$\cdot$\enspace Review\quad\color{bk}\bfseries\insertframenumber\,/\,17\hspace{8mm}}\vskip1.9mm}
 \definecolor{gps}{HTML}{006BBC}
 \definecolor{zcol}{HTML}{BB5100}
 \definecolor{qcol}{HTML}{00766B}
@@ -365,18 +365,7 @@ Sau khi xem cả phiên, xác suất máy chủ gán cho một trong hai đườ
 {\smallmeta\color{muted}Định lý 3.1 · Mô hình lý tưởng, cùng bối cảnh công khai, lịch gửi và quy luật phản hồi. $C_s=0{,}23\,\mathrm m^{-1}$, $\Gamma_Q=1$.\par}
 \end{talkframe}
 
-\phase{4}{Chất lượng dịch vụ · Phạm vi bảo đảm}
-\begin{talkframe}{Điểm lập kế hoạch tăng thì Recall có tăng theo?}
-\small
-\begin{tabularx}{\linewidth}{@{}p{3.8cm}Y@{}}
-\greenq{1\quad Chọn đoạn Q}&Với cùng lịch sử, điều chỉnh theo belief giữ nguyên hoặc tăng \textbf{điểm lập kế hoạch kỳ vọng}. Điểm này dựa vào vị trí ước lượng.\\[3mm]\midrule
-\visible<2->{\accenttext{2\quad Tích lũy POI}}&\visible<2->{Thêm địa điểm hợp lệ vào bộ nhớ đệm không làm giảm \textbf{Recall@5} nếu giữ nguyên GPS, nhu cầu và quy tắc xếp hạng.}\\[3mm]\midrule
-\visible<3->{\accenttext{3\quad Xét cả phiên}}&\visible<3->{So với cách chọn theo phân phối nền công khai tương ứng, chênh lệch tuyệt đối về chất lượng kỳ vọng dưới \accenttext{5,53 điểm phần trăm} với $\Gamma_Q=1$ và thước đo trong $[0,1]$.}\\
-\end{tabularx}\par\bigskip
-\visible<3->{\accenttext{Cần đo tại GPS thật để biết người dùng có tìm được nhiều địa điểm phù hợp hơn hay không.}}
-\end{talkframe}
-
-\phase{5}{Thực nghiệm · Thiết kế đối chiếu}
+\phase{4}{Thực nghiệm · Thiết kế đối chiếu}
 \begin{talkframe}{Sáu phương pháp được so sánh như thế nào?}
 \bodyvi
 \begin{columns}[T,onlytextwidth]
@@ -426,7 +415,7 @@ Cùng 31 mốc trong 600 giây. Khoảng tin cậy 95\% dùng bootstrap ghép c�
 \end{talkframe}
 
 
-\phase{5}{Thực nghiệm · Năm tình huống định vị chính · Bảng 4.1}
+\phase{4}{Thực nghiệm · Năm tình huống định vị chính · Bảng 4.1}
 \begin{talkframe}{Xem cả chuyến giúp định vị chính xác hơn bao nhiêu?}
 \small Cùng định vị xe tại một thời điểm. S1 chỉ thấy một gói, S3 thấy cả phiên.\par
 \medskip
@@ -473,7 +462,7 @@ REM-Z&37,500\%&5,833\%&35,000\%\\
 \draw[zcol,thick,densely dashed] (.1,.94)--(6.65,.94);
 \end{tikzpicture}}
 
-\phase{5}{Thực nghiệm · Các tình huống mở rộng · Bảng 4.6 đến 4.11}
+\phase{4}{Thực nghiệm · Các tình huống mở rộng · Bảng 4.6 đến 4.11}
 \begin{talkframe}{Đoán đúng gần 50\% có đủ để kết luận về tính riêng tư?}
 \bodyvi
 \accenttext{S4 · Liên kết nhóm tuyến}\quad Độ chính xác cân bằng là 47,5\% với GeoI-BQ. Chưa có nhãn người hay xe.
@@ -498,7 +487,7 @@ Khi đã có tín hiệu rẽ, GPS thật phân biệt được hai đích trong
 \orange{S8 · Người đi cùng}\quad Khi hai người trùng vị trí, GPS thật của người đi cùng có thể đẩy Hit100 lên 100\%.}
 \end{talkframe}
 
-\phase{5}{Thực nghiệm · Chất lượng và chi phí}
+\phase{4}{Thực nghiệm · Chất lượng và chi phí}
 \begin{talkframe}{Để giữ Recall cao, thiết bị gửi bao nhiêu tọa độ?}
 \begin{columns}[T,onlytextwidth]
 \column{.37\linewidth}
@@ -523,7 +512,7 @@ REM-Z cũng gửi 31 gói, mỗi gói chỉ có một tọa độ.}
 \visible<3->{\bridge{So với REM-Z, GeoI-BQ gửi gấp năm lần số tọa độ. Recall@5 chênh 0,105 điểm phần trăm.}}
 \end{talkframe}
 
-\phase{5}{Thực nghiệm · Phân tích từng thành phần · Mục 4.6 và Phụ lục C}
+\phase{4}{Thực nghiệm · Phân tích từng thành phần · Mục 4.6 và Phụ lục C}
 \begin{talkframe}{Thành phần nào giúp tìm lại đúng địa điểm?}
 \bodyvi
 
@@ -537,7 +526,7 @@ Bộ nhớ · Gói hiện tại so với cả phiên & 96,780\% & 99,595\% & \te
 \visible<3->{\textbf{Khi dùng belief để chọn Q}, Recall giảm 0,116 điểm phần trăm. Khoảng tin cậy 95\% từ $-0{,}253$ đến $-0{,}006$.}\par
 \begin{visibleenv}<4->
 \smallskip
-\accenttext{Điểm lập kế hoạch tăng chưa đảm bảo Recall tại GPS thật sẽ tăng.}\par
+\accenttext{Ngay từ gói đầu tiên, thiết bị đã nhận được gần 91\% danh mục POI.}\par
 \smallskip\par
 \accenttext{Độ phủ danh mục}\quad Số POI khác nhau trên tổng số 418.\par
 \begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
@@ -550,7 +539,7 @@ Bộ nhớ · Gói hiện tại so với cả phiên & 96,780\% & 99,595\% & \te
 \textbf{Khi đã nhận gần hết danh mục, thiết bị còn ít cơ hội tìm thêm POI nhờ belief.}
 \end{visibleenv}
 \end{talkframe}
-\phase{6}{Kết luận và hướng phát triển}
+\phase{5}{Kết luận và hướng phát triển}
 \begin{talkframe}{Bảo vệ quỹ đạo cần xét cả phiên truy vấn}
 \small
 \pair{\accenttext{Giới hạn của thực nghiệm}}{Mạng đường mô phỏng, danh mục tĩnh với 418 địa điểm và phiên dài 600 giây. Cần kiểm tra trên hành trình thực, danh mục biến động và chuyến dài sau khi hết ngân sách GPS.}
