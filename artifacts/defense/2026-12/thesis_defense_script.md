@@ -306,7 +306,7 @@ Quay lại kiến trúc, cận từ REM và noisy reuse chặt hơn khi hai tuy�
 
 ## 20. Từ xác suất ban đầu đến xác suất sau quan sát · 16:09–16:45
 
-> A và B bây giờ là hai tuyến giả định. Chỉ mốc 50% trước khi chỉ hai đầu khoảng. Nếu được hỏi về thông tin ban đầu, mở trang 58.
+> A và B bây giờ là hai tuyến giả định. Chỉ mốc 50% trước khi chỉ hai đầu khoảng. Nếu cần, dùng ví dụ xác suất ban đầu 80% ở câu 27 trong script.
 
 **[Bấm 1]** Giới hạn vừa rồi thay đổi nhận định của người quan sát thế nào? Theo Bayes, tỷ lệ cược ban đầu được nhân với tỷ số vừa chặn.
 
@@ -362,7 +362,7 @@ Trong chuyến mô phỏng, bộ nhớ có thêm hai địa điểm, nhưng xe �
 
 ## 25. Xem cả chuyến giúp định vị chính xác hơn bao nhiêu? · 19:45–21:00
 
-> Chỉ S2 trước, rồi mới hiện hai đầu chuyến. Bảng đủ sáu phương pháp ở trang 33. Không quy chênh lệch S1 và S2 riêng cho lịch sử vì điểm cần đoán cũng thay đổi.
+> Chỉ S2 trước, rồi mới hiện hai đầu chuyến. Không quy chênh lệch S1 và S2 riêng cho lịch sử vì điểm cần đoán cũng thay đổi.
 
 **[Bấm 1]** S1 xem một gói, S3 xem cả chuyến. Tỷ lệ trúng càng thấp và sai số càng cao thì bảo vệ càng tốt.
 
@@ -396,7 +396,7 @@ Trong chuyến mô phỏng, bộ nhớ có thêm hai địa điểm, nhưng xe �
 
 ## 28. Tìm lại được bao nhiêu địa điểm và với chi phí nào? · 22:20–23:06
 
-> Bảng chi phí ở trang 55, khoảng tin cậy của chênh lệch ở trang 56.
+> Đối chiếu số tọa độ với Recall. Khi ôn, xem câu 24 và 25 về chi phí và khoảng tin cậy.
 
 **[Bấm 1]** Người dùng còn tìm đúng địa điểm không? Em xét bốn nhu cầu, gồm gần nhất, đến nhanh nhất, trong bán kính và ít vòng đường nhất.
 
@@ -430,7 +430,7 @@ Trong chuyến mô phỏng, bộ nhớ có thêm hai địa điểm, nhưng xe �
 
 ## 31. Bảo vệ quỹ đạo khi tìm địa điểm liên tục · 25:00–25:30
 
-> Dừng ở trang 31 khi nhận câu hỏi. Chỉ chuyển sang phần dự phòng khi cần.
+> Kết thúc lời nói ở slide 31. Slide 32 là References, chỉ mở khi cần đối chiếu nguồn.
 
 **[Bấm 1]** Tóm lại, em xây dựng khung đánh giá với bốn mục tiêu và mười kịch bản, đồng thời đề xuất GeoI-BQ với hai cận riêng tư bổ sung cho nhau trong toàn phiên.
 
@@ -1656,19 +1656,19 @@ Em xin cảm ơn thầy đã dành thời gian lắng nghe và rất mong nhận
 
 ## Khi hội đồng hỏi · Sau phần trình bày
 
-| Trang dự phòng | Câu hỏi có thể gặp | Cách trả lời ngắn |
+| Câu | Câu hỏi có thể gặp | Cách trả lời ngắn |
 |---|---|---|
-| 32 | Tại sao lấy giá trị nhỏ hơn của hai cận? 0,23 có bắt buộc không? | Hai cận đều giới hạn tỷ số xác suất của cùng chuỗi quan sát dưới cùng hai quỹ đạo. Cận chặt hơn vẫn đúng khi cả hai nhóm giả thiết đều thỏa. 0,23 trên mét là kết quả của 23 đơn vị, mỗi đơn vị 0,01 trên mét, trong cấu hình tham chiếu. Bộ đếm phải theo suốt phiên. Nếu giờ kết thúc tự tiết lộ tuyến hoặc hai phiên được liên kết, cần xét lại bối cảnh và phép hợp thành. |
-| 33 | Có thể kết luận người quan sát không bao giờ đoán trúng điểm cuối không? | Với cách suy luận chọn trước, ở S10 có 0 lần trúng trong 120 lượt của 20 nhóm tuyến. Con số ấy mô tả mẫu đã chấm. Một bên có thông tin khác hoặc dữ liệu ở địa bàn khác có thể đạt tỷ lệ cao hơn. **Vì sao tách S2 khỏi S10?** S2 lấy trung bình GPS ở giây 540, 560, 580 và 600, chỉ xem các truy vấn trong phút cuối. S10 dùng toàn bộ chuyến để đoán GPS ở giây 600. Nếu xe đã đứng yên, hai đáp án có thể trùng nhau. Với REM-Z, Hit100 tăng từ 18,522% ở S1 lên 37,5% ở S2, nhưng cả mục tiêu lẫn cửa sổ quan sát đều thay đổi. Muốn tách vai trò của lịch sử, hãy đối chiếu S1 và S3. |
-| 34 | S5 và S6 đều đo tương lai, sao kết luận khác nhau? | Ở S5, ngay cả khi thấy GPS thật, độ chính xác chọn nhánh cũng chỉ ở mức 50% trong phép thử hai nhánh. Ở S6 sau rẽ, GPS thật phân biệt được hai đích với 100%, còn GeoI-BQ đạt 50,83%. Với S8, nếu người đi cùng công bố GPS và đang ở sát người dùng thì có thêm một kênh định vị ngoài dữ liệu Q. |
-| 35 | Nếu chỉ dùng thông tin công khai đã đạt Recall cao hơn, vì sao cần belief? | Belief cho phép điều chỉnh việc truy hồi theo vùng có khả năng chứa người dùng trong ngân sách cho phép. Định lý cho biết mức cải thiện của điểm dùng để chọn đoạn. Trên danh mục tĩnh này, bản công khai đạt 99,711% so với 99,595% của bản có belief. Thí nghiệm chưa chứng tỏ lợi ích tăng thêm về Recall của việc điều chỉnh đó. |
-| 36 | Tại sao vài thước đo của bài gốc ghi N/A? | Mỗi phép đo đòi hỏi đúng đầu ra và đầu vào. Thước đo chênh lệch chi phí đường đi ở công thức 13 cho 47,44 m với TransProtect điều chỉnh và 688,65 m với REM-Z trên các trường hợp đủ điều kiện. GeoI-BQ gửi một tập tọa độ, nên không có một tọa độ báo cáo duy nhất để thay trực tiếp vào cùng công thức. |
+| 1 | Tại sao lấy giá trị nhỏ hơn của hai cận? 0,23 có bắt buộc không? | Hai cận đều giới hạn tỷ số xác suất của cùng chuỗi quan sát dưới cùng hai quỹ đạo. Cận chặt hơn vẫn đúng khi cả hai nhóm giả thiết đều thỏa. 0,23 trên mét là kết quả của 23 đơn vị, mỗi đơn vị 0,01 trên mét, trong cấu hình tham chiếu. Bộ đếm phải theo suốt phiên. Nếu giờ kết thúc tự tiết lộ tuyến hoặc hai phiên được liên kết, cần xét lại bối cảnh và phép hợp thành. |
+| 2 | Có thể kết luận người quan sát không bao giờ đoán trúng điểm cuối không? | Với cách suy luận chọn trước, ở S10 có 0 lần trúng trong 120 lượt của 20 nhóm tuyến. Con số ấy mô tả mẫu đã chấm. Một bên có thông tin khác hoặc dữ liệu ở địa bàn khác có thể đạt tỷ lệ cao hơn. **Vì sao tách S2 khỏi S10?** S2 lấy trung bình GPS ở giây 540, 560, 580 và 600, chỉ xem các truy vấn trong phút cuối. S10 dùng toàn bộ chuyến để đoán GPS ở giây 600. Nếu xe đã đứng yên, hai đáp án có thể trùng nhau. Với REM-Z, Hit100 tăng từ 18,522% ở S1 lên 37,5% ở S2, nhưng cả mục tiêu lẫn cửa sổ quan sát đều thay đổi. Muốn tách vai trò của lịch sử, hãy đối chiếu S1 và S3. |
+| 3 | S5 và S6 đều đo tương lai, sao kết luận khác nhau? | Ở S5, ngay cả khi thấy GPS thật, độ chính xác chọn nhánh cũng chỉ ở mức 50% trong phép thử hai nhánh. Ở S6 sau rẽ, GPS thật phân biệt được hai đích với 100%, còn GeoI-BQ đạt 50,83%. Với S8, nếu người đi cùng công bố GPS và đang ở sát người dùng thì có thêm một kênh định vị ngoài dữ liệu Q. |
+| 4 | Nếu chỉ dùng thông tin công khai đã đạt Recall cao hơn, vì sao cần belief? | Belief cho phép điều chỉnh việc truy hồi theo vùng có khả năng chứa người dùng trong ngân sách cho phép. Định lý cho biết mức cải thiện của điểm dùng để chọn đoạn. Trên danh mục tĩnh này, bản công khai đạt 99,711% so với 99,595% của bản có belief. Thí nghiệm chưa chứng tỏ lợi ích tăng thêm về Recall của việc điều chỉnh đó. |
+| 5 | Tại sao vài thước đo của bài gốc ghi N/A? | Mỗi phép đo đòi hỏi đúng đầu ra và đầu vào. Thước đo chênh lệch chi phí đường đi ở công thức 13 cho 47,44 m với TransProtect điều chỉnh và 688,65 m với REM-Z trên các trường hợp đủ điều kiện. GeoI-BQ gửi một tập tọa độ, nên không có một tọa độ báo cáo duy nhất để thay trực tiếp vào cùng công thức. |
 
 **Nghiên cứu ở trang chiếu 3.** [12] de Montjoye và cộng sự (2013), [Unique in the Crowd: The privacy bounds of human mobility](https://doi.org/10.1038/srep01376). Nhóm tác giả khảo sát 15 tháng dữ liệu di động, ghi thời gian theo giờ và vị trí theo trạm phát sóng. 95% là tỷ lệ dấu vết có thể phân biệt duy nhất trong tập dữ liệu. Để gắn một dấu vết với danh tính thật cần thêm thông tin bên ngoài.
 
 **Nguồn để ôn.** Khung bốn mục tiêu và mười kịch bản ở Chương 1, đầu ra của từng công trình ở Chương 2. Công thức và điều kiện của các cận ở Chương 3, đặc biệt trang in 22–32. Hình bản đồ ở trang chiếu 14 dùng đúng chuyến ở Bảng 3.1, mục 3.4.8. Kết quả chính ở Chương 4, trang in 39–41. Thí nghiệm so với cách chọn đoạn hoàn toàn công khai ở trang in 49.
 
-## Điểm mới của GeoI-BQ · Trang chiếu dự phòng 37
+## 6. Điểm mới của GeoI-BQ
 
 ### EV Querying đã kết hợp Geo-I với điểm giả và xử lý cục bộ. Luận văn đóng góp thêm điều gì?
 
@@ -1688,64 +1688,64 @@ PTPPM [7] xét mạng đường, tương quan và ngân sách riêng tư. Bản 
 
 **Đối chiếu luận văn.** Chương 2, mục 2.1 về Geo-I, mục 2.2–2.5 và Bảng 2.1 về các công trình. Trang chiếu 5 mô tả cơ chế gốc [1]–[3]. Trang chiếu 24 dùng các bản điều chỉnh có dấu sao. TransProtect dùng Markov, Semantic Correlation dùng dữ liệu POI công khai và chuyển động học từ tập huấn luyện, còn Fake-query Insertion dùng mạng đường và lịch sử.
 
-## Phản biện về phần toán · Trang chiếu 38–47
+## Phản biện về phần toán
 
-### 38. Vì sao đôi lúc dùng cận theo từng thời điểm?
+### 7. Vì sao đôi lúc dùng cận theo từng thời điểm?
 
 Mỗi lần cập nhật sau mốc đầu chỉ tốn tối đa hai đơn vị. Nếu hai tuyến chỉ cách xa ở một mốc, tính tất cả các đơn vị theo độ lệch tại mốc đó sẽ quá lỏng. Ta giữ mốc đầu rồi cộng các độ lệch lớn nhất có thể được tính phí.
 
-### 39. Tại sao lấy mẫu số nguyên vẫn đúng?
+### 8. Tại sao lấy mẫu số nguyên vẫn đúng?
 
 Chia trọng số nguyên của từng đoạn cho tổng cho đúng phân phối sau lượng tử hóa. Mỗi số nguyên được rút đều nên xác suất rơi vào khoảng của đoạn bằng đúng phần độ dài khoảng ấy. Cần nguồn bit đều và mới.
 
-### 40. Con số 2,437372 lấy từ đâu?
+### 9. Con số 2,437372 lấy từ đâu?
 
 Giữ nguyên tích 11 thừa số đầu, rồi chặn phần đuôi bằng 12 chia 11. Tích hai phần nhỏ hơn 2,437372. Đây là cận trên. Tương tự, mốc 3,874 m dùng cận trên này và ngân sách 0,23 trên mét của cấu hình tham chiếu.
 
-### 41. Vì sao không dùng 70,91% để dự đoán Hit100?
+### 10. Vì sao không dùng 70,91% để dự đoán Hit100?
 
 Để đo Hit100, câu hỏi đúng là trước khi xem truy vấn, một hình tròn bán kính một trăm mét chứa được bao nhiêu xác suất vị trí. Khi cận tỷ số đúng cho mọi cặp tuyến, ta áp dụng Bayes cho từng hình tròn và chặn bằng mức tập trung lớn nhất. Tiên nghiệm ấy chưa biết ngoài thực địa.
 
-### 42. Nếu quan sát nhiều chuyến hoặc người đi cùng thì sao?
+### 11. Nếu quan sát nhiều chuyến hoặc người đi cùng thì sao?
 
 Chỉ nhân các cận khi từng kênh vẫn thỏa cận sau khi biết lịch sử chung, với điều kiện về nguồn ngẫu nhiên. GPS thật của người đi cùng có thể tiết lộ vị trí qua kênh riêng.
 
-### 43. Khi không dùng belief, truy vấn có độc lập với GPS không?
+### 12. Khi không dùng belief, truy vấn có độc lập với GPS không?
 
 Có, nếu điểm số là đường duy nhất để dữ liệu riêng ảnh hưởng đến gói gửi. Khi ngân sách Q bằng không, mọi đoạn được chọn theo phân phối nền chung. Quy nạp theo lịch sử cho cùng phân phối truy vấn. Bản nền mạnh hơn về riêng tư và có Recall nhỉnh hơn trên danh mục đã thử.
 
-### 44. Phải kiểm tra gì để kết luận điều chỉnh theo belief có ích?
+### 13. Phải kiểm tra gì để kết luận điều chỉnh theo belief có ích?
 
 Cần biết sai số giữa điểm đại diện và chất lượng thật. Khi mức điều chỉnh dương, nếu hiệp phương sai giữa điểm lập kế hoạch và điểm đại diện lớn hơn phần phạt do sai số, chất lượng kỳ vọng tại lần chọn này tăng. Độ chính xác số học không thay thế được phép đo sai số dự báo.
 
-### 45. Cận 5,53 điểm phần trăm được kiểm tra thế nào?
+### 14. Cận 5,53 điểm phần trăm được kiểm tra thế nào?
 
 Giới hạn phương sai tại từng lần chọn, rồi nhân các cận của mômen bậc hai bằng kỳ vọng có điều kiện. Cauchy–Schwarz chuyển kết quả sang khoảng cách biến phân. Tính 64 thừa số đầu bằng phân số và chặn phần đuôi bằng tích phân.
 
-### 46. Recall 99,595% có phải mức tối thiểu được bảo đảm?
+### 15. Recall 99,595% có phải mức tối thiểu được bảo đảm?
 
 Đó là kết quả quan sát. Để chuyển cận dưới trên miền tham chiếu sang GPS thật, cần trừ sai lệch phân phối và sai số dự báo chất lượng. Cả hai chưa được hiệu chuẩn trên dữ liệu người dùng thực. Phản hồi và thông tin trong bộ nhớ cũng phải đủ, còn hiệu lực.
 
-### 47. Mô phỏng đã chứng nhận bảo đảm trên thiết bị chưa?
+### 16. Mô phỏng đã chứng nhận bảo đảm trên thiết bị chưa?
 
 Chưa. Định lý dùng các phân phối lý tưởng. Khi triển khai còn phải kiểm tra sai số số học, nguồn ngẫu nhiên, việc khôi phục trạng thái sau gián đoạn và các tín hiệu ngoài tập quan sát đã mô hình hóa.
 
 
-## Phản biện về thực nghiệm · Trang chiếu 48–56
+## Phản biện về thực nghiệm
 
-### 48. Vì sao chia theo nhóm tuyến và chỉ có 120 lượt kiểm tra?
+### 17. Vì sao chia theo nhóm tuyến và chỉ có 120 lượt kiểm tra?
 
 Nếu chia ngẫu nhiên từng chuyến, mô hình có thể gặp lại một hành trình gần giống lúc huấn luyện. Em giữ các chuyến cùng nhóm ở một tập. Tập kiểm tra có 20 nhóm, mỗi nhóm dùng hai chuyến ở hai ngày cuối, mỗi chuyến chạy ba lần. Tổng cộng là 120 lượt trên 40 chuyến. Đây vẫn là bản đồ và tập tuyến từng dùng khi phát triển.
 
-### 49. Các bản điều chỉnh khác bài báo gốc ở đâu?
+### 18. Các bản điều chỉnh khác bài báo gốc ở đâu?
 
 Với TransProtect, em thay bộ dự đoán gốc bằng Markov. Với Semantic correlation, em dùng thông tin POI công khai và chuyển động thực nghiệm. Với Fake-query insertion, em dựa trên mạng đường và lịch sử mô phỏng để chèn gói giả. Kết quả chỉ áp dụng cho ba bản điều chỉnh này. Em giữ lịch gửi và tính cả gói chèn thêm.
 
-### 50. Nếu bộ suy luận mạnh hơn thì Hit100 có còn thấp?
+### 19. Nếu bộ suy luận mạnh hơn thì Hit100 có còn thấp?
 
 Ví dụ ở S1, đổi từ trọng tâm sang trung vị theo trục trên cùng dữ liệu thì số lần trúng tăng từ 7 lên 18 trong 3.720 mốc. Em giữ bộ đã chọn trước khi kiểm tra để báo cáo chính và ghi riêng phép thử độ nhạy. Cận lý thuyết giới hạn tỷ số xác suất trong mô hình quan sát đã nêu, không hứa mọi bộ suy luận đều đạt Hit100 dưới 0,2%.
 
-### 51. Khoảng tin cậy có phản ánh 120 mẫu độc lập không?
+### 20. Khoảng tin cậy có phản ánh 120 mẫu độc lập không?
 
 Không. Hai chuyến cùng nhóm có đường đi tương tự và ba lần chạy lại mỗi chuyến dùng chung quỹ đạo. Nếu coi 120 lượt là độc lập, ta có thể đánh giá thấp độ bất định.
 
@@ -1753,29 +1753,29 @@ Mỗi lần bootstrap, em rút 20 nhóm có hoàn lại. Nếu một nhóm đư�
 
 Hiệu quan sát là −0,116 điểm phần trăm. Khoảng từ −0,253 đến −0,006 điểm phần trăm nằm hoàn toàn dưới 0, nên dữ liệu ủng hộ lợi thế nhỏ của phương án nền trên tập này. Đây là khoảng cho chênh lệch ghép cặp. Chưa thể suy rộng sang địa bàn khác hay kết luận belief luôn làm giảm Recall.
 
-### 52. Cùng dự đoán đúng gần một nửa, vì sao S6 có ý nghĩa hơn S5?
+### 21. Cùng dự đoán đúng gần một nửa, vì sao S6 có ý nghĩa hơn S5?
 
 Đối chứng GPS thật ở S5 vẫn chỉ chọn đúng nhánh 50%. Tín hiệu rẽ có thể chưa xuất hiện ở lần gửi gần nhất. Ở S6 sau tín hiệu rẽ, GPS thật phân biệt đúng cả hai đích trong mọi lượt, còn GeoI-BQ đạt 50,83%. Kết quả này đáng chú ý trong bài toán hai đích, chưa đủ để suy rộng sang mọi dự báo đích đến.
 
-### 53. Có thể tuyên bố đã bảo vệ danh tính và ý định không?
+### 22. Có thể tuyên bố đã bảo vệ danh tính và ý định không?
 
 S4 chỉ kiểm tra hai chuyến có cùng nhóm tuyến. Không có nhãn chủ xe hoặc phương tiện. S7 thay mục đích và loại địa điểm trong khi giữ cố định lịch sử còn lại. Nội dung truyền giống nhau cho thấy yêu cầu thật không đi trực tiếp vào bản tin. Bên quan sát vẫn có thể dùng hướng di chuyển hoặc tài khoản để đoán ý định.
 
-### 54. Đi cùng người khác có làm thay đổi kết quả không?
+### 23. Đi cùng người khác có làm thay đổi kết quả không?
 
 Có. Khi bổ sung cách kết hợp hai chuỗi đã bảo vệ, Hit100 của bản Fake-query tăng từ 16,67% lên 68,33%. GeoI-BQ vẫn có 0 lần trúng trong phép thử đó. Nếu người đi cùng công bố GPS thật đúng lúc hai người trùng vị trí thì chỉ cần dùng vị trí ấy. Phải kiểm tra từng nguồn quan sát trước khi áp dụng cận nhiều kênh.
 
-### 55. Chi phí cao gấp năm lần có nghĩa là tốn pin gấp năm lần không?
+### 24. Chi phí cao gấp năm lần có nghĩa là tốn pin gấp năm lần không?
 
 Hệ số năm chỉ so số tọa độ. REM-Z và GeoI-BQ đều gửi 31 gói, lần lượt chứa 31 và 155 tọa độ cả phiên. Kích thước được đo trên JSON của yêu cầu và chỉ mục trả về. Chưa đo đủ siêu dữ liệu, giao thức truyền, độ trễ hay năng lượng. Không thể suy ra tỷ lệ pin từ số tọa độ.
 
-### 56. Có thể coi Recall của GeoI-BQ và REM-Z là tương đương không?
+### 25. Có thể coi Recall của GeoI-BQ và REM-Z là tương đương không?
 
 Chênh lệch là −0,105 điểm phần trăm. Khoảng tin cậy 95% từ −0,542 đến 0,275 chứa 0, nên chưa kết luận được khác biệt hay tương đương. Với ba bản điều chỉnh, cả ba khoảng đều âm.
 
-## Ví dụ bổ sung · Trang chiếu 57–58
+## Ví dụ bổ sung
 
-### 57. Belief thay đổi xác suất chọn đoạn bao nhiêu?
+### 26. Belief thay đổi xác suất chọn đoạn bao nhiêu?
 
 ![Belief thay đổi xác suất chọn đoạn bao nhiêu?](architecture_review/figures/kernel.pdf)
 
@@ -1783,7 +1783,7 @@ Bên trái là 24 đoạn đầu, mỗi đoạn có cùng xác suất nền. Sau
 
 > Để kiểm tra cận, so hai belief ở cùng lịch sử và cùng nền. Không lấy tỷ số giữa hai thời điểm trên hình.
 
-### 58. Từ xác suất sinh mốc đến mức tin vào một tuyến
+### 27. Từ xác suất sinh mốc đến mức tin vào một tuyến
 
 ![Từ xác suất sinh mốc đến mức tin vào một tuyến](architecture_review/figures/proof.pdf)
 
