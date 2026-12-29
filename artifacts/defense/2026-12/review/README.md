@@ -15,7 +15,7 @@ Bản phản biện riêng tháng 12/2026. Bộ bảo vệ chính thức ở th�
 | 0:40–1:25 | 3 | 5–8 | Các nghiên cứu đối chứng và Geo-I |
 | 1:25–1:50 | 4 | 9–11 | Khung đánh giá |
 | 1:50–4:40 | 5–9 | 12–32 | Từ GPS đến danh sách địa điểm |
-| 4:40–6:20 | 10 | 33–36 | Tỷ số xác suất, hai hướng chứng minh từ GPS và từ Q |
+| 4:40–6:20 | 10 | 33–36 | Hai quỹ đạo gần nhau và hai quỹ đạo xa nhau, vai trò của cận GPS và cận Q |
 | 6:20–7:40 | 11 | 37–41 | Chọn cận nhỏ hơn và diễn giải ví dụ 50/50 theo Bayes |
 | 7:40–8:15 | 12 | 42–45 | Phạm vi bảo đảm chất lượng |
 | 8:15–8:50 | 13 | 46–50 | Thiết kế đối chiếu |

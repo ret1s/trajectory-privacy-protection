@@ -308,64 +308,57 @@ Bộ lọc Bayes dùng lịch sử đã bảo vệ và quy luật tạo mốc m�
 \end{tikzpicture}
 \end{talkframe}
 
-\phase{3}{Bảo đảm riêng tư · Chiến lược chứng minh}
-\begin{talkframe}{Từ hai vị trí đến hai quỹ đạo}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi,>=Stealth]
-\path[use as bounding box] (0,0) rectangle (14.24,5.52);
-\node[anchor=west,inner sep=0pt,font=\small\bfseries] at (.02,5.23)
-  {Xác suất máy chủ thấy cùng lịch sử $O$ có thể chênh nhau bao nhiêu lần giữa hai quỹ đạo?};
-\foreach \y/\name/\col/\sign in {4.45/X/gps/1,3.70/{X'}/bk/-1}{
-  \node[anchor=west,inner sep=0pt,text=\col] at (.03,\y) {$\name$};
-  \draw[\col,thick] (.65,\y)--(1.17,\y+.17*\sign)--(1.75,\y-.12*\sign)--(2.44,\y+.08*\sign)--(2.97,\y+.08*\sign);
-  \foreach \x/\h in {.65/0,1.17/.17,1.75/-.12,2.44/.08,2.97/.08}
-    \fill[\col] (\x,\y+\h*\sign) circle(1.45pt);
-  \draw[routeflow] (3.12,\y+.08*\sign)--(4.00,4.10);}
-\node[anchor=west,align=left,inner sep=0pt] at (4.19,4.10)
-  {\textbf{Máy chủ thấy $O$}\\Truy vấn và phản hồi};
-\draw[linegray] (7.09,3.43)--(7.09,4.81);
-\node[anchor=west,inner sep=0pt,text=bk] at (7.52,4.48)
-  {\textbf{Tỷ số xác suất (likelihood ratio)}\qquad $\displaystyle \mathrm{LR}=\frac{\Pr(O\mid X)}{\Pr(O\mid X')}$};
-\node[anchor=west,inner sep=0pt,align=left] at (7.52,3.69)
-  {LR càng gần 1, lịch sử $O$ càng ít giúp máy chủ\\phân biệt hai quỹ đạo.};
-\visible<2->{
-  \draw[zcol,line width=1pt] (.02,3.09)--(6.85,3.09);
-  \node[anchor=north west,inner sep=0pt,align=left,text width=6.82cm] at (.02,2.88)
-  {\raggedright\orange{Đầu vào · Bước nào dùng GPS thật?}\par\smallskip
-   REM tạo mốc. Noisy Reuse quyết định giữ hay đổi mốc. Cả hai cùng thỏa Geo-I.\par\smallskip
-   \textbf{Hợp thành.} Ngân sách phiên giới hạn tổng mức tiết lộ qua các lần dùng GPS.\par\smallskip
-   \textbf{Hậu xử lý.} Belief và Q kế thừa bảo đảm vì chỉ dùng lịch sử đã bảo vệ và dữ liệu công khai.};
+\phase{3}{Bảo đảm riêng tư · Hai nhánh chứng minh}
+% The two routes are alternative hypotheses for the same trip.
+\newcommand{\routepair}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\bodyvi]
+\path[use as bounding box] (0,0) rectangle (6.58,1.66);
+\foreach \y/\lab/\col/\sgn in {.77+.5*#1/A/bk/1,.77-.5*#1/B/gps/-1}{
+  \node[anchor=west,inner sep=0pt,text=\col] at (.01,{\y}) {\bfseries\lab};
+  \draw[\col,line width=1pt,line join=round]
+    (.43,{\y}) -- (1.70,{\y}) -- (2.45,{\y+.23+.06*\sgn})
+    -- (3.62,{\y+.23+.06*\sgn}) -- (4.58,{\y-.13}) -- (6.42,{\y-.13});
+  \foreach \x/\h in {.43/0,1.70/0,2.45/{.23+.06*\sgn},3.62/{.23+.06*\sgn},4.58/-.13,6.42/-.13}
+    \fill[\col] (\x,{\y+\h}) circle(1.65pt);
 }
-\visible<3->{
-  \draw[qcol,line width=1pt] (7.38,3.09)--(14.20,3.09);
-  \node[anchor=north west,inner sep=0pt,align=left,text width=6.82cm] at (7.38,2.88)
-  {\raggedright\greenq{Đầu ra · Vì sao cần giới hạn cách chọn Q?}\par\smallskip
-   Cận GPS lỏng dần khi hai quỹ đạo cách xa nhau.\par\smallskip
-   \textbf{Mỗi lần chọn.} Với cùng lịch sử công khai và tập ứng viên, Query Kernel giới hạn mức belief có thể thay đổi xác suất chọn từng đoạn Q.\par\smallskip
-   \textbf{Cả phiên.} Ngân sách giảm dần, tổng hữu hạn. Cận Q độc lập với khoảng cách.};
-}
-\end{tikzpicture}
+\end{tikzpicture}\par}
+\begin{talkframe}{Máy chủ có thể phân biệt hai quỹ đạo đến đâu?}
+\small
+Giả sử xe có thể đi theo đường A hoặc B. Máy chủ chỉ thấy lịch sử truy vấn và phản hồi của cả phiên.\par
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.475\linewidth}
+\begin{visibleenv}<2->
+\orange{Cận GPS · Khi hai quỹ đạo ở gần nhau}\par
+\routepair{.38}
+Xác suất tạo ra cùng một lịch sử truy vấn phải gần nhau dù xe đi theo A hay B.\par\smallskip
+{\bodyvi Thiết bị áp dụng Geo-I khi tạo mốc $Z$ (REM) và khi quyết định giữ hay đổi mốc (Noisy Reuse). Cả hai dùng chung ngân sách GPS của phiên.\par}
+\end{visibleenv}
+\column{.475\linewidth}
+\begin{visibleenv}<3->
+\greenq{Cận Q · Khi hai quỹ đạo ở xa nhau}\par
+\routepair{.93}
+Mốc $Z$ và belief có thể rất khác nhau. Nếu luôn chọn đoạn Q có điểm cao nhất, máy chủ có thể đoán được khu vực xe đang đi.\par\smallskip
+{\bodyvi Query Kernel giới hạn mức ảnh hưởng của belief lên xác suất chọn từng đoạn Q. Nhờ đó, ta có thể giới hạn mức tiết lộ của cả phiên.\par}
+\end{visibleenv}
+\end{columns}
 \end{talkframe}
 
-\begin{talkframe}{Hai cận cho biết gì về khả năng phân biệt quỹ đạo?}
+\begin{talkframe}{Hai cận cùng bảo vệ cả phiên truy vấn}
 \small
-\begin{columns}[T,onlytextwidth]
-\column{.48\linewidth}
-\pair{\orange{Cận GPS}}{Khi hai quỹ đạo gần nhau, xác suất tạo ra cùng một lịch sử truy vấn cũng phải gần nhau.}
-\column{.48\linewidth}
-\visible<2->{\pair{\greenq{Cận Q}}{Ngay cả khi hai quỹ đạo ở xa nhau, mức chênh lệch giữa hai xác suất vẫn có giới hạn.}}
-\end{columns}
+\orange{Cận GPS}\quad Hai quỹ đạo càng gần nhau, máy chủ càng khó phân biệt chúng qua các truy vấn.\par
+\medskip
+\visible<2->{\greenq{Cận Q}\quad Dù hai quỹ đạo cách xa đến đâu, khả năng phân biệt vẫn được kiểm soát.\par}
 \medskip
 \begin{visibleenv}<3->
-\textbf{Cả hai cận cùng đúng cho một tỷ số xác suất, nên ta lấy cận nhỏ hơn.}\par
-Với cấu hình đang xét, tỷ số này \accenttext{nhỏ hơn 2,437372} cho cả phiên.\par
+{\color{linegray}\hrule}\medskip
+\textbf{Xác suất tạo ra cùng một lịch sử truy vấn có thể chênh nhau bao nhiêu lần?}\par
+Cả hai cận đều giới hạn cùng một tỷ số xác suất (likelihood ratio), nên ta dùng cận nhỏ hơn. Với cấu hình đang xét, tỷ số này \accenttext{nhỏ hơn 2,437372} cho cả phiên.\par
 \end{visibleenv}
 \medskip
 \begin{visibleenv}<4->
-{\color{linegray}\hrule}\medskip
-\accenttext{Ví dụ theo Bayes}\quad Ban đầu, máy chủ chỉ xét hai quỹ đạo A và B, mỗi bên 50\%.\par
-\smallskip
-Sau khi xem cả phiên, xác suất máy chủ gán cho một trong hai quỹ đạo tối đa khoảng \accenttext{70,91\%}.\par
+\accenttext{Ví dụ theo Bayes}\quad Ban đầu, máy chủ chỉ xét A và B, mỗi đường có xác suất 50\%.\par
+Sau khi xem cả phiên, xác suất máy chủ gán cho một trong hai đường tối đa khoảng \accenttext{70,91\%}.\par
 {\bodyvi\color{muted}Đây là giới hạn cho mức tin tưởng của máy chủ. Tỷ lệ định vị trúng được đo riêng trong thực nghiệm.\par}
 \end{visibleenv}
 \medskip

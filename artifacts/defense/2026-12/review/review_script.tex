@@ -40,16 +40,16 @@
 \begingroup\fontsize{10.4}{12.6}\selectfont\setlength{\parskip}{3pt}
 \topic{Bảo đảm và thiết kế thực nghiệm · Slide 10–13}{group2}
 {\sffamily\small\color{muted}Tập slide 10 và 11 trong 3 phút theo lời ngắn bên dưới. Khi cần giải thích sâu hơn, xem trang 10–11 và sáu câu hỏi ở trang 12.\par}
-\speak{10. Chiến lược chứng minh tính riêng tư}{4:40 – 6:20}{Cùng lịch sử O → GPS màu cam, hợp thành và hậu xử lý → Q màu xanh lá, ngân sách hữu hạn.}{Geo-I so sánh hai vị trí có thể tạo ra cùng một đầu ra. Ở đây, em mở rộng câu hỏi đó cho hai quỹ đạo X và X′. Xác suất máy chủ thấy cùng một lịch sử O có thể chênh nhau bao nhiêu lần? Tỷ số này gọi là likelihood ratio. Nếu nó bằng 1, riêng lịch sử này không làm máy chủ nghiêng thêm về bên nào.
+\speak{10. Vì sao cần hai nhánh bảo vệ?}{4:40 – 6:20}{Một xe, hai đường đi → gần nhau, bảo vệ mốc Z → xa nhau, kiểm soát cách chọn Q.}{Giả sử người dùng có thể đi theo đường A hoặc đường B. Máy chủ chỉ thấy lịch sử truy vấn và phản hồi. Liệu từng ấy thông tin có đủ để máy chủ đoán được xe đã đi đường nào?
 
-Ở đầu vào, hai bước dùng trực tiếp GPS để tạo truy vấn là REM và Noisy Reuse. Em chứng minh từng bước thỏa Geo-I, rồi dùng tính hợp thành để cộng chi phí qua các lần đọc GPS và giới hạn tổng bằng ngân sách phiên. Belief và Q chỉ dùng thông tin đã bảo vệ và dữ liệu công khai nên kế thừa bảo đảm qua hậu xử lý.
+Ở hình bên trái, hai đường đi rất gần nhau. Em mong muốn nếu người dùng đi đường A hay đường B thì thông tin họ tiết lộ cũng phải đủ tương đồng để máy chủ khó phân biệt. Đây là nguyên lý của Geo-I. Ở nhánh thứ nhất, em chứng minh nguyên lý này vẫn được duy trì khi thiết bị tạo và cập nhật mốc Z trong suốt hành trình.
 
-Nhưng hai quỹ đạo càng xa nhau thì cận GPS càng lỏng. Vì vậy, ở đầu ra, em xét cùng lịch sử công khai và cùng tập đoạn khả thi. Dù hai belief khác nhau, Query Kernel vẫn giới hạn mức chênh xác suất chọn cùng một đoạn. Em phân bổ ngân sách theo một dãy giảm dần có tổng hữu hạn, từ đó thu được cận cho cả phiên, độc lập với khoảng cách.}{100 giây  ·  Presenter trang 33–36}
-\speak{11. Kết hợp hai cận và diễn giải theo Bayes}{6:20 – 7:40}{Cận GPS → cận Q → chọn cận nhỏ hơn → hai quỹ đạo ban đầu 50/50.}{Khi hai quỹ đạo ở gần nhau, cận GPS cho biết xác suất tạo ra cùng một lịch sử truy vấn phải gần nhau. Còn khi hai quỹ đạo cách xa nhau, cận Q vẫn giới hạn được mức chênh lệch đó.
+Nhưng nếu hai đường ở xa nhau như hình bên phải, mốc Z và belief có thể rất khác nhau. Nếu thiết bị luôn chọn đoạn Q tốt nhất theo belief, chính lựa chọn đó có thể để lộ xe đang ở khu vực nào. Vì vậy, em dùng Query Kernel để giới hạn mức ảnh hưởng của belief lên xác suất chọn Q. Từ đó, em chứng minh rằng dù hai quỹ đạo cách xa nhau, xác suất tạo ra cùng một lịch sử truy vấn vẫn không thể chênh lệch tùy ý.}{100 giây  ·  Presenter trang 33–36}
+\speak{11. Hai cận kết hợp với nhau như thế nào?}{6:20 – 7:40}{Càng gần, càng khó phân biệt → đi xa vẫn có giới hạn → lấy cận nhỏ hơn → ví dụ 50/50.}{Như vậy, cận GPS cho mình một tính chất rất tự nhiên. Hai quỹ đạo càng gần nhau thì máy chủ càng khó phân biệt chúng qua lịch sử truy vấn. Còn cận Q cho biết dù hai quỹ đạo cách xa nhau đến đâu, khả năng phân biệt vẫn được kiểm soát.
 
-Vì cả hai cận đều đúng cho cùng một tỷ số xác suất nên em lấy cận nhỏ hơn. Với cấu hình và giả thiết đang xét, tỷ số này nhỏ hơn 2,437372 cho cả phiên.
+Cả hai nhánh đều trả lời cùng một câu hỏi. Nếu xe đi đường A hoặc đường B, xác suất để máy chủ thấy đúng lịch sử đó có thể chênh nhau bao nhiêu lần? Vì cả hai giới hạn đều đúng, em có thể lấy giới hạn nhỏ hơn. Với cấu hình đang xét, tỷ số này nhỏ hơn 2,437372 cho cả phiên.
 
-Giả sử ban đầu máy chủ chỉ cân nhắc hai quỹ đạo A và B, mỗi bên 50\%. Nếu sau khi xem cả phiên, máy chủ nghiêng về A thì theo Bayes, xác suất gán cho A cũng chỉ tối đa khoảng 70,91\%. Con số này cho biết lịch sử truy vấn có thể làm thay đổi nhận định ban đầu đến mức nào. Tỷ lệ định vị trúng em sẽ đánh giá riêng trong thực nghiệm.}{80 giây  ·  Presenter trang 37–41}
+Giả sử ban đầu máy chủ chỉ cân nhắc hai đường A và B, mỗi bên 50\%. Theo Bayes, sau khi quan sát cả phiên, mức tin tưởng vào một bên tối đa khoảng 70,91\%. Còn máy chủ định vị trúng người dùng bao nhiêu lần thì em sẽ đánh giá riêng trong phần thực nghiệm.}{80 giây  ·  Presenter trang 37–41}
 \speak{12. Giới hạn của bảo đảm chất lượng}{7:40 – 8:15}{Điểm lập kế hoạch → bộ nhớ → so với cách chọn theo phân phối nền.}{Với cùng lịch sử, dùng belief không làm giảm điểm lập kế hoạch kỳ vọng, nhưng điểm này dựa trên vị trí ước lượng. Khi giữ nguyên vị trí, nhu cầu và quy tắc xếp hạng, bổ sung địa điểm hợp lệ không làm giảm Recall. Trong cấu hình này, chênh lệch chất lượng kỳ vọng cả phiên so với cách chọn theo phân phối nền tương ứng dưới 5,53 điểm phần trăm. Vậy tại GPS thật, kết quả ra sao?}{35 giây  ·  Presenter trang 42–45}
 \speak{13. Thiết kế đối chiếu}{8:15 – 8:50}{Mô phỏng → sáu phương pháp → chia nhóm → 120 lượt, 20 nhóm kiểm tra.}{Em mô phỏng 384 chuyến trên mạng đường Bắc Kinh với 418 địa điểm và so GeoI-BQ với GPS thật, REM-Z cùng ba bản điều chỉnh từ nghiên cứu trước. Em tách nhóm tuyến để huấn luyện, chọn bộ suy luận và kiểm tra. Mỗi phương pháp có 120 lượt kiểm tra nhưng chỉ có 20 nhóm tuyến, nên em lấy mẫu lại theo nhóm 10.000 lần để tính khoảng tin cậy.}{35 giây  ·  Presenter trang 46–50}
 \par\endgroup
@@ -183,77 +183,65 @@ Như vậy, chúng ta có thể thấy GeoI-BQ thực hiện ngẫu nhiên hóa 
 \clearpage
 \topic{Bản đầy đủ · Slide 10}{full5}
 {\sffamily\small\color{muted}Lời tham khảo khi thầy hỏi sâu. Khi tập trong 1 phút 40 giây, dùng bản ngắn ở trang 3.\par}
-\longform{10. Chiến lược chứng minh tính riêng tư}{
-Sau khi đã trình bày kiến trúc và cách thức hoạt động của GeoI-BQ, em xin đi vào phần phân tích toán học về tính riêng tư của phương pháp.
+\longform{10. Vì sao cần hai nhánh bảo vệ?}{
+\textbf{[Mở đầu · Một xe, hai đường đi]}
 
-Như em đã giới thiệu ban đầu, nguyên lý của Geo-I là giới hạn khả năng phân biệt hai vị trí thật khác nhau thông qua cùng một đầu ra quan sát được.
+Em xin quay lại ví dụ người lái xe đang tìm trạm sạc. Giả sử người này có thể đi theo đường A hoặc đường B. Máy chủ thấy các truy vấn và phản hồi trong cả phiên, nhưng không thấy GPS thật. Liệu những thông tin đó có giúp máy chủ đoán được xe đã đi đường nào?
 
-Ở đây, em mở rộng nguyên lý này lên cấp độ quỹ đạo.
+\textbf{[Nhánh thứ nhất · Cận GPS]}
 
-Cụ thể, giả sử người dùng có thể di chuyển theo hai quỹ đạo X và X′. Em muốn xác định xem xác suất để máy chủ quan sát được cùng một chuỗi tương tác O từ hai quỹ đạo này có thể chênh lệch nhau tối đa bao nhiêu lần.
+Trước hết, thầy có thể nhìn vào hình bên trái. Giả sử tại mỗi thời điểm, vị trí của xe trên hai đường đều rất gần nhau. Về mặt trực giác, em mong muốn thông tin mà người dùng tiết lộ trong hai trường hợp cũng đủ tương đồng để máy chủ khó phân biệt được họ đã đi đường nào.
 
-Tỷ số này được gọi là likelihood ratio. Tỷ số càng gần 1 thì việc quan sát chuỗi tương tác càng ít giúp máy chủ phân biệt hai quỹ đạo.
+Đây chính là nguyên lý của Geo-I. Trước đây, khi xét một vị trí, em so sánh xác suất tạo ra cùng một mốc Z từ hai GPS khác nhau. Bây giờ, em cần chứng minh rằng nguyên lý này vẫn được duy trì qua cả quá trình tạo và cập nhật mốc Z.
 
-Để giới hạn tỷ số này, em tiếp cận theo hai hướng.
+Ngay cả quyết định giữ hay đổi mốc cũng có thể tiết lộ xe đã đi xa đến đâu. Vì vậy, em tính cả chi phí tạo mốc bằng REM và chi phí kiểm tra bằng Noisy Reuse vào ngân sách GPS của phiên. Khi lập kế hoạch truy vấn, các bước tiếp theo chỉ dùng thông tin đã bảo vệ và dữ liệu công khai, nên chúng kế thừa bảo đảm này.
 
-\textbf{[Nhánh thứ nhất — GPS, màu cam]}
+\textbf{[Nhánh thứ hai · Cận Q]}
 
-Ở hướng thứ nhất, nếu nhìn lại kiến trúc, chúng ta có thể thấy trong quá trình tạo truy vấn có hai thành phần trực tiếp sử dụng GPS thật, đó là REM và Noisy Reuse.
+Tuy nhiên, nếu hai quỹ đạo cách xa nhau như hình bên phải, các mốc Z và phân phối belief tương ứng có thể rất khác nhau. Nếu thiết bị cứ chọn các đoạn Q tập trung quanh khu vực mà belief đánh giá cao nhất, máy chủ có thể dựa vào các truy vấn để đoán được xe đang ở khu vực nào.
 
-Do đó, em lần lượt chứng minh hai cơ chế này đều thỏa mãn Geo-I.
+Chính vì vậy, em thiết kế Query Kernel để giới hạn mức độ ảnh hưởng của belief lên quyết định lựa chọn truy vấn. Như trong ví dụ trước, phương án được đánh giá tốt hơn có thể được ưu tiên, nhưng phương án còn lại vẫn có cơ hội được chọn.
 
-Tiếp theo, do mức độ tiết lộ thông tin có thể tích lũy qua nhiều lần sử dụng GPS, em áp dụng tính chất hợp thành của Geo-I, kết hợp với cơ chế kiểm soát ngân sách riêng tư để giới hạn mức tiết lộ của toàn bộ phiên.
+Khi so sánh hai quỹ đạo với cùng lịch sử công khai, thiết bị xét cùng một tập đoạn khả thi. Em giới hạn mức chênh lệch xác suất chọn từng đoạn, rồi phân bổ ngân sách cho các lần chọn theo một dãy giảm dần có tổng hữu hạn.
 
-Các bước tiếp theo, bao gồm tính toán belief và lựa chọn truy vấn, chỉ sử dụng thông tin đã được bảo vệ cùng với dữ liệu công khai, nên có thể kế thừa bảo đảm này thông qua tính chất hậu xử lý.
-
-\textbf{[Nhánh thứ hai — Query, màu xanh lá]}
-
-Tuy nhiên, cận Geo-I có một đặc điểm là khi khoảng cách giữa hai quỹ đạo càng lớn, cận bảo đảm càng trở nên lỏng.
-
-Do đó, em tiếp tục xây dựng một cận thứ hai từ phía đầu ra.
-
-Như em đã trình bày ở bước Query Kernel, belief chỉ được phép điều chỉnh xác suất lựa chọn các đoạn Q trong một phạm vi giới hạn.
-
-Điều này có nghĩa là với cùng lịch sử công khai và cùng tập ứng viên, ngay cả khi hai quỹ đạo tạo ra hai phân phối belief rất khác nhau, xác suất lựa chọn cùng một đoạn Q vẫn không thể chênh lệch tùy ý.
-
-Em tiếp tục phân bổ ngân sách cho các lần lựa chọn Q theo một dãy giảm dần có tổng hữu hạn, từ đó xây dựng được một cận cho toàn bộ phiên, độc lập với khoảng cách giữa hai quỹ đạo.}
+Từ đó, em chứng minh rằng ngay cả khi hai quỹ đạo thật cách nhau rất xa, xác suất để chúng tạo ra cùng một lịch sử truy vấn vẫn không thể chênh lệch quá một giới hạn xác định.}
 \par\medskip\begin{center}\setlength{\fboxsep}{1mm}\color{bk!25}\fbox{\includegraphics[page=10,height=40mm]{review.pdf}}\end{center}
 \clearpage
 \topic{Bản đầy đủ · Slide 11}{full6}
 {\sffamily\small\color{muted}Lời tham khảo để giải thích hai cận và ví dụ 50/50. Khi tập trong 1 phút 20 giây, dùng bản ngắn ở trang 3.\par}
-\longform{11. Kết hợp hai cận và diễn giải theo Bayes}{
+\longform{11. Hai cận kết hợp với nhau như thế nào?}{
 \textbf{[Cận GPS]}
 
-Ở phần trước, em đã xét cùng một lịch sử truy vấn mà máy chủ nhận được. Nếu người dùng đi theo quỹ đạo A thay vì B, khả năng tạo ra lịch sử đó thay đổi bao nhiêu?
-
-Khi hai quỹ đạo luôn ở gần nhau, cận GPS yêu cầu hai xác suất này phải gần nhau. Tuy nhiên, khi hai quỹ đạo cách xa nhau, cận GPS cho phép mức chênh lệch lớn hơn.
+Như vậy, ở nhánh thứ nhất, hai quỹ đạo càng gần nhau thì xác suất tạo ra cùng một lịch sử truy vấn càng phải tương đồng. Khi đó, chỉ dựa vào lịch sử này, máy chủ sẽ khó phân biệt người dùng đã đi đường nào.
 
 \textbf{[Cận Q]}
 
-Đây là lúc cận thứ hai phát huy tác dụng. Dù hai quỹ đạo ở xa nhau và tạo ra hai belief rất khác nhau, Query Kernel vẫn giới hạn mức chênh lệch xác suất chọn cùng một đoạn Q. Cận thu được cho cả phiên vì thế độc lập với khoảng cách giữa hai quỹ đạo.
+Còn ở nhánh thứ hai, dù hai quỹ đạo cách xa nhau đến đâu, khả năng phân biệt vẫn được kiểm soát. Lý do là ngay cả khi hai belief rất khác nhau, mức độ ảnh hưởng của chúng lên quyết định chọn Q vẫn có giới hạn.
 
 \textbf{[Kết hợp hai cận]}
 
-Cả hai cách chứng minh đều giới hạn cùng một tỷ số xác suất. Tỷ số này phải thỏa cả hai giới hạn cùng lúc nên em có thể dùng giới hạn nhỏ hơn.
+Điều quan trọng ở đây là cả hai nhánh cùng trả lời một câu hỏi. Giả sử máy chủ đã nhận được một lịch sử truy vấn cụ thể. Nếu xe đi đường A, xác suất tạo ra lịch sử ấy là bao nhiêu? Nếu xe đi đường B, xác suất đó là bao nhiêu?
 
-Với cấu hình hiện tại và dưới các giả thiết của mô hình, likelihood ratio của cả phiên nhỏ hơn 2,437372.
+Em lấy tỷ số giữa hai xác suất này, gọi là likelihood ratio. Nếu tỷ số bằng 1, lịch sử vừa quan sát không cho máy chủ thêm lý do để nghiêng về A hay B.
+
+Cả hai cận đều đúng cho cùng tỷ số đó, nên em có thể dùng cận nhỏ hơn. Với cấu hình hiện tại và dưới các giả thiết của mô hình, em chứng minh được tỷ số này nhỏ hơn 2,437372 cho cả phiên.
 
 \textbf{[Ví dụ theo Bayes]}
 
-Giả sử máy chủ chỉ cân nhắc hai quỹ đạo A và B. Trước khi nhận truy vấn, máy chủ cho rằng hai khả năng ngang nhau.
+Giả sử ban đầu máy chủ chỉ cân nhắc hai khả năng là người dùng đi đường A hoặc đường B, với xác suất mỗi bên bằng 50\%.
 
-Sau khi xem cả phiên, nếu lịch sử quan sát được ủng hộ A hơn B, máy chủ sẽ điều chỉnh nhận định về phía A. Theo Bayes, vì hai bên ban đầu ngang nhau nên tỷ số giữa hai xác suất sau khi cập nhật cũng chính là likelihood ratio.
+Sau khi xem lịch sử truy vấn, máy chủ có thể nghiêng về A. Nhưng vì hai khả năng ban đầu ngang nhau, theo Bayes, tỷ số xác suất giữa A và B sau khi quan sát cũng chính là likelihood ratio vừa xét.
 
-Như vậy, xác suất máy chủ gán cho A tối đa khoảng 70,91\%, còn B vẫn có ít nhất khoảng 29,09\%. Mức này phụ thuộc vào giả thiết ban đầu 50/50. Nếu máy chủ đã có thông tin khác khiến A có nhiều khả năng hơn ngay từ đầu, ta phải tính lại cận theo xác suất ban đầu đó.
+Do đó, xác suất máy chủ gán cho A tối đa khoảng 70,91\%, còn B vẫn có ít nhất khoảng 29,09\%. Nếu ban đầu máy chủ đã có lý do để tin rằng người dùng thường đi đường A, em phải tính lại kết quả theo xác suất ban đầu đó.
 
-Còn máy chủ định vị trúng người dùng bao nhiêu lần trong thực tế là câu hỏi em sẽ kiểm tra ở phần thực nghiệm.}
+Con số 70,91\% cho biết lịch sử truy vấn có thể làm thay đổi nhận định ban đầu đến mức nào trong ví dụ này. Còn việc máy chủ định vị trúng người dùng bao nhiêu lần là một câu hỏi khác, em sẽ đánh giá trong phần thực nghiệm.}
 \par\medskip\begin{center}\setlength{\fboxsep}{1mm}\color{bk!25}\fbox{\includegraphics[page=11,height=44mm]{review.pdf}}\end{center}
 \clearpage
 \medskip\par\pdfbookmark[1]{Sáu câu hỏi để nhớ mạch chứng minh ở slide 10–11}{questions}{\sffamily\large\bfseries\color{bk}Sáu câu hỏi để nhớ mạch chứng minh ở slide 10–11\par}\medskip\normalsize
-\par\smallskip{\sffamily\bfseries\color{teal}1. Ta cần chứng minh điều gì?\par}Giới hạn tỷ số xác suất sinh cùng một lịch sử từ hai quỹ đạo trong cùng bối cảnh công khai. Khi LR bằng 1, quan sát ấy không làm thay đổi tỷ lệ cược giữa hai giả thuyết.
+\par\smallskip{\sffamily\bfseries\color{teal}1. Ta cần chứng minh điều gì?\par}Nếu xe đi đường A hoặc B, xác suất để máy chủ thấy cùng một lịch sử truy vấn có thể chênh nhau bao nhiêu lần? Ta cần giới hạn tỷ số này cho cả phiên.
 \par\smallskip{\sffamily\bfseries\color{teal}2. Vì sao phải chứng minh cả REM và Noisy Reuse?\par}Cả hai đều đọc GPS thật khi tạo truy vấn. Quyết định giữ hay đổi mốc cũng có thể tiết lộ xe đã đi xa đến đâu.
 \par\smallskip{\sffamily\bfseries\color{teal}3. Vì sao cần ngân sách GPS?\par}Từng lần sử dụng GPS đều có thể tiết lộ thêm thông tin. Phép hợp thành cho biết cách cộng chi phí, còn ngân sách đặt giới hạn cho tổng đó.
-\par\smallskip{\sffamily\bfseries\color{teal}4. Vì sao cần thêm cận từ Query Kernel?\par}Cận GPS lỏng dần khi hai tuyến xa nhau. Với cùng lịch sử công khai và tập ứng viên, ta giới hạn ảnh hưởng của belief lên từng lựa chọn rồi cộng dồn với ngân sách hữu hạn.
+\par\smallskip{\sffamily\bfseries\color{teal}4. Vì sao cần thêm cận từ Query Kernel?\par}Khi hai đường cách xa nhau, các mốc Z và belief có thể rất khác nhau. Query Kernel giới hạn ảnh hưởng của belief lên cách chọn Q, nên máy chủ vẫn bị giới hạn trong khả năng phân biệt hai đường.
 \par\smallskip{\sffamily\bfseries\color{teal}5. Vì sao chọn cận nhỏ hơn?\par}Cả hai cận đều giới hạn cùng một tỷ số xác suất. Tỷ số đó phải thỏa đồng thời cả hai giới hạn, nên ta có thể dùng giới hạn nhỏ hơn.
 \par\smallskip{\sffamily\bfseries\color{teal}6. 70,91\% có ý nghĩa gì?\par}Với đúng hai giả thuyết ban đầu 50/50, tỷ lệ cược hậu nghiệm tối đa xấp xỉ 2,437372 trên 1, tương ứng khoảng 70,91\% và 29,09\%. Nếu xác suất ban đầu khác, cận hậu nghiệm cũng thay đổi.
 \par\bigskip\noindent\includegraphics[width=.49\linewidth,page=10]{review.pdf}\hfill\includegraphics[width=.49\linewidth,page=11]{review.pdf}\par\normalsize\clearpage
